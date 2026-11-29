@@ -89,3 +89,17 @@ sử. Bước 1 (ghi dữ liệu người học) còn chờ thêm khung đồng 
 - `tests.yml` chạy mọi `test/*.test.js` cho mọi PR và mọi lần đẩy lên `main`; đó là cổng chính.
 - Workflow riêng theo đường dẫn (`paths:`) giữ lại để báo nhanh khi chỉ sửa một vùng. Mỗi workflow có `on.push` **phải** gồm nhánh `main`; workflow chỉ gắn với một nhánh tính năng cũ thì bỏ khi nhánh đó đã gộp hoặc bỏ hoang (đã bỏ `core-state-seed.yml` và `save-resume-v2.yml`, các bộ test của chúng vẫn chạy trong `tests.yml` và `core-v2-feature-flag.yml`).
 - Test `test/ci-gon.test.js` giữ quy tắc trên.
+
+## A5. CI khi kho riêng tư (29/11/2026, đặc tả 013, câu chuyện 5)
+
+Kho `BizOn` chuyển sang **kho riêng tư** để giữ phần trả phí; phút GitHub Actions của kho riêng tư có giới hạn theo gói.
+Bộ test đầy đủ (`tests.yml`) mất khoảng 40 phút mỗi lượt, nên:
+
+- không chạy trên PR nháp; chạy khi PR được mở ở trạng thái sẵn sàng, khi **bỏ chế độ nháp**, và ở mỗi lần đẩy sau đó;
+- không chạy lại sau mỗi lần gộp vào `main` (PR đã chạy trên đúng nội dung, vì `main` luôn được đưa vào nhánh trước khi gộp);
+- chạy một lượt mỗi tuần trên `main` (tối Chủ nhật giờ UTC, tức sáng thứ Hai giờ Việt Nam); cần chạy trên PR nháp thì bấm «Run workflow»;
+- các workflow riêng theo đường dẫn giữ nguyên (chỉ chạy khi tệp liên quan đổi);
+- chủ kho đặt hạn mức chi tiêu cho Actions trong Settings → Billing.
+
+Tài liệu nghiên cứu cần công khai được chép sang kho công khai `thuyhuongctu/BizOn-nghien-cuu` theo danh sách
+`scripts/release/tai-lieu-cong-khai.txt` (script `scripts/release/dong-bo-tai-lieu-cong-khai.sh`).

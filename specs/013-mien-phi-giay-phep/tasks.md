@@ -47,12 +47,12 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 
 ## Giai đoạn 3b – Câu chuyện 5: kho riêng tư (P2) · PR 4
 
-- [ ] T026 [US5] Viết `test/kho-rieng-tu.test.js` (hỏng trước): quét các trang được deploy, không còn liên kết tới `github.com/thuyhuongctu/BizOn` (ngoại lệ ghi rõ: tệp khóa bản quyền); chạy bước «Chỉ giữ tệp của trang» của `deploy-pages.yml` trên bản sao tạm thì không còn `specs/`, `.specify/`, `CLAUDE.md`; `tests.yml` có `concurrency` và không chạy trên PR nháp.
-- [ ] T027 [US5] Kiểm lại danh sách tệp thuộc hồ sơ bản quyền (`docs/ip/*/README.md`) để chốt ngoại lệ.
-- [ ] T028 [P] [US5] Sửa liên kết và câu «khoa học mở» trên 13 trang không thuộc hồ sơ (plan, PR 4); bảng mã engine trên `dinh-huong.html` đổi thành «cấp khi có yêu cầu».
-- [ ] T029 [P] [US5] Chuẩn bị bộ tài liệu nghiên cứu công khai (CITATION.cff, bộ câu hỏi, kết quả trước–sau, lời thoại Lumina, đối sánh nền tảng) để Hương đưa lên kho tài liệu công khai. **Hương tạo kho `BizOn-nghien-cuu`.**
-- [ ] T030 [US5] `deploy-pages.yml` bỏ `specs .specify CLAUDE.md`; `tests.yml` chạy khi PR không nháp và khi push main, có `concurrency`; workflow trùng chuyển `workflow_dispatch`; ghi `docs/BRANCH-POLICY.md`; sửa quy trình gộp trong `CLAUDE.md`.
-- [ ] T031 [US5] `README.md`, `play-store/listing/*.md`, `android/README.md`: sửa liên kết. `sw.js` +1; html-validate 0 lỗi.
+- [X] T026 [US5] Viết `test/kho-rieng-tu.test.js` (hỏng trước): quét các trang được deploy, không còn liên kết tới `github.com/thuyhuongctu/BizOn` (ngoại lệ ghi rõ: tệp khóa bản quyền); chạy bước «Chỉ giữ tệp của trang» của `deploy-pages.yml` trên bản sao tạm thì không còn `specs/`, `.specify/`, `CLAUDE.md`; `tests.yml` có `concurrency` và không chạy trên PR nháp.
+- [X] T027 [US5] Kiểm lại danh sách tệp thuộc hồ sơ bản quyền (`docs/ip/*/README.md`) để chốt ngoại lệ.
+- [X] T028 [P] [US5] Sửa liên kết và câu «khoa học mở» trên 13 trang không thuộc hồ sơ (plan, PR 4); bảng mã engine trên `dinh-huong.html` đổi thành «cấp khi có yêu cầu».
+- [X] T029 [P] [US5] Chuẩn bị bộ tài liệu nghiên cứu công khai (CITATION.cff, bộ câu hỏi, kết quả trước–sau, lời thoại Lumina, đối sánh nền tảng) để Hương đưa lên kho tài liệu công khai. **Hương tạo kho `BizOn-nghien-cuu`.**
+- [X] T030 [US5] `deploy-pages.yml` bỏ `specs .specify CLAUDE.md`; `tests.yml` chạy khi PR không nháp và mỗi tuần một lượt trên main (bỏ lượt chạy lại sau mỗi lần gộp), có `concurrency`; workflow trùng chuyển `workflow_dispatch`; ghi `docs/BRANCH-POLICY.md`; sửa quy trình gộp trong `CLAUDE.md`.
+- [X] T031 [US5] `sw.js` +1; html-validate 0 lỗi. `README.md`, `play-store/listing/*.md`, `android/README.md` không đưa lên web, đi theo kho riêng tư nên giữ nguyên; địa chỉ chính sách quyền riêng tư (`thuyhuongctu.github.io/BizOn/…`) vẫn chuyển về bizonland.com.
 - [ ] T032 [US5] **Hương làm tay sau khi gộp PR 4:** mua GitHub Pro nếu chưa có; đổi kho sang Private; kiểm Pages và bizonland.com; đặt hạn mức chi tiêu Actions. Em kiểm lại trang, app, sao lưu Supabase sau khi đổi.
 
 ## Giai đoạn 4 – Câu chuyện 4: chơi thử vòng 1 (P4) · PR 5 (sau khi có giấy chứng nhận bản quyền)

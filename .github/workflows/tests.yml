@@ -3,10 +3,14 @@ name: Tests – chạy mọi bộ test
 # Một workflow chạy MỌI test/*.test.js (npm test → scripts/run-tests.mjs), kể cả các bộ trước đây
 # không workflow nào gọi: engine.test.js (mô phỏng, chấm điểm Bật Nghiệp), brand-passport, ie-lab,
 # clay-nav-sync, press-archive, android-twa-contract. Các workflow riêng theo đường dẫn vẫn giữ nguyên.
+# 29/11/2026 (đặc tả 013, câu chuyện 5): kho chuyển sang riêng tư nên phút CI có giới hạn. Bộ test đầy đủ (~40 phút)
+# không chạy trên PR nháp và không chạy lại sau mỗi lần gộp (PR đã chạy trên đúng nội dung, vì main luôn được đưa vào nhánh
+# trước khi gộp). Mỗi thứ Hai chạy một lượt trên main; cần chạy trên PR nháp thì bấm «Run workflow».
 on:
-  push:
-    branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: '17 20 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -18,6 +22,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     # Ghim 24.04: ubuntu-latest đang chuyển sang Ubuntu 26, nơi `playwright@1.54.1 install --with-deps` không cài được gói hệ thống
     runs-on: ubuntu-24.04
     # Bộ test đầy đủ mất ~21 phút (11/2026); 25 phút quá sát, máy chậm là bị hủy giữa chừng.

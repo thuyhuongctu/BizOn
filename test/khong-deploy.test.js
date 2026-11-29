@@ -38,7 +38,7 @@ for (const f of list) {
 // Workflow deploy đọc danh sách này trước khi xóa scripts/ và tải gói lên.
 const wf = fs.readFileSync(R('.github/workflows/deploy-pages.yml'), 'utf8');
 assert.ok(wf.includes('scripts/release/khong-deploy.txt'), 'deploy-pages.yml phải đọc khong-deploy.txt');
-assert.ok(wf.indexOf('khong-deploy.txt') < wf.indexOf('rm -rf .github .claude docs test scripts'), 'phải lọc trước khi xóa scripts/');
+assert.ok(wf.indexOf('khong-deploy.txt') < wf.indexOf('rm -rf .github .claude'), 'phải lọc trước khi xóa scripts/');
 assert.ok(wf.indexOf('khong-deploy.txt') < wf.indexOf('upload-pages-artifact'), 'phải lọc trước khi tải gói lên');
 
 // sw.js không nạp sẵn video (SHELL) – tệp bị loại không làm hỏng bước cài service worker.
