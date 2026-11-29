@@ -55,7 +55,7 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 - [ ] T031 [US5] `README.md`, `play-store/listing/*.md`, `android/README.md`: sửa liên kết. `sw.js` +1; html-validate 0 lỗi.
 - [ ] T032 [US5] **Hương làm tay sau khi gộp PR 4:** mua GitHub Pro nếu chưa có; đổi kho sang Private; kiểm Pages và bizonland.com; đặt hạn mức chi tiêu Actions. Em kiểm lại trang, app, sao lưu Supabase sau khi đổi.
 
-## Giai đoạn 4 – Câu chuyện 4: chơi thử vòng 1 (P4) · PR 4 (sau khi có giấy chứng nhận bản quyền)
+## Giai đoạn 4 – Câu chuyện 4: chơi thử vòng 1 (P4) · PR 5 (sau khi có giấy chứng nhận bản quyền)
 
 - [ ] T025 [US4] Đặc tả lại chi tiết khi hết đợt khóa (cần sửa logic `app.js`, `js/engine.js`, khối mã `brand-passport.html`, `ben-phu-sa*.html`). Không làm trong đợt này.
 - [ ] T033 [US6] Đặc tả riêng khi có giấy chứng nhận: game trả phí phục vụ qua máy chủ có kiểm giấy phép (đường dẫn có chữ ký), bỏ khỏi bản deploy công khai.
