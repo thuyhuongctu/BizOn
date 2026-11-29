@@ -1,4 +1,4 @@
-/* Hộ Chiếu Sầu Riêng – Atlas giao thương (đặc tả 013, PR 1).
+/* Hộ Chiếu Sầu Riêng – Atlas giao thương (đặc tả 014, PR 1).
  * Phần Node: lockReason (5 lý do khóa), atlasState (go / idle / lock, tỷ trọng chuẩn hóa như engine, nội địa chỉ ở chú giải),
  * atlasSvg VI/EN. Phần tĩnh: ba bản nạp lab/ho-chieu-sau-rieng-atlas.js, bundle 3D có asset và hai chỗ gắn ảnh bản đồ,
  * sw.js cache tệp mới. Phần trình duyệt (BIZON_URL): bản gọn và bản lớp học hiện bản đồ, đổi thanh trượt thì tuyến đổi,

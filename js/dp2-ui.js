@@ -72,7 +72,7 @@ const DP2 = (() => {
   const sheet = () => (APP.sheets[g().n] = APP.sheets[g().n] || {});
   const draft = () => { const n = g().history.length; return (APP.journals['draft' + n] = APP.journals['draft' + n] || {}); };
   const codedShare = () => (role().ownFarm ? 1 : Math.min(1, dec().linked + (g().linkedBonus || 0)));
-  // Atlas giao thương (đặc tả 013): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
+  // Atlas giao thương (đặc tả 014): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
   const atlasBlock = () => {
     if (!window.DurianAtlas) return '';
     const ev = E.eventFor(D, g()), d = dec(), eff = (ev && d.option != null && ev.options[d.option] ? ev.options[d.option].eff : null) || {};

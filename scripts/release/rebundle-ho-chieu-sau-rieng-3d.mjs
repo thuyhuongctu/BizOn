@@ -28,7 +28,7 @@ export const ASSETS = {
   '34b8e811-733d-42a5-8047-c2311f4b9411': 'lab/ho-chieu-sau-rieng-engine.js',
   '62ff4bdc-13be-40e1-95aa-ec770011ad8c': 'lab/ho-chieu-sau-rieng-data.js',
   'c0de5a17-d0c1-4e5a-9b0e-3a1d2c4f5e6b': 'lab/ho-chieu-sau-rieng-core.js',
-  // Atlas giao thương (đặc tả 013): bản đồ tuyến xuất khẩu dùng chung với bản 2D và bản gọn
+  // Atlas giao thương (đặc tả 014): bản đồ tuyến xuất khẩu dùng chung với bản 2D và bản gọn
   'a71a5c3e-2b4d-4f6e-9a8b-0c1d2e3f4a5b': 'lab/ho-chieu-sau-rieng-atlas.js',
   // Hai tệp dùng chung toàn site cho màn «Báo cáo sau 6 vụ»: cấu hình backend công khai và chứng nhận ĐHCT
   '5d1f0c7e-9a3b-4c2d-8e1f-0a1b2c3d4e5f': 'js/backend-config.js',

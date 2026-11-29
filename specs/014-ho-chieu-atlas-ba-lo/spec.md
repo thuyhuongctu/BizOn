@@ -1,6 +1,6 @@
 # Đặc tả tính năng: Hộ Chiếu Sầu Riêng – Atlas giao thương, bước «Lấy trái», gửi theo 3 lô, nhìn và nghe vườn
 
-**Nhánh**: `claude/ho-chieu-ban-do-ba-lo` (thư mục đặc tả `013-ho-chieu-atlas-ba-lo`)
+**Nhánh**: `claude/ho-chieu-ban-do-ba-lo` (thư mục đặc tả `014-ho-chieu-atlas-ba-lo`)
 
 **Ngày tạo**: 2026-11-29
 

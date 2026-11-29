@@ -73,7 +73,7 @@
 ## Giai đoạn cuối – Hoàn thiện
 
 - [ ] T025 Chơi thử cả ba bản trên điện thoại 360 px và máy chiếu 1280 px; chụp màn hình gửi Hương.
-- [ ] T026 Cập nhật `specs/013-ho-chieu-atlas-ba-lo/tasks.md` (đánh dấu [X]) sau mỗi PR.
+- [ ] T026 Cập nhật `specs/014-ho-chieu-atlas-ba-lo/tasks.md` (đánh dấu [X]) sau mỗi PR.
 
 ## Phụ thuộc
 

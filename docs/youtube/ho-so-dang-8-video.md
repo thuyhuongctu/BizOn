@@ -24,7 +24,7 @@ YouTube Studio của kênh; em không có số liệu đó nên không đoán.
 - **Chữ trên ảnh bìa (không lặp tiêu đề):** TỪ CHỢ NỔI / RA THẾ GIỚI. Ảnh: hai nhân vật đất sét ở khung đầu video.
 - **Mô tả:**
 
-> Ba trò chơi mô phỏng, đi từ gánh hàng rong trên chợ nổi đến đưa thương hiệu Việt ra nước ngoài. Miễn phí cho người học.
+> Ba trò chơi mô phỏng, đi từ gánh hàng rong trên chợ nổi đến đưa thương hiệu Việt ra nước ngoài. Bến Phù Sa chơi miễn phí; các game khác mở bằng mã lớp do thầy cô cấp.
 > Chơi thử: https://bizonland.com
 >
 > 00:00 BizOn là gì

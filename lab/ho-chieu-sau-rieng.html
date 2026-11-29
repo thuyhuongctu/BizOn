@@ -720,7 +720,7 @@ footer{color:var(--faint)}
     const okIds = CH_IDS.filter(id => E.eligible(D, g, D.channels.find(c => c.id === id)));
     const norm = E.normalizeAlloc(Object.fromEntries(okIds.map(id => [id, dec.alloc[id]])), okIds);
     const wf = APP.whatifs[n] || [], lq = APP.lumina[n] || [], sh = APP.sheets[n] || {};
-    // Atlas giao thương (đặc tả 013): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
+    // Atlas giao thương (đặc tả 014): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
     const atlasEff = () => (ev && dec.option != null && ev.options[dec.option] ? ev.options[dec.option].eff : null) || {};
     const atlasBlock = () => { if (!window.DurianAtlas) return ''; DurianAtlas.injectCss(); return DurianAtlas.atlasHtml(D, g, dec.alloc, atlasEff(), LANG); };
     const advice = teamAdvice();

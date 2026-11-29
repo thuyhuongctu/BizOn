@@ -119,7 +119,7 @@ Hộ Chiếu Sầu Riêng **không** thuộc hồ sơ quyền tác giả 2026 (`
 ### Tài liệu (tính năng này)
 
 ```text
-specs/013-ho-chieu-atlas-ba-lo/
+specs/014-ho-chieu-atlas-ba-lo/
 ├── spec.md
 ├── plan.md
 ├── tasks.md
