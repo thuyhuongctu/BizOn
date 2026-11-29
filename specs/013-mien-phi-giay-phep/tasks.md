@@ -45,13 +45,24 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 - [ ] T023 [P] [US3] Thêm một dòng nạp vào `hanh-trinh.html`, 6 Lab, 2 trang pitch, `man-hinh-lop-hoc.html`.
 - [ ] T024 [US3] `sw.js` +1 và thêm `js/cong-giay-phep*.js` vào bộ nhớ đệm; html-validate 0 lỗi; `docs/huong-dan-giang-vien.md` (gửi `?lop=` cho sinh viên); chạy lại test của các game đã gắn cổng.
 
+## Giai đoạn 3b – Câu chuyện 5: kho riêng tư (P2) · PR 4
+
+- [ ] T026 [US5] Viết `test/kho-rieng-tu.test.js` (hỏng trước): quét các trang được deploy, không còn liên kết tới `github.com/thuyhuongctu/BizOn` (ngoại lệ ghi rõ: tệp khóa bản quyền); chạy bước «Chỉ giữ tệp của trang» của `deploy-pages.yml` trên bản sao tạm thì không còn `specs/`, `.specify/`, `CLAUDE.md`; `tests.yml` có `concurrency` và không chạy trên PR nháp.
+- [ ] T027 [US5] Kiểm lại danh sách tệp thuộc hồ sơ bản quyền (`docs/ip/*/README.md`) để chốt ngoại lệ.
+- [ ] T028 [P] [US5] Sửa liên kết và câu «khoa học mở» trên 13 trang không thuộc hồ sơ (plan, PR 4); bảng mã engine trên `dinh-huong.html` đổi thành «cấp khi có yêu cầu».
+- [ ] T029 [P] [US5] Chuẩn bị bộ tài liệu nghiên cứu công khai (CITATION.cff, bộ câu hỏi, kết quả trước–sau, lời thoại Lumina, đối sánh nền tảng) để Hương đưa lên kho tài liệu công khai. **Hương tạo kho `BizOn-nghien-cuu`.**
+- [ ] T030 [US5] `deploy-pages.yml` bỏ `specs .specify CLAUDE.md`; `tests.yml` chạy khi PR không nháp và khi push main, có `concurrency`; workflow trùng chuyển `workflow_dispatch`; ghi `docs/BRANCH-POLICY.md`; sửa quy trình gộp trong `CLAUDE.md`.
+- [ ] T031 [US5] `README.md`, `play-store/listing/*.md`, `android/README.md`: sửa liên kết. `sw.js` +1; html-validate 0 lỗi.
+- [ ] T032 [US5] **Hương làm tay sau khi gộp PR 4:** mua GitHub Pro nếu chưa có; đổi kho sang Private; kiểm Pages và bizonland.com; đặt hạn mức chi tiêu Actions. Em kiểm lại trang, app, sao lưu Supabase sau khi đổi.
+
 ## Giai đoạn 4 – Câu chuyện 4: chơi thử vòng 1 (P4) · PR 4 (sau khi có giấy chứng nhận bản quyền)
 
 - [ ] T025 [US4] Đặc tả lại chi tiết khi hết đợt khóa (cần sửa logic `app.js`, `js/engine.js`, khối mã `brand-passport.html`, `ben-phu-sa*.html`). Không làm trong đợt này.
+- [ ] T033 [US6] Đặc tả riêng khi có giấy chứng nhận: game trả phí phục vụ qua máy chủ có kiểm giấy phép (đường dẫn có chữ ký), bỏ khỏi bản deploy công khai.
 
 ## Phụ thuộc
 
-PR 1 độc lập, làm trước. PR 2 độc lập với PR 1 về mã nhưng nên gộp sau PR 1 để lời hứa công khai đổi trước. PR 3 cần PR 2 đã gộp **và** Hương đã áp migration (nếu chưa áp, cổng chỉ báo, không chặn). PR 4 chờ giấy chứng nhận.
+PR 1 độc lập, làm trước. PR 2 độc lập với PR 1 về mã nhưng nên gộp sau PR 1 để lời hứa công khai đổi trước. PR 3 cần PR 2 đã gộp **và** Hương đã áp migration (nếu chưa áp, cổng chỉ báo, không chặn). PR 4 (kho riêng tư) độc lập với PR 2, PR 3, có thể làm ngay sau PR 1; Hương chỉ đổi chế độ kho **sau khi** PR 4 đã gộp. PR 5, PR 6 chờ giấy chứng nhận.
 
 ## Kế hoạch PR
 
@@ -60,6 +71,8 @@ PR 1 độc lập, làm trước. PR 2 độc lập với PR 1 về mã nhưng n
 | 1 | P1 – văn bản, nhãn | `claude/mien-phi-giay-phep` (cùng thư mục đặc tả) | `test/pham-vi-mien-phi.test.js` | `LICENSE`, `README.md`, `chinh-sach.html`, `giai-phap.html`, `js/site-ui.js`, `dinh-huong.html`, `lien-he.html`, `huong-dan-cai-dat.html`, `games.html`, `vao-lop.html`, `index.html` = `academia3d-v2.html`, `hub-3d.html`, `docs/youtube/*`, `docs/huong-dan-ch-play.md`, constitution, `sw.js`. **Hương duyệt câu chữ LICENSE.** |
 | 2 | P2 – giấy phép máy chủ | `claude/giay-phep-may-chu` | `test/sql/giay_phep_smoke.sql`, `test/giay-phep-sql.test.js` | `supabase/migrations/20261201000000_giay_phep.sql`, 2 workflow, `Trang Giang Vien.dc.html`, `docs/huong-dan-giang-vien.md`, `sw.js`. **Hương áp migration (APPLY) và tạo giấy phép CTU, UMK, KT330H.** |
 | 3 | P3 – cổng | `claude/cong-giay-phep` | `test/cong-giay-phep.test.js` | `js/cong-giay-phep.js`, `js/cong-giay-phep-core.js`, một dòng nạp trên 22 trang trả phí, `sw.js`. Cần PR 2 đã gộp. |
-| 4 | P4 – chơi thử vòng 1 | (sau) | (sau) | Chờ giấy chứng nhận bản quyền. |
+| 4 | Câu chuyện 5 – kho riêng tư | `claude/kho-rieng-tu` | `test/kho-rieng-tu.test.js` | 13 trang có liên kết tới kho, `deploy-pages.yml`, `tests.yml` và workflow trùng, `CLAUDE.md`, `docs/BRANCH-POLICY.md`, `sw.js`. **Hương tạo kho tài liệu công khai, mua GitHub Pro, đổi kho sang Private sau khi gộp.** |
+| 5 | P4 – chơi thử vòng 1 | (sau) | (sau) | Chờ giấy chứng nhận bản quyền. |
+| 6 | Câu chuyện 6 – game trả phí qua máy chủ | (sau) | (sau) | Chờ giấy chứng nhận; đặc tả riêng. |
 
 Sau mỗi lần gộp, Hương bấm «Delete branch» trên GitHub.

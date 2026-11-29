@@ -10,7 +10,9 @@ Thu hẹp phần miễn phí về **Gói Khám phá**: Arcade, Bến Phù Sa, vi
 2. **Máy chủ** (P2): bảng giấy phép, gắn lớp với giấy phép, RPC `bizon_kiem_quyen` có giới hạn số lần gọi, tạo lớp cần giấy phép, giấy phép chuyển tiếp cho lớp đang có.
 3. **Cổng trình duyệt** (P3): `js/cong-giay-phep.js`, một dòng `<script>` trên mỗi trang trả phí, có ngày bật và nhớ quyền 10 ngày.
 
-P4 (chơi thử vòng 1) chờ hết đợt khóa bản quyền.
+4. **Kho riêng tư** (câu chuyện 5): sửa liên kết tới kho, bỏ `specs/`, `.specify/`, `CLAUDE.md` khỏi bản deploy, cắt CI; rồi Hương đổi kho sang riêng tư.
+
+P4 (chơi thử vòng 1) và câu chuyện 6 (game trả phí phục vụ qua máy chủ) chờ hết đợt khóa bản quyền.
 
 ## Bối cảnh kỹ thuật
 
@@ -40,6 +42,7 @@ P4 (chơi thử vòng 1) chờ hết đợt khóa bản quyền.
 | III. Trang tĩnh (không thương lượng) | Có: thêm một tệp JS và một lần gọi máy chủ | Không có bước build. Cổng chạy ngoại tuyến bằng quyền nhớ 10 ngày. Có trạng thái đang tải, lỗi, mất mạng. Song ngữ `data-en`. Nút ≥ 44 px, không tràn ở 360 px, tương phản ≥ 4,5, chế độ tối. `sw.js` đưa `js/cong-giay-phep*.js` vào bộ nhớ đệm. |
 | IV. Có test | Mỗi PR có test hỏng trước | PR 1: test chữ tĩnh. PR 2: test SQL trên Postgres cục bộ và test tĩnh migration. PR 3: Playwright trên toàn bộ danh sách trang, RPC giả lập bằng `page.route`. html-validate 0 lỗi, `sw.js` +1, `index.html` trùng byte `academia3d-v2.html` khi PR 1 đổi nhãn trang chủ. |
 | V. Dữ liệu tối thiểu | Có: bảng mới | Bảng `bizon_giay_phep` bật RLS, thu hồi mọi quyền trực tiếp. RPC kiểm quyền chỉ trả về danh sách game và ngày hết hạn, không trả tên đơn vị. Không lưu dữ liệu sinh viên mới; bảng đếm lần gọi dùng lại `key_check_attempts`. |
+| II. Nói thật (kho) | Có: các câu «khoa học mở», liên kết tới mã nguồn | PR 4 sửa câu chữ cho đúng kho riêng tư; tài liệu nghiên cứu vẫn công khai ở kho tài liệu riêng. |
 | Ràng buộc: hồ sơ bản quyền | Có | Chỉ thêm **một dòng** `<script src="js/cong-giay-phep.js" defer data-game="…"></script>` trước `</body>`, như Hương đã cho phép. Test PR 3 so `git diff` của từng tệp khóa: chỉ đúng một dòng thêm, không dòng xóa. |
 | Quy trình | | Mỗi PR một nhánh, PR nháp tiếng Việt, gộp khi Hương nói «Gộp». |
 
@@ -70,6 +73,16 @@ Không có vi phạm cần ghi vào bảng «Độ phức tạp».
 - `hanh-trinh.html`; Lab: `lab/cmr-lab.html`, `lab/ie-lab.html`, `lab/nha-may-fdi.html`, `lab/khoi-nghiep-tinh-huong.html`, `lab/day-chuyen-sau-rieng.html`, `lab/hanh-trinh-sau-rieng.html`; pitch: `lab/pitch-goi-von.html`, `lab/pitch-quy.html`.
 - Công cụ giảng viên: `man-hinh-lop-hoc.html`. Riêng `Trang Giang Vien.dc.html` **không** gắn cổng mã lớp: trang đã cần đăng nhập giảng viên, và quyền tạo lớp do PR 2 kiểm ở máy chủ.
 - `js/cong-giay-phep.js`, `js/cong-giay-phep-core.js`, `sw.js`, `test/cong-giay-phep.test.js`, `docs/huong-dan-giang-vien.md`.
+
+**PR 4 – kho riêng tư (câu chuyện 5):**
+- Liên kết tới kho trên trang không thuộc hồ sơ: `dinh-huong.html` (bảng mã engine), `truong-hoc-thuat.html`, `thiet-ke-nghien-cuu.html`, `lumina.html`, `truong-giang-vien.html`, `hau-truong.html`, `giai-phap.html` (LICENSE), `lien-he.html`, `du-an.html`, `chinh-sach.html`, `bang-chung.html`, `cham-tinh-huong.html`, `huong-dan-cai-dat.html`. Bảng mã engine trên `dinh-huong.html` đổi thành «mã nguồn cấp cho hội đồng thẩm định và đối tác nghiên cứu khi có yêu cầu».
+- Tài liệu nghiên cứu cần công khai chép sang kho tài liệu công khai mới (mặc định `thuyhuongctu/BizOn-nghien-cuu`, **Hương tạo kho**); liên kết trỏ sang đó.
+- `play-store/listing/*.md`, `README.md`, `android/README.md`, `docs/*`: sửa liên kết (không bắt buộc, vì không deploy).
+- `.github/workflows/deploy-pages.yml`: thêm `specs .specify CLAUDE.md` vào bước «Chỉ giữ tệp của trang».
+- `.github/workflows/tests.yml`: chạy khi PR `ready_for_review` / `synchronize` của PR không nháp và khi push main; `concurrency` hủy lượt cũ. Các workflow chạy lại test mà `tests.yml` đã chạy chuyển sang `workflow_dispatch` (theo mục 4 của kế hoạch dọn hệ sinh thái), ghi lại trong `docs/BRANCH-POLICY.md`. Cập nhật quy trình gộp trong `CLAUDE.md`: bỏ nháp trước khi chờ CI.
+- `test/kho-rieng-tu.test.js`: quét các trang được deploy, không còn liên kết tới kho (ngoại lệ: tệp khóa bản quyền); bản deploy giả lập không có `specs/`, `.specify/`, `CLAUDE.md`.
+- Ngoại lệ còn trỏ về kho cho tới Giai đoạn 3: `game.html`, `doi-ngu.html`, `classic-home.html` (nếu thuộc hồ sơ; PR 4 kiểm lại danh sách hồ sơ).
+- **Hương làm tay sau khi gộp:** mua GitHub Pro nếu chưa có; Settings → Change visibility → Private; kiểm Pages vẫn bật và tên miền bizonland.com còn; đặt hạn mức chi tiêu cho Actions.
 
 **Không gắn cổng:** `games.html`, `ben-phu-sa.html`, `-v2`, `-v8`, `-3d`, `hub-3d.html`, `van-phong-*.html`, trang chủ, `bang-chung.html`, `truong-hoc-thuat.html`, `lab/cvp-studio.html`, `lab/bo-do-tien-quyet.html`. Test PR 3 kiểm cả danh sách này.
 
@@ -106,6 +119,8 @@ Cổng là «khóa cửa lịch sự». Kết quả của ván không có mã v�
 | Cổng vỡ trang khóa bản quyền | Cổng dùng Shadow DOM, không đụng biến toàn cục của trang; test Playwright mở từng trang, không lỗi JS. |
 | Dò mã lớp | Giới hạn số lần gọi theo IP như `bizon_check_key_gate`; mã lớp đủ dài. |
 | Google Play coi mã lớp là «mở khóa nội dung trả phí ngoài» | Bản app không hiện giá, không có đường dẫn mua; Hương đọc lại chính sách trước khi phát hành bản app mới. |
+| Kho riêng tư làm vượt số phút CI | Bộ test chỉ chạy khi bỏ nháp và khi gộp; hủy lượt cũ; workflow trùng chạy tay. Ước tính mỗi PR khoảng 2–3 lượt × 21 phút. Hương đặt hạn mức chi tiêu. |
+| Đổi kho trước khi sửa liên kết | Thứ tự bắt buộc: gộp PR 4 rồi mới đổi chế độ kho. |
 | Hương chưa áp migration mà PR 3 đã gộp | Cổng gặp lỗi «hàm không tồn tại» thì coi như trước ngày bật (chỉ báo, không chặn) và ghi lỗi vào console. |
 
 ## Độ phức tạp

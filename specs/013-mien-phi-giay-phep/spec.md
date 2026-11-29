@@ -4,12 +4,12 @@
 
 **Ngày tạo**: 2026-11-29
 
-**Trạng thái**: Đã làm rõ (29/11/2026), có kế hoạch và danh sách việc; chờ Hương duyệt trước khi làm PR 1.
+**Trạng thái**: Đã làm rõ (29/11/2026, thêm làm rõ 5 cùng ngày), có kế hoạch và danh sách việc; chờ Hương duyệt trước khi làm PR 1.
 
 **Đầu vào**: Ngày 29/11/2026 Hương yêu cầu «chỉ mở miễn phí một ít, phải giữ lại để thương mại» và duyệt bốn điểm:
 1. **Gói Khám phá** miễn phí, không cần tài khoản: Arcade, Bến Phù Sa (Bậc 1), video và trailer, các trang Bằng chứng và Học thuật, một Lab mẫu. Mọi phần khác cần mã lớp hợp lệ.
 2. Mở khóa bằng **mã lớp do giảng viên có giấy phép tạo**. Thay quy định «mỗi cơ sở tự dùng thử một học kỳ» bằng **mã dùng thử có hạn một học kỳ do Hương cấp**.
-3. **Giữ kho mã công khai.** Bảo vệ bằng LICENSE và các tính năng chạy trên máy chủ.
+3. ~~Giữ kho mã công khai.~~ **Đổi ngày 29/11/2026 (làm rõ 5):** khóa kho theo hai bước: chuyển kho `BizOn` sang riêng tư ngay; sau khi có giấy chứng nhận bản quyền thì tách game trả phí ra phục vụ qua máy chủ có kiểm giấy phép. LICENSE và máy chủ vẫn là lớp bảo vệ chính.
 4. Đồng ý **thêm một dòng nạp script** vào các trang đang thuộc đợt khóa bản quyền, không sửa logic.
 
 ## Hiện trạng (đọc kho ngày 29/11/2026, main ở `f6a08fc0`)
@@ -41,6 +41,7 @@ Hương trả lời ngày 29/11/2026 (chọn cả bốn phương án đề xuấ
 | 2 | Ngày bật khóa | **Đầu học kỳ II năm học 2026–2027** (mặc định 04/01/2027, đổi được). Trước ngày bật, cổng chỉ báo «sắp cần mã lớp» | FR-012 |
 | 3 | Giấy phép cấp theo đơn vị nào | **Theo trường (tên miền email) và cấp riêng được cho từng giảng viên**, khớp Institution Pass và Instructor Pro | FR-005, FR-006; thực thể Giấy phép |
 | 4 | Lab mẫu miễn phí | **CVP Lab** (`lab/cvp-studio.html`) | Gói Khám phá; FR-008 |
+| 5 | Khóa phần không miễn phí trong kho GitHub | **Hai bước**: (a) bây giờ chuyển kho `BizOn` sang riêng tư (GitHub Pro để Pages vẫn chạy), cắt bớt CI; (b) sau giấy chứng nhận, tách game trả phí ra phục vụ qua máy chủ kiểm giấy phép | Câu chuyện 5, câu chuyện 6; FR-015…FR-018; SC-006 |
 
 Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» dẫn tới `giai-phap.html`; bản app Android không có (FR-010).
 
@@ -122,13 +123,43 @@ Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» d
 
 ---
 
+### Câu chuyện 5 – Kho mã riêng tư, trang vẫn chạy (Ưu tiên: P2)
+
+**Người dùng:** Hương (chủ kho); khách và nhà nghiên cứu đang theo liên kết tới kho.
+
+**Hành trình:** trước khi Hương đổi kho sang riêng tư, mọi trang công khai thôi trỏ tới `github.com/thuyhuongctu/BizOn`. Tài liệu nghiên cứu cần công khai (CITATION, bộ câu hỏi, kết quả trước–sau, lời thoại Lumina) chuyển sang nơi công khai khác. Bản deploy không mang theo `specs/`, `.specify/`, `CLAUDE.md`. CI được cắt cho vừa số phút của kho riêng tư. Hương đổi kho sang riêng tư; bizonland.com, bản app Android và sao lưu Supabase vẫn chạy.
+
+**Vì sao ưu tiên này:** Hương yêu cầu khóa kho ngay. Nếu đổi trước khi sửa liên kết, khoảng 20 trang có liên kết hỏng (404), và các câu «khoa học mở» trên trang nghiên cứu sẽ sai sự thật (nguyên tắc II).
+
+**Cách thử độc lập:** test quét mọi trang được deploy: không còn liên kết tới kho `BizOn` (trừ tệp khóa bản quyền, ghi trong danh sách ngoại lệ); bản deploy giả lập không có `specs/`, `.specify/`, `CLAUDE.md`, `docs/`, `supabase/`; tổng số phút CI ước tính mỗi PR nằm trong ngân sách.
+
+**Kịch bản nghiệm thu:**
+1. **Cho** kho đã riêng tư, **khi** khách mở bizonland.com và các game, **thì** trang chạy như cũ.
+2. **Cho** nhà nghiên cứu mở `thiet-ke-nghien-cuu.html`, **khi** bấm «bộ câu hỏi» hay «kết quả trước–sau», **thì** mở được tài liệu, không gặp trang 404 của GitHub.
+3. **Cho** người lạ mở `bizonland.com/specs/…` hay `bizonland.com/CLAUDE.md`, **khi** trang tải, **thì** nhận 404.
+
+---
+
+### Câu chuyện 6 – Game trả phí chỉ tải được khi có giấy phép (Ưu tiên: P5, sau giấy chứng nhận bản quyền)
+
+**Người dùng:** khách, sinh viên; Hương.
+
+**Hành trình:** mã và tài nguyên của game trả phí không còn nằm trong bản deploy công khai. Trình duyệt chỉ tải được chúng qua máy chủ sau khi mã lớp được xác nhận (đường dẫn có chữ ký, hết hạn ngắn).
+
+**Vì sao ưu tiên này:** đây là cách duy nhất giấu được mã game, vì GitHub Pages phục vụ công khai mọi tệp được deploy. Phải di chuyển các tệp đang khóa bản quyền nên chờ giấy chứng nhận. Có thêm chi phí máy chủ. Đặc tả chi tiết riêng khi tới lúc.
+
+**Kịch bản nghiệm thu:**
+1. **Cho** khách không mã, **khi** tải thẳng đường dẫn tệp JS của Bật Nghiệp, **thì** nhận 403 hoặc 404.
+
 ### Trường hợp biên
 
 - **Lớp đang học dở** (CTU, UMK, KT330H, mã `DEMO-2026`): khi bật khóa giữa học kỳ thì sinh viên bị chặn giữa chừng. Xử lý bằng giấy phép chuyển tiếp (FR-014) và ngày bật đầu học kỳ II (FR-012).
 - **Ván đã lưu trên máy** của người dùng game trả phí trước ngày bật khóa: mở lại sẽ gặp cổng; không xóa ván, nhập mã thì chơi tiếp.
 - **Mất mạng ngay lần đầu** (chưa từng xác nhận mã): không xác nhận được, báo «cần mạng để xác nhận mã lần đầu».
 - **Máy chủ Supabase lỗi hay chậm**: cổng không treo; báo lỗi và cho thử lại; người đã có quyền nhớ trên máy vẫn vào được.
-- **Người rành kỹ thuật vượt cổng** bằng công cụ trình duyệt: chấp nhận (kho công khai). Ván chơi lậu không gửi được kết quả lên lớp, không có trên bảng giảng viên, không có chứng nhận.
+- **Người rành kỹ thuật vượt cổng** bằng công cụ trình duyệt: chấp nhận cho tới câu chuyện 6 (kể cả khi kho riêng tư, mã đã deploy vẫn tải được).
+- **Bản sao cũ của kho**: ai đã sao hay fork khi kho còn công khai vẫn giữ bản đó; đổi riêng tư không thu lại được. LICENSE là căn cứ pháp lý.
+- **Tệp khóa bản quyền có liên kết tới kho** (`game.html`, `doi-ngu.html`, `classic-home.html` nếu thuộc hồ sơ): không sửa được trong đợt khóa; liên kết sẽ dẫn tới 404 cho tới Giai đoạn 3. Ván chơi lậu không gửi được kết quả lên lớp, không có trên bảng giảng viên, không có chứng nhận.
 - **Đường dẫn `?lop=` cũ** in trong slide, QR: vẫn hoạt động nếu mã lớp có giấy phép còn hạn.
 - **Trang nhúng trong khung** (pilot nhúng Learning Edition): cổng vẫn chạy, không vỡ bố cục.
 - **Giảm chuyển động, chế độ tối, 360 px, VI/EN**: cổng đọc được, nút ≥ 44 px.
@@ -150,6 +181,11 @@ Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» d
 - **FR-011**: Gắn cổng vào trang thuộc đợt khóa bản quyền chỉ bằng **một dòng nạp script**, không sửa khối mã sẵn có.
 - **FR-012**: Bật khóa theo một **ngày bật** cấu hình được (mặc định 04/01/2027, đầu học kỳ II); trước ngày bật, cổng chỉ hiện thông báo «sắp cần mã lớp từ ngày …» và vẫn cho vào.
 - **FR-014**: Mọi mã lớp có trong `instructor_class_access` trước ngày bật PHẢI tự có **giấy phép chuyển tiếp** mở mọi game trả phí đến hết học kỳ đang diễn ra lúc bật (mặc định 30/6/2027).
+- **FR-015**: Trước khi đổi kho sang riêng tư, trang công khai (trừ tệp khóa bản quyền) KHÔNG còn liên kết tới `github.com/thuyhuongctu/BizOn`; tài liệu nghiên cứu cần công khai PHẢI có địa chỉ công khai mới.
+- **FR-016**: Bản deploy GitHub Pages PHẢI bỏ `specs/`, `.specify/`, `CLAUDE.md` (cùng các thư mục đã bỏ sẵn).
+- **FR-017**: CI PHẢI vừa ngân sách phút của kho riêng tư: bộ test đầy đủ chạy khi PR rời chế độ nháp và khi gộp vào main, hủy lượt cũ khi có lượt mới; workflow trùng việc chuyển sang chạy tay.
+- **FR-018**: Câu chữ «khoa học mở», «mã nguồn công khai» trên trang PHẢI sửa cho khớp kho riêng tư.
+- **FR-019** *(câu chuyện 6, sau đợt khóa)*: Mã và tài nguyên game trả phí chỉ phục vụ qua máy chủ sau khi kiểm giấy phép.
 - **FR-013** *(câu chuyện 4, sau đợt khóa)*: Cho chơi thử vòng 1 của game trả phí và tuần 1–2 Bến Phù Sa khi không có mã.
 
 ### Thực thể chính
@@ -164,6 +200,7 @@ Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» d
 - **SC-002**: 100 % trang trả phí trong danh sách hiện cổng khi không có mã; 0 trang miễn phí có cổng (đo bằng test Playwright trên toàn danh sách).
 - **SC-003**: Sinh viên có mã lớp hợp lệ vào game trong ≤ 3 giây sau khi nhập mã, hoặc vào thẳng khi mở bằng `?lop=`.
 - **SC-004**: 100 % lớp đang học khi bật khóa (CTU, UMK, KT330H) được cấp giấy phép trước ngày bật; không có báo cáo sinh viên bị chặn giữa học kỳ.
+- **SC-006**: Sau khi kho riêng tư: 0 liên kết hỏng tới kho trên trang không thuộc hồ sơ; bizonland.com, bản app Android, sao lưu Supabase chạy bình thường trong 7 ngày đầu.
 - **SC-005**: 0 lần sửa khối mã của tệp thuộc đợt khóa bản quyền (kiểm bằng so khác biệt: chỉ thêm dòng nạp script).
 
 ## Giả định
@@ -174,5 +211,8 @@ Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» d
 - Gravity Lab đã chuyển hướng sang trang khác, không cần cổng riêng.
 - Hạn nhớ quyền ngoại tuyến **10 ngày** (trong khoảng 7–14 ngày Hương duyệt).
 - Bảng giá dự kiến trên `giai-phap.html` giữ nguyên; đặc tả này không đổi giá.
-- Bảo vệ thật nằm ở máy chủ và LICENSE; cổng trình duyệt là «khóa cửa lịch sự», chấp nhận bị vượt (kho công khai).
+- Bảo vệ thật nằm ở máy chủ và LICENSE; cổng trình duyệt là «khóa cửa lịch sự», chấp nhận bị vượt cho tới câu chuyện 6.
+- Kho riêng tư cần **GitHub Pro** (khoảng 4 USD/tháng) để GitHub Pages vẫn chạy; Hương tự mua và tự đổi chế độ kho. Bộ test đầy đủ hiện mất khoảng 21 phút; nếu vượt số phút có trong gói thì trả thêm theo phút. Hương đặt hạn mức chi tiêu.
+- Tài liệu nghiên cứu công khai đặt mặc định ở một kho công khai mới chỉ chứa tài liệu (ví dụ `thuyhuongctu/BizOn-nghien-cuu`); Hương có thể chọn nơi khác (Zenodo, OSF).
+- Hai kho lớp `BizOn-Classroom_KT330H*` không thuộc phạm vi này; Hương tự quyết có khóa không.
 - Chính sách thanh toán của Google Play cho việc mở khóa nội dung bằng mã mua ngoài phải được đọc lại trước khi phát hành bản app có cổng; trong lúc chờ, bản app không hiện giá, không có đường dẫn mua.
