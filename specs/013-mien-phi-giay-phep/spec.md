@@ -4,7 +4,7 @@
 
 **Ngày tạo**: 2026-11-29
 
-**Trạng thái**: Bản nháp, chờ Hương trả lời phần làm rõ.
+**Trạng thái**: Đã làm rõ (29/11/2026), có kế hoạch và danh sách việc; chờ Hương duyệt trước khi làm PR 1.
 
 **Đầu vào**: Ngày 29/11/2026 Hương yêu cầu «chỉ mở miễn phí một ít, phải giữ lại để thương mại» và duyệt bốn điểm:
 1. **Gói Khám phá** miễn phí, không cần tài khoản: Arcade, Bến Phù Sa (Bậc 1), video và trailer, các trang Bằng chứng và Học thuật, một Lab mẫu. Mọi phần khác cần mã lớp hợp lệ.
@@ -27,13 +27,22 @@
 - **Kho mã:** `thuyhuongctu/BizOn` công khai; `BizOn-Classroom_KT330H` và `BizOn-Classroom_KT330H-KT338` công khai. Mọi người đọc được mã game.
 - **Lớp học trên máy chủ:** bảng `instructor_class_access` (giảng viên đăng nhập «nhận» một mã lớp, ai nhận trước thì sở hữu). Quyền giảng viên cấp theo tên miền email (`bizon_admin_set_instructor`, `bizon_is_instructor`). Mã lớp demo `DEMO-2026` có dữ liệu mẫu. Chưa có khái niệm giấy phép.
 - **Số trang cần chạm:**
-  - Trả phí, cần cổng: Bật Nghiệp 2 trang (`game.html`, `BizOn Game 3D.html`, gồm cả cảnh Cảng Cái Mép); Hộ Chiếu Thương Hiệu 7 trang (`brand-passport.html`, `-v2`, `-learning`, `ho-chieu-thuong-hieu.html`, `Ho Chieu Thuong Hieu 3D.html`, `Ho Chieu Mini.dc.html`, `Ho Chieu Mini 3D.html`); Hộ Chiếu Sầu Riêng 3 trang (`lab/ho-chieu-sau-rieng.html`, `-v2`, `-3d`, chung engine và dữ liệu); `hanh-trinh.html`; Lab còn lại (`lab/cmr-lab.html`, `ie-lab.html`, `nha-may-fdi.html`, `khoi-nghiep-tinh-huong.html`, `day-chuyen-sau-rieng.html`, `hanh-trinh-sau-rieng.html`); Phòng pitch (`lab/pitch-goi-von.html`, `pitch-quy.html`); công cụ giảng viên (`Trang Giang Vien.dc.html`, `man-hinh-lop-hoc.html`).
+  - Trả phí, cần cổng: Bật Nghiệp 2 trang (`game.html`, `BizOn Game 3D.html`, gồm cả cảnh Cảng Cái Mép); Hộ Chiếu Thương Hiệu 7 trang (`brand-passport.html`, `-v2`, `-learning`, `ho-chieu-thuong-hieu.html`, `Ho Chieu Thuong Hieu 3D.html`, `Ho Chieu Mini.dc.html`, `Ho Chieu Mini 3D.html`); Hộ Chiếu Sầu Riêng 3 trang (`lab/ho-chieu-sau-rieng.html`, `-v2`, `-3d`, chung engine và dữ liệu); `hanh-trinh.html`; Lab còn lại (`lab/cmr-lab.html`, `ie-lab.html`, `nha-may-fdi.html`, `khoi-nghiep-tinh-huong.html`, `day-chuyen-sau-rieng.html`, `hanh-trinh-sau-rieng.html`); Phòng pitch (`lab/pitch-goi-von.html`, `pitch-quy.html`); công cụ giảng viên: `man-hinh-lop-hoc.html` cần cổng; `Trang Giang Vien.dc.html` đã đòi đăng nhập giảng viên, quyền tạo lớp do máy chủ kiểm (FR-006), không gắn cổng mã lớp. Tổng cộng 22 trang gắn cổng.
   - Miễn phí, không cổng: `games.html` (Arcade), bốn trang Bến Phù Sa (`ben-phu-sa.html`, `-v2`, `-v8`, `-3d`), Bến BizOn 3D (`hub-3d.html`), các trang Văn phòng đội, trang chủ, Bằng chứng, Học thuật, Lab mẫu.
   - Có chữ «miễn phí» hoặc «dùng thử» cần đổi: 12 tệp (`LICENSE`, `README.md`, `chinh-sach.html`, `giai-phap.html`, `js/site-ui.js`, `dinh-huong.html`, `lien-he.html`, `huong-dan-cai-dat.html`, `hub-3d.html`, `docs/huong-dan-ch-play.md`, `docs/youtube/giong-kenh.md`, `docs/youtube/ho-so-dang-8-video.md`) và `.specify/memory/constitution.md`. Các chữ «miễn phí» trong luật chơi (vật phẩm miễn phí, lượt chạy thử miễn phí) giữ nguyên.
 
 ## Làm rõ
 
-*(chờ Hương trả lời, xem câu hỏi gửi kèm)*
+Hương trả lời ngày 29/11/2026 (chọn cả bốn phương án đề xuất):
+
+| # | Câu hỏi | Hương chọn | Ảnh hưởng |
+|---|---|---|---|
+| 1 | Lớp đang dùng (CTU, UMK, KT330H, `DEMO-2026`) khi bật khóa | **Giấy phép chuyển tiếp**: mọi mã lớp có trước ngày bật tự được mở đến hết học kỳ đang diễn ra lúc bật (mặc định 30/6/2027); sau đó cần giấy phép thật | FR-014; SC-004; trường hợp biên «lớp đang học dở» |
+| 2 | Ngày bật khóa | **Đầu học kỳ II năm học 2026–2027** (mặc định 04/01/2027, đổi được). Trước ngày bật, cổng chỉ báo «sắp cần mã lớp» | FR-012 |
+| 3 | Giấy phép cấp theo đơn vị nào | **Theo trường (tên miền email) và cấp riêng được cho từng giảng viên**, khớp Institution Pass và Instructor Pro | FR-005, FR-006; thực thể Giấy phép |
+| 4 | Lab mẫu miễn phí | **CVP Lab** (`lab/cvp-studio.html`) | Gói Khám phá; FR-008 |
+
+Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» dẫn tới `giai-phap.html`; bản app Android không có (FR-010).
 
 ## Kịch bản người dùng và kiểm thử *(bắt buộc)*
 
@@ -115,7 +124,7 @@
 
 ### Trường hợp biên
 
-- **Lớp đang học dở** (CTU, UMK, KT330H, mã `DEMO-2026`): khi bật khóa giữa học kỳ thì sinh viên bị chặn giữa chừng. Cần giấy phép chuyển tiếp hoặc ngày bật hợp lý (xem làm rõ).
+- **Lớp đang học dở** (CTU, UMK, KT330H, mã `DEMO-2026`): khi bật khóa giữa học kỳ thì sinh viên bị chặn giữa chừng. Xử lý bằng giấy phép chuyển tiếp (FR-014) và ngày bật đầu học kỳ II (FR-012).
 - **Ván đã lưu trên máy** của người dùng game trả phí trước ngày bật khóa: mở lại sẽ gặp cổng; không xóa ván, nhập mã thì chơi tiếp.
 - **Mất mạng ngay lần đầu** (chưa từng xác nhận mã): không xác nhận được, báo «cần mạng để xác nhận mã lần đầu».
 - **Máy chủ Supabase lỗi hay chậm**: cổng không treo; báo lỗi và cho thử lại; người đã có quyền nhớ trên máy vẫn vào được.
@@ -132,14 +141,15 @@
 - **FR-002**: Thẻ game trên `games.html`, `vao-lop.html`, trang chủ và danh sách đi tới game trong `hub-3d.html` PHẢI có nhãn «Miễn phí» hoặc «Cần mã lớp», song ngữ.
 - **FR-003**: `huong-dan-cai-dat.html`, `docs/huong-dan-ch-play.md` PHẢI bỏ lời hứa «cả hai ứng dụng miễn phí, không cần đăng nhập»; mô tả trên Google Play do Hương sửa cho khớp.
 - **FR-004**: Lời mời cuối video trong `docs/youtube/` PHẢI chỉ hứa miễn phí cho Bến Phù Sa.
-- **FR-005**: Máy chủ PHẢI lưu giấy phép theo đơn vị (các game được mở, ngày hết hạn, số lớp tối đa) và mã dùng thử có hạn; chỉ quản trị (Hương) tạo, sửa được.
-- **FR-006**: Tạo mã lớp mới PHẢI cần giảng viên thuộc một giấy phép còn hạn hoặc có mã dùng thử; giảng viên không có thì nhận lời báo dễ hiểu.
+- **FR-005**: Máy chủ PHẢI lưu giấy phép theo **trường (tên miền email giảng viên)** hoặc theo **từng giảng viên** (các game được mở, ngày hết hạn, số lớp tối đa), và mã dùng thử có hạn một học kỳ; chỉ quản trị (Hương) tạo, sửa được.
+- **FR-006**: Tạo mã lớp mới PHẢI cần giảng viên thuộc một giấy phép còn hạn (theo tên miền email hoặc cấp riêng) hoặc có mã dùng thử; giảng viên không có thì nhận lời báo dễ hiểu.
 - **FR-007**: PHẢI có một hàm kiểm quyền theo mã lớp, gọi được không cần đăng nhập, chỉ trả về danh sách game được mở và ngày hết hạn (không lộ thông tin đơn vị), có giới hạn số lần gọi để chống dò mã.
 - **FR-008**: Mỗi trang trả phí (danh sách ở mục Hiện trạng) PHẢI hiện cổng trước khi vào game khi không có quyền hợp lệ; trang miễn phí KHÔNG có cổng.
 - **FR-009**: Cổng PHẢI nhận mã từ ô nhập hoặc từ `?lop=` và mã đã lưu từ `js/game3d-login-gate.js`; nhớ quyền trên máy có hạn, dùng được khi mất mạng trong thời hạn nhớ.
 - **FR-010**: Cổng trong bản app Android KHÔNG hiện giá hay đường dẫn mua.
 - **FR-011**: Gắn cổng vào trang thuộc đợt khóa bản quyền chỉ bằng **một dòng nạp script**, không sửa khối mã sẵn có.
-- **FR-012**: Bật khóa theo một **ngày bật** cấu hình được; trước ngày bật, cổng chỉ hiện thông báo «sắp cần mã lớp từ ngày …» và vẫn cho vào.
+- **FR-012**: Bật khóa theo một **ngày bật** cấu hình được (mặc định 04/01/2027, đầu học kỳ II); trước ngày bật, cổng chỉ hiện thông báo «sắp cần mã lớp từ ngày …» và vẫn cho vào.
+- **FR-014**: Mọi mã lớp có trong `instructor_class_access` trước ngày bật PHẢI tự có **giấy phép chuyển tiếp** mở mọi game trả phí đến hết học kỳ đang diễn ra lúc bật (mặc định 30/6/2027).
 - **FR-013** *(câu chuyện 4, sau đợt khóa)*: Cho chơi thử vòng 1 của game trả phí và tuần 1–2 Bến Phù Sa khi không có mã.
 
 ### Thực thể chính
@@ -158,7 +168,7 @@
 
 ## Giả định
 
-- Lab mẫu miễn phí là **CVP Lab** (`lab/cvp-studio.html`, hòa vốn), gần nội dung Bậc 1 nhất. *(xem làm rõ)*
+- Lab mẫu miễn phí là **CVP Lab** (`lab/cvp-studio.html`), Hương chọn ngày 29/11/2026.
 - **Bộ đo tiền quyết** (`lab/bo-do-tien-quyet.html`) là công cụ đo nghiên cứu nên giữ miễn phí, để đo trước–sau không bị chặn.
 - Các trang Văn phòng đội, Bến BizOn 3D (`hub-3d.html`), trang chủ là trang giới thiệu, giữ miễn phí.
 - Gravity Lab đã chuyển hướng sang trang khác, không cần cổng riêng.
