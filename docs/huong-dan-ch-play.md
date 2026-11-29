@@ -66,7 +66,9 @@ khi build kiểm tra lại `targetSdkVersion` trong log.
   >
   > 🤖 Cố vấn AI Lumina đồng hành từng vòng: cuộc họp đội, dự báo thị phần trực tiếp, giải thích «Vì sao?», mô phỏng Nếu–Thì và sổ tay thuật ngữ.
   >
-  > ✅ Miễn phí, không quảng cáo, không thu thập dữ liệu, chơi được ngoại tuyến. Phong cách 3D claymorphism độc quyền cùng kho nhạc gốc đa ngôn ngữ.
+  > ✅ Không quảng cáo, không thu thập dữ liệu, chơi được ngoại tuyến. Bến Phù Sa và BizOn Arcade chơi ngay; các game khác mở bằng mã lớp do trường cấp. Phong cách 3D claymorphism độc quyền cùng kho nhạc gốc đa ngôn ngữ.
+  >
+  > *(Cập nhật 29/11/2026, đặc tả 013: không hứa «miễn phí» chung cho cả app; bản app không ghi giá, không có đường dẫn mua. Chị Hương sửa mô tả trên Play Console cho khớp.)*
   >
   > Sản phẩm giáo dục của nhóm BizOn – Đỗ Thùy Hương & Phan Anh Tú.
 

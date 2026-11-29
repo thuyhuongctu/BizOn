@@ -42,4 +42,4 @@ lời kêu gọi đăng ký kênh ở đầu video, mở đầu bằng «Xin ch�
 - Shorts dọc 9:16, 45–90 giây, mở bằng câu chuyện, không giới thiệu kênh; phụ đề tiếng Việt cháy sẵn hoặc tệp phụ đề.
 - Video ngang 16:9: trailer và giới thiệu khoảng 60–100 giây; video giải thích dài 6–10 phút, có chương mục.
 - Nhạc của BizOn (bộ nhạc tự sáng tác) hoặc không nhạc. Hình mờ «© Bizonland» giữ như trên trang.
-- Cuối mỗi video một lời mời duy nhất: «Chơi thử miễn phí tại bizonland.com».
+- Cuối mỗi video một lời mời duy nhất: «Chơi thử miễn phí Bến Phù Sa tại bizonland.com». Không hứa miễn phí cho Bật Nghiệp, các Hộ chiếu hay các Lab (đặc tả 013: các game này cần mã lớp từ 04/01/2027).

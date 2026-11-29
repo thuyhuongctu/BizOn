@@ -1,5 +1,5 @@
 /* Trang Giải pháp: nút kêu gọi hành động theo chính sách 07/11/2026 (đặc tả specs/001-giai-phap-cta).
- * - Đầu trang và cuối trang: đúng một nút chính «Đăng ký học kỳ dùng thử», dẫn sang Liên hệ với ?y=dung-thu.
+ * - Đầu trang và cuối trang: đúng một nút chính «Xin mã dùng thử một học kỳ» (đặc tả 013; trước đây «Đăng ký học kỳ dùng thử»), dẫn sang Liên hệ với ?y=dung-thu.
  * - Nút ba gói giá mang ?y=pilot | instructor-pro | institution.
  * - Không còn nút «Bắt đầu chơi» / «Chơi thử ngay» chung chung; lối chơi ngay ghi Bến Phù Sa miễn phí.
  * - Trang Liên hệ điền sẵn chủ đề và lời nhắn đúng ý định, đúng ngôn ngữ; giá trị lạ bỏ qua; không điền đè.
@@ -41,7 +41,7 @@ check(+(/CACHE = 'bizon-v(\d+)'/.exec(R('sw.js')) || [])[1] >= 819, 'sw.js ≥ b
       await p.close();
     }
     // Trang Liên hệ điền sẵn theo ý định và ngôn ngữ
-    for (const [y, lang, can] of [['dung-thu', 'vi', 'học kỳ dùng thử'], ['pilot', 'vi', 'Pilot Classroom'], ['instructor-pro', 'en', 'Instructor Pro'], ['institution', 'en', 'Institution Pass'], ['dung-thu', 'en', 'trial semester']]) {
+    for (const [y, lang, can] of [['dung-thu', 'vi', 'mã dùng thử'], ['pilot', 'vi', 'Pilot Classroom'], ['instructor-pro', 'en', 'Instructor Pro'], ['institution', 'en', 'Institution Pass'], ['dung-thu', 'en', 'trial code']]) {
       const p = await mo('lien-he.html?y=' + y, 390, lang);
       const s = await p.evaluate(() => ({ msg: document.getElementById('lh-msg').value, topic: document.getElementById('lh-topic').selectedIndex }));
       check(s.msg.includes(can) && s.topic === 0, `Liên hệ ?y=${y} (${lang}): chủ đề «Hợp tác giảng dạy», lời nhắn có «${can}»`);

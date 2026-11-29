@@ -20,7 +20,7 @@ check(exists('js/hub3d.js'), 'js/hub3d.js vẫn giữ trong kho');
 check(/Bến BizOn/.test(html) && !/dạo phố|Phố BizOn/i.test(html), 'tên trang là «Bến BizOn», không gọi là phố');
 const PLACES = ['hanh-trinh', 'ben-phu-sa', 'hc-thuong-hieu', 'bat-nghiep', 'hc-sau-rieng', 'arcade', 'lumina', 'thay-tu', 'may-hat', 'bang-tin', 'thanh-tich'];
 const policy = read('chinh-sach.html');
-check(/Arcade và game bậc 1 \(Bến Phù Sa\): miễn phí/.test(policy) && /học kỳ dùng thử/.test(policy), 'trang Chính sách: Arcade + Bến Phù Sa miễn phí, còn lại dùng thử (nguồn của nhãn)');
+check(/Gói Khám phá \(miễn phí\)/.test(policy) && /Cần mã lớp \(từ 04\/01\/2027\)/.test(policy), 'trang Chính sách: Gói Khám phá miễn phí, còn lại cần mã lớp (nguồn của nhãn, đặc tả 013)');
 
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 const st = pg => pg.evaluate(() => window.__benBizon.state());
@@ -134,10 +134,10 @@ const overlap = (a, b) => a && b && a.on && b.on && a.x < b.r && b.x < a.r && a.
     check(items.length === PLACES.length && items.every(x => /^BUTTON:[1-9]/.test(x)), 'danh sách là các nút có chữ (trình đọc màn hình đọc được)');
     await pg.focus('.dc-goto-btn'); await pg.keyboard.press('Enter'); await pg.focus('.dc-goto [data-id="bat-nghiep"]'); await pg.keyboard.press('Enter');
     await until(pg, () => window.__benBizon.state().near === 'bat-nghiep');
-    check(/Dùng thử/i.test(await pg.textContent('.dc-card')), 'thẻ Bật Nghiệp có nhãn «Dùng thử»');
+    check(/Cần mã lớp/i.test(await pg.textContent('.dc-card')), 'thẻ Bật Nghiệp có nhãn «Cần mã lớp»');
     await pg.focus('.dc-goto-btn'); await pg.keyboard.press('Enter'); await pg.focus('.dc-goto [data-id="hc-sau-rieng"]'); await pg.keyboard.press('Enter');
     await until(pg, () => window.__benBizon.state().near === 'hc-sau-rieng');
-    check(!/Miễn phí|Dùng thử/i.test(await pg.textContent('.dc-card')), 'game trang Chính sách chưa nói rõ (Hộ Chiếu Sầu Riêng): thẻ không ghi nhãn');
+    check(/Cần mã lớp/i.test(await pg.textContent('.dc-card')), 'Hộ Chiếu Sầu Riêng (đặc tả 013 đã xếp vào phần cần mã lớp): thẻ ghi nhãn «Cần mã lớp»');
     // cố vấn: mở hội thoại, không rời trang
     await pg.focus('.dc-goto-btn'); await pg.keyboard.press('Enter'); await pg.focus('.dc-goto [data-id="lumina"]'); await pg.keyboard.press('Enter');
     await until(pg, () => window.__benBizon.state().near === 'lumina');

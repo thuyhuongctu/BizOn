@@ -35,21 +35,21 @@ const VAI = {
   cmo: { nhan: { vi: 'CMO', en: 'CMO' }, ten: 'Mạnh Chi' }, coo: { nhan: { vi: 'COO', en: 'COO' }, ten: 'Bảo Ngọc' },
   sec: { nhan: { vi: 'Thư ký', en: 'Secretary' }, ten: 'Gia Hân' },
 };
-// Nhãn chính sách theo trang Chính sách: Arcade và Bến Phù Sa miễn phí; Bật Nghiệp và Hộ Chiếu Thương Hiệu dùng thử một học kỳ.
+// Nhãn chính sách theo trang Chính sách (đặc tả 013): Gói Khám phá (Arcade, Bến Phù Sa) miễn phí; các game còn lại cần mã lớp từ 04/01/2027.
 // Game trang Chính sách chưa nói rõ thì không ghi nhãn.
-const MIEN_PHI = { vi: 'Miễn phí', en: 'Free' }, DUNG_THU = { vi: 'Dùng thử', en: 'Trial' };
+const MIEN_PHI = { vi: 'Miễn phí', en: 'Free' }, MA_LOP = { vi: 'Cần mã lớp', en: 'Class code' };
 const HOI = { vi: 'Hỏi', en: 'Ask' };
 // x, z: chỗ đứng kích hoạt thẻ (trên bờ hoặc cầu tàu); mx, mz: vị trí hình trong cảnh (để nhân vật quay mặt về và đặt bảng tên)
 const NOI = [
-  { id: 'hanh-trinh', bieuTuong: '🧭', x: 1.9, z: -1.6, tam: 2.1, mx: 3.3, mz: -1.2, my: 2.5, url: 'hanh-trinh.html',
+  { id: 'hanh-trinh', bieuTuong: '🧭', x: 1.9, z: -1.6, tam: 2.1, mx: 3.3, mz: -1.2, my: 2.5, url: 'hanh-trinh.html', nhan: MA_LOP,
     ten: { vi: 'Hành trình 3 bậc', en: 'The 3-tier journey' }, moTa: { vi: 'Từ Phù Sa ra Thế giới: xem ba bậc và cuốn hộ chiếu của bạn.', en: 'From the delta to the world: see the three tiers and your passport.' } },
   { id: 'ben-phu-sa', bieuTuong: '🛶', x: -0.9, z: 5.5, tam: 1.7, mx: -3.5, mz: 5.5, my: 3.3, url: 'ben-phu-sa-3d.html', nhan: MIEN_PHI,
     ten: { vi: 'Bến Phù Sa', en: 'Bến Phù Sa' }, moTa: { vi: 'Bậc 1 · Ghe chợ nổi: khởi sự kinh doanh trên sông trong 5 tuần.', en: 'Tier 1 · The floating-market boat: start a business on the river in 5 weeks.' } },
-  { id: 'hc-thuong-hieu', bieuTuong: '🚢', x: 0, z: 12.4, tam: 1.8, mx: 0, mz: 17.4, my: 5.2, url: 'Ho Chieu Thuong Hieu 3D.html', nhan: DUNG_THU,
+  { id: 'hc-thuong-hieu', bieuTuong: '🚢', x: 0, z: 12.4, tam: 1.8, mx: 0, mz: 17.4, my: 5.2, url: 'Ho Chieu Thuong Hieu 3D.html', nhan: MA_LOP,
     ten: { vi: 'Hộ Chiếu Thương Hiệu', en: 'Brand Passport' }, moTa: { vi: 'Bậc 3 · Con tàu ra khơi: đưa thương hiệu Việt tới bảy thị trường.', en: 'Tier 3 · The outbound ship: take a Vietnamese brand to seven markets.' } },
-  { id: 'bat-nghiep', bieuTuong: '🏢', x: -10, z: -5.2, tam: 2.2, mx: -10, mz: -10.4, my: 4.4, url: 'BizOn Game 3D.html', nhan: DUNG_THU,
+  { id: 'bat-nghiep', bieuTuong: '🏢', x: -10, z: -5.2, tam: 2.2, mx: -10, mz: -10.4, my: 4.4, url: 'BizOn Game 3D.html', nhan: MA_LOP,
     ten: { vi: 'Bật Nghiệp', en: 'Bật Nghiệp' }, moTa: { vi: 'Bậc 2 · Trụ sở Cần Thơ: năm vai điều hành doanh nghiệp qua sáu vòng.', en: 'Tier 2 · The Cần Thơ head office: five roles run a company over six rounds.' } },
-  { id: 'hc-sau-rieng', bieuTuong: '🌳', x: 10.5, z: -5.4, tam: 2.2, mx: 10.5, mz: -9.6, my: 3.6, url: 'lab/ho-chieu-sau-rieng-3d.html',
+  { id: 'hc-sau-rieng', bieuTuong: '🌳', x: 10.5, z: -5.4, tam: 2.2, mx: 10.5, mz: -9.6, my: 3.6, url: 'lab/ho-chieu-sau-rieng-3d.html', nhan: MA_LOP,
     ten: { vi: 'Hộ Chiếu Sầu Riêng', en: 'Durian Passport' }, moTa: { vi: 'Bậc 3 · Vườn sầu riêng: đưa trái sầu riêng đi xuất khẩu qua sáu vụ.', en: 'Tier 3 · The durian orchard: export durian over six seasons.' } },
   { id: 'arcade', bieuTuong: '🏮', x: -14.4, z: -2.7, tam: 1.9, mx: -18.6, mz: -2.7, my: 4.3, url: 'games.html', nhan: MIEN_PHI,
     ten: { vi: 'BizOn Arcade', en: 'BizOn Arcade' }, moTa: { vi: 'Nhà sàn trò chơi nhỏ: mỗi trò vài phút.', en: 'The stilt house of mini games: a few minutes each.' } },
