@@ -147,7 +147,6 @@
     '<hr>' +
     '<p class="bz-cap">📣 Chia sẻ · Share</p>' +
     '<div class="bz-row">' +
-      '<a class="bz-chip" href="https://github.com/thuyhuongctu/BizOn" target="_blank" rel="noopener" title="GitHub">🐙</a>' +
       '<a class="bz-chip" href="https://www.facebook.com/sharer/sharer.php?u=' + pageUrl + '" target="_blank" rel="noopener" title="Facebook">📘</a>' +
       '<a class="bz-chip" href="https://twitter.com/intent/tweet?text=' + shareText + '&url=' + pageUrl + '" target="_blank" rel="noopener" title="X">🐦</a>' +
       '<a class="bz-chip" href="mailto:?subject=' + shareText + '&body=' + pageUrl + '" title="Email">✉️</a>' +

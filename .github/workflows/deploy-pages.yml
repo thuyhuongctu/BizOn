@@ -52,8 +52,8 @@ jobs:
       # Giữ: kt330h/ (ứng dụng lớp KT330H), data/, vietlens/, gravity-lab/, logo/, .well-known/.
       - name: Chỉ giữ tệp của trang
         run: |
-          rm -rf .github .claude docs test scripts supabase android play-store config release design node_modules
-          rm -f package.json .gitignore .htmlvalidate.json .htmlvalidate-institutional.json
+          rm -rf .github .claude .specify specs docs test scripts supabase android play-store config release design node_modules
+          rm -f package.json .gitignore .htmlvalidate.json .htmlvalidate-institutional.json CLAUDE.md
           for f in index.html 404.html CNAME sw.js sw-manifest.json robots.txt sitemap.xml; do
             test -e "$f" || { echo "::error::Thiếu $f trong bản deploy"; exit 1; }
           done

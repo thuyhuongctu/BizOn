@@ -16,7 +16,8 @@ Trang tĩnh bizonland.com: trò chơi mô phỏng học kinh doanh quốc tế (
 
 ## Nhánh, PR và gộp
 - Mỗi việc một nhánh riêng, mở **PR nháp**. Tiêu đề và mô tả PR bằng tiếng Việt.
-- **Chỉ gộp khi chị nói «Gộp».** Trước khi gộp: CI xanh, không xung đột; bỏ chế độ nháp; squash-merge với `expectedHeadSha`.
+- Kho riêng tư nên bộ test đầy đủ không chạy trên PR nháp: chạy test liên quan trên máy trước, khi xong việc thì bỏ chế độ nháp để CI chạy (xem `docs/BRANCH-POLICY.md` mục A5).
+- **Chỉ gộp khi chị nói «Gộp».** Trước khi gộp: CI xanh, không xung đột; squash-merge với `expectedHeadSha`.
 - Gộp nhiều PR liền nhau: đưa main mới vào từng nhánh trước, lấy số phiên bản sw.js lớn nhất + 1.
 - Sau khi gộp: xóa nhánh cục bộ, cập nhật main. (Xóa nhánh trên GitHub từ phiên đám mây thường bị lỗi «remote end hung up»: nhờ chị bấm «Delete branch».)
 
