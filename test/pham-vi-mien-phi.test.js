@@ -71,9 +71,9 @@ const { chromium } = require('playwright');
       const out = {};
       for (const h of hrefs) {
         // nhãn nằm trong thẻ chứa liên kết: phần tử gần nhất có [data-gia] đi lên từ liên kết, hoặc trong chính thẻ
-        const a = [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === h && (x.querySelector('[data-gia]') || x.closest('[data-the-game]') || x.parentElement.querySelector(':scope > [data-gia]')));
+        const a = [...document.querySelectorAll('a[href]')].find(x => x.getAttribute('href') === h && (x.querySelector('[data-gia]') || x.closest('.hp-game') || x.parentElement.querySelector(':scope > [data-gia]')));
         if (!a) { out[h] = null; continue; }
-        const the = a.querySelector('[data-gia]') ? a : (a.closest('[data-the-game]') || a.parentElement);
+        const the = a.querySelector('[data-gia]') ? a : (a.closest('.hp-game') || a.parentElement);
         const n = the.querySelectorAll('[data-gia]'); const e = n[0];
         out[h] = e ? { gia: e.dataset.gia, chu: e.textContent.trim(), so: n.length, thay: e.getBoundingClientRect().width > 0 } : { so: 0 };
       }
