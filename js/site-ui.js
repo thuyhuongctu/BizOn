@@ -1190,8 +1190,8 @@
 "You can erase all of this data at any time by clearing site data in your browser settings, or with the «Start over» button in the game."
 ],
 [
-"Arcade và Bến Phù Sa vẫn miễn phí; hai trụ cột được dùng thử một học kỳ (xem trang Chính sách). Các gói dưới đây dành cho triển khai có hỗ trợ trong khoa/trường/trung tâm đào tạo khởi nghiệp (giai đoạn pilot – giá dự kiến, liên hệ để chốt phạm vi).",
-"Arcade and Bến Phù Sa stay free; the two pillars have one trial semester (see the Policy page). The packages below are for supported rollouts in a faculty, school or entrepreneurship centre (pilot stage – indicative pricing, contact us to scope it)."
+"Gói Khám phá (Arcade, Bến Phù Sa, CVP Lab…) vẫn miễn phí; các game khác cần mã lớp của giảng viên có giấy phép, có mã dùng thử một học kỳ (xem trang Chính sách). Các gói dưới đây dành cho triển khai có hỗ trợ trong khoa/trường/trung tâm đào tạo khởi nghiệp (giai đoạn pilot – giá dự kiến, liên hệ để chốt phạm vi).",
+"The Discovery Pack (Arcade, Bến Phù Sa, CVP Lab…) stays free; the other games need a class code from a licensed instructor, and a one-semester trial code is available (see the Policy page). The packages below are for supported deployment in a faculty, university or entrepreneurship centre (pilot stage – indicative prices, contact us to agree scope)."
 ],
 [
 "Bản phối dài 4:43 · hợp cho buổi học chạy trọn 6 quý",
@@ -1362,8 +1362,8 @@
 "Presenting pose · lead image of the Classroom Scenario page"
 ],
 [
-"Bắt đầu học kỳ dùng thử ngay hôm nay, hoặc liên hệ nhóm để được hướng dẫn triển khai cho môn học của bạn.",
-"Start a trial semester today, or contact the team for help rolling it out in your course."
+"Xin mã dùng thử một học kỳ ngay hôm nay, hoặc liên hệ nhóm để được hướng dẫn triển khai cho môn học của bạn.",
+"Request a one-semester trial code today, or contact the team for guidance on deploying it in your course."
 ],
 [
 "Dịch thuật & bản địa hóa",
@@ -1546,8 +1546,8 @@
 "Artwork for the Solar Panel item – ESG strategy in the game"
 ],
 [
-"Dùng thử một học kỳ & mã nguồn công bố để kiểm chứng",
-"One trial semester & source published for verification"
+"Gói Khám phá miễn phí · mã dùng thử trước khi cấp phép",
+"Free Discovery Pack · a trial code before you license"
 ],
 [
 "Màn chào & chứng nhận hoàn thành",
@@ -4943,7 +4943,7 @@
   // Chỉ thêm khi chưa có, không ghi đè bản dịch cũ.
   [["Hành trình", "Journey"], ["🗺️ Hành trình", "🗺️ Journey"], ["Nhật ký, thành tích và tiến bộ của đội qua 6 vòng – tất cả ở một nơi.", "Your team's journal, achievements and progress across 6 rounds – all in one place."], ["Tiến bộ & thành tích", "Progress & achievements"], ["Timeline quyết định & bài học do SEC ghi – tư liệu cho bài trình bày cuối kỳ", "Decision timeline & lessons logged by the SEC – material for the final presentation"], ["Thành tựu & Chứng chỉ", "Achievements & Certificates"], ["🎮 Giải trí", "🎮 Fun & games"], ["· tuỳ chọn, không tính điểm", "· optional, not graded"], ["🎵 Nhạc nền (Mekong Sunfire)", "🎵 Music (Mekong Sunfire)"], ["🎚️ Độ khó đối thủ", "🎚️ Rival difficulty"], ["Dễ", "Easy"], ["Thường", "Normal"], ["Khó", "Hard"], ["📝 Chấm điểm & quản lý lớp (màn GV riêng)", "📝 Grading & class management (instructor screen)"], ["MỚI", "NEW"], ["🔑 Mã đồng bộ đội (chơi trên máy khác)", "🔑 Team sync code (play on another device)"], ["🔓 Đăng xuất (đổi sinh viên dùng máy này)", "🔓 Log out (hand this device to another student)"], ["Dùng khi hết giờ, cần nhường máy dùng chung cho bạn khác. Tiến trình đã lưu trên máy chủ (nếu có Mã lớp) – đăng nhập lại là chơi tiếp được, không mất gì.", "Use this when time is up and a shared device must go to a classmate. Progress is saved on the server (if you have a class code) – log in again to carry on, nothing is lost."], ["Chỉ dùng khi vòng chơi thật sự gặp lỗi – không phải vì không hài lòng kết quả. Phiên thi có mã lớp: không thể Reset vì kết quả mỗi vòng đã gửi về giảng viên.", "Only use this if a round genuinely breaks – not because you dislike the result. Graded sessions with a class code cannot be reset, because each round's results have already been sent to the instructor."], ["Sản xuất nhiều hơn bán được = tồn kho tốn chi phí; ít hơn = thiếu hàng, mất doanh thu. Xem \"Sản lượng hòa vốn · Bán dự kiến\" ở Dự báo Dòng tiền bên dưới.", "Producing more than you sell = inventory that costs money; producing less = stock-outs and lost revenue. See \"Break-even volume · Expected sales\" in the Cash Flow Forecast below."], ["🏭 Vận hành (COO)", "🏭 Operations (COO)"], ["📔 Pháp chế (SEC)", "📔 Legal (SEC)"], ["Nhập số liệu kinh doanh thật → nhận kịch bản \"Nếu – Thì\"", "Enter real business figures → get a \"What-If\" scenario"], ["🔇 Tắt", "🔇 Off"], ["🖼️ Bản đồ văn phòng", "🖼️ Office map"], ["Treo trên tường – bấm vào để xem lại cả Hành trình BizOn.", "Hangs on the wall – tap to replay the whole BizOn Journey."]].forEach(function (p) { if (!EN.has(p[0])) EN.set(p[0], p[1]); });
   var SPECIAL = [
-    { page: 'giai-phap', sel: '#gp-oss-note', en: "Arcade and Bến Phù Sa are free at the official URL, no account needed; the two pillars have one trial semester per institution. The source is published for academic transparency and verification; commercial exploitation rights remain with BizOn (see <a href=\"https://github.com/thuyhuongctu/BizOn/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\" class=\"underline font-bold\">LICENSE</a>)." },
+    { page: 'giai-phap', sel: '#gp-oss-note', en: "The Discovery Pack (Arcade, Bến Phù Sa, CVP Lab…) is free at the official URL, no account needed; from 4 January 2027 the other games need a class code from a licensed instructor or a one-semester trial code. Commercial exploitation rights remain with BizOn (see <a href=\"https://github.com/thuyhuongctu/BizOn/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\" class=\"underline font-bold\">LICENSE</a>)." },
     { page: 'ben-phu-sa', sel: 'header p.text-sm', en: "You are the founder of a street-food startup in <b>Bến Phù Sa</b> – a fictional river town inspired by Vietnam's Mekong Delta. Each week, pick <b>Method – Product – Location</b>. Goal: the highest total revenue after 5 weeks. The secret is to <b>test fast, then scale at the right moment</b>." },
     { page: 'ben-phu-sa', sel: '#ft-intro ul li:nth-child(1)', en: "⛵ <b>River vendor boat</b>: revenue <b>×3</b> – but product &amp; location are locked for the whole week. For when you already <i>know</i> the winning formula." },
     { page: 'ben-phu-sa', sel: '#ft-intro ul li:nth-child(2)', en: "🧺 <b>Street hawking</b>: ~1/3 the revenue – but you weave through every market lane and pick up <b>lots of market intel</b>. The experimenter's weapon." },

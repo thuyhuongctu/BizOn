@@ -6,15 +6,15 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 
 ## Giai đoạn 1 – Câu chuyện 1: văn bản và nhãn (P1) · PR 1
 
-- [ ] T001 [US1] Viết `test/pham-vi-mien-phi.test.js` (hỏng trước): LICENSE, `chinh-sach.html`, `giai-phap.html`, README có cùng danh sách Gói Khám phá (Arcade, Bến Phù Sa, video, Bằng chứng, Học thuật, CVP Lab); không tệp công khai nào còn «dùng thử một học kỳ» cho mọi cơ sở hay «cả hai ứng dụng miễn phí»; nhãn «Miễn phí»/«Cần mã lớp» (VI/EN) trên thẻ của `games.html`, `vao-lop.html`, `index.html`, `hub-3d.html`; lời mời video chỉ hứa Bến Phù Sa; Playwright 360 px không tràn ngang.
-- [ ] T002 [US1] Sửa `LICENSE` mục 2 (VI và EN), ghi ngày hiệu lực 04/01/2027 cho phần giới hạn; `README.md`. **Hương duyệt câu chữ LICENSE trước khi gộp.**
-- [ ] T003 [P] [US1] `chinh-sach.html`, `js/site-ui.js`: mục «Phạm vi miễn phí» theo Gói Khám phá, mã dùng thử một học kỳ do Hương cấp, giấy phép chuyển tiếp đến 30/6/2027.
-- [ ] T004 [P] [US1] `giai-phap.html`, `dinh-huong.html`, `lien-he.html` (mục «Xin mã dùng thử»).
-- [ ] T005 [P] [US1] `huong-dan-cai-dat.html`, `docs/huong-dan-ch-play.md`: bỏ lời hứa miễn phí trọn gói; ghi việc Hương tự sửa mô tả trên Google Play.
-- [ ] T006 [P] [US1] Nhãn thẻ game: `games.html`, `vao-lop.html`, `hub-3d.html`, `index.html` rồi chép trùng byte sang `academia3d-v2.html`.
-- [ ] T007 [P] [US1] `docs/youtube/giong-kenh.md`, `docs/youtube/ho-so-dang-8-video.md`: lời mời cuối video.
-- [ ] T008 [US1] `.specify/memory/constitution.md` nguyên tắc II theo chính sách mới, nâng 1.1.0 (`/speckit-constitution`).
-- [ ] T009 [US1] `sw.js` +1; html-validate 0 lỗi trên các trang đã đổi; chạy test liên quan (`gon-trang-chu`, `loi-vao-tu-hoc`, `don-dieu-huong`).
+- [X] T001 [US1] Viết `test/pham-vi-mien-phi.test.js` (hỏng trước): LICENSE, `chinh-sach.html`, `giai-phap.html`, README có cùng danh sách Gói Khám phá (Arcade, Bến Phù Sa, video, Bằng chứng, Học thuật, CVP Lab); không tệp công khai nào còn «dùng thử một học kỳ» cho mọi cơ sở hay «cả hai ứng dụng miễn phí»; nhãn «Miễn phí»/«Cần mã lớp» (VI/EN) trên thẻ của `games.html`, `vao-lop.html`, `index.html`, `hub-3d.html`; lời mời video chỉ hứa Bến Phù Sa; Playwright 360 px không tràn ngang.
+- [X] T002 [US1] Sửa `LICENSE` mục 2 (VI và EN), ghi ngày hiệu lực 04/01/2027 cho phần giới hạn; `README.md`. **Hương duyệt câu chữ LICENSE trước khi gộp.**
+- [X] T003 [P] [US1] `chinh-sach.html`, `js/site-ui.js`: mục «Phạm vi miễn phí» theo Gói Khám phá, mã dùng thử một học kỳ do Hương cấp, giấy phép chuyển tiếp đến 30/6/2027.
+- [X] T004 [P] [US1] `giai-phap.html`, `dinh-huong.html`, `lien-he.html` (mục «Xin mã dùng thử»).
+- [X] T005 [P] [US1] `huong-dan-cai-dat.html`, `docs/huong-dan-ch-play.md`: bỏ lời hứa miễn phí trọn gói; ghi việc Hương tự sửa mô tả trên Google Play.
+- [X] T006 [P] [US1] Nhãn thẻ game: `games.html`, `vao-lop.html`, `hub-3d.html`, `index.html` rồi chép trùng byte sang `academia3d-v2.html`.
+- [X] T007 [P] [US1] `docs/youtube/giong-kenh.md`, `docs/youtube/ho-so-dang-8-video.md`: lời mời cuối video.
+- [X] T008 [US1] `.specify/memory/constitution.md` nguyên tắc II theo chính sách mới, nâng 1.1.0 (`/speckit-constitution`).
+- [X] T009 [US1] `sw.js` +1; html-validate 0 lỗi trên các trang đã đổi; chạy test liên quan (`gon-trang-chu`, `loi-vao-tu-hoc`, `don-dieu-huong`).
 
 ## Giai đoạn 2 – Câu chuyện 2: giấy phép trên máy chủ (P2) · PR 2
 

@@ -206,7 +206,7 @@ Không hỏi thêm: cổng trên web có dòng «Xem gói cho nhà trường» d
 ## Giả định
 
 - Lab mẫu miễn phí là **CVP Lab** (`lab/cvp-studio.html`), Hương chọn ngày 29/11/2026.
-- **Bộ đo tiền quyết** (`lab/bo-do-tien-quyet.html`) là công cụ đo nghiên cứu nên giữ miễn phí, để đo trước–sau không bị chặn.
+- **Bản đồ tiên quyết** (`lab/bo-do-tien-quyet.html`) là công cụ đo nghiên cứu nên giữ miễn phí, để đo trước–sau không bị chặn.
 - Các trang Văn phòng đội, Bến BizOn 3D (`hub-3d.html`), trang chủ là trang giới thiệu, giữ miễn phí.
 - Gravity Lab đã chuyển hướng sang trang khác, không cần cổng riêng.
 - Hạn nhớ quyền ngoại tuyến **10 ngày** (trong khoảng 7–14 ngày Hương duyệt).
