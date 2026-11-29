@@ -66,7 +66,7 @@ Engine và dữ liệu giữ nguyên. Đặc tả này chỉ thêm **cách nhìn
 - **Màu:** dùng biến màu sẵn của trang (vàng `#F2B53A` như bản 3D). Tuyến khóa vẽ nét đứt, độ đậm 35 %. Đạt tương phản ≥ 3:1 với nền cho phần đồ họa.
 - **Độ dày:** 1,5 px + 6 px × tỷ trọng.
 - **Cập nhật:** vẽ lại mỗi khi `alloc` đổi (thanh trượt hoặc lô); không hoạt cảnh khi `prefers-reduced-motion`.
-- **Bản 3D:** chuyển SVG thành `Image` qua data URL, vẽ lên canvas 1024×640, dùng làm `CanvasTexture` trên mặt bàn `board-map`; vẽ lại khi `alloc` đổi. Bảng HTML của bàn vẫn hiện SVG thật để chữ sắc nét.
+- **Bản 3D:** SVG gắn thành ảnh `<img src="data:image/svg+xml…">` (thuộc tính `src` gắn dữ liệu, không chèn HTML thô) ở hai chỗ: tấm bảng «Bàn chia kênh» (`board-map`, cao 700 px thay 520 px) và thẻ «Kênh» trong Văn phòng đội. Ảnh dựng lại mỗi lần giao diện vẽ lại, nên đổi tỷ trọng là bản đồ đổi theo. Chữ thay thế (`alt`) liệt kê tỷ trọng từng tuyến.
 
 ### 3 lô (PR 2)
 

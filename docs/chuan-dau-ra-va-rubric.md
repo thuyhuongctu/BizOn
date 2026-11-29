@@ -125,7 +125,7 @@ Ký hiệu: **SR-1** đến **SR-6** · Game bậc 3 (xuất khẩu nông sản)
 | Mã | Chuẩn đầu ra – sau khi chơi và thảo luận, sinh viên có thể… | Bloom | Cơ chế game tương ứng |
 |---|---|---|---|
 | **SR-1** | Giải thích rào cản TBT/SPS của Nghị định thư sầu riêng Việt Nam – Trung Quốc 2022: mã vùng trồng, mã cơ sở đóng gói, lấy mẫu, tạm dừng mã | Hiểu | Nguồn hàng «vùng liên kết có mã» đắt hơn; biến cố kiểm tra Hải quan và cảnh báo cadimi (vụ 4) |
-| **SR-2** | So sánh biên lợi nhuận, rủi ro và yêu cầu năng lực giữa tiểu ngạch, chính ngạch, đông lạnh, thị trường cao cấp và nội địa | Phân tích | Chia sản lượng cho 6 kênh mỗi vụ; nghị định thư đông lạnh (vụ 6) |
+| **SR-2** | So sánh biên lợi nhuận, rủi ro và yêu cầu năng lực giữa tiểu ngạch, chính ngạch, đông lạnh, thị trường cao cấp và nội địa | Phân tích | Chia sản lượng cho 6 kênh mỗi vụ; «Atlas giao thương» vẽ tuyến từng kênh trên bản đồ, kênh khóa ghi lý do (đặc tả 013); nghị định thư đông lạnh (vụ 6) |
 | **SR-3** | Đánh giá đánh đổi giữa chi phí tuân thủ và rủi ro bị chặn hàng, giữa lợi nhuận ngắn hạn và uy tín ngành | Đánh giá | Vụ «dán nhãn Thái»; điểm uy tín `rep` và bền vững `sus` công khai |
 | **SR-4** | Nhận diện nguồn tin thiên lệch và quyết định có đáng trả tiền mua tin hay không | Đánh giá | Mỗi vụ mua tối đa 2 nguồn tin, có nguồn thiên lệch; «Nếu – Thì» tối đa 2 lần |
 | **SR-5** | Phối hợp 5 vai để chốt một phiếu quyết định đúng hạn khi khuyến nghị của các vai mâu thuẫn | Vận dụng / Sáng tạo | Họp đội 4 khuyến nghị (có thể chưa tối ưu), đồng hồ vụ, ghi «trễ hạn» |

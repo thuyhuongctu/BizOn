@@ -13,19 +13,19 @@
 
 ## Giai đoạn 2 – Câu chuyện 1: Atlas giao thương (P1) – PR 1
 
-- [ ] T002 [US1] Viết `test/ho-chieu-atlas.test.js` (hỏng trước). Nội dung:
+- [X] T002 [US1] Viết `test/ho-chieu-atlas.test.js` (hỏng trước). Nội dung:
   - `atlasState` cho 6 kênh × 3 trạng thái;
   - `lockReason` cho 5 lý do (thiếu mã, thiếu hầm đông, thiếu kiểm nghiệm, cửa đóng, mã tạm dừng);
   - tuyến khóa có lý do đúng;
   - DOM chỉ nằm ở chú giải;
   - Playwright bản 2D và bản gọn ở 360, 390, 1280 px: SVG có mặt, tuyến vàng khớp `alloc`, đổi thanh trượt thì tuyến đổi, không tràn ngang, không lỗi JS;
   - nhãn tiếng Anh khi bật EN.
-- [ ] T003 [US1] Tạo `lab/ho-chieu-sau-rieng-atlas.js`: tọa độ, bờ biển giản lược, `lockReason`, `atlasState`, `atlasSvg` (có `<title>` từng tuyến, VI/EN).
-- [ ] T004 [P] [US1] Bản 2D `lab/ho-chieu-sau-rieng.html`: nạp tệp, chèn bản đồ đầu mục chia kênh, vẽ lại khi thanh trượt đổi.
-- [ ] T005 [P] [US1] Bản gọn `js/dp2-ui.js` và `lab/ho-chieu-sau-rieng-v2.html`: như T004.
-- [ ] T006 [US1] Bản 3D `lab/ho-chieu-sau-rieng-3d.html`: nạp tệp; texture Atlas trên bàn `board-map`; SVG trong bảng của bàn; thêm ca 3D vào test T002.
-- [ ] T007 [US1] `sw.js`: thêm `./lab/ho-chieu-sau-rieng-atlas.js` vào `SHELL`, tăng `CACHE`. `docs/chuan-dau-ra-va-rubric.md` mục 3c: SR-2 ghi thêm «Atlas giao thương».
-- [ ] T008 [US1] Chạy toàn bộ test `durian-*` và `ho-chieu-sau-rieng*`; html-validate 3 trang.
+- [X] T003 [US1] Tạo `lab/ho-chieu-sau-rieng-atlas.js`: tọa độ, bờ biển giản lược, `lockReason`, `atlasState`, `atlasSvg` (có `<title>` từng tuyến, VI/EN).
+- [X] T004 [P] [US1] Bản 2D `lab/ho-chieu-sau-rieng.html`: nạp tệp, chèn bản đồ đầu mục chia kênh, vẽ lại khi thanh trượt đổi.
+- [X] T005 [P] [US1] Bản gọn `js/dp2-ui.js` và `lab/ho-chieu-sau-rieng-v2.html`: như T004.
+- [X] T006 [US1] Bản 3D `lab/ho-chieu-sau-rieng-3d.html`: nạp tệp; texture Atlas trên bàn `board-map`; SVG trong bảng của bàn; thêm ca 3D vào test T002.
+- [X] T007 [US1] `sw.js`: thêm `./lab/ho-chieu-sau-rieng-atlas.js` vào `SHELL`, tăng `CACHE`. `docs/chuan-dau-ra-va-rubric.md` mục 3c: SR-2 ghi thêm «Atlas giao thương».
+- [X] T008 [US1] Chạy toàn bộ test `durian-*` và `ho-chieu-sau-rieng*`; html-validate 3 trang.
 
 ## Giai đoạn 3 – Câu chuyện 2: Gửi theo 3 lô (P2) – PR 2
 

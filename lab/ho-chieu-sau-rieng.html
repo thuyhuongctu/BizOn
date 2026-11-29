@@ -286,6 +286,7 @@ footer{color:var(--faint)}
 <script src="ho-chieu-sau-rieng-engine.js"></script>
 <script src="ho-chieu-sau-rieng-data.js"></script>
 <script src="ho-chieu-sau-rieng-core.js"></script>
+<script src="ho-chieu-sau-rieng-atlas.js"></script>
 <script src="../js/durian-voice.js"></script>
 <script src="../js/backend-config.js"></script>
 <script src="../js/official-cert.js"></script>
@@ -719,6 +720,9 @@ footer{color:var(--faint)}
     const okIds = CH_IDS.filter(id => E.eligible(D, g, D.channels.find(c => c.id === id)));
     const norm = E.normalizeAlloc(Object.fromEntries(okIds.map(id => [id, dec.alloc[id]])), okIds);
     const wf = APP.whatifs[n] || [], lq = APP.lumina[n] || [], sh = APP.sheets[n] || {};
+    // Atlas giao thương (đặc tả 013): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
+    const atlasEff = () => (ev && dec.option != null && ev.options[dec.option] ? ev.options[dec.option].eff : null) || {};
+    const atlasBlock = () => { if (!window.DurianAtlas) return ''; DurianAtlas.injectCss(); return DurianAtlas.atlasHtml(D, g, dec.alloc, atlasEff(), LANG); };
     const advice = teamAdvice();
     // gợi ý chọn sẵn cho phiếu (dựng từ quyết định hiện tại; bấm để thêm/bỏ câu, vẫn sửa tay được) – DurianCore.sheetHints
     const HINTS = DurianCore.sheetHints(D, E, g, dec, sh.goal, L), HKEY = { assume: 'assume', risk: 'risk', ceo: 'why' };
@@ -783,6 +787,7 @@ footer{color:var(--faint)}
           <p class="small ${a.area && a.pack ? 'pos' : 'muted'}">${a.area && a.pack ? '✅ ' + L('Đã chính thức hóa: đủ mã vùng trồng + mã đóng gói để làm doanh nghiệp xuất khẩu chính ngạch.', 'Formalised: both the area and packing codes are held – eligible as an official export business.') : '⏳ ' + L('Chưa chính thức hóa: còn thiếu mã vùng trồng hoặc mã đóng gói.', 'Not yet formalised: still missing the area or packing code.')}</p>
         </div>
         <div class="card"><h2>CMO · ${L('Chia sản lượng cho các kênh (mỗi kênh = một phương thức thâm nhập)', 'Split output across channels (each channel = an entry mode)')}</h2>
+          <div id="atlasBox">${atlasBlock()}</div>
           ${D.channels.map(c => { const e = okIds.includes(c.id); const cap = c.cap === null ? '' : `${L('tối đa', 'max')} ${nf(c.id === 'BORDER' ? c.cap * (1 - (s.borderCut || 0)) : c.cap)} ${L('tấn', 't')}`;
             return `<div class="mrow"><span>${c.emoji} ${nm(c)}<br><span class="hint">${e ? cap : `<span class="lock">🔒 ${L('Chưa đủ điều kiện', 'Not yet eligible')}</span>`}</span></span>
             <input type="range" data-ch="${c.id}" min="0" max="100" step="5" value="${dec.alloc[c.id] || 0}" ${e ? '' : 'disabled'}><span class="num" id="pct-${c.id}">${e ? pct(norm[c.id]) : '—'}</span></div>
@@ -848,6 +853,7 @@ footer{color:var(--faint)}
         dec.alloc[r.dataset.ch] = +r.value;
         const n2 = E.normalizeAlloc(Object.fromEntries(okIds.map(id => [id, dec.alloc[id]])), okIds);
         okIds.forEach(id => { $('pct-' + id).textContent = pct(n2[id]); });
+        if ($('atlasBox')) $('atlasBox').innerHTML = atlasBlock();
       };
       r.onchange = () => { logEv('CHANGE_ALLOC_' + r.dataset.ch, before, +r.value); before = +r.value; save(); rerender(); };
     });
