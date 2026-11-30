@@ -14,7 +14,7 @@ assert.ok(fs.existsSync(R('assets/audio/bizonland-the-northern-shield.mp3')), 'b
 global.window = {}; require(R('js/music-data.js')); require(R('js/music-lyrics.js'));
 const g = window.BZ_MUSIC.groups.find(x => x[3].some(t => t[2] === ID));
 assert.ok(g, 'có trong Kho Âm nhạc'); assert.match(g[0], /Northern Shield/); assert.ok(g[3].some(t => t[2] === 'bizonland-the-northern-shield'), 'cùng nhóm với bản tiếng Việt');
-const t = g[3].find(x => x[2] === ID); assert.match(t[0], /Anh – Pháp/); assert.match(t[3], /English–French/); assert.match(t[1], /4:37/);
+const t = g[3].find(x => x[2] === ID); assert.equal(t[0], "BizOnland'The Northern Shield ⭐"); assert.equal(t[3], t[0]); assert.match(t[1], /Anh – Pháp.*4:37/); assert.match(t[4], /English–French/);
 const L = window.BZ_LYRICS[ID]; assert.ok(Array.isArray(L) && L.length > 60, 'có lời bài hát');
 assert.ok(L.includes('De Bến Phù Sa vers les terres du Nord,') && L.includes('I STAND AS YOUR SHIELD BENEATH THE NORTHERN SKY!'), 'lời có đoạn Pháp và điệp khúc Anh');
 for (const p of ['js/am-nhac-clay.js', 'js/thu-vien-clay.js']) assert.ok(read(p).includes("'" + ID + "'"), p + ': phát bản nhẹ');
@@ -30,9 +30,9 @@ assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 1038, 'sw.
     const gi = await p.evaluate(id => window.BZ_MUSIC.groups.findIndex(g => g[3].some(t => t[2] === id)), ID);
     await p.click('button[data-gi="' + gi + '"]'); await p.waitForTimeout(400);
     const q = await p.evaluate(id => { const b = document.querySelector('#am-queue button[data-qf="' + id + '"]'); return b ? b.innerText : ''; }, ID);
-    assert.match(q, /Bản Anh – Pháp «The Northern Shield»/, 'đặt đĩa «Ngọn hải đăng» thì hàng chờ có bản Anh – Pháp');
+    assert.match(q, /BizOnland'The Northern Shield/, 'đặt đĩa «Ngọn hải đăng» thì hàng chờ có bản Anh – Pháp');
     await p.click('#am-queue button[data-qf="' + ID + '"]'); await p.waitForTimeout(400);
-    assert.match(await p.evaluate(() => document.getElementById('am-title').textContent), /Anh – Pháp/, 'bấm bản Anh – Pháp thì bàn xoay hiện đúng bài');
+    assert.match(await p.evaluate(() => document.getElementById('am-title').textContent), /BizOnland'The Northern Shield/, 'bấm bài thì bàn xoay hiện đúng tên bài');
     assert.ok(await p.evaluate(() => (document.getElementById('am-dl').getAttribute('href') || '').endsWith('bizonland-northern-shield-anh-phap.mp3')), 'nút tải trỏ bản gốc');
     assert.equal(await p.evaluate(() => !document.getElementById('am-lyr').hidden), true, 'có nút «Lời bài hát»');
     await p.click('#am-lyr'); await p.waitForTimeout(300);

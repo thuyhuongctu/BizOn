@@ -13,7 +13,7 @@ window.BZ_MUSIC = {
     ], "BizOn's main song · French–English–Vietnamese · 5:13"],
     ['«Ngọn hải đăng soi đường» · The Northern Shield', 'character/advisors/lumina-nghe-nhac-dung-cut.webp', 'Bài hát tri ân Người Thầy 20/11 · bản Việt 4:23 và bản Anh – Pháp 4:37', [
       ['Bản gốc ⭐', 'Tri ân Người Thầy 20/11 · 4:23', 'bizonland-the-northern-shield', 'Original ⭐', 'Thank you, teachers · 20 November · 4:23'],
-      ['Bản Anh – Pháp «The Northern Shield» ⭐', 'Song ca Anh – Pháp · từ Bến Phù Sa lên phương Bắc · 4:37', 'bizonland-northern-shield-anh-phap', 'English–French version «The Northern Shield» ⭐', 'English–French duet · from Bến Phù Sa to the North · 4:37']
+      ["BizOnland'The Northern Shield ⭐", 'Bản Anh – Pháp · song ca từ Bến Phù Sa lên phương Bắc · 4:37', 'bizonland-northern-shield-anh-phap', "BizOnland'The Northern Shield ⭐", 'English–French version · a duet from Bến Phù Sa to the North · 4:37']
     ], 'A thank-you song for teachers · 20 November · Vietnamese 4:23 and English–French 4:37', '«The Guiding Light» · The Northern Shield'],
     ['«BizOnland · Fjord Moonlight»', 'character/advisors/lumina-nghe-nhac-dung-cut.webp', 'Ca khúc mới của Je m’appelle Hương · 4:45', [
       ['Bản gốc ⭐', 'Je m’appelle Hương · 4:45', 'bizonland-fjord-moonlight', 'Original ⭐', 'Je m’appelle Hương · 4:45']
