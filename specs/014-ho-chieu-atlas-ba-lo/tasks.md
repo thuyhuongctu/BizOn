@@ -9,7 +9,7 @@
 
 ## Giai đoạn 1 – Nền chung
 
-- [ ] T001 Ghi ngày đổi cách nhập mặc định vào `docs/huong-dan-ho-chieu-sau-rieng.md` (mục «Lịch sử thay đổi»), để phân tích dữ liệu tách được lớp trước và sau.
+- [X] T001 Ghi ngày đổi cách nhập mặc định vào `docs/huong-dan-ho-chieu-sau-rieng.md` (mục «Lịch sử thay đổi»), để phân tích dữ liệu tách được lớp trước và sau.
 
 ## Giai đoạn 2 – Câu chuyện 1: Atlas giao thương (P1) – PR 1
 

@@ -58,3 +58,13 @@ Quy định, mốc thời gian và biến cố đều có trích nguồn hiển 
 | 10′ | Tổng kết: TBT/SPS, đa dạng hóa thị trường, uy tín ngành |
 
 Bảng đội–vụ, nhật ký sự kiện (CSV) và toàn bộ dữ liệu (JSON) tải về ở màn cuối để chấm hoặc phân tích.
+
+## 5 · Lịch sử thay đổi cách chơi
+
+Ghi lại để khi phân tích dữ liệu, giảng viên tách được lớp chơi trước và sau mỗi thay đổi. Engine, điểm số, CSV và ván lưu giữ nguyên qua mọi thay đổi dưới đây (đặc tả 014, `specs/014-ho-chieu-atlas-ba-lo/`).
+
+| Ngày | Thay đổi | Ảnh hưởng tới dữ liệu |
+|---|---|---|
+| 30/11/2026 | **Atlas giao thương:** bản đồ tuyến xuất khẩu ở bước chia kênh (bản lớp học, bản gọn, «Bàn chia kênh» bản 3D). Tuyến vàng là kênh có hàng, nét đứt là cửa khóa kèm lý do. | Không đổi cách nhập: vẫn chia kênh bằng thanh trượt. |
+| (PR 2, chưa phát hành) | **Gửi theo 3 lô** thành cách nhập mặc định; nút «Chia chi tiết» trả lại thanh trượt. | Tỷ trọng kênh thường là bội số 1/3; nhật ký vẫn ghi `CHANGE_ALLOC_<kênh>`. |
+| (PR 3, chưa phát hành) | **Lấy trái** thành bước riêng; doanh nghiệp chọn 3 mức nguồn hàng có mã (100 %, 50 %, 0 %). | `linked` thường là 0, 0,5 hoặc 1. |
