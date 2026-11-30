@@ -288,6 +288,7 @@ footer{color:var(--faint)}
 <script src="ho-chieu-sau-rieng-core.js"></script>
 <script src="ho-chieu-sau-rieng-atlas.js"></script>
 <script src="ho-chieu-sau-rieng-lo.js"></script>
+<script src="ho-chieu-sau-rieng-chuoi.js"></script>
 <script src="../js/durian-voice.js"></script>
 <script src="../js/backend-config.js"></script>
 <script src="../js/official-cert.js"></script>
@@ -961,7 +962,8 @@ footer{color:var(--faint)}
         ${r.byChannel.filter(c => c.qty > 0.5).map(c => { const ch = D.channels.find(x => x.id === c.id); return `<tr><td>${ch.emoji} ${nm(ch)}</td><td class="num">${nf(c.qty)}</td><td class="num">${nf(c.price)}</td><td class="num">${money(c.revenue)}</td><td class="${c.status === 'ok' ? 'ok' : 'bad'}">${st[c.status]}</td></tr>`; }).join('')}
       </table></div>
       ${r.audit ? `<p class="note">${audit[r.audit]}</p>` : ''}
-      ${r.notes.map(x => notes[x] ? `<p class="note">${notes[x]}</p>` : '').join('')}`;
+      ${r.notes.map(x => notes[x] ? `<p class="note">${notes[x]}</p>` : '').join('')}
+      ${window.DurianChain ? (DurianChain.injectCss(), DurianChain.journeyHtml(D, r, APP.game.roleId, LANG)) : ''}`;
   }
 
   function arenaHTML(n) {
