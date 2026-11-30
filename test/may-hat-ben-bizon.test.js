@@ -90,7 +90,7 @@ const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
   m = await mh(); ok(!m.dang && !m.thuGian && !(await hien('#bb-mh-chip')), 'bấm viên: dừng nhạc, viên ẩn');
 
   // hết bài tự sang bài kế; thoát bến thì dừng
-  await pg.evaluate(() => window.__benBizon.goTo('may-hat')); await pg.click('.dc-vao'); await pg.click('[data-bai="compass"]'); await pg.waitForTimeout(400);
+  await pg.evaluate(() => window.__benBizon.goTo('may-hat')); await pg.click('.dc-vao'); await pg.click('[data-bai="' + BAI.filter(x => x.nhom === 'loi').pop().id + '"]');   // bài cuối nhóm «Có lời» (30/11/2026: thêm «The Symphony of Decisions») await pg.waitForTimeout(400);
   await pg.evaluate(() => new Promise(r => { const a = window.__benBizon.__audio && window.__benBizon.__audio(); if (!a) return r(); a.dispatchEvent(new Event('ended')); setTimeout(r, 300); }));
   m = await mh(); ok(m.dang === 'lesprit', 'hết bài cuối nhóm «Có lời»: quay về bài đầu');
   await pg.keyboard.press('Escape'); await pg.click('#bb-exit'); await pg.waitForTimeout(300);

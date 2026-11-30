@@ -25,6 +25,7 @@ export const BAI = [
   { id: 'sans-frontieres', nhom: 'loi', f: 'huong-and-the-world.mp3', ten: { vi: 'Je m’appelle Hương sans frontières' }, mo: { vi: 'Bản tiếng Việt', en: 'Vietnamese version' } },
   { id: 'stamps', nhom: 'loi', f: 'stamps-beyond-borders.mp3', ten: { vi: 'Stamps Beyond Borders' }, mo: { vi: 'Lời tiếng Anh', en: 'English lyrics' } },
   { id: 'compass', nhom: 'loi', f: 'mekong-compass.mp3', ten: { vi: 'Mekong Compass' }, mo: { vi: 'Bản thu có lời', en: 'Vocal recording' } },
+  { id: 'symphony', nhom: 'loi', f: 'symphony-of-decisions-v2.mp3', ten: { vi: 'The Symphony of Decisions' }, mo: { vi: 'Bài hát chủ đề BizOn Land · electro-swing · lời Việt – Anh', en: 'BizOn Land theme song · electro-swing · Vietnamese–English' } },
   { id: 'theme', nhom: 'khong', f: 'bizon-theme.mp3', ten: { vi: 'BizOn Theme' }, mo: { vi: 'Nhạc nền của bến', en: 'The wharf’s theme' } },
   { id: 'bat-nghiep', nhom: 'khong', f: 'bat-nghiep.mp3', ten: { vi: 'Bật Nghiệp (không lời)', en: 'Bật Nghiệp (instrumental)' }, mo: { vi: 'V-pop 112 BPM', en: 'V-pop 112 BPM' } },
   { id: 'alpha', nhom: 'thu-gian', tg: { trai: 200, phai: 210, hop: [110, 164.8, 220], on: 0 }, ten: { vi: 'Sóng alpha', en: 'Alpha waves' }, mo: { vi: 'Nhẹ, tỉnh táo · lệch 10 Hz', en: 'Calm, alert · 10 Hz offset' } },
