@@ -11,7 +11,8 @@
  *   width, height (kích thước thế giới, mặc định 1600×1000),
  *   floor: màu nền sàn (mặc định be),
  *   decor: [{x,y,w,h,img,radius}]                         // khung ảnh trang trí tĩnh
- *   player: {img, name, tag, x, y}
+ *   player: {img, name, tag, x, y, tranhDong}   // tranhDong (tuỳ chọn): tiền tố tờ sprite của Bến BizOn, vd. 'assets/character/tranh-dong/ceo'
+ *                                              // + hậu tố '-v2' → đi 3 hướng (trước, ngang, sau) và đứng thở thay cho ảnh tĩnh
  *   npcs: [{id,img,fb,accent,icon,name,tag,x,y,talk(api)}] // talk tuỳ chọn – mặc định mở hội thoại tĩnh từ desc
  *   stations: [{id,icon,art,name,desc,x,y,flat,badge,onOpen(api)}] // badge: nhãn nhỏ (vd. cờ) đè góc trạm, tuỳ chọn
  *   onClose()
@@ -41,6 +42,7 @@
 #chub .stn.flat .box img{border-radius:26px}
 #chub .pl{position:absolute;transform:translate(-50%,-100%)}
 #chub .pl img{height:210px;width:auto;position:relative;transform-origin:bottom center}
+#chub .pl .pt{height:210px;position:relative;background-repeat:no-repeat;transform-origin:bottom center;display:none}
 #chub .sh{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:100px;height:20px;border-radius:50%;background:rgba(15,117,150,.3);filter:blur(2px)}
 #chub .hud{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
 #chub .pill{background:rgba(255,255,255,.92);border:2px solid #dbe9f0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
@@ -65,7 +67,7 @@
 @keyframes chub-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 #chub .npc img{transition:rotate .5s ease}
 @media (prefers-reduced-motion:reduce){#chub .npc img{animation:none}#chub .dust{display:none}}
-@media (max-width:640px){#chub .dlg{flex-direction:column;align-items:center;padding:12px}#chub .dlg .av{height:96px}#chub .npc img{height:150px}#chub .pl img{height:165px}}`;
+@media (max-width:640px){#chub .dlg{flex-direction:column;align-items:center;padding:12px}#chub .dlg .av{height:96px}#chub .npc img{height:150px}#chub .pl img{height:165px}#chub .pl .pt{height:165px}}`;
 
   let activeClose = null, debugState = () => null;
 
@@ -85,7 +87,7 @@
         ${decor}
         <div class="plaque" style="left:${W / 2}px">${cfg.title || ''}${cfg.subtitle ? `<small>${cfg.subtitle}</small>` : ''}</div>
         <div class="npcs"></div>
-        <div class="pl"><div class="sh"></div><img class="pi" src="${cfg.player.img}" alt="${cfg.player.name || ''}"><div style="text-align:center;margin-top:4px"><span class="pill" style="font-size:12px;color:#006687">${cfg.player.name || ''}</span></div></div>
+        <div class="pl"><div class="sh"></div><img class="pi" src="${cfg.player.img}" alt="${cfg.player.name || ''}"><div class="pt" role="img" aria-label="${cfg.player.name || ''}"></div><div style="text-align:center;margin-top:4px"><span class="pill" style="font-size:12px;color:#006687">${cfg.player.name || ''}</span></div></div>
         <div class="mk"></div>
       </div>
       <div class="hud"><span class="pill title">${cfg.title || ''}</span><button class="skip">${cfg.exitLabel || '✕'}</button></div>
@@ -117,6 +119,39 @@
     // đứng yên thì thở; NPC hơi nghiêng về phía người chơi đang tới gần. prefers-reduced-motion: chỉ di chuyển, không hiệu ứng.
     const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches, MAXSP = 380, ACC = 2200, STEP_PX = 46;
     let velX = 0, velY = 0, phase = 0, face = 1, shadow = q('.sh');
+    // Tranh động 2D (cùng tờ sprite với Bến BizOn 3D): nhìn chéo từ trên xuống nên đi lên màn hình = «đi sau» (quay lưng), đi xuống =
+    // «đi trước», đi ngang = «ngang» (tờ gốc nhìn sang phải, sang trái thì lật gương); nhịp khung theo tốc độ; đứng quá 0,45 giây thì thở.
+    // Ảnh tĩnh ở nguyên tới khi tờ đứng và một tờ đi đã tải xong; tải hỏng hay «giảm chuyển động» thì giữ ảnh tĩnh.
+    const ptEl = q('.pt'), TD = { to: {}, san: false, ten: 'dung', lat: 1, dem: 0, dung: 0 };
+    if (cfg.player.tranhDong && !REDUCE) {
+      const goc = cfg.player.tranhDong, hau = cfg.player.tdHauTo == null ? '-v2' : cfg.player.tdHauTo;
+      const nap = t => fetch(goc + '-' + t + hau + '.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then(j => new Promise((ok, loi) => { const im = new Image(); im.onload = () => { TD.to[t] = { j, url: im.src }; ok(); }; im.onerror = loi; im.src = goc + '-' + t + hau + '.webp'; }));
+      Promise.all(['dung', 'di-truoc'].map(nap)).then(() => { TD.san = true; pimg.style.display = 'none'; ptEl.style.display = 'block'; datTo('dung', 1, 0);
+        ['di-ngang', 'di-sau'].reduce((pr, t) => pr.then(() => nap(t)).catch(() => {}), Promise.resolve()); }).catch(() => {});
+    }
+    const khungCua = (j, k) => { const K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; const m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; };
+    function datTo(t, l, k) {
+      const o = TD.to[t], j = o.j, n = khungCua(j, k), cot = n % j.cot, hang = Math.floor(n / j.cot);
+      if (TD.url !== o.url) { TD.url = o.url; ptEl.style.backgroundImage = 'url("' + o.url + '")'; ptEl.style.backgroundSize = (j.cot * 100) + '% ' + (j.hang * 100) + '%'; ptEl.style.aspectRatio = j.rong + ' / ' + j.cao; }
+      ptEl.style.backgroundPosition = (j.cot > 1 ? cot / (j.cot - 1) * 100 : 0) + '% ' + (j.hang > 1 ? hang / (j.hang - 1) * 100 : 0) + '%';
+      ptEl.style.transform = l < 0 ? 'scaleX(-1)' : 'none'; TD.ten = t; TD.lat = l;
+    }
+    function capNhatTD(dt, speed) {
+      let t = TD.ten, l = TD.lat;
+      if (speed > 0.08) {
+        const ax = Math.abs(velX), ay = Math.abs(velY);
+        t = ay > ax * 1.2 ? (velY < 0 ? 'di-sau' : 'di-truoc') : 'di-ngang'; l = t === 'di-ngang' ? (velX < 0 ? -1 : 1) : 1;
+        if (!TD.to[t]) { t = 'di-truoc'; l = 1; }
+        if (t !== TD.ten) TD.dem = TD.ten.indexOf('di-') === 0 ? TD.dem % TD.to[t].j.khung : 0;
+        TD.dem += dt * TD.to[t].j.fps * Math.max(0.6, Math.min(1.6, speed * 1.3)); TD.dung = 0;
+      } else {
+        TD.dung += dt;
+        if (TD.dung > 0.45) { if (TD.ten !== 'dung') TD.dem = 0; else TD.dem += dt * TD.to.dung.j.fps; t = 'dung'; l = 1; } else TD.dem = 0;
+      }
+      datTo(t, l, Math.floor(TD.dem));
+    }
+    root.__tranhDong = () => ({ san: TD.san, to: TD.ten, lat: TD.lat, dem: TD.dem, daNap: Object.keys(TD.to) });   // cho test
     const dust = (x, y) => { if (REDUCE) return; const d = document.createElement('div'); d.className = 'dust'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.zIndex = Math.round(y) - 1; world.appendChild(d); setTimeout(() => d.remove(), 600); };
     let px = cfg.player.x ?? W / 2, py = cfg.player.y ?? H / 2, vec = { x: 0, y: 0 }, keys = {}, target = null, facing = 1,
       drag = false, pid = null, jc = {}, nearId = null, camX = 0, camY = 0, dlg = null, done = false, last = performance.now(), toastT, typeT, raf;
@@ -176,7 +211,11 @@
         if (Math.abs(velX) > 25) facing = velX < 0 ? -1 : 1;
         face += Math.sign(facing - face) * Math.min(Math.abs(facing - face), dt * 11);   // quay mặt qua ~0,18 giây thay vì lật tức thì
         const f = Math.abs(face) < 0.12 ? Math.sign(face || facing) * 0.12 : face;
-        if (REDUCE) { pimg.style.transform = `scaleX(${facing})`; }
+        if (TD.san) {   // tranh động: chân bước thật trong tờ sprite, chỉ còn bụi chân theo nhịp
+          const before = Math.floor(phase / Math.PI); phase += moved / STEP_PX * Math.PI;
+          if (speed > 0.15 && Math.floor(phase / Math.PI) !== before) dust(px + (velX < 0 ? 18 : -18), py - 4);
+          capNhatTD(dt, speed);
+        } else if (REDUCE) { pimg.style.transform = `scaleX(${facing})`; }
         else {
           const before = Math.floor(phase / Math.PI); phase += moved / STEP_PX * Math.PI;
           if (speed > 0.15 && Math.floor(phase / Math.PI) !== before) dust(px + (facing < 0 ? 18 : -18), py - 4);
