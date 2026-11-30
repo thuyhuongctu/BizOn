@@ -19,6 +19,7 @@ on:
       - 'test/sql/khach_dang_ky_email_smoke.sql'
       - 'test/sql/ben_phu_sa_nop_khong_dang_nhap_smoke.sql'
       - 'test/sql/quy_mo_su_dung_smoke.sql'
+      - 'test/sql/giay_phep_smoke.sql'
       - '.github/workflows/supabase-student-login.yml'
   pull_request:
     paths:
@@ -37,6 +38,7 @@ on:
       - 'test/sql/khach_dang_ky_email_smoke.sql'
       - 'test/sql/ben_phu_sa_nop_khong_dang_nhap_smoke.sql'
       - 'test/sql/quy_mo_su_dung_smoke.sql'
+      - 'test/sql/giay_phep_smoke.sql'
       - '.github/workflows/supabase-student-login.yml'
 
 # Chỉ cần đọc mã nguồn; không ghi gì lên kho (rà soát 03/11/2026)
@@ -67,6 +69,12 @@ jobs:
           for f in $(ls supabase/migrations/*.sql supabase/da-ap-tay/*.sql | awk -F/ '{print $NF" "$0}' | sort | cut -d' ' -f2); do
             echo "::group::$f"; psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"; echo "::endgroup::"
           done
+      # Giấy phép (20261201000000_giay_phep.sql): từ ngày bật khóa, tạo lớp cần giấy phép. Các bài kiểm cũ tạo lớp bằng giảng viên
+      # chưa có giấy phép, nên đặt ngày bật khóa ở xa để chúng không hỏng theo ngày chạy; bài kiểm giấy phép tự đặt ngày riêng.
+      - name: Giữ ngày bật khóa ở xa cho các bài kiểm cũ
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -c "update public.bizon_cau_hinh set ngay_bat_khoa = date '2099-01-01' where id"
+      - name: Kiểm giấy phép (trước và sau ngày bật khóa, số lớp tối đa, mã dùng thử hết hạn, chống dò mã, không lộ đơn vị, quản trị)
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f test/sql/giay_phep_smoke.sql
       - name: Kiểm hành vi (anon bị chặn, sinh viên đúng đội nộp được, giảng viên phải được duyệt)
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f test/sql/require_student_login_smoke.sql
       - name: Kiểm hành trình 3 bậc (hộ chiếu trên máy chủ, cờ hành trang của lớp, dọn dữ liệu)
