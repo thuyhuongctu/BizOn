@@ -32,7 +32,7 @@ check(/@media\(max-width:560px\)/.test(css), 'CSS có breakpoint điện thoại
   try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
     const pg = await ctx.newPage(); const errors = []; pg.on('pageerror', e => errors.push(e.message)); pg.on('dialog', d => d.accept());
-    await pg.addInitScript(() => { try { if (!sessionStorage.getItem('dp2keep')) { localStorage.clear(); sessionStorage.setItem('dp2keep', '1'); } localStorage.setItem('bizon-lang', 'vi'); } catch (e) {} });
+    await pg.addInitScript(() => { try { if (!sessionStorage.getItem('dp2keep')) { localStorage.clear(); sessionStorage.setItem('dp2keep', '1'); } localStorage.setItem('bizon-lang', 'vi'); localStorage.setItem('durian_mode', 'chitiet'); } catch (e) {} });   // test thanh trượt: chế độ «Chia chi tiết» (đặc tả 014)
     await pg.route(/\.(woff2?|mp3|m4a)(\?|$)/, r => r.abort());
     await pg.goto(BASE + '/lab/ho-chieu-sau-rieng-v2.html', { waitUntil: 'load', timeout: 60000 });
     await pg.waitForFunction(() => window.DP2 && DP2.phase() === 'start', null, { timeout: 20000 });
@@ -91,7 +91,7 @@ check(/@media\(max-width:560px\)/.test(css), 'CSS có breakpoint điện thoại
     // điện thoại 390px: màn mở đầu + thẻ vụ 1 (HTX: có nút xử lý nghịch vụ ở vụ chẵn, vụ 1 chính vụ) không tràn ngang
     const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', isMobile: true, hasTouch: true });
     const mp = await mctx.newPage(); const merr = []; mp.on('pageerror', e => merr.push(e.message)); mp.on('dialog', d => d.accept());
-    await mp.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('bizon-lang', 'vi'); } catch (e) {} });
+    await mp.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('bizon-lang', 'vi'); localStorage.setItem('durian_mode', 'chitiet'); } catch (e) {} });   // test thanh trượt: chế độ «Chia chi tiết» (đặc tả 014)
     await mp.route(/\.(woff2?|mp3|m4a)(\?|$)/, r => r.abort());
     await mp.goto(BASE + '/lab/ho-chieu-sau-rieng-v2.html', { waitUntil: 'load', timeout: 60000 });
     await mp.waitForFunction(() => window.DP2, null, { timeout: 20000 });

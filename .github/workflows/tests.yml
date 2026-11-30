@@ -29,6 +29,7 @@ jobs:
     # 19/11/2026: thêm bước cài ffmpeg (#1136) và test luật cảng (#1142), lúc máy chậm bộ test xong đúng phút 40
     # (231/231 đạt nhưng job bị hủy) → nâng lên 55; hai bước cài có giới hạn riêng để apt treo thì dừng sớm.
     # 30/11/2026: lượt PR #1254 bị hủy ở phút 55 khi mới xong 250/324 tệp (máy CI chậm: giong-tieng-anh 276 s, journey-3d 159 s) → 75.
+    #   Cũng thế ở #1250 và #1255 (mọi test đã chạy đều đạt).
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
