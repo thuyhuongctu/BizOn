@@ -4,7 +4,7 @@
 
 **Ngày tạo**: 2026-11-30
 
-**Trạng thái**: Bản nháp, chờ Hương trả lời phần «Làm rõ».
+**Trạng thái**: Đã làm rõ (30/11/2026); có kế hoạch và danh sách việc, chờ Hương duyệt trước khi làm PR 1.
 
 **Đầu vào**: Ngày 30/11/2026 Hương gửi trang «Paper Island» (`hanmmanhcuong.io.vn/dao-giay`). Đó là một mô hình đảo giấy 3D để ngắm, có năm nút ở đáy màn hình kèm phím tắt: Ngày/Đêm, Thời tiết, Trồng cây, Pháo hoa, Tách lớp. Em đề xuất mượn ba ý, Hương chọn cả ba:
 1. «Tách lớp» để giảng chuỗi giá trị.
@@ -64,8 +64,10 @@ Chỉ mượn ý tương tác. Giữ phong cách đất sét của BizOn, **khô
    - Vườn: sản lượng, tỷ lệ vùng có mã, sức vườn;
    - Đóng gói: hao hụt, lượng bán được, mã đóng gói;
    - Kho lạnh: hàng đông lạnh, hầm đông;
-   - Cửa khẩu & cảng: tấn qua từng cửa, cửa khóa, nguy cơ bị chặn;
-   - Thị trường: doanh thu theo kênh.
+   - Cửa khẩu & cảng: tấn qua từng cửa, cửa khóa, hạn mức; sau khi chốt thêm lô bị chặn hay bị hủy;
+   - Thị trường: phần về nội địa; sau khi chốt thêm doanh thu theo kênh.
+
+   Trước khi chốt vụ không hiện giá, doanh thu, lãi hay xác suất bị chặn (FR-003).
 3. Tầng nào là «nút thắt» vụ này (thiếu mã, vượt hạn mức, bị chặn) thì viền đỏ, kèm một dòng giải thích.
 4. Bấm lại thì ghép lớp. Bấm một tầng thì đi tới chặng tương ứng trong thế giới 3D.
 
@@ -116,7 +118,7 @@ Chỉ mượn ý tương tác. Giữ phong cách đất sét của BizOn, **khô
 
 **Người dùng:** giảng viên điều khiển trên máy chiếu; sinh viên dùng bàn phím.
 
-**Hành trình:** Một thanh gọn ở đáy màn hình có 5 nút, mỗi nút ghi phím tắt. Đề xuất (chờ làm rõ):
+**Hành trình:** Một thanh gọn ở đáy màn hình máy tính có 5 nút, mỗi nút ghi phím tắt (Hương duyệt 30/11/2026):
 
 | Nút | Phím |
 |---|---|
@@ -135,13 +137,13 @@ Nút đang bật có màu nổi. Thanh không che dải 4 chặng hay ngăn kéo
 **Kịch bản nghiệm thu:**
 1. **Cho** máy tính 1280 px đang trong ván; **khi** nhìn đáy màn hình; **thì** thấy thanh 5 nút; mỗi nút cao ≥ 44 px và ghi phím tắt.
 2. **Cho** đang gõ trong ô nhập (phiếu, nhật ký); **khi** gõ L hoặc T; **thì** không kích hoạt nút.
-3. **Cho** điện thoại 390 px; **khi** mở trang; **thì** thanh không che cần điều khiển; 5 lệnh vẫn có trong menu ≡. [CẦN LÀM RÕ: điện thoại có hiện thanh không]
+3. **Cho** điện thoại 390 px; **khi** mở trang; **thì** không có thanh (không che cần điều khiển); 5 lệnh nằm trong menu ≡.
 4. **Cho** bàn phím; **khi** Tab tới thanh; **thì** mỗi nút có tiêu điểm thấy được, Enter kích hoạt.
 
 ### Trường hợp biên
 
 - **Chưa vào ván** (chọn vai, đội): Tách lớp hiện chuỗi trống với chữ «Chốt vụ 1 để thấy số liệu».
-- **Sau vụ 6 (tổng kết):** Tách lớp hiện số của vụ 6 hoặc số cộng dồn 6 vụ. [CẦN LÀM RÕ: vụ 6 hay cộng dồn]
+- **Sau vụ 6 (tổng kết):** Tách lớp hiện số **cộng dồn 6 vụ** (sản lượng, tấn qua từng cửa, doanh thu). Tầng nút thắt là tầng làm mất nhiều tiền nhất trong 6 vụ (hàng bị chặn, bị hủy, vượt hạn mức về nội địa).
 - **Biến cố không có trong bảng** (biến cố mới thêm sau): trời quang, không lỗi.
 - **Trình duyệt không có WebGL** (bản 3D đã có màn báo): Tách lớp là HTML nên vẫn dùng được ở bản 2D và bản gọn.
 - **Đang ở chế độ «Chia chi tiết»** (đặc tả 014): Tách lớp đọc `alloc` như thường.
@@ -154,15 +156,18 @@ Nút đang bật có màu nổi. Thanh không che dải 4 chặng hay ngăn kéo
   - Vườn: sản lượng, nguồn có mã, sức vườn;
   - Đóng gói: hao hụt, bán được, mã đóng gói, truy xuất;
   - Kho lạnh: hàng đông lạnh, hầm đông;
-  - Cửa khẩu & cảng: tấn và trạng thái từng cửa xuất khẩu, hạn mức, nguy cơ bị chặn;
-  - Thị trường: doanh thu, giá theo kênh, nội địa.
+  - Cửa khẩu & cảng: tấn và trạng thái từng cửa xuất khẩu, hạn mức; sau khi chốt: lô bị chặn, bị hủy;
+  - Thị trường: phần nội địa; sau khi chốt: doanh thu, giá theo kênh.
 
   Số lấy từ engine, không tính lại luật.
 - **FR-002** – Tầng là nút thắt (thiếu điều kiện, vượt hạn mức, bị chặn, bị hủy) có viền đỏ và một dòng lý do. Lý do khóa dùng lại `DurianAtlas.lockReason` (đặc tả 014).
-- **FR-003** – Phạm vi số liệu khi chưa chốt vụ. [CẦN LÀM RÕ: hiện dự báo hay chỉ số lượng]. Mặc định nếu chưa rõ: trước khi chốt chỉ hiện số lượng và điều kiện (tấn, mã, hạn mức), không hiện lãi; sau khi chốt hiện đủ kết quả thật của vụ vừa chốt. Như vậy không vượt giới hạn «Nếu – Thì» 2 lần.
+- **FR-003** – Số liệu theo thời điểm (Hương duyệt 30/11/2026):
+  - **đang quyết định:** chỉ số lượng và điều kiện của vụ đang chơi (tấn dự kiến qua từng tầng, mã, hạn mức, cửa khóa), **không** hiện giá, doanh thu, lãi hay xác suất bị chặn, để giữ giới hạn «Nếu – Thì» 2 lần;
+  - **sau khi chốt** (thẻ kết quả, toàn cảnh trước khi sang vụ sau): đủ kết quả thật của vụ vừa chốt;
+  - **sau vụ 6:** cộng dồn 6 vụ.
 - **FR-004** – Thời tiết và cảnh theo biến cố như bảng ở câu chuyện 2. Thấy ở thế giới 3D, ở ảnh sa bàn (lớp phủ) và ở tầng Vườn khi tách lớp. Không đổi engine.
 - **FR-005** – Vườn thưa: tỷ lệ cây có trái trên đồi vườn = sản lượng dự kiến của vụ / sản lượng thường của doanh nghiệp, giới hạn trong [0,3; 1].
-- **FR-006** – Thanh 5 nút ở đáy, có phím tắt; không trùng phím đang dùng (WASD, E, Tab, M, V, Q, F, R, 1–9, Esc). Phím mới không chạy khi đang gõ trong ô nhập.
+- **FR-006** – Thanh 5 nút ở đáy màn hình máy tính: Toàn cảnh (V), Tách lớp (L), Thời tiết vụ (T), Bàn chia kênh (M), Văn phòng đội (Tab). Không trùng phím đang dùng (WASD, E, Q, F, R, 1–9, Esc). Phím mới không chạy khi đang gõ trong ô nhập hay đang hội thoại. Điện thoại không có thanh; 5 lệnh nằm trong menu ≡. Thanh thay cho dòng ghi chú phím tắt ở chân ngăn kéo Văn phòng đội.
 - **FR-007** – Mọi chữ mới có VI/EN. Ở 360–390 px không tràn ngang. Nút chạm ≥ 44 px. Tôn trọng `prefers-reduced-motion`. `html-validate@8.24.1` 0 lỗi trên tệp đã đổi.
 - **FR-008** – Không đổi engine, dữ liệu luật, nhật ký, CSV, ván lưu (`durian_class_v2`, `save_v1` của bản 3D) và điểm tổng.
 - **FR-009** – Hình mới vẽ theo phong cách đất sét của BizOn: khối bo tròn, màu ấm. Dùng tài sản có sẵn hoặc vẽ bằng Three.js và CSS. Không dùng hình hay mã của trang Paper Island.
@@ -184,10 +189,17 @@ Nút đang bật có màu nổi. Thanh không che dải 4 chặng hay ngăn kéo
 ## Giả định
 
 - Tách lớp là lớp HTML/CSS 3D đặt trên toàn cảnh, không tách các khối Three.js của thế giới. Lý do: các khối không được nhóm theo chặng, và cách HTML dùng lại được ở bản 2D và bản gọn.
-- Bản 2D và bản gọn có «Tách lớp» như một khối HTML ở thẻ kết quả vụ (dùng chung mô-đun). Thời tiết và thanh 5 nút chỉ có ở bản 3D.
+- Bản 2D và bản gọn có «Tách lớp» như một khối HTML ở thẻ kết quả vụ (dùng chung mô-đun), không có ở bước quyết định. Thời tiết và thanh 5 nút chỉ có ở bản 3D (Hương duyệt 30/11/2026).
 - Ngày và đêm vẫn tự quay vòng như hiện nay, không thành nút; «Pháo hoa» và «Trồng cây» của trang kia không hợp việc học nên không làm.
 - Phím L (Lớp) và T (Thời tiết) hiện chưa dùng.
 
 ## Làm rõ
 
-*(Chờ Hương trả lời, ghi kèm ngày.)*
+Hỏi một lượt 4 câu, Hương trả lời ngày 30/11/2026, chọn cả 4 phương án đề xuất:
+
+| # | Câu hỏi | Trả lời | Sửa ở |
+|---|---|---|---|
+| 1 | Trước khi chốt vụ, tầng hiện số gì? | **Lượng trước, lãi sau**: đang quyết định chỉ hiện tấn, mã, hạn mức, cửa khóa; chốt xong mới hiện doanh thu, lãi thật | FR-003 |
+| 2 | Tách lớp đặt ở đâu? | **Bản 3D (toàn cảnh) + thẻ kết quả vụ của bản 2D và bản gọn**; thời tiết và thanh 5 nút chỉ ở 3D | Giả định, câu chuyện 1 |
+| 3 | Thanh 5 nút gồm gì? | **Toàn cảnh (V) · Tách lớp (L) · Thời tiết vụ (T) · Bàn chia kênh (M) · Văn phòng đội (Tab)**; chỉ máy tính, điện thoại để 5 lệnh trong menu ≡ | Câu chuyện 3, FR-006 |
+| 4 | Sau vụ 6 hiện số nào? | **Cộng dồn 6 vụ**; tầng nút thắt là tầng làm mất nhiều tiền nhất | Trường hợp biên, FR-003 |
