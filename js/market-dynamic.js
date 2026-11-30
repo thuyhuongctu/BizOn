@@ -60,6 +60,15 @@
   const shockList = m => (m && m.bo >= 2 ? SHOCKS : SHOCKS_V1);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const r1 = v => Math.round(v * 10) / 10;
+  // Giờ thật của máy người chơi (giá live là dao động mô phỏng; thời điểm là thật).
+  const p2 = v => String(v).padStart(2, '0');
+  const hm = t => { const d = new Date(t); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+  const hms = t => { const d = new Date(t); return hm(t) + ':' + p2(d.getSeconds()); };
+  const THU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ngay = t => { const d = new Date(t); return tr(`${THU[d.getDay()]}, ${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}`, `${DOW[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`); };
+  const luc = t => { if (!t) return ''; const d = new Date(t), n = new Date(); const same = d.toDateString() === n.toDateString(); return tr('lúc ', 'at ') + hm(t) + (same ? '' : ' · ' + tr(`${p2(d.getDate())}/${p2(d.getMonth() + 1)}`, `${d.getDate()} ${MON[d.getMonth()]}`)); };
+  const dongHo = t => `${ngay(t)} · ${hms(t)}`;
   const hash = str => { let h = 2166136261; for (const ch of String(str)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) || 1; };
   const prng = seed => () => ((seed = (Math.imul(seed, 48271) % 2147483647 + 2147483647) % 2147483647) / 2147483647);
   const seedOf = s => hash(((s.profile && (s.profile.classId || s.profile.teamName)) || 'bizon') + '|' + (s.caseId || 'A'));
@@ -183,7 +192,7 @@
     c.played = { share: r1(r.share), rivals, revenue: Math.round(r.revenue || 0), profit: Math.round(r.netProfit || 0), sold: r.sold || 0, demandUnits: r.demandUnits || 0, price: d.price || REF, mkt: d.marketing || 0 };
     const conq = (s.conquest || []).find(q => q.round === n);
     c.played.win = conq ? !!conq.win : (r.share >= Math.max(0, ...rivals.map(x => x.share || 0)) && (r.netProfit || 0) > 0);
-    if (!enabled(s)) { m.changes = []; m.changesRound = n; return; }
+    if (!enabled(s)) { m.changes = []; m.changesRound = n; m.changesAt = Date.now(); return; }
     const changes = [];
     const push = (k, text, dir) => changes.push({ n: k, text, dir });
     const fill = r.demandUnits > 0 ? r.sold / r.demandUnits : 1;
@@ -225,12 +234,12 @@
           if (e.trust) t.trust = Math.round(clamp(t.trust + e.trust, 10, 95));
         });
         const where = sh.all ? tr('toàn quốc', 'nationwide') : CITY[targets[0].n - 1].short;
-        m.news.unshift({ round: n, icon: sh.icon, id: sh.id, n: sh.all ? 0 : targets[0].n, title: `${tr(sh.vi, sh.en)} · ${where}`, desc: tr(sh.dvi, sh.den), eff: sh.eff });
+        m.news.unshift({ round: n, at: Date.now(), icon: sh.icon, id: sh.id, n: sh.all ? 0 : targets[0].n, title: `${tr(sh.vi, sh.en)} · ${where}`, desc: tr(sh.dvi, sh.den), eff: sh.eff });
         push(sh.all ? 0 : targets[0].n, `${sh.icon} ${tr(sh.vi, sh.en)} · ${where}`, (sh.eff.demand > 0 || sh.eff.trust > 0) ? 'up' : 'down');
       }
     }
     m.news = m.news.slice(0, 12);
-    m.changes = changes; m.changesRound = n;
+    m.changes = changes; m.changesRound = n; m.changesAt = Date.now();
   }
 
   // ---------- Ảnh chụp dữ liệu cho UI ----------
@@ -240,7 +249,7 @@
     const shares = [{ name: tr('Bạn', 'You'), c: ME_C, v: (s.history && s.history.length ? s.history[s.history.length - 1].share : 25), me: true }]
       .concat((s.competitors || []).map(x => ({ name: (RIV[x.style] || {}).n || x.name, c: (RIV[x.style] || {}).c || '#888', v: x.share || 25 })));
     return {
-      cur, round: s.round, finished: !!s.finished, enabled: enabled(s), canToggle: canToggle(s), news: m.news, changes: m.changes, changesRound: m.changesRound || 0, shares,
+      cur, round: s.round, finished: !!s.finished, enabled: enabled(s), canToggle: canToggle(s), news: m.news, changes: m.changes, changesRound: m.changesRound || 0, changesAt: m.changesAt || 0, shares,
       cities: m.cities.map((c, i) => {
         const md = mods(s, c.n);
         return { ...c, name: CITY[i].name, short: CITY[i].short, status: c.played ? 'done' : c.n === cur ? 'cur' : 'next', mods: md,
@@ -268,6 +277,9 @@
 #bzmk .lb .rk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:12px}
 @media (max-width:760px){#bzmk .lb{grid-template-columns:24px minmax(0,1.2fr) repeat(2,minmax(0,1fr))}#bzmk .lb .o{display:none}}
 #bzmk .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#0a7a45;background:#e3f6ec;border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+#bzmk .clk{display:block;margin-top:6px;font-size:13px;font-weight:800;color:#33545c;font-variant-numeric:tabular-nums}
+#bzmk .upd{font-size:11.5px;font-weight:700;color:#5d6770;text-align:right;margin:-2px 0 4px;font-variant-numeric:tabular-nums}
+#bzmk h3 .at{font-size:12px;font-weight:700;color:#5d6770;letter-spacing:0;text-transform:none}
 #bzmk .live i{width:8px;height:8px;border-radius:50%;background:#12a05c;animation:bzmk-blink 1.2s infinite}
 #bzmk .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
 #bzmk .pn{background:#fff;border:3px solid #dbe9f0;border-radius:22px;padding:16px;min-width:0}
@@ -316,7 +328,7 @@
   const css = () => { if (!document.getElementById('bzmk-css')) { const st = document.createElement('style'); st.id = 'bzmk-css'; st.textContent = CSS; document.head.appendChild(st); } };
 
   // ---------- Giá live (chỉ hiển thị; không ảnh hưởng mô phỏng) ----------
-  const tick = { p: {}, prev: {}, hist: {}, t: null, subs: new Set() };
+  const tick = { p: {}, prev: {}, hist: {}, t: null, at: 0, subs: new Set() };
   function tickOnce() {
     const snap = snapshot(); if (!snap) return;
     snap.cities.forEach(c => {
@@ -326,9 +338,11 @@
       tick.prev[c.n] = p; tick.p[c.n] = nv;
       (tick.hist[c.n] ||= []).push(nv); if (tick.hist[c.n].length > 40) tick.hist[c.n].shift();
     });
-    tick.subs.forEach(f => { try { f(); } catch (e) { tick.subs.delete(f); } });
+    tick.at = Date.now();
+    tick.subs.forEach(f => { try { f(); } catch (e) { console.warn('[BizonMarket] live', e); tick.subs.delete(f); } });
   }
-  const sub = f => { tick.subs.add(f); if (!tick.t) { for (let i = 0; i < 12; i++) tickOnce(); tick.t = setInterval(tickOnce, 1200); } return () => { tick.subs.delete(f); if (!tick.subs.size) { clearInterval(tick.t); tick.t = null; } }; };
+  // Mồi 12 nhịp TRƯỚC khi gắn f: nếu gọi f ngay trong lúc mồi (bảng còn đang dựng) f có thể lỗi và bị gỡ, khiến giá «LIVE» đứng yên.
+  const sub = f => { if (!tick.t) { for (let i = 0; i < 12; i++) tickOnce(); tick.t = setInterval(tickOnce, 1200); } tick.subs.add(f); return () => { tick.subs.delete(f); if (!tick.subs.size) { clearInterval(tick.t); tick.t = null; } }; };
   const lp = n => tick.p[n] ?? (snapshot() || { cities: [] }).cities[n - 1]?.price ?? REF;
   const ld = n => (tick.p[n] ?? 0) - (tick.prev[n] ?? tick.p[n] ?? 0);
 
@@ -352,8 +366,8 @@
       const h = tick.hist[sel] || [c.price], mn = Math.min(...h) - 1, mx = Math.max(...h) + 1;
       const pts = h.map((v, i) => `${(i / Math.max(1, h.length - 1) * 300).toFixed(1)},${(66 - (v - mn) / (mx - mn) * 60).toFixed(1)}`).join(' ');
       const dP = ld(sel);
-      const changes = opts.result && sn.changes.length ? `<div class="pn" style="margin-bottom:14px"><h3>${tr('Điều gì đã thay đổi', 'What changed')}</h3><ul class="ch">${sn.changes.map(x => `<li class="${x.dir}">${x.n ? `<b>${CITY[x.n - 1].short}:</b> ` : ''}${x.text}</li>`).join('')}</ul></div>` : '';
-      cd.innerHTML = `<div class="hd"><div><div class="k">${tr('Vòng', 'Round')} ${Math.min(sn.round, 6)} · ${tr('Thị trường động', 'Dynamic market')}</div><h2>${title}${sn.enabled ? '<span class="live"><i></i>LIVE</span>' : `<span class="live" style="background:#eee;color:#5d6770">${tr('ĐANG TẮT', 'OFF')}</span>`}</h2></div>
+      const changes = opts.result && sn.changes.length ? `<div class="pn" style="margin-bottom:14px"><h3>${tr('Điều gì đã thay đổi', 'What changed')}${sn.changesAt ? ` <span class="at">· ${tr('chốt vòng', 'round closed')} ${luc(sn.changesAt)}</span>` : ''}</h3><ul class="ch">${sn.changes.map(x => `<li class="${x.dir}">${x.n ? `<b>${CITY[x.n - 1].short}:</b> ` : ''}${x.text}</li>`).join('')}</ul></div>` : '';
+      cd.innerHTML = `<div class="hd"><div><div class="k">${tr('Vòng', 'Round')} ${Math.min(sn.round, 6)} · ${tr('Thị trường động', 'Dynamic market')}</div><h2>${title}${sn.enabled ? '<span class="live"><i></i>LIVE</span>' : `<span class="live" style="background:#eee;color:#5d6770">${tr('ĐANG TẮT', 'OFF')}</span>`}</h2><time class="clk" aria-live="off" title="${tr('Giờ thật trên máy của bạn', 'Real time on your device')}">🕒 <span>${dongHo(Date.now())}</span></time></div>
         <div class="hb">${sn.finished ? `<button class="x2 sm">🏁 ${tr('Tổng kết', 'Summary')}</button>` : ''}<button class="x2 tg" ${sn.canToggle ? '' : 'disabled'} title="${sn.canToggle ? '' : tr('Bản tính điểm: chỉ đổi trước vòng 1', 'Graded: only before round 1')}">${sn.enabled ? tr('Tắt thị trường động', 'Turn off dynamic market') : tr('Bật thị trường động', 'Turn on dynamic market')}</button><button class="x">${opts.btn || tr('Đóng', 'Close')}</button></div></div>
         ${sn.enabled ? '' : `<div class="pn" style="margin-bottom:14px">${tr('Thị trường động đang tắt: mô phỏng chạy như bản gốc (điểm giữ như cũ). Số liệu thành phố vẫn được ghi lại để tổng kết.', 'The dynamic market is off: the simulation runs like the original (scores unchanged). City results are still recorded for the summary.')}</div>`}
         ${changes}
@@ -367,6 +381,7 @@
             <div><small>${tr('Chi phí vận chuyển', 'Shipping cost')}</small><b>${pct(c.ship)}</b><em>${tr('giá thành', 'unit cost')}</em></div>
           </div>
           <svg class="sp" viewBox="0 0 300 70" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#006687" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline></svg>
+          <div class="upd">${tr('Giá cập nhật', 'Price updated')} ${hms(tick.at || Date.now())} · ${tr('mỗi 1,2 giây', 'every 1.2 s')}</div>
           <h3 style="margin-top:6px">${pl ? tr('Thị phần tại đây', 'Share here') : tr('Thị phần hiện tại (toàn cuộc đua)', 'Current share (overall race)')}</h3>
           <div class="sb">${shareRow.map(x => `<i style="width:${(x.v / tot * 100).toFixed(1)}%;background:${x.c}"></i>`).join('')}</div>
           <div class="lg">${shareRow.map(x => `<span><i style="background:${x.c}"></i>${x.name} ${r1(x.v)}%</span>`).join('')}</div>
@@ -374,7 +389,7 @@
           <div class="fx"><span>${tr('Cầu', 'Demand')} ${pct(md.demand)}</span><span>${tr('Độ nhạy giá', 'Price sensitivity')} ${pct(md.sens)}</span><span>${tr('Chi phí', 'Cost')} ${pct(md.ship)}</span><span>${tr('Sức hút của bạn', 'Your pull')} ${pct(md.trust)}</span><span>${tr('Sức hút đối thủ', 'Rival pull')} ${pct(md.comp)}</span></div>` :
           `<div class="fx"><span>${tr('Giá bạn đặt', 'Your price')} ${pl.price}k</span><span>${tr('Bán', 'Sold')} ${pl.sold.toLocaleString('vi-VN')}/${pl.demandUnits.toLocaleString('vi-VN')}</span><span class="${pl.profit >= 0 ? 'up' : 'dn'}">${tr('Lãi', 'Profit')} ${pl.profit}tr₫</span></div>`}
         </div>
-        <div class="pn"><h3>${tr('Tin thị trường', 'Market news')}</h3><div class="nw">${sn.news.length ? sn.news.map(x => `<div><span class="ic">${x.icon}</span><span><b>${x.title}</b><p>${tr('Sau vòng', 'After round')} ${x.round} · ${x.desc}</p></span></div>`).join('') :
+        <div class="pn"><h3>${tr('Tin thị trường', 'Market news')}</h3><div class="nw">${sn.news.length ? sn.news.map(x => `<div><span class="ic">${x.icon}</span><span><b>${x.title}</b><p>${tr('Sau vòng', 'After round')} ${x.round}${x.at ? ' · ' + luc(x.at) : ''} · ${x.desc}</p></span></div>`).join('') :
           `<div><span class="ic">🌤️</span><span><b>${tr('Chưa có biến động', 'No shocks yet')}</b><p>${tr('Sau mỗi vòng, quyết định của đội và biến cố ngẫu nhiên sẽ làm các thành phố sắp tới thay đổi.', 'After each round, your decisions and random shocks reshape the upcoming cities.')}</p></span></div>`}</div></div></div>
         <div class="gr">${sn.cities.map(x => { const d = ld(x.n); return `<button class="cc ${x.status}" data-n="${x.n}" aria-pressed="${x.n === sel}">
           <div class="t"><span>${x.n}. ${x.short}</span><span class="st">${x.status === 'done' ? '🚩 ' + tr('XONG', 'DONE') : x.status === 'cur' ? tr('ĐANG ĐUA', 'LIVE') : tr('SẮP TỚI', 'NEXT')}</span></div>
@@ -390,7 +405,9 @@
       cd.querySelectorAll('.cc').forEach(b => b.onclick = () => { sel = +b.dataset.n; render(); });
     };
     const unsub = sub(render);
-    const close = () => { unsub(); root.remove(); window.removeEventListener('keydown', kd); opts.onClose && opts.onClose(); };
+    // Đồng hồ nhảy từng giây (bảng vẽ lại theo nhịp giá 1,2 s nên chỉ cập nhật riêng chữ giờ).
+    const clk = setInterval(() => { const e = cd.querySelector('.clk span'); if (e) e.textContent = dongHo(Date.now()); }, 1000);
+    const close = () => { unsub(); clearInterval(clk); root.remove(); window.removeEventListener('keydown', kd); opts.onClose && opts.onClose(); };
     const kd = e => { if (e.key === 'Escape') close(); };
     window.addEventListener('keydown', kd);
     root.addEventListener('click', e => { if (e.target === root) close(); });
@@ -492,7 +509,7 @@
       if (!document.body.contains(box)) { unsub(); return; }
       const sn = snapshot(); if (!sn) return;
       if (!sn.enabled) { box.innerHTML = `<div class="h"><span>BIZON · ${tr('THỊ TRƯỜNG', 'MARKET')}</span><span>OFF</span></div><div class="r">${tr('Thị trường động đang tắt', 'Dynamic market is off')}</div>`; return; }
-      box.innerHTML = `<div class="h"><span>BIZON · ${tr('THỊ TRƯỜNG', 'MARKET')}</span><i>● LIVE</i></div>` + sn.cities.map(c => { const d = ld(c.n); return `<div class="r ${c.status === 'cur' ? 'me' : ''}"><span>${c.short}</span><span class="${d >= 0 ? 'u' : 'd'}">${lp(c.n).toFixed(1)} ${d >= 0 ? '▲' : '▼'}</span></div>`; }).join('');
+      box.innerHTML = `<div class="h"><span>BIZON · ${tr('THỊ TRƯỜNG', 'MARKET')}</span><i>● LIVE ${hm(Date.now())}</i></div>` + sn.cities.map(c => { const d = ld(c.n); return `<div class="r ${c.status === 'cur' ? 'me' : ''}"><span>${c.short}</span><span class="${d >= 0 ? 'u' : 'd'}">${lp(c.n).toFixed(1)} ${d >= 0 ? '▲' : '▼'}</span></div>`; }).join('');
     };
     const unsub = sub(paint);
   }
