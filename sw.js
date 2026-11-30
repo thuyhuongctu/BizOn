@@ -8,6 +8,7 @@ const SHELL = [
   './game.html',
   './ben-phu-sa.html',
   './ben-phu-sa-v2.html',
+  './js/cong-giay-phep.js',
   './js/bps2-ui.js',
   './hanh-trinh.html',
   './js/hanh-trinh.js',
