@@ -47,6 +47,9 @@
     return lines.join('\n');
   }
 
+  var TD_VAI = { 'minh-long-cut': 'ceo', 'thu-ha-cut': 'cfo', 'lan-chi-cut': 'cmo', 'bao-ngoc-cut': 'coo', 'gia-han-cut': 'sec' };
+  function tdCua(img) { var m = /\/([a-z-]+)\.webp$/.exec(img || ''), v = m && TD_VAI[m[1]]; return v ? 'assets/character/tranh-dong/' + v : null; }
+
   function buildConfig() {
     var b = G() || {};
     var R = b.RIVALS || [], s = b.S;
@@ -87,7 +90,8 @@
         { x: 1040, y: 20, w: 200, h: 130, img: 'assets/illustrations/game/mekong-capital.webp' },
       ],
       // Đứng lệch sang khoảng trống giữa 2 đối thủ đầu – không đè nhãn tên đối thủ giữa (x 700)
-      player: { img: capImg, name: capName, x: 530, y: 800 },
+      // Thuyền trưởng thuộc đội 5 vai (Minh Long, Thu Hà, Mạnh Chi, Bảo Ngọc, Gia Hân) thì đi bằng tranh động của vai đó (như Bến BizOn 3D)
+      player: { img: capImg, name: capName, x: 530, y: 800, tranhDong: tdCua(capImg) },
       npcs: npcs,
       stations: [
         { id: 'shop', icon: '🛍️', art: 'assets/illustrations/game/celebrate-shop.webp', name: T('Cửa hàng', 'Shop'), x: 420, y: 380,

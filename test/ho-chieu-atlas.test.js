@@ -78,7 +78,7 @@ check((tpl.match(/src="\{\{ atlasSrc \}\}"/g) || []).length >= 2 && /out\.atlasS
     // --- bản gọn ---
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
     const pg = await ctx.newPage(); const errors = []; pg.on('pageerror', e => errors.push(e.message)); pg.on('dialog', d => d.accept());
-    await pg.addInitScript(() => { try { if (!sessionStorage.getItem('atl')) { localStorage.clear(); sessionStorage.setItem('atl', '1'); } localStorage.setItem('bizon-lang', sessionStorage.getItem('atlang') || 'vi'); } catch (e) {} });
+    await pg.addInitScript(() => { try { if (!sessionStorage.getItem('atl')) { localStorage.clear(); sessionStorage.setItem('atl', '1'); } localStorage.setItem('bizon-lang', sessionStorage.getItem('atlang') || 'vi'); localStorage.setItem('durian_mode', 'chitiet'); } catch (e) {} });   // test thanh trượt: chế độ «Chia chi tiết» (đặc tả 014)
     await pg.route(/\.(woff2?|mp3|m4a)(\?|$)/, r => r.abort());
     await pg.goto(BASE + '/lab/ho-chieu-sau-rieng-v2.html', { waitUntil: 'load', timeout: 60000 });
     await pg.waitForFunction(() => window.DP2 && DP2.phase() === 'start', null, { timeout: 20000 });
