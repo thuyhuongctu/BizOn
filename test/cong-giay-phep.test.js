@@ -7,7 +7,8 @@
  * - ?lop= hợp lệ vào thẳng; mã sai, hết hạn, không mở game này có câu báo đúng; nhập đúng thì cổng đóng;
  * - đã xác nhận rồi mất mạng: vào được trong 10 ngày, ngày 11 thì cần mạng; máy chủ chưa có hàm thì không chặn;
  * - bản app Android không có đường dẫn «gói cho nhà trường»; 360 px, VI/EN, ô nhập có tiêu điểm, nút ≥ 44 px; không lỗi JS;
- * - migration DEMO-2026 có trong danh sách áp; sw.js lưu sẵn cổng và tăng phiên bản. */
+ * - migration DEMO-2026 có trong danh sách áp; sw.js lưu sẵn cổng và tăng phiên bản.
+ * Trang có cổng: chờ window.__bizonCong (cổng xét xong) thay vì chờ cố định; chặn ảnh, phông cho nhanh trên CI. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
@@ -39,13 +40,13 @@ const PAGES = { 'game.html': 'bat-nghiep', 'BizOn Game 3D.html': 'bat-nghiep', '
   'lab/hanh-trinh-sau-rieng.html': 'lab', 'lab/pitch-goi-von.html': 'pitch', 'lab/pitch-quy.html': 'pitch', 'man-hinh-lop-hoc.html': 'lop-hoc' };
 assert.equal(Object.keys(PAGES).length, 22);
 let goc = null;
-try { goc = execFileSync('git', ['log', '--format=%H', '-1', '--', 'js/cong-giay-phep.js'], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) {}
+try { goc = execFileSync('git', ['log', '--diff-filter=A', '--format=%H', '-1', '--', 'js/cong-giay-phep.js'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch (e) {}
 for (const [f, g] of Object.entries(PAGES)) {
   const s = R(f), dong = s.split('\n').filter(l => l.includes('cong-giay-phep.js'));
   assert.equal(dong.length, 1, f + ': đúng một dòng nạp cổng');
   assert.equal(dong[0], '<script src="' + (f.startsWith('lab/') ? '../' : '') + 'js/cong-giay-phep.js" defer data-game="' + g + '"></script>', f + ': dòng nạp đúng mẫu');
   if (goc) {   // so với bản ngay trước commit thêm cổng: chỉ một dòng thêm, không dòng nào bị xóa hay sửa
-    let truoc = null; try { truoc = execFileSync('git', ['show', goc + '^:' + f], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }); } catch (e) {}
+    let truoc = null; try { truoc = execFileSync('git', ['show', goc + '^:' + f], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) {}   // CI lấy kho nông: không có bản trước thì bỏ qua
     if (truoc !== null) assert.equal(s.split('\n').filter(l => !l.includes('cong-giay-phep.js')).join('\n'), truoc, f + ': ngoài dòng nạp cổng, tệp giữ nguyên từng ký tự');
   }
 }
@@ -64,12 +65,13 @@ const MA = {
   'LOP-HET': { hop_le: false, ly_do: 'het_han', het_han: '2027-01-20' },
   'DEMO-2026': { hop_le: true, games: core.GAMES, het_han: null }
 };
-async function mo(b, url, { mang = 'ok', w = 1280, lang = 'vi', luu = null } = {}) {
+async function mo(b, url, { mang = 'ok', w = 1280, lang = 'vi', luu = null, cho = true } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: 860 } });
   await ctx.addInitScript(([l, s]) => { try { localStorage.setItem('bizon-lang', l); if (s) for (const k in s) localStorage.setItem(k, s[k]); } catch (e) {} }, [lang, luu]);
   const pg = await ctx.newPage(), errs = [], goi = [];
   pg.on('pageerror', e => errs.push(url + ': ' + e.message));
   await pg.route(/\.(mp3|m4a|mp4|glb|gltf|webm)(\?|$)/, r => r.abort());
+  await pg.route(r => true, r => ['image', 'media', 'font'].includes(r.request().resourceType()) ? r.abort() : r.fallback());   // nhanh hơn trên CI
   await pg.route(/supabase\.co\//, async r => {
     const u = r.request().url();
     if (!/rpc\/bizon_kiem_quyen/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
@@ -80,7 +82,11 @@ async function mo(b, url, { mang = 'ok', w = 1280, lang = 'vi', luu = null } = {
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...kq, ngay_bat_khoa: '2027-01-04', han_nho_ngay: 10 }) });
   });
   await pg.goto(BASE + '/' + url, { waitUntil: 'domcontentloaded', timeout: 90000 });
-  await pg.waitForTimeout(1500);
+  // chờ cổng xét xong (trang có cổng) thay vì chờ cố định: máy CI chậm hơn máy thử nhiều
+  if (cho) await pg.waitForFunction(() => window.__bizonCong, null, { timeout: 45000 }).catch(() => {}); else await pg.waitForTimeout(1500);
+  // trang đóng gói (Hộ Chiếu Sầu Riêng 3D) thay cả <html> sau khi tải: chờ cổng gắn lại vào trang mới
+  if (cho) await pg.waitForFunction(() => window.__bizonCong !== 'cong' || (document.readyState === 'complete' && document.getElementById('bizon-cong-giay-phep') && !document.getElementById('__bundler_loading')), null, { timeout: 30000 }).catch(() => {});
+  await pg.waitForTimeout(700);
   return { ctx, pg, errs, goi };
 }
 const trangThai = pg => pg.evaluate(() => {
@@ -92,7 +98,8 @@ const trangThai = pg => pg.evaluate(() => {
 });
 async function nhap(pg, ma) {
   await pg.evaluate(m => { const sr = document.getElementById('bizon-cong-giay-phep').shadowRoot; sr.getElementById('o').value = m; sr.querySelector('form').requestSubmit(); }, ma);
-  await pg.waitForTimeout(700);
+  await pg.waitForFunction(() => { const h = document.getElementById('bizon-cong-giay-phep'), b = h && h.shadowRoot && h.shadowRoot.querySelector('button'); return !h || !b || !b.disabled; }, null, { timeout: 20000 }).catch(() => {});
+  await pg.waitForTimeout(300);
 }
 
 (async () => {
@@ -107,7 +114,7 @@ async function nhap(pg, ma) {
   }
   // b. Trang miễn phí: không có cổng
   for (const f of ['games.html', 'ben-phu-sa-3d.html', 'lab/cvp-studio.html', 'index.html']) {
-    const { ctx, pg, errs: e } = await mo(b, enc(f) + '?cong_ngay=2027-02-01'); errs.push(...e);
+    const { ctx, pg, errs: e } = await mo(b, enc(f) + '?cong_ngay=2027-02-01', { cho: false }); errs.push(...e);
     ok(!(await trangThai(pg)).co, f + ': không có cổng'); await ctx.close();
   }
   // c. Máy thử không có ?cong_ngay=: cổng không chạy

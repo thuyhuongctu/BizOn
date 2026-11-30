@@ -86,8 +86,10 @@
   var game = script && script.getAttribute('data-game');
   if (!game || GAMES.indexOf(game) < 0) return;
   var goc = new URL('../', script.src).href;   // gốc trang web (tệp này nằm trong js/)
+  // root.__bizonCong: 'tat' | 'bao' | 'vao' | 'cong' – cổng đã xét xong (để test và trang khác biết, không dùng để mở khóa)
+  var xong = function (v) { root.__bizonCong = v; };
   var homNay = core.homNay(new Date(), location.search, location.hostname);
-  if (!homNay) return;
+  if (!homNay) return xong('tat');
   var LS = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -134,7 +136,7 @@
   }
 
   function baoSapKhoa() {
-    var lan = LS.get(KHOA_BAO); if (lan && homNay <= core.congNgay(lan, 6)) return;
+    xong('bao'); var lan = LS.get(KHOA_BAO); if (lan && homNay <= core.congNgay(lan, 6)) return;
     LS.set(KHOA_BAO, homNay); dung();
     var d = doc.createElement('div'); d.className = 'bao'; d.setAttribute('role', 'status'); d.textContent = core.cau('sapKhoa', en(), game, ngayBat); sr.appendChild(d);
     setTimeout(function () { d.remove(); if (!dlg) { clearInterval(giu); host.remove(); host = null; } }, 8000);
@@ -153,7 +155,7 @@
     $('f').textContent = core.cau('mienPhi', E, game); $('f').href = goc + 'ben-phu-sa-3d.html';
     if (app) $('a').textContent = core.cau('app', E, game); else { $('g').textContent = core.cau('goi', E, game); $('g').href = goc + 'giai-phap.html'; }
     if (lyDoDau) $('l').textContent = core.cau(lyDoDau, E, game, het);
-    sr.appendChild(phu); dlg = phu;
+    sr.appendChild(phu); dlg = phu; xong('cong');
     var cu = doc.documentElement.style.overflow; doc.documentElement.style.overflow = 'hidden'; khoaCuon = true;
     phu.querySelector('form').addEventListener('submit', function (ev) {
       ev.preventDefault(); var ma = core.normCode($('o').value);
@@ -161,9 +163,9 @@
       $('n').disabled = true; $('n').textContent = core.cau('dangKiem', E, game); $('l').textContent = '';
       hoi(ma).then(function (kq) {
         $('n').disabled = false; $('n').textContent = core.cau('nut', E, game);
-        if (kq === 'thieu-ham') return dong();
+        if (kq === 'thieu-ham') { xong('vao'); return dong(); }
         var x = core.xet(kq, game);
-        if (x.vao) { luu(ma, kq); return dong(); }
+        if (x.vao) { luu(ma, kq); xong('vao'); return dong(); }
         $('l').textContent = core.cau(x.ly_do, E, game, x.het_han); if (x.ly_do === 'mang') $('n').textContent = core.cau('thuLai', E, game);
       });
     });
@@ -179,9 +181,9 @@
   function thuLan(ds, i, lyDoCuoi, het) {   // thử lần lượt các mã ứng viên
     if (i >= ds.length) return moCong(lyDoCuoi, het);
     hoi(ds[i]).then(function (kq) {
-      if (kq === 'thieu-ham') return;
+      if (kq === 'thieu-ham') return xong('vao');
       var x = core.xet(kq, game);
-      if (x.vao) { luu(ds[i], kq); return; }
+      if (x.vao) { luu(ds[i], kq); return xong('vao'); }
       thuLan(ds, i + 1, lyDoCuoi && lyDoCuoi !== 'mang' ? lyDoCuoi : x.ly_do, x.het_han || het);
     });
   }
@@ -194,7 +196,7 @@
     }
     var q = LS.get(KHOA_QUYEN), ds = core.maUngVien(location.search, LS.entries());
     if (core.quyenHopLe(q, game, homNay, hanNho) && (!ds.length || ds[0] === q.ma)) {
-      hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham' && core.xet(kq, game).vao) luu(q.ma, kq); });   // làm mới ngầm
+      xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham' && core.xet(kq, game).vao) luu(q.ma, kq); });   // làm mới ngầm
       return;
     }
     if (q && q.ma && ds.indexOf(q.ma) < 0) ds.push(q.ma);
