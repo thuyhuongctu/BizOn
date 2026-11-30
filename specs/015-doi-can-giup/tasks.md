@@ -4,12 +4,12 @@
 
 ## Giai đoạn 1 – Câu chuyện 1: ⏳ ⏬ ✓ và danh sách «Đội cần giúp» (P1) · PR 1
 
-- [ ] T001 Viết `test/doi-can-giup.test.js` phần Node: `nguong()` (mặc định từng game khi < 3 khoảng, sàn 6 phút, 2 × trung vị), `danhDau()` (⏳ chỉ khi chưa xong và vượt ngưỡng; ⏬ khi tụt ≥ 2 vòng; ✓ khi xong; không thời gian âm khi lệch giờ); dữ liệu 8 đội (SC-001). Chạy, thấy hỏng.
-- [ ] T002 Viết phần Playwright cùng tệp: máy chủ giả lập `bizon_live_progress_class` và `bizon_submissions_v2`; mặc định không thấy dấu hiệu; bấm 👁 thì thấy danh sách đúng thứ tự; `?gv=1` mở sẵn; lựa chọn nhớ sau khi tải lại; VI/EN; 360 px không tràn; nút ≥ 44 px; số lượt gọi máy chủ mỗi chu kỳ không tăng so với trước (SC-002); không lỗi JS. Thấy hỏng.
-- [ ] T003 Thêm `nguong()` và `danhDau()` vào `js/man-hinh-lop-hoc-data.js` (UMD, hàm thuần) (FR-001…FR-003, FR-007).
-- [ ] T004 Ghi lại lúc đội sang vòng mới qua các lần làm mới (`sessionStorage` theo lớp × game) và tính khoảng Bật Nghiệp từ `created_at` trong `js/man-hinh-lop-hoc.js` (FR-002).
-- [ ] T005 Vẽ dấu hiệu có chữ trên ô đội, danh sách «Đội cần giúp» xếp theo thời gian chờ, nút 👁, `?gv=1`, `localStorage['bizon-lop-gv']` trong `js/man-hinh-lop-hoc.js` và CSS trong `man-hinh-lop-hoc.html` (FR-004…FR-006).
-- [ ] T006 Nâng `CACHE` trong `sw.js`; `html-validate@8.24.1` 0 lỗi trên `man-hinh-lop-hoc.html`; chạy lại `man-hinh-lop-hoc*.test.js` và `doi-can-giup.test.js`.
+- [X] T001 Viết `test/doi-can-giup.test.js` phần Node: `nguong()` (mặc định từng game khi < 3 khoảng, sàn 6 phút, 2 × trung vị), `danhDau()` (⏳ chỉ khi chưa xong và vượt ngưỡng; ⏬ khi tụt ≥ 2 vòng; ✓ khi xong; không thời gian âm khi lệch giờ); dữ liệu 8 đội (SC-001). Chạy, thấy hỏng.
+- [X] T002 Viết phần Playwright cùng tệp: máy chủ giả lập `bizon_live_progress_class` và `bizon_submissions_v2`; mặc định không thấy dấu hiệu; bấm 👁 thì thấy danh sách đúng thứ tự; `?gv=1` mở sẵn; lựa chọn nhớ sau khi tải lại; VI/EN; 360 px không tràn; nút ≥ 44 px; số lượt gọi máy chủ mỗi chu kỳ không tăng so với trước (SC-002); không lỗi JS. Thấy hỏng.
+- [X] T003 Thêm `nguong()` và `danhDau()` vào `js/man-hinh-lop-hoc-data.js` (UMD, hàm thuần) (FR-001…FR-003, FR-007).
+- [X] T004 Ghi lại lúc đội sang vòng mới qua các lần làm mới (`sessionStorage` theo lớp × game) và tính khoảng Bật Nghiệp từ `created_at` trong `js/man-hinh-lop-hoc.js` (FR-002).
+- [X] T005 Vẽ dấu hiệu có chữ trên ô đội, danh sách «Đội cần giúp» xếp theo thời gian chờ, nút 👁, `?gv=1`, `localStorage['bizon-lop-gv']` trong `js/man-hinh-lop-hoc.js` và CSS trong `man-hinh-lop-hoc.html` (FR-004…FR-006).
+- [X] T006 Nâng `CACHE` trong `sw.js`; `html-validate@8.24.1` 0 lỗi trên `man-hinh-lop-hoc.html`; chạy lại `man-hinh-lop-hoc*.test.js` và `doi-can-giup.test.js`.
 
 ## Giai đoạn 2 – Câu chuyện 2: 💤 và ♻ (P2) · PR 2
 
