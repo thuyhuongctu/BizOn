@@ -72,6 +72,12 @@ const DP2 = (() => {
   const sheet = () => (APP.sheets[g().n] = APP.sheets[g().n] || {});
   const draft = () => { const n = g().history.length; return (APP.journals['draft' + n] = APP.journals['draft' + n] || {}); };
   const codedShare = () => (role().ownFarm ? 1 : Math.min(1, dec().linked + (g().linkedBonus || 0)));
+  // Atlas giao thương (đặc tả 014): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
+  const atlasBlock = () => {
+    if (!window.DurianAtlas) return '';
+    const ev = E.eventFor(D, g()), d = dec(), eff = (ev && d.option != null && ev.options[d.option] ? ev.options[d.option].eff : null) || {};
+    window.DurianAtlas.injectCss(); return window.DurianAtlas.atlasHtml(D, g(), d.alloc, eff, lang());
+  };
 
   /* ---------- hành động trên quyết định (ghi nhật ký kiểm toán như bản lớp học) ---------- */
   function setDec(k, v) {
@@ -202,6 +208,7 @@ const DP2 = (() => {
           <div class="dp2-range"><input type="range" id="dp2-linked" min="0" max="100" step="10" value="${Math.round(d.linked * 100)}" data-field="linked"><output for="dp2-linked" id="dp2-linked-v">${pct(d.linked)}</output></div>`}
 
       <p class="bp2-step"><span>3</span>${T('Chia sản lượng cho các kênh', 'Split output across channels')}</p>
+      <div id="dp2-atlas">${atlasBlock()}</div>
       <div class="dp2-ch">${D.channels.map(c => { const e = ok.includes(c.id); const cap = c.cap === null ? '' : `${T('tối đa', 'max')} ${nf(c.id === 'BORDER' ? c.cap * (1 - (s.borderCut || 0)) : c.cap)} ${T('tấn', 't')} · `;
         return `<div class="row ${e ? '' : 'lock'}"><div><b>${c.emoji} ${esc(nm(c))}</b><small>${e ? cap + T('giá ×', 'price ×') + nf(c.priceMult, 2) : '🔒 ' + T('cần ', 'needs ') + c.needs.map(k => nd[k]).join(' + ')}</small></div>
           <input type="range" min="0" max="100" step="5" value="${d.alloc[c.id] || 0}" data-ch="${c.id}" ${e ? '' : 'disabled'} aria-label="${esc(nm(c))}"><output id="dp2-pct-${c.id}">${e ? pct(nz[c.id] || 0) : '—'}</output></div>`; }).join('')}</div>
@@ -349,6 +356,7 @@ const DP2 = (() => {
     if (el.dataset.ch) {
       dec().alloc[el.dataset.ch] = +el.value;
       const nz = norm(); okIds().forEach(id => { const o = $('dp2-pct-' + id); if (o) o.textContent = pct(nz[id] || 0); });
+      const box = $('dp2-atlas'); if (box) box.innerHTML = atlasBlock();
     } else if (el.dataset.field === 'linked') { dec().linked = +el.value / 100; const o = $('dp2-linked-v'); if (o) o.textContent = pct(dec().linked); }
     else if (el.dataset.field === 'why') { setSheet({ assume: el.value, ceo: el.value }); const btn = $('dp2-commit'); if (btn) btn.disabled = !C.sheetComplete(sheet()); }
     else if (el.dataset.field === 'next') { draft().next = el.value; }
