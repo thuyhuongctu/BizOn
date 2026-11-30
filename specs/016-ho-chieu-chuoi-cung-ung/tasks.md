@@ -9,20 +9,20 @@
 
 ## Giai đoạn 1 – Nền chung
 
-- [ ] T000 Mở nhánh `claude/ho-chieu-chuoi-cung-ung`, thêm thư mục đặc tả (PR đặc tả, đi cùng PR 1 hoặc riêng).
-- [ ] T001 Tạo `lab/ho-chieu-sau-rieng-chuoi.js` (UMD `window.DurianChain`): `STAGES`, `taken()`, hằng ngưỡng 0,5 t, `injectCss()`.
+- [X] T000 Mở nhánh `claude/ho-chieu-chuoi-cung-ung`, thêm thư mục đặc tả (PR đặc tả, đi cùng PR 1 hoặc riêng).
+- [X] T001 Tạo `lab/ho-chieu-sau-rieng-chuoi.js` (UMD `window.DurianChain`): `STAGES`, `taken()`, hằng ngưỡng 0,5 t, `injectCss()`.
 
 ## Giai đoạn 2 – Câu chuyện 1: Dải hành trình và «Ai ăn» (P1) – PR 1
 
-- [ ] T002 [US1] Viết `test/ho-chieu-chuoi-hanh-trinh.test.js` (Node), thấy hỏng. Nội dung:
+- [X] T002 [US1] Viết `test/ho-chieu-chuoi-hanh-trinh.test.js` (Node), thấy hỏng. Nội dung:
   - `taken()` khớp `byChannel`, `linked`, `roleId`, với 4 vai × 2 hạt giống × 6 vụ (SC-001);
   - `eaters()` có câu bị chặn và bị hủy, số tấn khớp (SC-002).
-- [ ] T003 [US1] Thêm vào cùng tệp phần Playwright, thấy hỏng: dải có ở 3 bản; 360 px không tràn; bản tiếng Anh; ván lưu cũ không lỗi.
-- [ ] T004 [US1] Viết `eaters()`, `entryNote()`, `htmlStrip()`, `htmlEaters()` trong mô-đun chung.
-- [ ] T005 [P] [US1] Bản 2D: chèn dải và câu «Ai ăn» vào `renderResult()`; thêm dòng phương thức thâm nhập và `details` giải thích.
-- [ ] T006 [P] [US1] Bản gọn: chèn vào `viewResult()` (`js/dp2-ui.js`); nạp mô-đun trong `lab/ho-chieu-sau-rieng-v2.html`.
-- [ ] T007 [US1] Bản 3D: thêm mô-đun vào bảng ASSETS; chèn khối vào thẻ kết quả trong template; đóng gói lại, `--check`.
-- [ ] T008 [US1] `sw.js` +1 và thêm `lab/ho-chieu-sau-rieng-chuoi.js` vào danh sách tải trước. html-validate 0 lỗi. Chạy `test/durian-*`, `test/ho-chieu-*`.
+- [X] T003 [US1] Thêm vào cùng tệp phần Playwright, thấy hỏng: dải có ở 3 bản; 360 px không tràn; bản tiếng Anh; ván lưu cũ không lỗi.
+- [X] T004 [US1] Viết `eaters()`, `entryNote()`, `htmlStrip()`, `htmlEaters()` trong mô-đun chung.
+- [X] T005 [P] [US1] Bản 2D: chèn dải và câu «Ai ăn» vào `renderResult()`; thêm dòng phương thức thâm nhập và `details` giải thích.
+- [X] T006 [P] [US1] Bản gọn: chèn vào `viewResult()` (`js/dp2-ui.js`); nạp mô-đun trong `lab/ho-chieu-sau-rieng-v2.html`.
+- [X] T007 [US1] Bản 3D: thêm mô-đun vào bảng ASSETS; chèn khối vào thẻ kết quả trong template; đóng gói lại, `--check`.
+- [X] T008 [US1] `sw.js` +1 và thêm `lab/ho-chieu-sau-rieng-chuoi.js` vào danh sách tải trước. html-validate 0 lỗi. Chạy `test/durian-*`, `test/ho-chieu-*`.
 
 ## Giai đoạn 3 – Câu chuyện 2: Hồ sơ thương vụ (P2) – PR 2
 

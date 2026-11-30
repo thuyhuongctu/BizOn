@@ -31,6 +31,8 @@ export const ASSETS = {
   // Atlas giao thương (đặc tả 014): bản đồ tuyến xuất khẩu dùng chung với bản 2D và bản gọn
   'a71a5c3e-2b4d-4f6e-9a8b-0c1d2e3f4a5b': 'lab/ho-chieu-sau-rieng-atlas.js',
   'b3c71e0a-5d2f-4e8a-9c1b-2a3d4e5f6a7b': 'lab/ho-chieu-sau-rieng-lo.js',
+  // Kể chuyện chuỗi cung ứng (đặc tả 016): dải hành trình, «Ai ăn trái của bạn»
+  'd4e8f2a6-7b3c-4e9d-8a1f-5c6b7d8e9f01': 'lab/ho-chieu-sau-rieng-chuoi.js',
   // Hai tệp dùng chung toàn site cho màn «Báo cáo sau 6 vụ»: cấu hình backend công khai và chứng nhận ĐHCT
   '5d1f0c7e-9a3b-4c2d-8e1f-0a1b2c3d4e5f': 'js/backend-config.js',
   '7e2a9b4c-1d3f-4a5b-9c6d-1e2f3a4b5c6d': 'js/official-cert.js',
