@@ -57,7 +57,8 @@ function makeEnv({ market = true, marketOff = false, port = true } = {}) {
 const DEC = i => ({ price: 145 + i * 3, production: 2600 + i * 50, marketing: 55 + i * 4, rd: 25, workers: 45, training: 1, funding: 'loan', paymentTerm: 30 });
 const clone = o => JSON.parse(JSON.stringify(o));
 const strip = r => { const x = clone(r); if (x.decisions) delete x.decisions.portChoice; return x; };
-const stripState = s => { const x = clone(s); delete x.portChoice; (x.history || []).forEach(h => { if (h.decisions) delete h.decisions.portChoice; }); return x; };
+// Giờ thật (S.mkt.changesAt, S.mkt.news[].at) chỉ để hiển thị, khác nhau giữa hai lần chạy: bỏ khi so.
+const stripState = s => { const x = clone(s); delete x.portChoice; (x.history || []).forEach(h => { if (h.decisions) delete h.decisions.portChoice; }); if (x.mkt) { delete x.mkt.changesAt; (x.mkt.news || []).forEach(n => delete n.at); } return x; };
 
 /* Chơi trọn 6 vụ. choice: undefined (không chạm ô) | 'a' | 'b' | 'c', đặt trước khi chốt vụ 5. */
 function play(ctx, caseId, choice, { shield = false, team = 'Đội Cảng', from = 5 } = {}) {

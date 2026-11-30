@@ -35,9 +35,31 @@ export function makeBPCast(THREE) {
     root.userData.rig = { art: true, sprite: sp, h, body, torso: body, head: d(), legs: [d(), d()], arms: {}, eyes: [], mouth: d(), hold: {}, rest: {}, pose: 'art' };
     return root;
   }
+  // Tranh động (cùng tờ sprite với Bến BizOn, assets/character/tranh-dong/): 5 vai đội đứng thở bằng tờ «dung», đi bằng tờ
+  // «di-truoc / di-ngang / di-sau» (bp3d.js đặt userData.tdDir, tdLat theo hướng đi trên màn hình). Ảnh đất sét tĩnh hiện trước,
+  // tờ sprite tải xong thì thay; tải hỏng hay «giảm chuyển động» thì giữ ảnh tĩnh và cử động cũ.
+  const TD = { ceo: 1, cfo: 1, cmo: 1, coo: 1, sec: 1 }, TD_DIR = 'assets/character/tranh-dong/';
+  const GIAM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  const tdCache = {};
+  const napTo = (id, t) => { const k = id + '-' + t + '-v2'; return tdCache[k] || (tdCache[k] = fetch(TD_DIR + k + '.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then(j => new Promise((ok, loi) => { const tx = TL.load(TD_DIR + k + '.webp', () => ok({ tx, j }), undefined, loi); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; }))); };
+  const khungCua = (j, k) => { const K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; const m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; };
+  function tdChar(id, h) {
+    const root = artChar('solid/' + id + '-tex.webp', h), r = root.userData.rig, sp = r.sprite;
+    const td = r.td = { id, to: {}, san: false, ten: 'dung', lat: 1, dem: Math.random() * 20, last: null };
+    const dung = napTo(id, 'dung').then(o => { const tx = o.tx.clone(); tx.needsUpdate = true; td.to.dung = { tx, j: o.j }; td.san = true; datTD(r, 'dung', 1); }).catch(() => {});
+    td.can = t => { if (td.to[t] || td['nap' + t]) return; td['nap' + t] = 1; dung.then(() => napTo(id, t)).then(o => { const tx = o.tx.clone(); tx.needsUpdate = true; td.to[t] = { tx, j: o.j }; }).catch(() => {}); };
+    return root;
+  }
+  function datTD(r, t, l) {
+    const td = r.td, o = td.to[t], j = o.j, sp = r.sprite, n = khungCua(j, Math.floor(td.dem)), cot = n % j.cot, hang = Math.floor(n / j.cot);
+    if (sp.material.map !== o.tx) { sp.material.map = o.tx; sp.material.needsUpdate = true; sp.userData.aspect = j.rong / j.cao; sp.visible = true; }
+    o.tx.repeat.set(l / j.cot, 1 / j.hang); o.tx.offset.set((l > 0 ? cot : cot + 1) / j.cot, 1 - (hang + 1) / j.hang); td.ten = t; td.lat = l;
+  }
   EXTRA.forEach(e => { if (!C.roster.find(r => r.id === e.id)) C.roster.push(Object.assign({ label: e.name, line: '' }, e)); });
   function build(id, height = 1.45) {
     if (ARTMAP[id]) return artChar(ARTMAP[id], height);
+    if (TD[id] && !GIAM) return tdChar(id, height);
     const r = C.build(id);
     if (r.userData.rig && r.userData.rig.art) { r.scale.setScalar(height / (r.userData.rig.h || 1.15)); return r; }
     r.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
@@ -58,10 +80,21 @@ export function makeBPCast(THREE) {
   function animate(root, t, mode, ph = 0) {
     const r = root.userData.rig; if (!r) return; if (!r.art) return C.animate(root, t, mode, ph);
     const s = r.sprite, w = (s.userData.aspect || 0.4) * r.h, tt = t + ph;
+    if (r.td && r.td.san) {   // tranh động: chân bước, hơi thở nằm trong tờ sprite; chỉ giữ cú nhảy khi reo hò
+      const td = r.td, dt = td.last == null ? 0 : Math.max(0, Math.min(0.1, t - td.last)); td.last = t;
+      let to = 'dung', l = 1;
+      if (mode === 'walk') { const want = root.userData.tdDir || 'di-truoc'; td.can(want); if (td.to[want]) { to = want; l = want === 'di-ngang' ? (root.userData.tdLat || 1) : 1; } }
+      if (to !== td.ten) td.dem = 0;
+      td.dem += dt * td.to[to].j.fps; datTD(r, to, l);
+      const k = mode === 'cheer' ? Math.abs(Math.sin(tt * 7)) : 0;
+      r.body.position.y = k * 0.12 * r.h; s.material.rotation = 0; s.scale.set(r.h * (s.userData.aspect || 0.4), r.h, 1);
+      return;
+    }
     if (mode === 'walk') { const k = Math.abs(Math.sin(tt * 6)); r.body.position.y = k * 0.07 * r.h; s.material.rotation = Math.sin(tt * 6) * 0.06; s.scale.set(w * (1 + (1 - k) * 0.04), r.h * (1 - (1 - k) * 0.05), 1); }
     else if (mode === 'talk') { const k = Math.abs(Math.sin(tt * 4)); r.body.position.y = k * 0.03 * r.h; s.material.rotation = Math.sin(tt * 1.6) * 0.045; s.scale.set(w * (1 - k * 0.02), r.h * (1 + k * 0.035), 1); }
     else if (mode === 'cheer') { const k = Math.abs(Math.sin(tt * 7)); r.body.position.y = k * 0.16 * r.h; s.material.rotation = Math.sin(tt * 3.5) * 0.08; s.scale.set(w * (1 + (1 - k) * 0.06), r.h * (1 - (1 - k) * 0.07 + k * 0.03), 1); }
     else { const b = Math.sin(tt * 2); r.body.position.y = 0; s.material.rotation = Math.sin(tt * 0.7) * 0.02; s.scale.set(w * (1 - b * 0.008), r.h * (1 + b * 0.014), 1); }
   }
-  return { build, animate, villager, isArt: r => !!(r && r.userData.rig && r.userData.rig.art) };
+  return { build, animate, villager, isArt: r => !!(r && r.userData.rig && r.userData.rig.art),
+    tdState: r => { const td = r && r.userData.rig && r.userData.rig.td; return td ? { san: td.san, to: td.ten, lat: td.lat, dem: td.dem, daNap: Object.keys(td.to) } : null; } };
 }
