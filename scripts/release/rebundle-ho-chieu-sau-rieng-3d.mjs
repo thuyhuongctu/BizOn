@@ -30,6 +30,7 @@ export const ASSETS = {
   'c0de5a17-d0c1-4e5a-9b0e-3a1d2c4f5e6b': 'lab/ho-chieu-sau-rieng-core.js',
   // Atlas giao thương (đặc tả 014): bản đồ tuyến xuất khẩu dùng chung với bản 2D và bản gọn
   'a71a5c3e-2b4d-4f6e-9a8b-0c1d2e3f4a5b': 'lab/ho-chieu-sau-rieng-atlas.js',
+  'b3c71e0a-5d2f-4e8a-9c1b-2a3d4e5f6a7b': 'lab/ho-chieu-sau-rieng-lo.js',
   // Hai tệp dùng chung toàn site cho màn «Báo cáo sau 6 vụ»: cấu hình backend công khai và chứng nhận ĐHCT
   '5d1f0c7e-9a3b-4c2d-8e1f-0a1b2c3d4e5f': 'js/backend-config.js',
   '7e2a9b4c-1d3f-4a5b-9c6d-1e2f3a4b5c6d': 'js/official-cert.js',
