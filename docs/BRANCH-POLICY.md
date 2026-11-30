@@ -103,3 +103,6 @@ Bộ test đầy đủ (`tests.yml`) mất khoảng 40 phút mỗi lượt, nên
 
 Tài liệu nghiên cứu cần công khai được chép sang kho công khai `thuyhuongctu/BizOn-nghien-cuu` theo danh sách
 `scripts/release/tai-lieu-cong-khai.txt` (script `scripts/release/dong-bo-tai-lieu-cong-khai.sh`).
+
+**Cập nhật 30/11/2026 (cách 2, chưa mua GitHub Pro):** trang bizonland.com được đẩy sang kho công khai `thuyhuongctu/BizOn-site`
+để GitHub Pages chạy ở đó, kho `BizOn` để riêng tư trên gói miễn phí. Các bước chuyển: `docs/trien-khai-bizon-site.md`.
