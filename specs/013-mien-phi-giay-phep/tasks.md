@@ -53,6 +53,7 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 - [X] T029 [P] [US5] Chuẩn bị bộ tài liệu nghiên cứu công khai (CITATION.cff, bộ câu hỏi, kết quả trước–sau, lời thoại Lumina, đối sánh nền tảng) để Hương đưa lên kho tài liệu công khai. **Hương tạo kho `BizOn-nghien-cuu`.**
 - [X] T030 [US5] `deploy-pages.yml` bỏ `specs .specify CLAUDE.md`; `tests.yml` chạy khi PR không nháp và mỗi tuần một lượt trên main (bỏ lượt chạy lại sau mỗi lần gộp), có `concurrency`; workflow trùng chuyển `workflow_dispatch`; ghi `docs/BRANCH-POLICY.md`; sửa quy trình gộp trong `CLAUDE.md`.
 - [X] T031 [US5] `sw.js` +1; html-validate 0 lỗi. `README.md`, `play-store/listing/*.md`, `android/README.md` không đưa lên web, đi theo kho riêng tư nên giữ nguyên; địa chỉ chính sách quyền riêng tư (`thuyhuongctu.github.io/BizOn/…`) vẫn chuyển về bizonland.com.
+- [X] T034 [US5] Cách 2 (Hương chọn 30/11/2026, chưa mua được GitHub Pro): `scripts/release/day-sang-kho-cong-khai.sh` và `deploy-pages.yml` đẩy bản trang sang kho công khai `BizOn-site` khi có secret `SITE_DEPLOY_TOKEN`; hướng dẫn `docs/trien-khai-bizon-site.md`; test `test/trien-khai-kho-cong-khai.test.js`.
 - [ ] T032 [US5] **Hương làm tay sau khi gộp PR 4:** mua GitHub Pro nếu chưa có; đổi kho sang Private; kiểm Pages và bizonland.com; đặt hạn mức chi tiêu Actions. Em kiểm lại trang, app, sao lưu Supabase sau khi đổi.
 
 ## Giai đoạn 4 – Câu chuyện 4: chơi thử vòng 1 (P4) · PR 5 (sau khi có giấy chứng nhận bản quyền)
