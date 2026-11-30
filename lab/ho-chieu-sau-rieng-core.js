@@ -30,8 +30,11 @@
   }
 
   // D, roleId tùy chọn: có thì dùng tỷ trọng mặc định của doanh nghiệp.
+  // Chế độ «3 lô» (đặc tả 014, mặc định): ván mới mở với 3 lô trống (cả vụ ở chợ nội địa), đội tự chạm cửa để gửi.
   function freshDec(D, roleId) {
-    return { priority: 'area', linked: 0.3, induce: true, alloc: D ? defaultAlloc(D, roleId) : { BORDER: 50, DOM: 40, TW: 10 }, intel: [], option: 0 };
+    const Lo = typeof window !== 'undefined' && window.DurianLots;
+    const alloc = D && Lo && Lo.getMode() === 'lo' ? Lo.lotsToAlloc(D, [null, null, null]) : (D ? defaultAlloc(D, roleId) : { BORDER: 50, DOM: 40, TW: 10 });
+    return { priority: 'area', linked: 0.3, induce: true, alloc, intel: [], option: 0 };
   }
 
   function owned(a, id) {
@@ -135,7 +138,10 @@
     APP.flags[n - 1] = E.flagFor(RIVALS, r);
     logEv(APP, D, 'COMMIT', '', JSON.stringify(dec), true);
     // giữ phương án làm điểm xuất phát vụ sau
-    const next = freshDec(); next.alloc = seedNewChannels(D, E, before, APP.game, dec.alloc); next.linked = dec.linked; next.intel = [];
+    // Chế độ «3 lô» (đặc tả 014): giữ nguyên 3 lô sang vụ sau, không rải sẵn % cho kênh vừa mở (cửa mới chỉ hiện ra để đội tự gửi)
+    const Lo = typeof window !== 'undefined' && window.DurianLots;
+    const keepLots = Lo && Lo.getMode() === 'lo' && Lo.allocToLots(D, dec.alloc);
+    const next = freshDec(); next.alloc = keepLots ? Object.assign({}, dec.alloc) : seedNewChannels(D, E, before, APP.game, dec.alloc); next.linked = dec.linked; next.intel = [];
     const free = D.priorities.find(p => !owned(APP.game.assets, p.id));
     next.priority = free ? free.id : 'finance';
     APP.dec = next;
