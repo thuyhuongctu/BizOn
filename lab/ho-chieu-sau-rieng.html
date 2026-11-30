@@ -287,6 +287,7 @@ footer{color:var(--faint)}
 <script src="ho-chieu-sau-rieng-data.js"></script>
 <script src="ho-chieu-sau-rieng-core.js"></script>
 <script src="ho-chieu-sau-rieng-atlas.js"></script>
+<script src="ho-chieu-sau-rieng-lo.js"></script>
 <script src="../js/durian-voice.js"></script>
 <script src="../js/backend-config.js"></script>
 <script src="../js/official-cert.js"></script>
@@ -324,6 +325,8 @@ footer{color:var(--faint)}
   let RIVALS = null;     // tính lại từ hạt giống, không cần lưu
   let SETUP = { cls: '', team: '', roleId: 'exporter', timerMin: 0, avatarId: 'basaulanh' };
   let ERR = '';
+  // Gửi theo 3 lô (đặc tả 014): chế độ nhập theo máy, không lưu vào ván. prev giữ thứ tự gửi lô; note báo khi tự chuyển chế độ.
+  const LOT = { mode: window.DurianLots ? DurianLots.getMode() : 'chitiet', prev: null, note: '' };
 
   const freshDec = roleId => DurianCore.freshDec(D, roleId);
   const owned = (a, id) => DurianCore.owned(a, id);
@@ -718,10 +721,22 @@ footer{color:var(--faint)}
     const g = APP.game, role = D.roles[g.roleId], s = D.seasons[g.n - 1], ev = E.eventFor(D, g), dec = APP.dec, a = g.assets, n = g.n;
     const sig = E.intelSignals(D, g, dec.intel);
     const okIds = CH_IDS.filter(id => E.eligible(D, g, D.channels.find(c => c.id === id)));
-    const norm = E.normalizeAlloc(Object.fromEntries(okIds.map(id => [id, dec.alloc[id]])), okIds);
     const wf = APP.whatifs[n] || [], lq = APP.lumina[n] || [], sh = APP.sheets[n] || {};
     // Atlas giao thương (đặc tả 014): bản đồ đọc tỷ trọng kênh và điều kiện từ engine, không tính lại luật
     const atlasEff = () => (ev && dec.option != null && ev.options[dec.option] ? ev.options[dec.option].eff : null) || {};
+    // Gửi theo 3 lô (đặc tả 014): ba lô quy thành alloc bội số 1/3; ván có tỷ trọng lẻ thì mở ở «Chia chi tiết», không tự đổi
+    const Lo = window.DurianLots;
+    let lotV = null;
+    if (Lo) Lo.injectCss();
+    if (Lo && LOT.mode === 'lo') {
+      lotV = Lo.view(D, g, dec, atlasEff(), LOT.prev);
+      if (!lotV) { LOT.mode = 'chitiet'; LOT.note = L('Vụ này đang chia kênh lẻ (không chia đều 3 lô), nên mở ở «Chia chi tiết». Bấm «Gửi theo 3 lô» nếu muốn quy tròn.', 'This season\'s split is uneven (not 3 equal lots), so it opens in “Detailed split”. Tap “Ship in 3 lots” to round it.'); }
+      else {
+        Lo.allocDiff(D, dec.alloc, lotV.alloc).forEach(([id, o, v]) => logEv('CHANGE_ALLOC_' + id, o, v));   // lô ở cửa vừa đóng trả về chợ
+        dec.alloc = lotV.alloc; LOT.prev = lotV.lots;
+      }
+    }
+    const norm = E.normalizeAlloc(Object.fromEntries(okIds.map(id => [id, dec.alloc[id]])), okIds);
     const atlasBlock = () => { if (!window.DurianAtlas) return ''; DurianAtlas.injectCss(); return DurianAtlas.atlasHtml(D, g, dec.alloc, atlasEff(), LANG); };
     const advice = teamAdvice();
     // gợi ý chọn sẵn cho phiếu (dựng từ quyết định hiện tại; bấm để thêm/bỏ câu, vẫn sửa tay được) – DurianCore.sheetHints
@@ -788,11 +803,12 @@ footer{color:var(--faint)}
         </div>
         <div class="card"><h2>CMO · ${L('Chia sản lượng cho các kênh (mỗi kênh = một phương thức thâm nhập)', 'Split output across channels (each channel = an entry mode)')}</h2>
           <div id="atlasBox">${atlasBlock()}</div>
-          ${D.channels.map(c => { const e = okIds.includes(c.id); const cap = c.cap === null ? '' : `${L('tối đa', 'max')} ${nf(c.id === 'BORDER' ? c.cap * (1 - (s.borderCut || 0)) : c.cap)} ${L('tấn', 't')}`;
+          ${lotV ? Lo.lotsHtml(D, lotV, LANG) : (Lo ? Lo.backHtml(LANG) : '') + (LOT.note ? `<p class="hint" role="status">${esc(LOT.note)}</p>` : '') + D.channels.map(c => { const e = okIds.includes(c.id); const cap = c.cap === null ? '' : `${L('tối đa', 'max')} ${nf(c.id === 'BORDER' ? c.cap * (1 - (s.borderCut || 0)) : c.cap)} ${L('tấn', 't')}`;
             return `<div class="mrow"><span>${c.emoji} ${nm(c)}<br><span class="hint">${e ? cap : `<span class="lock">🔒 ${L('Chưa đủ điều kiện', 'Not yet eligible')}</span>`}</span></span>
             <input type="range" data-ch="${c.id}" min="0" max="100" step="5" value="${dec.alloc[c.id] || 0}" ${e ? '' : 'disabled'}><span class="num" id="pct-${c.id}">${e ? pct(norm[c.id]) : '—'}</span></div>
             <details class="gv" style="margin:-4px 0 8px"><summary class="hint">${nm(D.entryModes[c.entryMode])} · ${L('các khâu tới nước nhập khẩu', 'stages to host country')}</summary>
               <p class="small muted">${c.pipeline.map(p => LANG === 'en' ? p.en : p.vi).join(' → ')}</p></details>`; }).join('')}
+          ${lotV ? `<details class="gv" style="margin:0 0 8px"><summary class="hint">${L('Mỗi kênh là một phương thức thâm nhập: xem các khâu', 'Each channel is an entry mode: see the stages')}</summary>${D.channels.map(c => `<p class="small muted"><b>${c.emoji} ${nm(c)}</b> · ${nm(D.entryModes[c.entryMode])}: ${c.pipeline.map(p => LANG === 'en' ? p.en : p.vi).join(' → ')}</p>`).join('')}</details>` : ''}
           ${(() => { const coded = role.ownFarm ? 1 : Math.min(1, dec.linked + (g.linkedBonus || 0)); return okIds.includes('CN') && (norm.CN || 0) > coded + 1e-9 ? `<p class="hint" style="color:var(--neg)">⚠ ${L(`Chỉ ${pct(coded)} sản lượng (hàng từ vùng liên kết có mã) được đi chính ngạch; phần chính ngạch vượt (${pct((norm.CN || 0) - coded)}) sẽ chuyển sang nội địa. Tăng tỷ lệ vùng liên kết (COO) hoặc giảm tỷ trọng chính ngạch.`, `Only ${pct(coded)} of output (fruit from linked coded areas) may go official; the excess official share (${pct((norm.CN || 0) - coded)}) is sold domestically. Raise the linked share (COO) or lower the official share.`)}</p>` : ''; })()}
           <p class="hint">${fact('sampling')}</p>
 
@@ -857,15 +873,31 @@ footer{color:var(--faint)}
       };
       r.onchange = () => { logEv('CHANGE_ALLOC_' + r.dataset.ch, before, +r.value); before = +r.value; save(); rerender(); };
     });
+    // ---- 3 lô: gửi, rút, đổi chế độ (ghi CHANGE_ALLOC_<kênh> như thanh trượt) ----
+    const lotSet = (lots, open) => { const nv = Lo.lotsToAlloc(D, lots, open); Lo.allocDiff(D, dec.alloc, nv).forEach(([id, o, v]) => logEv('CHANGE_ALLOC_' + id, o, v)); dec.alloc = nv; LOT.prev = lots; };
+    document.querySelectorAll('[data-lot-send]').forEach(b => b.onclick = () => { lotSet(Lo.send(LOT.prev, b.dataset.lotSend), lotV.open); rerender(); });
+    document.querySelectorAll('[data-lot-undo]').forEach(b => b.onclick = () => { lotSet(Lo.undo(LOT.prev).lots, lotV.open); rerender(); });
+    document.querySelectorAll('[data-lot-mode]').forEach(b => b.onclick = () => {
+      const m = b.dataset.lotMode;
+      if (m === 'lo' && !Lo.allocToLots(D, dec.alloc)) {
+        const open = Lo.openIds(D, g, atlasEff()), lots = Lo.roundToLots(D, dec.alloc, open);
+        const txt = lots.map((id, i) => L('Lô ', 'Lot ') + (i + 1) + ' → ' + (id ? nm(D.channels.find(c => c.id === id)) : L('chợ nội địa', 'domestic market'))).join('; ');
+        if (!confirm(L('Tỷ trọng đang lẻ. Quy tròn thành 3 lô: ', 'The split is uneven. Round it to 3 lots: ') + txt + '?')) return;
+        lotSet(lots, open);
+      }
+      LOT.mode = m; LOT.note = ''; Lo.setMode(m); rerender();
+    });
     document.querySelectorAll('[data-adv]').forEach(b => b.onclick = () => {
       const x = advice[+b.dataset.adv];
-      Object.entries(x.apply).forEach(([k, v]) => { dec[k] = k === 'alloc' ? Object.assign({}, v) : (Array.isArray(v) ? v.slice() : v); });
+      Object.entries(x.apply).forEach(([k, v]) => {
+        if (k === 'alloc' && lotV) { const open = Lo.openIds(D, g, atlasEff()), lots = Lo.roundToLots(D, v, open); dec.alloc = Lo.lotsToAlloc(D, lots, open); LOT.prev = lots; return; }   // 3 lô: quy tròn gợi ý
+        dec[k] = k === 'alloc' ? Object.assign({}, v) : (Array.isArray(v) ? v.slice() : v); });
       logEv('APPLY_ADVICE', x.who.toUpperCase(), x.apply); rerender();
     });
     $('wfBtn').onclick = () => {
       if ((APP.whatifs[n] || []).length >= MAX_WHATIF) return;
       const f = E.forecast(D, g, JSON.parse(JSON.stringify(dec)));
-      const label = `${nm(D.priorities.find(p => p.id === dec.priority))} · ${role.ownFarm ? '' : pct(dec.linked) + ' ' + L('vùng có mã', 'coded') + ' · '}${CH_IDS.filter(id => okIds.includes(id) && dec.alloc[id] > 0).map(id => id + ' ' + (dec.alloc[id] || 0)).join('/')}`;
+      const label = `${nm(D.priorities.find(p => p.id === dec.priority))} · ${role.ownFarm ? '' : pct(dec.linked) + ' ' + L('vùng có mã', 'coded') + ' · '}${CH_IDS.filter(id => okIds.includes(id) && dec.alloc[id] > 0).map(id => id + ' ' + Math.round(dec.alloc[id] || 0)).join('/')}`;
       APP.whatifs[n] = (APP.whatifs[n] || []).concat([{ label, profit: f.profit, cashAfter: f.cashAfter, pBlockCN: f.pBlockCN, depotEstimate: f.depotEstimate, rep: f.rep, decision: JSON.parse(JSON.stringify(dec)) }]);
       logEv('RUN_WHATIF', label, nf(f.profit, 2)); rerender();
     };
@@ -1214,5 +1246,6 @@ footer{color:var(--faint)}
 })();
 </script>
 <script src="../js/thong-ke.js" defer></script>
+<script src="../js/cong-giay-phep.js" defer data-game="hcsr"></script>
 </body>
 </html>
