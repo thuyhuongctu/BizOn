@@ -214,6 +214,7 @@ check(/Gửi theo 3 lô/.test(guide) && /Chia chi tiết/.test(guide), 'hướng
       const c1 = await p3.evaluate(() => { const im = document.querySelector('[data-obj="board-map"] img[data-atlas]'); const svg = im ? decodeURIComponent(im.getAttribute('src').replace(/^data:image\/svg\+xml;charset=utf-8,/, '')) : ''; return { a: window.__hsr3d.state.dec.alloc, ok: window.__hsr3d.state.dec.chOk, board: [...document.querySelectorAll('[data-lots=board] [data-lot]')].map(e => e.dataset.to), tw: /data-ch="TW" data-st="go"/.test(svg) }; });
       check(Math.abs(c1.a.BORDER - 100 / 3) < 1e-9 && Math.abs(c1.a.TW - 100 / 3) < 1e-9 && Math.abs(c1.a.DOM - 100 / 3) < 1e-9 && c1.ok, 'bản 3D: gửi 2 lô → alloc đúng 1/3 mỗi phần (không làm tròn 33/33/34), đánh dấu đã chia kênh');
       check(c1.board.join() === 'BORDER,TW,DOM' && c1.tw, 'bản 3D: «Bàn chia kênh» có hàng 3 lô; Atlas vẽ lại theo lô');
+      check(await p3.evaluate(() => !/\d\.\d{3,}\s?%/.test(document.body.innerText)), 'bản 3D: mọi chỗ ghi % đều làm tròn (không hiện 33.333…%)');
       await tap('[data-lots=dock] [data-lot-undo]'); await p3.waitForTimeout(200);
       check(await p3.evaluate(() => Math.abs(window.__hsr3d.state.dec.alloc.DOM - 200 / 3) < 1e-9), 'bản 3D: «Rút lô vừa gửi» trả lô về chợ');
       await tap('[data-lot-mode=chitiet]'); await p3.waitForTimeout(200);
