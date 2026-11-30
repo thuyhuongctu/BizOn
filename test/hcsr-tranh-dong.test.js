@@ -64,6 +64,15 @@ async function vao(browser, pos, reduce) {
       check(r.vuaDung !== 'dung' && r.dung === 'dung', 'vừa dừng giữ khung đi; đứng quá 0,45 giây thì về tờ đứng thở');
       check(r.nhip.nhanh > r.nhip.cham, 'đi nhanh thì khung hình chạy nhanh hơn (nhịp theo tốc độ)');
     }
+    // bạn đội đi theo (4 vai còn lại) cũng là tranh động: chỉ nạp tờ đứng trước, ảnh tĩnh ẩn khi sẵn sàng
+    const mates = await p.waitForFunction(() => { const h = window.__hsr3d; return ['ceo', 'cmo', 'cfo', 'sec'].every(id => h.npcs[id] && h.npcs[id].td && h.npcs[id].td.sanSang); }, null, { timeout: 30000 }).then(() => true, () => false);
+    check(mates, '4 bạn đội (CEO, CMO, CFO, SEC) có tranh động khi người chơi giữ vị trí COO');
+    if (mates) {
+      const m = await p.evaluate(() => { const h = window.__hsr3d; return ['ceo', 'cmo', 'cfo', 'sec'].map(id => ({ card: h.npcs[id].card.visible, nap: h.npcs[id].td.thongSo().daNap })); });
+      check(m.every(x => !x.card), 'ảnh tĩnh của bạn đội ẩn khi tranh động đã sẵn sàng');
+      check(m.every(x => x.nap.includes('dung')) && m.some(x => x.nap.length < 4), 'bạn đội nạp tờ đứng trước, tờ đi chỉ nạp khi cần (không tải hết cùng lúc)');
+      check(await p.evaluate(() => !window.__hsr3d.npcs.coo.on), 'nhân vật trùng vị trí người chơi (COO) không hiện thêm lần nữa');
+    }
     check(errs.length === 0, 'không lỗi JS' + (errs.length ? ': ' + errs[0] : ''));
     await ctx.close();
 
