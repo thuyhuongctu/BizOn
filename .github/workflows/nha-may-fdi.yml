@@ -1,18 +1,9 @@
 name: Nha may FDI
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'lab/nha-may-fdi*'
-      - 'test/nha-may-fdi.test.js'
-      - '.github/workflows/nha-may-fdi.yml'
-  pull_request:
-    paths:
-      - 'lab/nha-may-fdi*'
-      - 'test/nha-may-fdi.test.js'
-      - '.github/workflows/nha-may-fdi.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 
 permissions:
   contents: read

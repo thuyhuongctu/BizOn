@@ -1,20 +1,9 @@
 name: Gravity Lab
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'lab/gravity-lab*'
-      - 'gravity-lab/**'
-      - 'test/gravity-lab.test.js'
-      - '.github/workflows/gravity-lab.yml'
-  pull_request:
-    paths:
-      - 'lab/gravity-lab*'
-      - 'gravity-lab/**'
-      - 'test/gravity-lab.test.js'
-      - '.github/workflows/gravity-lab.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 
 permissions:
   contents: read

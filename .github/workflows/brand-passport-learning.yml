@@ -1,13 +1,8 @@
 name: Brand Passport Learning Edition
 
 on:
-  pull_request:
-    paths:
-      - 'brand-passport-learning.html'
-      - 'js/brand-passport-learning.js'
-      - 'test/brand-passport-learning.test.js'
-      - 'docs/learning/**'
-      - '.github/workflows/brand-passport-learning.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

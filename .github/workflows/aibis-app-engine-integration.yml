@@ -1,24 +1,9 @@
 name: AIBIS App Engine Integration
 
 on:
-  pull_request:
-    paths:
-      - 'app/aibis.html'
-      - 'js/aibis/**'
-      - 'js/decision-log.js'
-      - 'js/instructor-gradebook.js'
-      - 'js/app-shell/aibis-workspace.js'
-      - 'test/aibis-app-engine-integration.test.js'
-      - 'test/aibis-app-workspace.test.js'
-      - 'test/decision-log.test.js'
-      - 'test/round-swap.test.js'
-      - 'test/instructor-gradebook.test.js'
-      - 'docs/architecture/AIBIS-APP-ENGINE-INTEGRATION.md'
-      - '.github/workflows/aibis-app-engine-integration.yml'
-  push:
-    branches: ['main', 'feat/aibis-app-engine-main']
-
-# Chỉ cần đọc mã nguồn; không ghi gì lên kho (rà soát 03/11/2026)
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 permissions:
   contents: read
 

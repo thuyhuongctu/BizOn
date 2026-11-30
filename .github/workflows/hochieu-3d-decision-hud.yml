@@ -1,13 +1,8 @@
 name: Hộ Chiếu 3D decision HUD
 
 on:
-  pull_request:
-    paths:
-      - 'Ho Chieu Thuong Hieu 3D.html'
-      - 'bp3d.js'
-      - 'sw-hochieu.js'
-      - 'test/hochieu-3d-decision-hud.e2e.mjs'
-      - '.github/workflows/hochieu-3d-decision-hud.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

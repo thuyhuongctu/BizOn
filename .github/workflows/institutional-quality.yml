@@ -6,19 +6,8 @@ name: BizOn Institutional Quality
 # vì trang game academia3d-v2.html (khóa byte, không sửa được) vi phạm. Trang thể chế thì đạt.
 
 on:
-  pull_request:
-    paths:
-      - 'truong.html'
-      - 'truong-hoc-thuat.html'
-      - 'truong-giang-vien.html'
-      - 'truong-gioi-thieu.html'
-      - 'truong-chinh-sach.html'
-      - 'instructor-grading.html'
-      - 'giang-vien.html'
-      - 'css/tokens-institutional.css'
-      - 'css/bizon-institutional-fonts.css'
-      - '.htmlvalidate-institutional.json'
-      - '.github/workflows/institutional-quality.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

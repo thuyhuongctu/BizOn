@@ -1,19 +1,9 @@
 name: Web App Mobile Foundation
 
 on:
-  pull_request:
-    paths:
-      - 'app/**'
-      - 'css/app-shell.css'
-      - 'js/app-shell/**'
-      - '.well-known/assetlinks.template.json'
-      - 'test/web-app-mobile-foundation.test.js'
-      - 'docs/architecture/BIZON-WEB-APP-MOBILE-FOUNDATION.md'
-      - '.github/workflows/web-app-mobile-foundation.yml'
-  push:
-    branches: ['feat/web-app-mobile-foundation']
-
-# Chỉ cần đọc mã nguồn; không ghi gì lên kho (rà soát 03/11/2026)
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 permissions:
   contents: read
 
