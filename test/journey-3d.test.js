@@ -91,11 +91,12 @@ const durian = J.setTier3Variant(base, 'durian', 'packer'), brand = J.setTier3Va
   await page.evaluate(() => { window.__hsr3d.joinBusiness('packer'); });
   await page.waitForFunction(() => window.__hsr3d.state.phase === 'team', null, { timeout: 15000 });
   await page.evaluate(() => { window.__hsr3d.startGame(); });
-  await page.waitForSelector('#jl-modal #jc-accept', { timeout: 20000 });
+  // trang 3D nặng: trên máy CI chậm (WebGL phần mềm) hộp thoại đã hiện mà vòng chờ của Playwright vẫn trễ; 20 giây quá sát (#1255)
+  await page.waitForSelector('#jl-modal #jc-accept', { timeout: 60000 });
   const dm = await page.evaluate(() => ({ lines: document.querySelectorAll('#jl-modal .jc-line').length, txt: document.querySelector('#jl-modal').textContent, phase: window.__hsr3d.state.phase }));
   assert.equal(dm.lines, 5); assert.match(dm.txt, /13,8|13\.8/); assert.equal(dm.phase, 'team', 'chưa vào vụ 1 khi đang hỏi');
   await page.click('#jl-modal #jc-accept');
-  await page.waitForFunction(() => !document.getElementById('jl-modal') && window.__hsr3d.state.phase === 'play', null, { timeout: 20000 });
+  await page.waitForFunction(() => !document.getElementById('jl-modal') && window.__hsr3d.state.phase === 'play', null, { timeout: 60000 });
   const g1 = await page.evaluate(() => { const st = window.__hsr3d.state.st; return { cash: st.cash, rep: st.rep, resil: st.resil, adapt: st.adapt, linked: st.linkedBonus, cl: st.journey.creditLimitAdj, id: st.journey.id, saved: JSON.parse(localStorage.getItem('hsr3d_test_save_v1')).st.journey.carryApplied.cash, v: JSON.parse(localStorage.getItem('bizon-journey')).tiers.t3 }; });
   assert.equal(g1.cash, 13.8); assert.equal(g1.rep, 52); assert.equal(g1.resil, 53); assert.equal(g1.adapt, 43); assert.equal(g1.linked, 0.05); assert.equal(g1.cl, 0); assert.equal(g1.id, durian.journeyId); assert.equal(g1.saved, 13.8);
   assert.equal(g1.v.variant, 'durian'); assert.equal(g1.v.roleId, 'packer');
