@@ -1,0 +1,20 @@
+# Tài liệu công khai của BizOn (đặc tả 013, câu chuyện 5).
+# Khi kho BizOn chuyển sang riêng tư, các tệp dưới đây được chép sang kho công khai thuyhuongctu/BizOn-nghien-cuu,
+# giữ nguyên đường dẫn, để trang web vẫn trỏ được tới tài liệu nghiên cứu, giấy phép và trích dẫn.
+# Chép lại sau mỗi lần sửa một tệp trong danh sách: bash scripts/release/dong-bo-tai-lieu-cong-khai.sh <thư mục kho công khai>
+LICENSE
+THIRD-PARTY-NOTICES.md
+CITATION.cff
+docs/research/KET-QUA-TRUOC-SAU-2026-10.md
+docs/research/BO-CAU-HOI-KIEN-THUC-V2.md
+scripts/research/phan-tich-truoc-sau.mjs
+supabase/migrations/20261123000000_quy_mo_su_dung.sql
+docs/architecture/RUBRIC-CHAM-TINH-HUONG.md
+docs/learning/CONSENT-FRAMEWORK-DRAFT-V1.md
+docs/learning/BRAND_PASSPORT_CONSENT_VI_EN_V1.md
+docs/learning/BRAND_PASSPORT_DATA_GOVERNANCE_V1.md
+docs/loi-bai-hat.md
+docs/loi-thoai-lumina.md
+docs/lumina-ai-mentor.md
+docs/instructor-trial/HUONG-DAN-THU-NGHIEM-GIANG-VIEN.md
+docs/doi-sanh-nen-tang-mo-phong.md

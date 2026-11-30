@@ -59,7 +59,7 @@ assert.ok(R('js/brand-passport-learning.js').includes("PHASE_VI = { obs: 'quan s
 
 // Bằng chứng: đường dẫn kho mã là liên kết mở được
 const bc = R('bang-chung.html');
-assert.ok(bc.includes('<a href="https://github.com/thuyhuongctu/BizOn/blob/main/docs/research/KET-QUA-TRUOC-SAU-2026-10.md">'));
+assert.ok(bc.includes('<a href="https://github.com/thuyhuongctu/BizOn-nghien-cuu/blob/main/docs/research/KET-QUA-TRUOC-SAU-2026-10.md">'));
 
 // Bài hát: không hiện ghi chú sản xuất (s.dir) dưới tên đoạn
 assert.ok(!R('nhac-ben-phu-sa.html').includes('esc(s.dir)'));

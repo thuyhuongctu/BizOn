@@ -29,8 +29,21 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      che-do: ${{ steps.che-do.outputs.v }}
     steps:
       - uses: actions/checkout@v4
+
+      # 30/11/2026 (đặc tả 013, cách 2): kho BizOn để riêng tư không cần GitHub Pro. Có secret SITE_DEPLOY_TOKEN
+      # (token chỉ ghi được kho công khai thuyhuongctu/BizOn-site) thì đẩy bản trang sang kho đó, nơi bật Pages;
+      # chưa có thì deploy Pages ngay trên kho này như trước. Chép script ra ngoài vì bước sau xóa scripts/.
+      - name: Chọn cách triển khai
+        id: che-do
+        env:
+          SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: |
+          cp scripts/release/day-sang-kho-cong-khai.sh "$RUNNER_TEMP/"
+          if [ -n "$SITE_DEPLOY_TOKEN" ]; then echo "v=kho-cong-khai" >> "$GITHUB_OUTPUT"; else echo "v=pages" >> "$GITHUB_OUTPUT"; fi
 
       # Mã băm nội dung các tệp sw.js nạp sẵn: lượt cài phiên bản CACHE mới chỉ tải tệp đã đổi.
       - name: Tạo sw-manifest.json
@@ -52,19 +65,27 @@ jobs:
       # Giữ: kt330h/ (ứng dụng lớp KT330H), data/, vietlens/, gravity-lab/, logo/, .well-known/.
       - name: Chỉ giữ tệp của trang
         run: |
-          rm -rf .github .claude docs test scripts supabase android play-store config release design node_modules
-          rm -f package.json .gitignore .htmlvalidate.json .htmlvalidate-institutional.json
+          rm -rf .github .claude .specify specs docs test scripts supabase android play-store config release design node_modules
+          rm -f package.json .gitignore .htmlvalidate.json .htmlvalidate-institutional.json CLAUDE.md
           for f in index.html 404.html CNAME sw.js sw-manifest.json robots.txt sitemap.xml; do
             test -e "$f" || { echo "::error::Thiếu $f trong bản deploy"; exit 1; }
           done
           du -sh . --exclude=.git
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.che-do.outputs.v == 'pages'
         with:
           path: .
 
+      - name: Đẩy sang kho công khai BizOn-site
+        if: steps.che-do.outputs.v == 'kho-cong-khai'
+        env:
+          SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: bash "$RUNNER_TEMP/day-sang-kho-cong-khai.sh" . "https://x-access-token:${SITE_DEPLOY_TOKEN}@github.com/thuyhuongctu/BizOn-site.git" "${GITHUB_SHA::8}"
+
   deploy:
     needs: build
+    if: needs.build.outputs.che-do == 'pages'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
