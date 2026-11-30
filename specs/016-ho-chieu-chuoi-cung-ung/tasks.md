@@ -26,16 +26,16 @@
 
 ## Giai đoạn 3 – Câu chuyện 2: Hồ sơ thương vụ (P2) – PR 2
 
-- [ ] T009 [US2] Viết `test/ho-chieu-chuoi-ho-so.test.js`, thấy hỏng. Nội dung:
+- [X] T009 [US2] Viết `test/ho-chieu-chuoi-ho-so.test.js`, thấy hỏng. Nội dung:
   - đủ 7 nhóm, ≥ 22 khâu, mỗi khâu đủ Ai/Giấy/Tiền/Rủi ro VI/EN;
   - vụ chỉ nội địa thì «Giấy tờ xuất» và «Cửa nhập» là Bỏ qua;
   - Tiền khớp `purchase`, `logistics`, thuế TW;
   - `dealType` đúng 4 loại;
   - dialog mở được ở 3 bản, 360 px, Esc đóng.
-- [ ] T010 [US2] Viết `DOSSIER`, `dealType()`, `dossier()`, `htmlDossier()`. Nội dung viết lại bằng lời mình, gắn mã nguồn dữ kiện (`src`) khi có.
-- [ ] T011 [P] [US2] Nút «Hồ sơ thương vụ» và dialog ở bản 2D và bản gọn.
-- [ ] T012 [US2] Khung hồ sơ ở bản 3D, đóng gói lại.
-- [ ] T013 [US2] Thêm mục «Hồ sơ thương vụ» vào `docs/huong-dan-ho-chieu-sau-rieng.md`, gợi ý câu hỏi debrief về FOB/CIF và C/O. `sw.js` +1.
+- [X] T010 [US2] Viết `DOSSIER`, `dealType()`, `dossier()`, `htmlDossier()`. Nội dung viết lại bằng lời mình, gắn mã nguồn dữ kiện (`src`) khi có.
+- [X] T011 [P] [US2] Nút «Hồ sơ thương vụ» và dialog ở bản 2D và bản gọn.
+- [X] T012 [US2] Khung hồ sơ ở bản 3D, đóng gói lại.
+- [X] T013 [US2] Thêm mục «Hồ sơ thương vụ» vào `docs/huong-dan-ho-chieu-sau-rieng.md`, gợi ý câu hỏi debrief về FOB/CIF và C/O. `sw.js` +1.
 
 ## Giai đoạn 4 – Câu chuyện 3: Phim chạy vụ và chip «nhìn lại» (P3) – PR 3
 

@@ -116,10 +116,12 @@
       + `<details class="dc-why"><summary>${esc(pick(T.why, lang))}</summary><p>${entryNote(lang)}</p></details></div>`;
   }
 
+  let CTX = null;
   // Khối đầy đủ cho màn kết quả vụ: tiêu đề + dải + «Ai ăn».
   function journeyHtml(D, r, roleId, lang) {
     if (!r || !r.byChannel) return '';
-    return `<section class="dc-journey" aria-label="${esc(pick(T.title, lang))}"><h3>${esc(pick(T.title, lang))}</h3>${stripHtml(D, r, roleId, lang)}${eatersHtml(D, r, lang)}</section>`;
+    CTX = { D, r, roleId, lang };   // nút «Hồ sơ thương vụ» mở hồ sơ của đúng vụ vừa vẽ
+    return `<section class="dc-journey" aria-label="${esc(pick(T.title, lang))}"><h3>${esc(pick(T.title, lang))}</h3>${stripHtml(D, r, roleId, lang)}${eatersHtml(D, r, lang)}${openBtnHtml(lang)}</section>`;
   }
 
   // ================= PR 2: Hồ sơ thương vụ (Ai / Giấy / Tiền / Rủi ro) =================
@@ -362,9 +364,9 @@
     + '.dd-open{font:inherit;font-weight:800;min-height:44px;margin:8px 0 0;padding:8px 14px;border-radius:12px;border:2px solid #2E8B57;background:#fff;color:#123B24;cursor:pointer}'
     + '.dd-dlg{width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 24px);padding:0;border:0;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#2B1F18;background:#FFFBF2}'
     + '.dd-dlg::backdrop{background:rgba(20,14,8,.5)}.dd-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:#F6EBD5;border-bottom:1px solid #E6D3AE}'
-    + '.dd-top h2{margin:0;font-size:18px}.dd-x{font:inherit;font-weight:800;min-height:44px;min-width:44px;padding:6px 14px;border-radius:12px;border:0;background:#2E6B3A;color:#fff;cursor:pointer}'
+    + '.dd-top h2{margin:0;font-size:18px}.dd-dlg .dd-x{font:inherit;font-weight:800;min-height:44px;min-width:44px;padding:6px 14px;border-radius:12px;border:0;background:#2E6B3A;color:#fff;cursor:pointer}'
     + '.dd{padding:10px 14px 14px;font-size:14px;line-height:1.5}.dd-kind{margin:0 0 8px;background:#EEF6EF;border-radius:12px;padding:8px 10px}'
-    + '.dd-filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.dd-filter button{font:inherit;font-weight:700;min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid #2E6B3A;background:#fff;color:#22522C;cursor:pointer}.dd-filter button[aria-pressed=true]{background:#2E6B3A;color:#fff}'
+    + '.dd-filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.dd-filter button{font:inherit;font-weight:700;min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid #2E6B3A;background:#fff;color:#22522C;cursor:pointer}.dd-dlg .dd-filter button[aria-pressed=true]{background:#2E6B3A;color:#fff}'
     + '.dd-g{border:1px solid #E6D3AE;border-radius:12px;margin:0 0 6px;background:#fff}.dd-g summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 10px}.dd-n{font-weight:600;font-size:12px;color:#6B5A4C}'
     + '.dd-g ol{list-style:none;margin:0;padding:0 10px 8px;display:grid;gap:6px}.dd-step{border-left:4px solid #2E8B57;padding:4px 8px;background:#F7FBF7;border-radius:0 8px 8px 0}.dd-skip{border-left-color:#C9B48F;background:#FBF6EC;opacity:.8}'
     + '.dd[data-only="1"] .dd-skip{display:none}.dd[data-only="1"] .dd-g[data-n="0"]{display:none}'
@@ -375,6 +377,8 @@
     const d = doc || (typeof document !== 'undefined' ? document : null);
     if (!d || d.getElementById('durian-chain-css')) return;
     const st = d.createElement('style'); st.id = 'durian-chain-css'; st.textContent = CSS; (d.head || d.documentElement).appendChild(st);
+    // Một bộ nghe chung cho nút «📑 Hồ sơ thương vụ» ở bản 2D và bản gọn (bản 3D gọi openDossier trực tiếp).
+    d.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-dd-open]'); if (b && CTX) { e.preventDefault(); openDossier(CTX.D, CTX.r, CTX.roleId, CTX.lang); } });
   }
 
   const api = { MIN_T, STAGES, EAT, taken, eaters, entryNote, stripHtml, eatersHtml, journeyHtml, injectCss,
