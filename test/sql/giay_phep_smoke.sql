@@ -99,6 +99,10 @@ select pg_temp.gp_eq((select public.bizon_kiem_quyen('GP-TEST-R1')->>'hop_le'), 
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('KHONG-CO-LOP-NAY')->>'ly_do'), 'khong_co', 'mã lạ: khong_co');
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('sai định dạng!')->>'ly_do'), 'khong_co', 'mã sai định dạng: khong_co');
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('GP-TEST-TRUOC')->>'hop_le'), 'true', 'lớp chuyển tiếp còn hạn hợp lệ');
+-- lớp mẫu DEMO-2026 (chỉ có trong trình duyệt) luôn hợp lệ, mọi game, không hạn (20261202000000_giay_phep_demo.sql)
+select pg_temp.gp_eq((select public.bizon_kiem_quyen('demo-2026')->>'hop_le'), 'true', 'DEMO-2026 luôn hợp lệ');
+select pg_temp.gp_eq((select jsonb_array_length(public.bizon_kiem_quyen('DEMO-2026')->'games')::text), '7', 'DEMO-2026 mở đủ 7 nhóm game');
+select pg_temp.gp_eq((select public.bizon_kiem_quyen('DEMO-2026')->>'het_han'), null, 'DEMO-2026 không có hạn');
 reset role;
 -- mã dùng thử dài hơn 6 tháng bị ràng buộc chặn
 select pg_temp.gp_fail($q$insert into public.bizon_giay_phep (loai, don_vi, email, bat_dau, het_han) values ('dung_thu', 'GP-TEST dài', 'x@y.vn', current_date, current_date + 200)$q$, 'bizon_giay_phep_dung_thu');
