@@ -27,7 +27,8 @@ assert.match(s, /href="ho-chieu-thuong-hieu.html"[^>]*>.*?data-en="Play the Bran
 assert.ok(fs.existsSync(R('ho-chieu-thuong-hieu.html')));
 // MV Durian Passport bản hoạt hình 3D (04/11/2026), cạnh bản lyric video
 assert.ok(ma.has('4Y07yX8BARU') && !ma.has('d-LuG6_eAR4') && s.includes('assets/video/mv-durian-passport-3d-poster.webp'), 'thiếu MV Durian Passport 3D');
-assert.ok(ma.has('Vy3dhR4ichs'), 'vẫn giữ bản lyric video Durian Passport');
+// 30/11/2026: video lyric tiếng Anh «Durian Passport» (Vy3dhR4ichs) đã bị người tải lên xóa trên YouTube → gỡ khỏi trang
+assert.ok(!ma.has('Vy3dhR4ichs') && !s.includes('Vy3dhR4ichs'), 'đã gỡ video Durian Passport tiếng Anh bị xóa trên YouTube');
 // 20/11/2026 tối: chị thay MV «Ngọn hải đăng soi đường» bằng bài mới «The Northern Shield» (link YouTube gửi sau) – Kho âm nhạc bỏ mục MV cũ
 // 21/11/2026: chị gửi MV của bài mới, tên trên YouTube «Ngọn hải đăng soi đường» (The Northern Shield) – 8yottDb7Bg0
 assert.ok(ma.has('8yottDb7Bg0') && s.includes('id="ngon-hai-dang"') && s.includes('assets/video/mv-ngon-hai-dang-soi-duong-v2-poster.webp'), 'có MV The Northern Shield trong Kho âm nhạc');
