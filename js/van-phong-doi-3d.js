@@ -8,6 +8,11 @@
 (function () {
   'use strict';
   const IMG = id => 'assets/character/solid/' + id + '.webp';
+  // Tranh động «đứng thở» (cùng bộ tờ sprite với Bến BizOn, assets/character/tranh-dong/): ảnh gốc hiện trước, tờ sprite tải xong
+  // thì thay vào đúng chỗ; tải hỏng hay «giảm chuyển động» thì giữ ảnh gốc. Thở tại chỗ, không nhún nhảy (chị dặn 14/11/2026).
+  const TD = { ceo: 'ceo-dung-v2', cfo: 'cfo-dung-v2', cmo: 'cmo-dung-v2', coo: 'coo-dung-v2', sec: 'sec-dung-v2', lumina: 'lumina-dung', thaytu: 'tu-dung-v3' };
+  const TD_DIR = 'assets/character/tranh-dong/';
+  const khungCua = (j, k) => { const K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; const m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; };
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'vi');
 
   // Toạ độ (x, z) trên sàn; w × d là cỡ phòng. mau: màu sàn phòng (bộ màu đất sét), sang: màu viền sáng.
@@ -209,6 +214,14 @@
       const vien = new THREE.Sprite(vm); vien.center.set(.5, .02); vien.scale.set(cao * p.tl * 1.09, cao * 1.05, 1);
       vien.position.copy(s.position); vien.renderOrder = -1; scene.add(vien); s.userData.vien = vien;
       s.userData.co = [cao * p.tl, cao];
+      // chỉ thay khi phòng dùng đúng ảnh mặc định của vai (trang có bộ nhân vật riêng, như Hộ Chiếu Thương Hiệu, giữ ảnh của mình)
+      if (!tinh && TD[p.id] && p.anh === (PHONG.find(q => q.id === p.id) || {}).anh) {   // tranh động đứng thở thay cho ảnh tĩnh khi tải xong
+        fetch(TD_DIR + TD[p.id] + '.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then(j => loader.load(TD_DIR + TD[p.id] + '.webp', t2 => {
+          if (s.userData.bo) return; t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 4; t2.repeat.set(1 / j.cot, 1 / j.hang); tex.push(t2);
+          mat.map = t2; vm.map = t2; mat.needsUpdate = true; vm.needsUpdate = true;
+          s.userData.co = [cao * j.rong / j.cao, cao]; s.userData.td = { t: t2, j, dem: Math.random() * j.khung }; datKhung(s.userData.td); khung();
+        })).catch(() => {});
+      }
       // bóng tròn dưới chân
       const bg = new THREE.CircleGeometry(.7, 24); hinh.push(bg);
       const bm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22, depthWrite: false }); vatLieu.push(bm);
@@ -216,6 +229,8 @@
       const n = nhan(p.ten[lang()], p.vai[lang()], p.sang); n.position.set(p.x, 3.2, p.z - p.d / 2 + .2); scene.add(n); tex.push(n.material.map); vatLieu.push(n.material);
       nv.push({ s, n, p, y0: .5, pha: Math.random() * 6.28 });
     });
+
+    function datKhung(td) { const j = td.j, n = khungCua(j, Math.floor(td.dem)), cot = n % j.cot, hang = Math.floor(n / j.cot); td.t.offset.set(cot / j.cot, 1 - (hang + 1) / j.hang); }
 
     // Đồ đạc từng phòng: hình khối đơn giản, đủ để nhận ra phòng làm gì
     function doDac(p) {
@@ -350,7 +365,8 @@
     // CurvePath.getPointAt trả null khi t sát 1 do làm tròn số thực: kẹp lại và bỏ qua khung ấy
     const datCham = c => { const q = c.c.getPointAt(Math.min(c.t, .999)); if (q) c.m.position.copy(q); };
     // số liệu cho test: đã vẽ bao nhiêu khung, khung cuối có bao nhiêu tam giác
-    const thongKe = canvas.__vanPhong = { lanVe: 0, tamGiac: 0 };
+    const thongKe = canvas.__vanPhong = { lanVe: 0, tamGiac: 0,
+      get tranhDong() { return nv.filter(o => o.s.userData.td).map(o => ({ id: o.p.id, khung: Math.floor(o.s.userData.td.dem), ox: o.s.userData.td.t.offset.x, oy: o.s.userData.td.t.offset.y })); } };
     let chay = false, raf = 0, t0 = performance.now(), truoc = t0;
     function ve(t) {
       raf = chay ? requestAnimationFrame(ve) : 0;
@@ -366,7 +382,7 @@
           else if (b.bang) { b.t = (b.t + dt * .12) % 1; b.m.position.x = b.x0 + b.t * b.dai; }
         });
         // nhân vật đứng yên trên sàn, không nhún nhảy (chị dặn 14/11/2026)
-        nv.forEach(o => { o.s.position.y = o.y0; o.s.userData.vien.position.y = o.y0; });
+        nv.forEach(o => { o.s.position.y = o.y0; o.s.userData.vien.position.y = o.y0; const td = o.s.userData.td; if (td) { td.dem += dt * td.j.fps; datKhung(td); } });
         if (nuoc) {   // sóng nước
           const pa = nuoc.geometry.attributes.position, g0 = nuoc.userData.goc, k = t * .0012;
           for (let i = 0; i < pa.count; i++) { const x = g0[i * 3], z = g0[i * 3 + 2]; pa.array[i * 3 + 1] = Math.sin(x * .35 + k) * .09 + Math.cos(z * .42 + k * 1.3) * .07; }

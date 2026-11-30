@@ -48,7 +48,10 @@ mở bằng **mã lớp gắn với một giấy phép còn hạn**.
 - **Quản trị (Hương, thầy Tu Phan):** Trang Giảng viên → «Quản trị hệ thống» → mục «Giấy phép và mã dùng thử»: tạo giấy phép theo
   tên miền email của trường hoặc email riêng, chọn game được mở, ngày hết hạn, số lớp tối đa; mã dùng thử tối đa 6 tháng (để trống
   ngày hết hạn thì tự lấy 6 tháng); gắn một mã lớp vào giấy phép khác; đổi ngày bật khóa.
-- Trên máy chủ: migration `20261201000000_giay_phep.sql`, áp bằng workflow «Supabase – áp migration lên production» (gõ APPLY).
+- **Sinh viên vào game:** gửi đường dẫn có mã lớp, ví dụ `https://bizonland.com/BizOn%20Game%203D.html?lop=KT330H-HK2`;
+  sinh viên vào thẳng, không phải gõ. Mở không có mã thì gặp màn «Cần mã lớp» (gõ mã một lần; máy nhớ 10 ngày, kể cả khi mất mạng).
+  Mã lớp mẫu `DEMO-2026` luôn mở được. Trước ngày bật khóa, game chỉ hiện một dòng báo «Từ 04/01/2027 cần mã lớp», không chặn.
+- Trên máy chủ: migration `20261201000000_giay_phep.sql` và `20261202000000_giay_phep_demo.sql`, áp bằng workflow «Supabase – áp migration lên production» (gõ APPLY).
 
 ## 3. Ba đối thủ ảo – hành vi chính xác
 
