@@ -81,6 +81,7 @@ const SHELL = [
   './lab/ho-chieu-sau-rieng-engine.js',
   './lab/ho-chieu-sau-rieng-core.js',
   './lab/ho-chieu-sau-rieng-data.js',
+  './lab/ho-chieu-sau-rieng-atlas.js',
   './js/durian-voice.js',
   './lab/day-chuyen-sau-rieng.html',
   './lab/day-chuyen-sau-rieng-data.js',

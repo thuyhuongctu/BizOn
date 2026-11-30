@@ -242,7 +242,8 @@ function stepGait(a, now, t) {
     o.position.y = a.to.y + (REDUCE ? 0 : Math.sin(t * 2.4) * 0.05);
     o.rotation.z = REDUCE ? 0 : 0.045 * speed;                                   // mũi ngóc khi chạy
     o.rotation.x = REDUCE ? 0 : Math.sin(t * 1.9) * 0.025 + a.turn * 0.04 * (1 - kt) * kt * 4; // lắc theo sóng + nghiêng khi bẻ lái
-    if (speed > 0.25 && now - a.wakeAt > 140) { a.wakeAt = now; spawnWake(o); }
+    // Máy vẽ chậm (vd. 3D bằng phần mềm) có thể không có khung nào rơi vào giữa chuyến: chuyến nào cũng để lại ít nhất một vệt sóng
+    if ((speed > 0.25 || (!a.wakeAt && k > 0.05)) && now - a.wakeAt > 140) { a.wakeAt = now; spawnWake(o); }
   } else {
     const ph = (a.dist * e) / STEP * Math.PI;                                    // nhịp bước theo quãng đường thật
     o.position.y = a.to.y + (REDUCE ? 0 : Math.abs(Math.sin(ph)) * 0.14 * Math.min(1, speed * 3));
