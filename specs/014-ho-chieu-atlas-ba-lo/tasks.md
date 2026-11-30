@@ -29,17 +29,17 @@
 
 ## Giai đoạn 3 – Câu chuyện 2: Gửi theo 3 lô (P2) – PR 2
 
-- [ ] T009 [US2] Viết `test/ho-chieu-ba-lo.test.js` (hỏng trước). Nội dung:
+- [X] T009 [US2] Viết `test/ho-chieu-ba-lo.test.js` (hỏng trước). Nội dung:
   - `lotsToAlloc` và `allocToLots` (gồm `null` khi tỷ trọng lẻ);
   - khối lô hiện đúng 5 lý do khóa của `lockReason` (từ PR 1);
   - **so khớp SC-002:** 4 doanh nghiệp × 2 hạt giống, ván 6 vụ chơi bằng lô bằng engine nhập `alloc` trực tiếp;
   - đo SC-003: kịch bản 3 lần chạm và 1 lần chốt vụ 1 xong trong ≤ 60 giây;
   - Playwright 3 bản: gửi, rút lô, cảnh báo vượt hạn mức, «Chia chi tiết» trả lại thanh trượt, ván lưu lẻ tự vào chế độ chi tiết, nhật ký `CHANGE_ALLOC_*`, 360 px.
-- [ ] T010 [US2] Tạo `lab/ho-chieu-sau-rieng-lo.js`: `lotsToAlloc`, `allocToLots`, `lotTons` (dùng `expected`).
-- [ ] T011 [P] [US2] Bản 2D: khối 3 lô (vùng chạm ≥ 44 px), «Rút lô vừa gửi», nút «Chia chi tiết», nhớ chế độ (try/catch), ghi nhật ký như thanh trượt.
-- [ ] T012 [P] [US2] Bản gọn: như T011.
-- [ ] T013 [US2] Bản 3D: khối 3 lô trong bảng bàn chia kênh; Atlas vẽ lại theo lô.
-- [ ] T014 [US2] `sw.js`: thêm `-lo.js`, tăng `CACHE`. `docs/huong-dan-ho-chieu-sau-rieng.md`: mục «Gửi theo 3 lô» và «Chia chi tiết».
+- [X] T010 [US2] Tạo `lab/ho-chieu-sau-rieng-lo.js`: `lotsToAlloc`, `allocToLots`, `lotTons` (dùng `expected`).
+- [X] T011 [P] [US2] Bản 2D: khối 3 lô (vùng chạm ≥ 44 px), «Rút lô vừa gửi», nút «Chia chi tiết», nhớ chế độ (try/catch), ghi nhật ký như thanh trượt.
+- [X] T012 [P] [US2] Bản gọn: như T011.
+- [X] T013 [US2] Bản 3D: khối 3 lô trong bảng bàn chia kênh; Atlas vẽ lại theo lô.
+- [X] T014 [US2] `sw.js`: thêm `-lo.js`, tăng `CACHE`. `docs/huong-dan-ho-chieu-sau-rieng.md`: mục «Gửi theo 3 lô» và «Chia chi tiết».
 
 ## Giai đoạn 4 – Câu chuyện 3: Lấy trái (P3) – PR 3
 
