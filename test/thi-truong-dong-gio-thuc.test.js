@@ -4,6 +4,8 @@
  * - Dưới đồ thị giá: «Giá cập nhật HH:MM:SS · mỗi 1,2 giây».
  * - «Điều gì đã thay đổi» ghi lúc chốt vòng; mỗi tin thị trường ghi giờ ra tin.
  * - TV trong văn phòng: «● LIVE HH:MM».
+ * - Giải thích bằng lời thường: hướng dẫn «Thị trường động hoạt động thế nào?» tự hiện lần đầu (nút «❓ Cách đọc»),
+ *   mỗi thay đổi có câu «→ nghĩa là», ô «Nên làm gì vòng này».
  * - Sửa lỗi: mở bảng lần đầu thì hàm vẽ lỗi lúc mồi nhịp giá và bị gỡ, nên giá «LIVE» đứng yên.
  * Giá live vẫn là dao động mô phỏng (chỉ hiển thị); chỉ thời điểm là thật. */
 'use strict';
@@ -23,7 +25,7 @@ const HTML = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>
 <script src="js/engine.js"></script><script src="js/market-dynamic.js"></script></body></html>`;
 
 async function mo(browser, en) {
-  const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'block' });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route(TRANG, r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: HTML }));
   // Thứ Hai 30/11/2026 14:05:00 giờ máy.
@@ -57,7 +59,7 @@ async function mo(browser, en) {
     check(/chốt vòng lúc 14:05$/.test(a.at), '«Điều gì đã thay đổi» ghi lúc chốt vòng: ' + a.at);
     const tinCoGio = a.news.filter(t => /Sau vòng \d · lúc 14:05 · /.test(t)).length;
     check(a.news.length === 0 || tinCoGio === a.news.filter(t => /^Sau vòng/.test(t)).length, `tin thị trường ghi giờ ra tin (${tinCoGio}/${a.news.length})`);
-    check(a.ngang, 'không tràn ngang ở 375 px');
+    check(a.ngang, 'không tràn ngang ở 360 px');
 
     await p.clock.runFor(3000);
     const b = await p.evaluate(() => ({ clk: document.querySelector('#bzmk .clk span')?.textContent || '', upd: document.querySelector('#bzmk .upd')?.textContent || '' }));
@@ -70,6 +72,33 @@ async function mo(browser, en) {
     check(/^Thứ Ba, 01\/12\/2026 · 16:05:0[4-7]$/.test(c.clk), 'qua ngày thì đổi thứ và ngày: ' + c.clk);
     check(/chốt vòng lúc 14:05 · 30\/11$/.test(c.at), 'chốt vòng hôm trước thì ghi kèm ngày: ' + c.at);
 
+    // Giải thích bằng lời thường (nhiều người chơi chưa hiểu thị trường động).
+    const g = await p.evaluate(() => {
+      const li = [...document.querySelectorAll('#bzmk .ch li')];
+      return {
+        guide: !!document.querySelector('#bzmk .gd'), steps: document.querySelectorAll('#bzmk .gs li').length, terms: document.querySelectorAll('#bzmk .gl dt').length,
+        exp: document.querySelector('#bzmk .hdb')?.getAttribute('aria-expanded'),
+        li: li.length, ng: li.filter(x => x.querySelector('.ng')).length, ngText: li.map(x => x.querySelector('.ng')?.textContent || ''),
+        dup: li.some(x => { const b = x.querySelector('b'); return b && x.textContent.replace(b.textContent, '').split('→')[0].trim().endsWith(b.textContent.replace(':', '').trim()); }),
+        tips: [...document.querySelectorAll('#bzmk .ny li')].map(x => x.textContent), tipsH: document.querySelector('#bzmk .ny h3')?.textContent || '',
+      };
+    });
+    check(g.guide && g.steps === 4 && g.terms === 6 && g.exp === 'true', 'lần đầu mở bảng: tự hiện «Thị trường động hoạt động thế nào?» (4 ý, 6 thuật ngữ)');
+    check(g.li > 0 && g.ng === g.li && g.ngText.every(t => t.startsWith('→ ') && t.length > 25), `mỗi thay đổi có câu «→ nghĩa là» (${g.ng}/${g.li})`);
+    check(!g.dup, 'không lặp tên thành phố trong dòng biến cố');
+    check(g.tipsH === 'Nên làm gì vòng này' && g.tips.length >= 1 && g.tips.length <= 4, 'ô «Nên làm gì vòng này» có 1–4 gợi ý: ' + g.tips.length);
+    await p.evaluate(() => document.querySelector('#bzmk .gx').click());
+    const sau = await p.evaluate(() => ({ guide: !!document.querySelector('#bzmk .gd'), seen: localStorage.getItem('bzmk-guide-seen') }));
+    check(!sau.guide && sau.seen === '1', 'bấm «Đã hiểu» thì gập hướng dẫn và nhớ đã xem');
+    await p.evaluate(() => document.querySelector('#bzmk .hdb').click());
+    check(await p.evaluate(() => !!document.querySelector('#bzmk .gd')), 'nút «❓ Cách đọc» mở lại hướng dẫn');
+    await p.evaluate(() => document.querySelector('#bzmk .hdb').click());
+    await p.evaluate(() => document.querySelector('#bzmk .x').click());
+    await p.evaluate(() => BizonMarket.open({ result: true }));
+    check(await p.evaluate(() => !document.querySelector('#bzmk .gd')), 'mở lại bảng lần sau thì không tự hiện hướng dẫn nữa');
+    const nCity = await p.evaluate(() => { const b = [...document.querySelectorAll('#bzmk .cc.next')].pop(); if (b) b.click(); return document.querySelector('#bzmk .ny h3')?.textContent || '(không có gợi ý)'; });
+    check(/^Nên làm gì khi tới |^\(không có gợi ý\)$/.test(nCity), 'thành phố sắp tới: «Nên làm gì khi tới …» — ' + nCity);
+
     await p.evaluate(() => document.querySelector('#bzmk .x').click());
     check(!(await p.$('#bzmk')), 'đóng bảng được');
     check(errs.length === 0, 'không lỗi JS' + (errs.length ? ': ' + errs.join(' | ') : ''));
@@ -78,6 +107,8 @@ async function mo(browser, en) {
     const e = await mo(browser, true);
     const clkEn = await e.p.evaluate(() => document.querySelector('#bzmk .clk span')?.textContent || '');
     check(/^Mon, 30 Nov 2026 · 14:05:0\d$/.test(clkEn), 'bản tiếng Anh: ' + clkEn);
+    const en = await e.p.evaluate(() => ({ h: document.querySelector('#bzmk .gd h3')?.textContent || '', ng: document.querySelector('#bzmk .ch .ng')?.textContent || '', vi: /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(document.querySelector('#bzmk .gd')?.textContent || '') }));
+    check(en.h === 'How does the dynamic market work?' && en.ng.startsWith('→ ') && !en.vi, 'hướng dẫn và «→ nghĩa là» có bản tiếng Anh');
     await e.ctx.close();
   } finally { await browser.close(); }
   console.log(fails ? `\n✗ ${fails} kiểm tra hỏng` : '\n✓ Thị trường động hiện ngày giờ thật');
