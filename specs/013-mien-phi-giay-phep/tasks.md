@@ -28,7 +28,7 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 
 ## Giai đoạn 3 – Câu chuyện 3: cổng ở cửa game trả phí (P3) · PR 3 (cần PR 2 đã gộp)
 
-- [ ] T017 [US3] Viết `test/cong-giay-phep.test.js` (hỏng trước), RPC giả lập bằng `page.route`, ngày giả bằng `?cong_ngay=`:
+- [X] T017 [US3] Viết `test/cong-giay-phep.test.js` (hỏng trước), RPC giả lập bằng `page.route`, ngày giả bằng `?cong_ngay=`:
   - mọi trang trả phí trong plan: sau ngày bật, không mã thì thấy cổng, không thấy màn chọn vai hay vòng chơi; trước ngày bật chỉ có dải báo;
   - `?lop=` hợp lệ vào thẳng ≤ 3 giây; mã sai và mã hết hạn có câu báo đúng;
   - đã xác nhận rồi ngắt mạng: vẫn vào trong 10 ngày, ngày 11 thì cần mạng;
@@ -37,13 +37,15 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
   - giả lập app Android: không có giá, không có «Xem gói cho nhà trường»;
   - 360 px, chế độ tối, VI/EN, nút ≥ 44 px, giữ focus trong cổng; không lỗi JS;
   - mỗi tệp khóa bản quyền: `git diff main` chỉ thêm đúng một dòng `<script src="…cong-giay-phep.js"`, không dòng xóa.
-- [ ] T018 [US3] `js/cong-giay-phep-core.js` (hàm thuần) và test Node cho nó.
-- [ ] T019 [US3] `js/cong-giay-phep.js`: Shadow DOM, đọc `data-game`, quyền nhớ `bizon-quyen-v1`, đọc mã đã lưu của `js/game3d-login-gate.js`, gọi `bizon_kiem_quyen` (chờ tối đa 5 giây).
-- [ ] T020 [P] [US3] Thêm một dòng nạp vào Bật Nghiệp: `game.html`, `BizOn Game 3D.html`.
-- [ ] T021 [P] [US3] Thêm một dòng nạp vào Hộ Chiếu Thương Hiệu: 7 trang.
-- [ ] T022 [P] [US3] Thêm một dòng nạp vào Hộ Chiếu Sầu Riêng 2D, v2, 3D; kiểm cả ba bản vẫn chạy (engine, data, core không đổi).
-- [ ] T023 [P] [US3] Thêm một dòng nạp vào `hanh-trinh.html`, 6 Lab, 2 trang pitch, `man-hinh-lop-hoc.html`.
-- [ ] T024 [US3] `sw.js` +1 và thêm `js/cong-giay-phep*.js` vào bộ nhớ đệm; html-validate 0 lỗi; `docs/huong-dan-giang-vien.md` (gửi `?lop=` cho sinh viên); chạy lại test của các game đã gắn cổng.
+- [X] T018 [US3] Hàm thuần nằm ngay trong `js/cong-giay-phep.js` (xuất `core` cho Node) thay vì tệp `-core.js` riêng: trang chỉ được thêm một dòng nạp, tách tệp sẽ thêm một lượt tải. Test Node ở đầu `test/cong-giay-phep.test.js`.
+- [X] T019 [US3] `js/cong-giay-phep.js` (tự gắn lại khi trang đóng gói x-dc thay cả `<html>`, như `lab/ho-chieu-sau-rieng-3d.html`; máy thử 127.0.0.1 chỉ chạy cổng khi có `?cong_ngay=`): Shadow DOM, đọc `data-game`, quyền nhớ `bizon-quyen-v1`, đọc mã đã lưu của `js/game3d-login-gate.js`, gọi `bizon_kiem_quyen` (chờ tối đa 5 giây).
+- [X] T020 [P] [US3] Thêm một dòng nạp vào Bật Nghiệp: `game.html`, `BizOn Game 3D.html`.
+- [X] T021 [P] [US3] Thêm một dòng nạp vào Hộ Chiếu Thương Hiệu: 7 trang.
+- [X] T022 [P] [US3] Thêm một dòng nạp vào Hộ Chiếu Sầu Riêng 2D, v2, 3D; kiểm cả ba bản vẫn chạy (engine, data, core không đổi).
+- [X] T023 [P] [US3] Thêm một dòng nạp vào `hanh-trinh.html`, 6 Lab, 2 trang pitch, `man-hinh-lop-hoc.html`.
+- [X] T024 [US3] `sw.js` +1 và thêm `js/cong-giay-phep*.js` vào bộ nhớ đệm; html-validate 0 lỗi; `docs/huong-dan-giang-vien.md` (gửi `?lop=` cho sinh viên); chạy lại test của các game đã gắn cổng.
+
+- [X] T035 [US3] Migration `20261202000000_giay_phep_demo.sql`: `DEMO-2026` luôn hợp lệ (kiểm trên máy chủ thật 30/11/2026 thấy trả «khong_co» vì lớp mẫu chỉ có trong trình duyệt). **Hương áp bằng workflow.**
 
 ## Giai đoạn 3b – Câu chuyện 5: kho riêng tư (P2) · PR 4
 
