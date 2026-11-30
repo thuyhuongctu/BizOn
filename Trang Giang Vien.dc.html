@@ -158,6 +158,41 @@ input,select,textarea,button{font-family:inherit}
           </div>
         </sc-for>
       </div>
+      <section id="gp-quan-tri" aria-labelledby="gp-qt-h" style="border:3px solid #e6d6bf;background:#fbf6ee;border-radius:20px;padding:18px;box-shadow:0 5px 0 #d9c5a8;display:flex;flex-direction:column;gap:12px">
+        <h2 id="gp-qt-h" style="margin:0;font:800 20px 'Baloo 2',sans-serif;color:#1f4a55">{{ gpTitle }}</h2>
+        <p style="margin:0;font-size:13px;color:#5a6b74">{{ gpIntro }}</p>
+        <sc-if value="{{ gpMissing }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;color:#a2531c;font-weight:700">{{ gpMissingNote }}</p></sc-if>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span style="font-size:13px;font-weight:700;color:#1f4a55">{{ gpBatLabel }}</span>
+          <input type="date" aria-label="{{ gpBatLabel }}" value="{{ gpNgayBat }}" onChange="{{ onGpNgayBat }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <button type="button" onClick="{{ datNgayBat }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px">{{ gpBatBtn }}</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
+          <select aria-label="{{ gpLoaiLabel }}" value="{{ gpLoai }}" onChange="{{ onGpLoai }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"><option value="giay_phep">{{ gpLoaiGp }}</option><option value="dung_thu">{{ gpLoaiThu }}</option></select>
+          <input type="text" aria-label="{{ gpDonViLabel }}" placeholder="{{ gpDonViLabel }}" value="{{ gpDonVi }}" onChange="{{ onGpDonVi }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <input type="text" aria-label="{{ gpTenMienLabel }}" placeholder="{{ gpTenMienLabel }}" value="{{ gpTenMien }}" onChange="{{ onGpTenMien }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <input type="email" aria-label="{{ gpEmailLabel }}" placeholder="{{ gpEmailLabel }}" value="{{ gpEmail }}" onChange="{{ onGpEmail }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <select aria-label="{{ gpGameLabel }}" value="{{ gpGames }}" onChange="{{ onGpGames }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"><option value="tat-ca">{{ gpGameAll }}</option><option value="tru-cot">{{ gpGamePillars }}</option><option value="lab">{{ gpGameLab }}</option></select>
+          <input type="date" aria-label="{{ gpHetLabel }}" title="{{ gpHetLabel }}" value="{{ gpHetHan }}" onChange="{{ onGpHetHan }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <input type="number" min="1" aria-label="{{ gpSoLopLabel }}" placeholder="{{ gpSoLopLabel }}" value="{{ gpSoLop }}" onChange="{{ onGpSoLop }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <button type="button" onClick="{{ luuGiayPhep }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px">{{ gpLuuBtn }}</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <input type="text" aria-label="{{ gpGanMaLabel }}" placeholder="{{ gpGanMaLabel }}" value="{{ gpGanMa }}" onChange="{{ onGpGanMa }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box"></input>
+          <select aria-label="{{ gpGanGpLabel }}" value="{{ gpGanId }}" onChange="{{ onGpGanId }}" style="padding:8px 10px;border-radius:10px;border:2px solid #e6d6bf;background:#fff;font-size:14px;min-height:40px;box-sizing:border-box;max-width:100%"><option value="">{{ gpGanGpLabel }}</option><sc-for list="{{ gpRows }}" as="g" hint-placeholder-count="2"><option value="{{ g.id }}">{{ g.ten }}</option></sc-for></select>
+          <button type="button" onClick="{{ ganLop }}" style="border:0;background:#2f8a8c;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px">{{ gpGanBtn }}</button>
+        </div>
+        <sc-if value="{{ gpMsg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;font-size:13px;color:#2f6b3a;font-weight:700">{{ gpMsg }}</p></sc-if>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ gpRows }}" as="g" hint-placeholder-count="2">
+            <div style="background:#fff;border:2px solid #e6d6bf;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+              <span style="font-weight:800;color:#1f4a55">{{ g.ten }}</span>
+              <span style="font-size:13px;color:#5a6b74">{{ g.dong2 }}</span>
+              <span style="font-size:13px;color:{{ g.mau }};font-weight:700">{{ g.dong3 }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
     </main>
   </sc-if>
 
@@ -758,7 +793,14 @@ class Component extends DCLogic {
   }
   fail(e) { const m = (e && e.message) || String(e); this.setState({ err: m }); }
   async loadClasses() { try { const c = await this.api().myClasses(); this.setState({ classes: c || [], view: 'classes', err: '' }); } catch (e) { this.fail(e); } }
-  async loadAdmin() { try { const c = await this.api().adminAllClasses(); this.setState({ adminClasses: c || [], view: 'admin', err: '' }); } catch (e) { this.fail(e); } }
+  async loadAdmin() { try { const c = await this.api().adminAllClasses(); this.setState({ adminClasses: c || [], view: 'admin', err: '' }); } catch (e) { this.fail(e); } this.loadGiayPhep(); }
+  // Giấy phép (đặc tả 013): danh sách, tạo giấy phép hoặc mã dùng thử, gắn lớp, đổi ngày bật khóa. Lỗi máy chủ hiện ngay trong mục.
+  async loadGiayPhep() { try { const g = await this.api().giayPhepDs(); this.setState({ gpList: g || [], gpMissing: g === null }); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
+  async luuGiayPhep() { const s = this.state, G = { 'tat-ca': ['bat-nghiep','hcth','hcsr','hanh-trinh','lab','pitch','lop-hoc'], 'tru-cot': ['bat-nghiep','hcth','lop-hoc'], 'lab': ['lab','pitch','lop-hoc'] };
+    try { await this.api().giayPhepLuu({ loai: s.gpLoai || 'giay_phep', don_vi: s.gpDonVi || '', ten_mien: s.gpTenMien || '', email: s.gpEmail || '', games: G[s.gpGames || 'tat-ca'], het_han: s.gpHetHan || '', so_lop_toi_da: s.gpSoLop || '' });
+      this.setState({ gpMsg: this.tr('✅ Đã lưu giấy phép.', '✅ Licence saved.'), gpDonVi: '', gpTenMien: '', gpEmail: '', gpHetHan: '', gpSoLop: '' }); this.loadGiayPhep(); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
+  async ganLop() { const s = this.state; try { await this.api().giayPhepGanLop(s.gpGanMa, s.gpGanId); this.setState({ gpMsg: this.tr('✅ Đã gắn lớp ', '✅ Linked class ') + String(s.gpGanMa || '').toUpperCase(), gpGanMa: '' }); this.loadGiayPhep(); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
+  async datNgayBat() { try { await this.api().datNgayBatKhoa(this.state.gpNgayBat); this.setState({ gpMsg: this.tr('✅ Đã đổi ngày bật khóa.', '✅ Lock date updated.') }); } catch (e) { this.setState({ gpMsg: '⚠️ ' + (e.message || e) }); } }
   async removeClass(code) {
     if (!confirm(this.tr('Xóa lớp ', 'Delete class ') + code + this.tr('? Lớp sẽ hết thuộc quyền quản lý – dữ liệu bài nộp cũ của sinh viên vẫn được giữ nguyên, có thể đăng ký lại mã này sau.', '? The class leaves your management; students\u2019 earlier submissions are kept and the code can be registered again later.'))) return;
     try { await this.api().deleteClass(code); if (this.state.view === 'admin') this.loadAdmin(); else this.loadClasses(); } catch (e) { this.fail(e); } }
@@ -972,6 +1014,24 @@ class Component extends DCLogic {
       tryDemo: () => { A.useDemo(); this.loadClasses(); }, signOut: () => { A.signOut(); this.setState({ view: 'login', classes: [], code: '' }); },
       backToClasses: () => this.setState({ view: 'classes', board: false }), claim: () => this.claim(), openAdmin: () => this.loadAdmin(),
       noClasses: !(s.classes || []).length, noAdminClasses: !(s.adminClasses || []).length,
+      gpTitle: tr('🔑 Giấy phép và mã dùng thử', '🔑 Licences and trial codes'),
+      gpIntro: tr('Từ ngày bật khóa, chỉ giảng viên thuộc giấy phép còn hạn (theo tên miền email của trường hoặc email riêng) mới tạo được lớp mới; sinh viên mở game trả phí bằng mã lớp đó. Mã dùng thử tối đa 6 tháng.', 'From the lock date, only instructors covered by a valid licence (by school e-mail domain or personal e-mail) can create classes; students open paid games with that class code. Trial codes last at most 6 months.'),
+      gpMissing: !!s.gpMissing, gpMissingNote: tr('Chưa áp migration 20261201000000_giay_phep.sql: chạy workflow «Supabase – áp migration lên production».', 'Migration 20261201000000_giay_phep.sql is not applied yet: run the «Supabase – apply migration» workflow.'),
+      gpBatLabel: tr('Ngày bật khóa', 'Lock date'), gpBatBtn: tr('Đổi ngày', 'Change date'), gpNgayBat: s.gpNgayBat || '2027-01-04', onGpNgayBat: e => this.setState({ gpNgayBat: e.target.value }), datNgayBat: () => this.datNgayBat(),
+      gpLoaiLabel: tr('Loại', 'Type'), gpLoaiGp: tr('Giấy phép (hợp đồng)', 'Licence (contract)'), gpLoaiThu: tr('Mã dùng thử (≤ 6 tháng)', 'Trial code (≤ 6 months)'), gpLoai: s.gpLoai || 'giay_phep', onGpLoai: e => this.setState({ gpLoai: e.target.value }),
+      gpDonViLabel: tr('Đơn vị (tên trường, khoa)', 'Institution'), gpDonVi: s.gpDonVi || '', onGpDonVi: e => this.setState({ gpDonVi: e.target.value }),
+      gpTenMienLabel: tr('Tên miền email (vd ctu.edu.vn)', 'E-mail domain (e.g. ctu.edu.vn)'), gpTenMien: s.gpTenMien || '', onGpTenMien: e => this.setState({ gpTenMien: e.target.value }),
+      gpEmailLabel: tr('hoặc email giảng viên', 'or instructor e-mail'), gpEmail: s.gpEmail || '', onGpEmail: e => this.setState({ gpEmail: e.target.value }),
+      gpGameLabel: tr('Game được mở', 'Games unlocked'), gpGameAll: tr('Mọi game trả phí', 'All paid games'), gpGamePillars: tr('Bật Nghiệp + Hộ Chiếu Thương Hiệu', 'Bật Nghiệp + Brand Passport'), gpGameLab: tr('Các Lab + Phòng pitch', 'Labs + Pitch room'), gpGames: s.gpGames || 'tat-ca', onGpGames: e => this.setState({ gpGames: e.target.value }),
+      gpHetLabel: tr('Ngày hết hạn (mã dùng thử để trống = 6 tháng)', 'Expiry (blank trial = 6 months)'), gpHetHan: s.gpHetHan || '', onGpHetHan: e => this.setState({ gpHetHan: e.target.value }),
+      gpSoLopLabel: tr('Số lớp tối đa (trống = không giới hạn)', 'Max classes (blank = unlimited)'), gpSoLop: s.gpSoLop || '', onGpSoLop: e => this.setState({ gpSoLop: e.target.value }),
+      gpLuuBtn: tr('➕ Tạo giấy phép', '➕ Create licence'), luuGiayPhep: () => this.luuGiayPhep(),
+      gpGanMaLabel: tr('Mã lớp cần gắn', 'Class code'), gpGanMa: s.gpGanMa || '', onGpGanMa: e => this.setState({ gpGanMa: e.target.value.toUpperCase() }),
+      gpGanGpLabel: tr('Chọn giấy phép', 'Choose licence'), gpGanId: s.gpGanId || '', onGpGanId: e => this.setState({ gpGanId: e.target.value }), gpGanBtn: tr('Gắn lớp', 'Link class'), ganLop: () => this.ganLop(),
+      gpMsg: s.gpMsg || '',
+      gpRows: (s.gpList || []).map(g => { const L = { giay_phep: tr('Giấy phép', 'Licence'), dung_thu: tr('Mã dùng thử', 'Trial code'), chuyen_tiep: tr('Chuyển tiếp', 'Transitional'), noi_bo: tr('Nội bộ', 'Internal') }, het = g.het_han && new Date(g.het_han) < new Date(new Date().toDateString());
+        return { id: g.id, ten: (L[g.loai] || g.loai) + ' · ' + g.don_vi, dong2: (g.ten_mien ? '@' + g.ten_mien : g.email || tr('mọi lớp được gắn', 'linked classes')) + ' · ' + (g.games || []).join(', '),
+          dong3: tr('Hạn ', 'Valid ') + g.bat_dau + ' → ' + g.het_han + ' · ' + g.so_lop + (g.so_lop_toi_da ? '/' + g.so_lop_toi_da : '') + tr(' lớp', ' classes') + (het ? tr(' · ĐÃ HẾT HẠN', ' · EXPIRED') : ''), mau: het ? '#c0443a' : '#2f6b3a' }; }),
       classes: (s.classes || []).map(x => ({ class_code: x.class_code, date: new Date(x.created_at).toLocaleDateString('vi-VN'), open: () => this.openClass(x.class_code), remove: e => { if (e && e.stopPropagation) e.stopPropagation(); this.removeClass(x.class_code); } })),
       adminClasses: (s.adminClasses || []).map(x => ({ class_code: x.class_code, date: new Date(x.created_at).toLocaleDateString('vi-VN'), ownerLine: '👤 ' + x.owner_email + ' · ' + x.team_count + ' đội · ' + x.submission_count + ' bài nộp', open: () => this.openClass(x.class_code), remove: e => { if (e && e.stopPropagation) e.stopPropagation(); this.removeClass(x.class_code); } })),
       code: s.code, refresh: () => this.reload(), exportXls: () => P.xls(s.code, T, G, BP, MB, AC, s.rubric, roster), openBoard: () => this.setState({ board: true }), closeBoard: () => this.setState({ board: false }),

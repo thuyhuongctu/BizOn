@@ -80,6 +80,13 @@
     async claimClass(code) { code = String(code || '').trim().toUpperCase(); if (demo) { if (!D.classes.some(c => c.class_code === code)) D.classes.unshift({ class_code: code, created_at: new Date().toISOString() }); return true; } return rpc('bizon_claim_class', { p_class_code: code }); },
     async deleteClass(code) { code = String(code || '').trim().toUpperCase(); if (demo) { const i = D.classes.findIndex(c => c.class_code === code); if (i >= 0) D.classes.splice(i, 1); return true; } return rpc('bizon_delete_class', { p_class_code: code }); },
     async adminAllClasses() { return demo ? [] : rpc('bizon_admin_all_classes'); },
+    // Giấy phép (đặc tả 013, migration 20261201000000_giay_phep.sql): quản trị xem, tạo, gắn lớp, đổi ngày bật khóa.
+    // Chưa áp migration thì giayPhepDs trả null để trang báo «cần áp migration», không làm hỏng mục Quản trị.
+    async giayPhepDs() { if (demo) return []; try { return (await rpc('bizon_admin_giay_phep_ds')) || []; } catch (e) { if (missing(e)) return null; throw e; } },
+    async giayPhepLuu(p) { return rpc('bizon_admin_giay_phep_luu', { p }); },
+    async giayPhepGanLop(code, id) { return rpc('bizon_admin_giay_phep_gan_lop', { p_class_code: String(code || '').trim().toUpperCase(), p_giay_phep: id }); },
+    async datNgayBatKhoa(ngay) { return rpc('bizon_admin_dat_ngay_bat_khoa', { p_ngay: ngay }); },
+    async giayPhepLopToi() { if (demo) return []; try { return (await rpc('bizon_giay_phep_lop_toi')) || []; } catch (e) { if (missing(e)) return []; throw e; } },
     needsMigration: false, migrationNote: MIG,
     async submissions(code) { if (demo) return dRows(code);
       try { return await rpc('bizon_submissions_v2', { p_class_code: code }); }
