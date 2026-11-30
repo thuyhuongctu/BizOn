@@ -42,7 +42,7 @@ assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 981, 'sw.j
       // Thư viện Sáng tạo: hai thẻ YouTube trong mục MV 3D
       await p.goto(BASE + '/thu-vien.html?lang=' + lang, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(600);
       const links = await p.$$eval('#lib-sections a[data-yt-link]', as => as.map(a => [a.getAttribute('data-yt-link'), a.href, a.target, a.innerText]));
-      assert.deepEqual(links.map(x => x[0]), [VI, EN], tag + ': thư viện có hai thẻ MV');
+      assert.deepEqual(links.map(x => x[0]).slice(0, 2), [VI, EN], tag + ': thư viện có hai thẻ MV «Ngọn hải đăng» đứng đầu (30/11/2026: thêm MV «The Symphony of Decisions» phía sau)');
       assert.equal(links[1][1], 'https://youtu.be/' + EN, tag + ': thẻ EN/FR mở đúng video');
       assert.equal(links[1][2], '_blank', tag + ': mở ở tab mới');
       assert.match(links[1][3], lang === 'en' ? /English & French/ : /tiếng Anh – Pháp/, tag + ': tên thẻ đúng ngôn ngữ');
