@@ -7,13 +7,23 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
+  "dir": "ltr",
+  "categories": ["education", "games"],
   "theme_color": "#006687",
   "background_color": "#f4faff",
   "shortcuts": [
     { "name": "Hành trình 3 bậc · 3-Level Journey", "short_name": "Hành trình", "url": "./hanh-trinh.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Bật Nghiệp", "short_name": "Bật Nghiệp", "url": "./game.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Trang Giảng viên · Instructors", "short_name": "Giảng viên", "url": "./giang-vien.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "assets/store/bat-nghiep-3d-wide-1280x720.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "Bật Nghiệp 3D: đội khởi nghiệp cưỡi rồng trên bản đồ Việt Nam · Bat Nghiep 3D" },
+    { "src": "assets/store/trang-chu-wide-1280x720.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "Trang chủ BizOn: vào lớp cho sinh viên, giảng viên, người tự học · BizOn home" },
+    { "src": "assets/store/ho-chieu-sau-rieng-3d-wide-1280x720.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "Hộ Chiếu Sầu Riêng 3D: chọn vai trong đội 5 người · Durian Passport 3D" },
+    { "src": "assets/store/bat-nghiep-3d-narrow-540x1200.webp", "sizes": "540x1200", "type": "image/webp", "form_factor": "narrow", "label": "Bật Nghiệp 3D: đội khởi nghiệp cưỡi rồng trên bản đồ Việt Nam · Bat Nghiep 3D" },
+    { "src": "assets/store/trang-chu-narrow-540x1200.webp", "sizes": "540x1200", "type": "image/webp", "form_factor": "narrow", "label": "Trang chủ BizOn: vào lớp cho sinh viên, giảng viên, người tự học · BizOn home" },
+    { "src": "assets/store/ho-chieu-sau-rieng-3d-narrow-540x1200.webp", "sizes": "540x1200", "type": "image/webp", "form_factor": "narrow", "label": "Hộ Chiếu Sầu Riêng 3D: chọn vai trong đội 5 người · Durian Passport 3D" }
   ],
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
