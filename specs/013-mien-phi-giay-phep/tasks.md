@@ -18,13 +18,13 @@ Ký hiệu: `[P]` làm song song được (khác tệp, không phụ thuộc); `
 
 ## Giai đoạn 2 – Câu chuyện 2: giấy phép trên máy chủ (P2) · PR 2
 
-- [ ] T010 [US2] Viết `test/sql/giay_phep_smoke.sql` (hỏng trước): bốn kịch bản nghiệm thu của câu chuyện 2, cộng: lớp cũ có giấy phép chuyển tiếp; quá `so_lop_toi_da` bị từ chối; anon không đọc được `bizon_giay_phep`; gọi `bizon_kiem_quyen` quá ngưỡng thì `qua_nhieu_lan`; `DEMO-2026` luôn hợp lệ.
-- [ ] T011 [US2] Viết `test/giay-phep-sql.test.js` (kiểm tĩnh): RLS bật, `revoke all`, `security definer` có `search_path`, không `drop table`/`delete from`/`truncate`; migration có trong `supabase-migrate.yml`; smoke có trong `supabase-student-login.yml`.
-- [ ] T012 [US2] `supabase/migrations/20261201000000_giay_phep.sql`: bảng `bizon_giay_phep`, `bizon_cau_hinh`, cột `instructor_class_access.giay_phep_id`, `bizon_kiem_quyen`, bản mới của `bizon_claim_class`, các hàm `bizon_admin_giay_phep_*`, giấy phép chuyển tiếp gắn lớp cũ.
-- [ ] T013 [US2] Thêm bước smoke vào `.github/workflows/supabase-student-login.yml`; thêm tên migration vào `.github/workflows/supabase-migrate.yml`.
-- [ ] T014 [US2] `Trang Giang Vien.dc.html`: mục Quản trị «Giấy phép» (danh sách, tạo, gia hạn, mã dùng thử); câu báo dễ hiểu khi tạo lớp bị từ chối. Test Playwright với RPC giả lập.
-- [ ] T015 [P] [US2] `docs/huong-dan-giang-vien.md` (xin giấy phép, mã dùng thử); kiểm `docs/sao-luu-supabase.md` có cần thêm bảng mới.
-- [ ] T016 [US2] `sw.js` +1; html-validate 0 lỗi. **Hương làm tay sau khi gộp:** áp migration bằng workflow (gõ APPLY); tạo giấy phép thật cho CTU, UMK, KT330H trước 04/01/2027.
+- [X] T010 [US2] Viết `test/sql/giay_phep_smoke.sql` (hỏng trước): bốn kịch bản nghiệm thu của câu chuyện 2, cộng: lớp cũ có giấy phép chuyển tiếp; quá `so_lop_toi_da` bị từ chối; anon không đọc được `bizon_giay_phep`; gọi `bizon_kiem_quyen` quá ngưỡng thì `qua_nhieu_lan`; `DEMO-2026` luôn hợp lệ.
+- [X] T011 [US2] Viết `test/giay-phep-sql.test.js` (kiểm tĩnh): RLS bật, `revoke all`, `security definer` có `search_path`, không `drop table`/`delete from`/`truncate`; migration có trong `supabase-migrate.yml`; smoke có trong `supabase-student-login.yml`.
+- [X] T012 [US2] `supabase/migrations/20261201000000_giay_phep.sql`: bảng `bizon_giay_phep`, `bizon_cau_hinh`, cột `instructor_class_access.giay_phep_id`, `bizon_kiem_quyen`, bản mới của `bizon_claim_class`, các hàm `bizon_admin_giay_phep_*`, giấy phép chuyển tiếp gắn lớp cũ.
+- [X] T013 [US2] Thêm bước smoke vào `.github/workflows/supabase-student-login.yml`; thêm tên migration vào `.github/workflows/supabase-migrate.yml`.
+- [X] T014 [US2] `Trang Giang Vien.dc.html`: mục Quản trị «Giấy phép» (danh sách, tạo, mã dùng thử, gắn lớp, đổi ngày bật khóa); câu báo dễ hiểu khi tạo lớp bị từ chối. Test Playwright với RPC giả lập: `test/giay-phep-quan-tri.test.js`.
+- [X] T015 [P] [US2] `docs/huong-dan-giang-vien.md` (xin giấy phép, mã dùng thử); kiểm `docs/sao-luu-supabase.md` có cần thêm bảng mới.
+- [X] T016 [US2] `sw.js` +1; html-validate 0 lỗi. **Hương làm tay sau khi gộp:** áp migration bằng workflow (gõ APPLY); tạo giấy phép thật cho CTU, UMK, KT330H trước 04/01/2027.
 
 ## Giai đoạn 3 – Câu chuyện 3: cổng ở cửa game trả phí (P3) · PR 3 (cần PR 2 đã gộp)
 

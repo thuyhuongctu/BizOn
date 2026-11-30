@@ -36,6 +36,20 @@ Hệ thống không giới hạn số sinh viên hay số đội trong một mã
 
 **Chấm điểm (chốt 07/11/2026):** 50% điểm game B1–B6 (Excel từ bảng điều khiển) · 30% rubric lập luận CLO-A…E · 20% hợp tác vai trò & bài học rút ra (Nhật ký đội) — chi tiết rubric, cách chấm theo từng vòng và sổ điểm mẫu: xem `docs/chuan-dau-ra-va-rubric.md` §4.1 hoặc bản trích gọn `docs/cham-diem-bat-nghiep.md`.
 
+### Giấy phép và mã dùng thử (từ 04/01/2027)
+
+Theo đặc tả 013: Gói Khám phá (Arcade, Bến Phù Sa, CVP Lab, video, Bằng chứng, Học thuật) luôn miễn phí. Từ ngày bật khóa
+(mặc định 04/01/2027), Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab khác và Phòng pitch
+mở bằng **mã lớp gắn với một giấy phép còn hạn**.
+
+- **Giảng viên:** đăng nhập Trang Giảng viên và tạo mã lớp như cũ. Nếu trường (theo tên miền email) hoặc chính thầy cô có giấy
+  phép còn hạn thì lớp tự gắn vào giấy phép đó. Chưa có thì trang báo «Xin mã dùng thử tại bizonland.com/lien-he.html».
+- **Lớp đang dùng:** mọi mã lớp tạo trước ngày bật khóa tự có giấy phép chuyển tiếp đến hết 30/6/2027.
+- **Quản trị (Hương, thầy Tu Phan):** Trang Giảng viên → «Quản trị hệ thống» → mục «Giấy phép và mã dùng thử»: tạo giấy phép theo
+  tên miền email của trường hoặc email riêng, chọn game được mở, ngày hết hạn, số lớp tối đa; mã dùng thử tối đa 6 tháng (để trống
+  ngày hết hạn thì tự lấy 6 tháng); gắn một mã lớp vào giấy phép khác; đổi ngày bật khóa.
+- Trên máy chủ: migration `20261201000000_giay_phep.sql`, áp bằng workflow «Supabase – áp migration lên production» (gõ APPLY).
+
 ## 3. Ba đối thủ ảo – hành vi chính xác
 
 Mỗi vòng, 3 đối thủ ảo tự quyết định **giá** và **marketing** quanh mức đặc trưng, nhân với hệ số dao động ngẫu nhiên **±12%** (jitter 0,9–1,15, tất định theo seed của đội – cùng một đội chơi lại sẽ ra đúng kết quả cũ, tiện đối chiếu):
@@ -120,6 +134,6 @@ Dữ liệu trước–sau từ 2–3 lớp (~100 sinh viên) chính là bằng 
 
 ## 9. Liên hệ & mã nguồn
 
-- Mã nguồn: https://github.com/thuyhuongctu/BizOn
+- Tài liệu nghiên cứu công khai: https://github.com/thuyhuongctu/BizOn-Nghien-Cuu (mã nguồn game cấp cho hội đồng thẩm định và đối tác nghiên cứu khi có yêu cầu)
 - Trang giới thiệu: https://thuyhuongctu.github.io/BizOn/gioi-thieu.html
 - Liên hệ hợp tác: bricoleur@bizonland.com

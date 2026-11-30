@@ -22,6 +22,15 @@ Ràng buộc: `ten_mien` hoặc `email` có giá trị, trừ loại `chuyen_tie
 
 - Thêm `giay_phep_id uuid null references bizon_giay_phep(id)`. Không đổi cột cũ, không xóa dòng.
 
+## `public.bizon_kiem_quyen_lan` (mới, khi làm PR 2)
+
+Nhật ký các lần kiểm mã sai (`ip`, `luc`), dùng để giới hạn 30 lần sai trong 10 phút mỗi địa chỉ, 2000 lần trên toàn hệ thống;
+tự dọn sau một ngày. Không dùng chung `key_check_attempts` như dự kiến ở research §4, vì bảng đó là **một bộ đếm chung** của khóa
+giảng viên: dò mã lớp sẽ khóa luôn giảng viên.
+
+Loại giấy phép thêm `noi_bo` (lớp của quản trị và `DEMO-2026`, không có ngày hết hạn với cổng). Lớp tạo trước ngày bật khóa
+(kể cả sau khi áp migration) vào giấy phép chuyển tiếp, nên không chặn ai giữa học kỳ.
+
 ## `public.bizon_cau_hinh` (mới, một dòng)
 
 | Cột | Kiểu | Mặc định |
