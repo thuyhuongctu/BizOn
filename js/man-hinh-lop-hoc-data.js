@@ -105,7 +105,7 @@
       known.add(k);
       const total = Math.max(1, Math.round(num(r.rounds_total))), round = Math.min(total, Math.max(0, Math.round(num(r.round))));
       const hasScore = r.score != null && Number.isFinite(Number(r.score));
-      const t = { name, live: true, finished: !!r.finished, round, total, score: hasScore ? num(r.score) : 0,
+      const t = { name, live: true, finished: !!r.finished, round, total, score: hasScore ? num(r.score) : 0, at: r.updated_at || null,
         label: UNIT[game] + ' ' + round + '/' + total, sub: (r.finished ? 'vừa xong ván' : 'đang chơi') + (hasScore ? ' · ' + scoreText(game, num(r.score)) : ''),
         progress: Math.max(0.04, round / total) };
       if (game === 'hcsr') t.stage = Number.isInteger(r.stage) && r.stage >= 0 && r.stage <= 7 ? r.stage : Math.min(STAGES - 1, Math.round(round / total * (STAGES - 1)));
@@ -132,9 +132,17 @@
     if (typeof rank !== 'function') throw new Error('Thiếu js/bizon-grading.js (BizOnInstructorPage.teams).');
     const all = Array.from(rank(subs || [])).filter(t => !t.staff);
     const top = Math.max(1, ...all.map(t => t.profit)), N = BN_CITIES.length;
+    const gaps = [];
     const teams = all.map((t, i) => {
       const round = Math.max(1, Math.min(N, Math.round(num(t.last && t.last.round_number)) || 1)), c = BN_CITIES[round - 1];
+      // Đặc tả 015: khoảng giữa hai vòng liền nhau của cùng đội (bản nộp mới nhất mỗi vòng) → nhịp lớp cho ⏳
+      const rs = Array.isArray(t.rs) ? t.rs : [];
+      for (let k = 1; k < rs.length; k++) {
+        const d = Date.parse(rs[k].created_at) - Date.parse(rs[k - 1].created_at);
+        if (rs[k].round_number === rs[k - 1].round_number + 1 && d > 0) gaps.push(d);
+      }
       return { name: noEmail(text(t.name)) || 'Đội', rank: i + 1, round, stage: round - 1, score: t.profit,
+        live: true, total: N, finished: round >= N, at: (t.last && t.last.created_at) || null,
         progress: Math.max(0.04, Math.min(1, t.profit / top)),
         label: moneyVi(t.profit), labelEn: moneyEn(t.profit),
         sub: 'Vòng ' + round + '/' + N + ' · ' + c.vi, subEn: 'Round ' + round + '/' + N + ' · ' + c.en };
@@ -143,7 +151,7 @@
     const round = teams.length ? Math.max(...teams.map(t => t.round)) : 0;
     const minRound = teams.length ? Math.min(...teams.map(t => t.round)) : 0;
     // «N đội đã nộp vòng R»: R là vòng xa nhất cả lớp đã tới, N là số đội đã nộp vòng đó
-    return { game: 'bn', teams, submitted: teams.length, stages, round, minRound, atRound: stages[round - 1] || 0 };
+    return { game: 'bn', teams, submitted: teams.length, stages, round, minRound, atRound: stages[round - 1] || 0, gaps };
   }
   // Minh họa Bật Nghiệp: 32 đội (lớp đông) ở các vòng 1–6, tên rõ là giả, số liệu cố định (không ngẫu nhiên)
   const BN_DEMO_WORDS = ['Lotus', 'Bamboo', 'Sampan', 'Firefly', 'Delta', 'Coconut', 'Mangrove', 'Kite'];
@@ -177,5 +185,47 @@
     return withLive(base, liveRows, game);
   }
 
-  return { GAMES, BP_MARKETS, DURIAN_CHANNELS, STAGES, BN_CITIES, fromFt, fromBp, fromJourney, fromBn, withLive, demo, demoBnSubs };
+  // ---------- Đặc tả 015: «đội cần giúp» (chỉ giảng viên thấy) ----------
+  // Ngưỡng ⏳ = max(6 phút, 2 × trung vị các khoảng một vòng đã thấy); dưới 3 khoảng thì dùng mặc định từng game.
+  const PHUT = 60e3, SAN = 6 * PHUT, NGUONG_MAC_DINH = { bps: 3 * PHUT, hcth: 6 * PHUT, hcsr: 6 * PHUT, bn: 8 * PHUT };
+  function nguong(game, gaps) {
+    const g = (gaps || []).filter(x => Number.isFinite(x) && x > 0).sort((a, b) => a - b);
+    if (g.length < 3) return Math.max(SAN, NGUONG_MAC_DINH[game] || SAN);
+    const m = g.length >> 1, med = g.length % 2 ? g[m] : (g[m - 1] + g[m]) / 2;
+    return Math.max(SAN, 2 * med);
+  }
+  // Dấu hiệu cho mỗi đội: cho (⏳ chờ quá ngưỡng), tut (⏬ số vòng sau đội nhanh nhất CÒN ĐANG CHƠI, từ 2 trở lên), xong (✓).
+  // Đội đã nộp kết quả cuối (không có tiến độ) là xong. Mốc «bây giờ» không sớm hơn lần cập nhật mới nhất của lớp
+  // (đồng hồ máy giảng viên chậm hơn máy chủ thì không ra thời gian âm). Không bao giờ ✗, không chấm điểm.
+  function danhDau(teams, o) {
+    o = o || {};
+    const list = teams || [], at = t => (t && t.at ? Date.parse(t.at) : NaN);
+    const stamps = list.map(at).filter(Number.isFinite);
+    const now = Math.max(Number.isFinite(o.now) ? o.now : Date.now(), ...stamps);
+    const lim = o.nguong || SAN;
+    const dang = list.filter(t => t.live && !t.finished && Number.isFinite(t.round));
+    const lead = dang.length ? Math.max(...dang.map(t => t.round)) : 0;
+    const out = list.map(t => {
+      const xong = !t.live || !!t.finished, a = at(t), wait = !xong && Number.isFinite(a) ? Math.max(0, now - a) : 0;
+      const lag = !xong && Number.isFinite(t.round) ? lead - t.round : 0;
+      return Object.assign({}, t, { dau: { cho: !xong && wait > lim, tut: lag >= 2 ? lag : 0, xong, phut: Math.round(wait / PHUT) }, wait });
+    });
+    const canGiup = out.filter(t => t.dau.cho || t.dau.tut).sort((x, y) => y.wait - x.wait || x.name.localeCompare(y.name, 'vi'));
+    return { teams: out, canGiup, nguong: lim };
+  }
+  // Ghi nhịp qua các lần làm mới: live_progress chỉ giữ dòng mới nhất, nên màn hình tự ghi lúc thấy đội sang vòng.
+  // store = { r: { tên: { round, at } }, g: [khoảng ms] } (lưu sessionStorage theo lớp × game); giữ 60 khoảng gần nhất.
+  function ghiNhip(store, teams) {
+    const r = Object.assign({}, store && store.r), g = (store && Array.isArray(store.g) ? store.g : []).slice();
+    for (const t of teams || []) {
+      if (!t.live || !Number.isFinite(t.round) || !t.at) continue;
+      const a = Date.parse(t.at); if (!Number.isFinite(a)) continue;
+      const k = t.name.toLowerCase(), p = r[k];
+      if (p && t.round > p.round && a > p.at) { const n = t.round - p.round; for (let i = 0; i < n; i++) g.push(Math.round((a - p.at) / n)); }
+      if (!p || t.round !== p.round) r[k] = { round: t.round, at: a };
+    }
+    return { r, g: g.slice(-60) };
+  }
+
+  return { nguong, danhDau, ghiNhip, GAMES, BP_MARKETS, DURIAN_CHANNELS, STAGES, BN_CITIES, fromFt, fromBp, fromJourney, fromBn, withLive, demo, demoBnSubs };
 });

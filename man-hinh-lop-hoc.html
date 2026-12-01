@@ -66,10 +66,21 @@ li .bar i{display:block;height:100%;border-radius:999px}
 #gate a,#gate button{display:inline-block;margin:8px 6px 0;padding:11px 18px;border-radius:999px;border:0;font:800 15px 'Be Vietnam Pro',sans-serif;text-decoration:none;cursor:pointer}
 #gate a{background:#FDA127;color:#14231F}
 #gate button{background:#F3E6CF;color:#033337}
+/* 30/11/2026 (đặc tả 015): «Đội cần giúp» – chỉ giảng viên thấy, ẩn sẵn trên màn chiếu */
+#gvBtn{min-height:44px}
+#gvBtn[aria-pressed="true"]{background:var(--amber);color:#14231F}
+.help{margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);max-width:520px;text-shadow:none}
+.help[hidden]{display:none}
+.help h2{margin:0 0 8px;font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:20px}
+.help ol{flex:none;gap:6px;overflow:visible}
+.help li{display:block;font-size:16px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.help li b{font-size:16px;white-space:normal}
+.help p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.flag{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:#FFE6B8;color:#7A4A0E;font-weight:800}
 /* 19/11/2026: bốn tab – thu gọn đầu trang để vẫn một dòng ở 1280 px; điện thoại: tab xuống dòng gọn trong khung */
-@media (max-width:1500px){.brand small{display:none}.tabs button,.tool{padding:9px 12px}}
+@media (max-width:1500px){header{gap:10px 8px}.brand small{display:none}.gvt{display:none}.tabs button,.tool{padding:9px 12px}}
 @media (max-width:1100px){aside{width:340px}.strip{right:388px}.big{font-size:56px}}
-@media (max-width:760px){aside{display:none}.strip{right:24px}header{left:12px;right:12px;top:12px;border-radius:24px;padding:8px 10px 8px 16px;gap:8px}
+@media (max-width:760px){.gvt{display:inline}aside{display:none}.strip{right:24px}header{left:12px;right:12px;top:12px;border-radius:24px;padding:8px 10px 8px 16px;gap:8px}
   .tabs{flex-wrap:wrap;border-radius:20px;width:100%}.tabs button,.tool,select{font-size:13px;padding:7px 10px}.hud{left:16px;right:16px}.lab{font-size:13px;padding:4px 9px}.big{font-size:44px}.big small{font-size:20px}.kicker{font-size:16px}}
 </style>
 </head>
@@ -88,6 +99,7 @@ li .bar i{display:block;height:100%;border-radius:999px}
   <span class="chip" id="demoChip" hidden data-en="Sample data">Dữ liệu minh họa</span>
   <select id="cls" aria-label="Mã lớp" data-en-aria="Class code"></select>
   <button type="button" class="tool" id="night" aria-pressed="false">🌙 Đêm</button>
+  <button type="button" class="tool" id="gvBtn" aria-pressed="false" aria-label="Đội cần giúp" data-en-aria="Teams needing help">👁<span class="gvt" data-en=" Teams needing help"> Đội cần giúp</span></button>
   <button type="button" class="tool" id="full" data-en="⛶ Full screen">⛶ Toàn màn hình</button>
   <button type="button" class="tool" id="langBtn" aria-label="Ngôn ngữ / Language">EN</button>
 </header>
@@ -96,6 +108,7 @@ li .bar i{display:block;height:100%;border-radius:999px}
   <div class="big"><span id="count">0</span> <small id="countLabel" data-en="teams submitted">nhóm đã nộp</small></div>
   <div class="upd" id="upd"></div>
   <div class="join" id="join" hidden><img id="joinQr" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mã QR mở trò chơi cho lớp" data-en-aria="QR code to open the game for the class"><div><b data-en="Students open this link so the instructor can see progress:">Sinh viên mở đường dẫn này để giảng viên thấy tiến độ:</b><code id="joinUrl"></code><span id="joinHint" data-en="Sign in with your school email in the game. After each round the model updates itself.">Đăng nhập email trường trong game. Mỗi vụ chơi xong, sa bàn tự cập nhật.</span></div></div>
+  <section class="help" id="help" hidden aria-labelledby="helpT"><h2 id="helpT" data-en="Teams needing help">Đội cần giúp</h2><ol id="helpList"></ol><p id="helpNote"></p></section>
 </div>
 <aside>
   <h2 id="panelTitle" data-en="Team ranking">Xếp hạng các nhóm</h2>
@@ -152,7 +165,38 @@ $('langBtn').addEventListener('click', () => { try { localStorage.setItem('bizon
 let game = GAMES_ON.includes(q.get('game')) ? q.get('game') : 'bps';
 let night = q.has('dem') ? q.get('dem') !== '0' : NIGHT_DEFAULT[game];
 let demo = q.get('demo') === '1' || (I && I.demo);
-let cls = (q.get('lop') || '').toUpperCase(), timer = null, last = null, lastAt = '';
+let cls = (q.get('lop') || '').toUpperCase(), timer = null, last = null, lastAt = '', lastData = null;
+// 30/11/2026 (đặc tả 015): «Đội cần giúp» chỉ giảng viên thấy. Mặc định tắt (màn chiếu cho cả lớp); ?gv=1 mở sẵn, ?gv=0 tắt;
+// lựa chọn nhớ trên máy (bizon-lop-gv). Tính từ dữ liệu sẵn có, không gọi thêm máy chủ.
+let gv = (() => { const v = q.get('gv'); if (v === '1') return true; if (v === '0') return false; try { return localStorage.getItem('bizon-lop-gv') === '1'; } catch (e) { return false; } })();
+const UNIT_GV = { bps: ['tuần', 'week'], hcth: ['quý', 'quarter'], hcsr: ['vụ', 'season'], bn: ['vòng', 'round'] };
+function nhip(data) {
+  if (game === 'bn') return data.gaps || [];
+  const k = 'bizon-lop-nhip:' + cls + ':' + game; let st = null;
+  try { st = JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) {}
+  st = D.ghiNhip(st, data.teams);
+  try { sessionStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
+  return st.g;
+}
+function dauText(d, withDone) {
+  const u = UNIT_GV[game], p = [];
+  if (d.cho) p.push(T('⏳ chờ lâu', '⏳ waiting long'));
+  if (d.tut) p.push(T('⏬ tụt ' + d.tut + ' ' + u[0], '⏬ ' + d.tut + ' ' + u[1] + 's behind'));
+  if (withDone && d.xong) p.push(T('✓ xong', '✓ done'));
+  return p.join(' · ');
+}
+function paintHelp(data) {
+  $('gvBtn').setAttribute('aria-pressed', String(gv)); $('help').hidden = !gv || !(data && data.dd);
+  const dd = data && data.dd; if (!gv || !dd) return;
+  const u = UNIT_GV[game], list = dd.canGiup.slice(0, 8);
+  $('helpList').replaceChildren(...list.map(t => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = t.name;
+    li.append(b, ' · ' + dauText(t.dau) + (t.at ? ' · ' + T('chờ ' + t.dau.phut + ' phút ở ' + u[0] + ' ' + t.round, 'waiting ' + t.dau.phut + ' min in ' + u[1] + ' ' + t.round) : '')); return li; }));
+  if (!list.length) { const li = document.createElement('li'); li.textContent = T('Chưa có ' + noun() + ' nào cần giúp.', 'No team needs help right now.'); $('helpList').append(li); }
+  const m = Math.round(dd.nguong / 60000);
+  $('helpNote').textContent = (dd.canGiup.length > 8 ? T('Còn ' + (dd.canGiup.length - 8) + ' ' + noun() + ' nữa. ', (dd.canGiup.length - 8) + ' more. ') : '')
+    + T('⏳ khi chờ quá ' + m + ' phút (2 × nhịp lớp, tối thiểu 6 phút); ⏬ khi tụt từ 2 ' + u[0] + ' sau ' + noun() + ' nhanh nhất. Chỉ giảng viên thấy mục này.',
+      '⏳ after waiting more than ' + m + ' min (2 × class pace, at least 6 min); ⏬ when 2 or more ' + u[1] + 's behind the fastest team. Only the instructor sees this.');
+}
 const stage = createStage($('stage'), $('tags'));
 window.__manHinhLop = { get info() { return stage.info; } };
 // Đầu trang cao thấp tùy bề rộng (xuống dòng trên điện thoại): HUD và bảng luôn nằm ngay dưới
@@ -171,7 +215,6 @@ function paint(data) {
     : game === 'hcth' ? T('bài đã nộp', 'submissions') : game === 'bn' ? T('đội đã nộp', 'teams submitted') : T('nhóm đã nộp', 'teams submitted');
   const prog = L.count ? L.unit + ' ' + (L.min === L.max ? L.max : L.min + '–' + L.max) + '/' + L.total + ' · ' + data.submitted + T(' đã nộp kết quả cuối · ', ' submitted a final result · ')
     : bn ? data.submitted + T(' đội · vòng ', ' teams · round ') + (data.minRound === data.round ? data.round : data.minRound + '–' + data.round) + '/' + N + ' · ' : '';
-  lastAt = new Date().toLocaleTimeString(EN ? 'en-GB' : 'vi-VN');
   $('upd').textContent = prog + (demo ? T('Dữ liệu minh họa, không phải lớp thật.', 'Sample data, not a real class.') : T('Cập nhật lúc ', 'Updated at ') + lastAt + T(' · tự làm mới mỗi 20 giây', ' · refreshes every 20 seconds'));
   joinBox();
   $('panelTitle').textContent = game === 'hcth' ? T('Xếp hạng doanh nghiệp', 'Firm ranking') : game === 'bn' ? T('Xếp hạng các đội', 'Team ranking') : T('Xếp hạng các nhóm', 'Team ranking');
@@ -181,6 +224,8 @@ function paint(data) {
     li.innerHTML = '<span class="n"></span><b></b><span class="v"></span><span class="s"></span><span class="bar"><i></i></span>';
     li.querySelector('.n').style.background = TEAM_COLORS[i]; li.querySelector('.n').textContent = t.rank;
     li.querySelector('b').textContent = t.name; li.querySelector('.v').textContent = EN && t.labelEn ? t.labelEn : t.label; li.querySelector('.s').textContent = EN && t.subEn ? t.subEn : t.sub;
+    const fl = gv && data.dd && data.dd.teams[i] ? dauText(data.dd.teams[i].dau, true) : '';
+    if (fl) { const f = document.createElement('span'); f.className = 'flag'; f.textContent = fl; li.querySelector('.s').prepend(f); }
     const bar = li.querySelector('.bar i'); bar.style.width = (t.progress * 100).toFixed(1) + '%'; bar.style.background = TEAM_COLORS[i];
     return li;
   }));
@@ -189,6 +234,7 @@ function paint(data) {
   const chips = game === 'hcsr' ? (data.playing && data.playing.length ? [T('Đang chơi Bậc 3: ', 'Playing Tier 3: ') + data.playing.slice(0, 6).join(', ') + (data.playing.length > 6 ? '…' : '')] : [])
     : [];
   $('strip').replaceChildren(...chips.map(c => { const d = document.createElement('div'); d.textContent = c; return d; }));
+  paintHelp(data);
 }
 async function fetchData() {
   if (demo) return D.demo(game);
@@ -204,6 +250,8 @@ async function refresh(rebuild) {
   // Mất mạng hay lỗi máy chủ: giữ sa bàn và bảng lần cuối, ghi giờ của số liệu đang chiếu
   try { data = await fetchData(); } catch (e) { $('upd').textContent = T('Không tải được kết quả: ', 'Could not load results: ') + e.message + (lastAt ? T(' · đang chiếu số liệu lúc ', ' · showing data from ') + lastAt : ''); return; }
   const sig = JSON.stringify([game, night, data.teams.map(t => [t.name, t.score, t.progress, t.stage]), data.markets]);
+  data.dd = D.danhDau(data.teams, { game, nguong: D.nguong(game, nhip(data)) });
+  lastAt = new Date().toLocaleTimeString(EN ? 'en-GB' : 'vi-VN'); lastData = data;
   paint(data);
   if (rebuild || sig !== last) { last = sig; await stage.show(game, data, night, panelPx()); }
 }
@@ -231,6 +279,7 @@ async function start() {
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { if (game === b.dataset.game) return; game = b.dataset.game; night = NIGHT_DEFAULT[game]; last = null; sync(); refresh(true); }));
 $('night').addEventListener('click', () => { night = !night; sync(); refresh(true); });
 $('cls').addEventListener('change', e => { cls = e.target.value; sync(); refresh(true); });
+$('gvBtn').addEventListener('click', () => { gv = !gv; try { localStorage.setItem('bizon-lop-gv', gv ? '1' : '0'); } catch (e) {} if (lastData) paint(lastData); else paintHelp(null); });
 $('full').addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
 $('tryDemo').addEventListener('click', () => { demo = true; start(); });
 start();
