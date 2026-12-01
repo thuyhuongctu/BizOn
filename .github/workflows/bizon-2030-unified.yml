@@ -1,34 +1,9 @@
 name: BizOn 2030 Unified Platform
 
 on:
-  pull_request:
-    paths:
-      - 'app/blueprint-2030.html'
-      - 'css/bizon-blueprint-2030.css'
-      - 'aibis-entry-mode-preview.html'
-      - 'css/aibis-entry-mode-preview.css'
-      - 'js/aibis/**'
-      - 'js/core/shadow-sync.js'
-      - 'js/backend-config.js'
-      - 'js/app-shell/unified-app.js'
-      - 'scripts/release/capture-bizon-2030.mjs'
-      - 'test/bizon-2030-unified.test.js'
-      - 'test/shadow-sync.test.js'
-      - '.github/workflows/bizon-2030-unified.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'app/blueprint-2030.html'
-      - 'css/bizon-blueprint-2030.css'
-      - 'aibis-entry-mode-preview.html'
-      - 'css/aibis-entry-mode-preview.css'
-      - 'js/aibis/**'
-      - 'js/core/shadow-sync.js'
-      - 'js/backend-config.js'
-      - 'js/app-shell/unified-app.js'
-      - 'scripts/release/capture-bizon-2030.mjs'
-      - 'test/bizon-2030-unified.test.js'
-      - 'test/shadow-sync.test.js'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 
 permissions:
   contents: read

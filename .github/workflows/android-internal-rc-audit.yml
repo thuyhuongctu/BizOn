@@ -1,21 +1,8 @@
 name: Android Internal RC Audit
 
 on:
-  pull_request:
-    paths:
-      - 'android/**'
-      - 'app/**'
-      - 'game.html'
-      - 'giang-vien.html'
-      - 'chinh-sach.html'
-      - 'js/brand-passport-pilot-policy.example.js'
-      - 'play-store/**'
-      - 'release/**'
-      - 'test/android-internal-rc-contract.test.js'
-      - 'test/android-production-release-contract.test.js'
-      - 'test/web-app-mobile-foundation.test.js'
-      - '.github/workflows/android-internal-rc-audit.yml'
-      - '.github/workflows/android-production-aab.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

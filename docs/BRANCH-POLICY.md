@@ -106,3 +106,9 @@ Tài liệu nghiên cứu cần công khai được chép sang kho công khai `t
 
 **Cập nhật 30/11/2026 (cách 2, chưa mua GitHub Pro):** trang bizonland.com được đẩy sang kho công khai `thuyhuongctu/BizOn-site`
 để GitHub Pages chạy ở đó, kho `BizOn` để riêng tư trên gói miễn phí. Các bước chuyển: `docs/trien-khai-bizon-site.md`.
+
+**Cập nhật 30/11/2026 – workflow phụ chỉ chạy tay:** GitHub chặn Actions của kho riêng tư (hết phút miễn phí hoặc lỗi thanh toán),
+nên chỉ còn bốn workflow tự chạy: `tests.yml`, `deploy-pages.yml`, `supabase-student-login.yml`, `supabase-backup.yml`.
+33 workflow còn lại (Android, AIBIS, Hộ Chiếu, Gravity, FDI, Staging CI…) chỉ chạy khi bấm «Run workflow»; các test của chúng
+vẫn nằm trong `tests.yml`. «BizOn Supabase Staging CI» thôi chạy theo lịch hằng đêm (đã hỏng mỗi ngày từ ít nhất 24/11).
+Giữ quy tắc này bằng `test/workflow-phu-chay-tay.test.js`.

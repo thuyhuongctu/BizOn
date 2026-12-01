@@ -1,21 +1,9 @@
 name: Privacy and Play Readiness
 
 on:
-  pull_request:
-    paths:
-      - 'chinh-sach.html'
-      - 'android/app/src/main/AndroidManifest.xml'
-      - 'docs/release/GOOGLE_PLAY_DATA_SAFETY_DRAFT.md'
-      - 'test/privacy-play-readiness.test.js'
-      - '.github/workflows/privacy-play-readiness.yml'
-  push:
-    branches: ['main']
-    paths:
-      - 'chinh-sach.html'
-      - 'android/app/src/main/AndroidManifest.xml'
-      - 'docs/release/GOOGLE_PLAY_DATA_SAFETY_DRAFT.md'
-      - 'test/privacy-play-readiness.test.js'
-      - '.github/workflows/privacy-play-readiness.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 
 permissions:
   contents: read

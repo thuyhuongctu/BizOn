@@ -1,31 +1,9 @@
 name: Android TWA Build
 
 on:
-  pull_request:
-    paths:
-      - 'android/**'
-      - 'app/**'
-      - 'brand-passport-learning.html'
-      - 'js/brand-passport-learning.js'
-      - 'js/app-shell/unified-app.js'
-      - 'css/bizon-unified.css'
-      - 'css/bizon-unified-overrides.css'
-      - '.well-known/assetlinks.template.json'
-      - 'test/android-twa-unified-contract.test.js'
-      - '.github/workflows/android-twa-build.yml'
-  push:
-    branches: ['main', 'feat/web-app-release-v1', 'feat/google-play-release-readiness-v1']
-    paths:
-      - 'android/**'
-      - 'app/**'
-      - 'brand-passport-learning.html'
-      - 'js/brand-passport-learning.js'
-      - 'js/app-shell/unified-app.js'
-      - 'css/bizon-unified.css'
-      - 'css/bizon-unified-overrides.css'
-      - '.well-known/assetlinks.template.json'
-      - 'test/android-twa-unified-contract.test.js'
-      - '.github/workflows/android-twa-build.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 
 permissions:
   contents: read

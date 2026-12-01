@@ -1,21 +1,8 @@
 name: BizOn Instructor Studio
 
 on:
-  pull_request:
-    paths:
-      - 'app/instructor-studio.html'
-      - 'app/manifest.webmanifest'
-      - 'app/sw.js'
-      - 'assets/approved-existing-assets.json'
-      - 'css/bizon-instructor-studio.css'
-      - 'js/app-shell/instructor-studio.js'
-      - 'js/app-shell/unified-app.js'
-      - 'scripts/release/capture-instructor-studio.mjs'
-      - 'test/instructor-studio.test.js'
-      - 'test/existing-assets-integration.test.js'
-      - 'test/web-app-mobile-foundation.test.js'
-      - 'test/web-app-update-channel.test.js'
-      - '.github/workflows/instructor-studio.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

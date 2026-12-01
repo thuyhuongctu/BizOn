@@ -30,7 +30,8 @@ jobs:
     # (231/231 đạt nhưng job bị hủy) → nâng lên 55; hai bước cài có giới hạn riêng để apt treo thì dừng sớm.
     # 30/11/2026: lượt PR #1254 bị hủy ở phút 55 khi mới xong 250/324 tệp (máy CI chậm: giong-tieng-anh 276 s, journey-3d 159 s) → 75.
     #   Cũng thế ở #1250 và #1255 (mọi test đã chạy đều đạt).
-    # 01/12/2026: năm lượt PR trong ngày mất 48–74 phút (341 tệp test, máy CI chậm); lượt 74 phút chỉ cách giới hạn 1 phút → 90.
+    # 01/12/2026: 346 tệp test; lượt PR #1266 chạy hết 345/346 thì job bị hủy đúng phút 75 (12:47 → 14:02) → 90.
+    #   Cùng ngày, năm lượt PR khác mất 48–74 phút (341 tệp test, máy CI chậm); lượt 74 phút (#1271) chỉ cách giới hạn 1 phút.
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4

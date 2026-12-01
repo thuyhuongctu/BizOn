@@ -1,29 +1,8 @@
 name: BizOn Unified Redesign
 
 on:
-  pull_request:
-    paths:
-      - 'app/release.html'
-      - 'app/command-center.html'
-      - 'app/aibis.html'
-      - 'app/manifest.webmanifest'
-      - 'app/sw.js'
-      - 'app/version.json'
-      - 'assets/approved-existing-assets.json'
-      - 'assets/character/**'
-      - 'assets/illustrations/**'
-      - 'css/bizon-unified.css'
-      - 'css/bizon-unified-overrides.css'
-      - 'css/bizon-existing-assets.css'
-      - 'js/app-shell/unified-app.js'
-      - 'js/app-shell/app-shell.js'
-      - 'js/app-shell/existing-assets.js'
-      - 'scripts/release/capture-unified-redesign.mjs'
-      - 'test/bizon-unified-redesign.test.js'
-      - 'test/existing-assets-integration.test.js'
-      - 'test/web-app-mobile-foundation.test.js'
-      - 'test/web-app-update-channel.test.js'
-      - '.github/workflows/bizon-unified-redesign.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:
