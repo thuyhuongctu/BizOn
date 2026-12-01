@@ -17,7 +17,7 @@ const IP_MARKETS = [
   { id: 'cn',   flag: '🇨🇳', name: 'Trung Quốc', regime: 'transition', note: 'Thể chế chuyển đổi quy mô lớn – chữ U ngược, quá đà (FSTS > 43%) chi phí phối hợp vượt lợi ích.' },
   { id: 'in',   flag: '🇮🇳', name: 'Ấn Độ', regime: 'transition', note: 'Thị trường chuyển đổi đông dân – chữ U ngược; năng lực số nâng mặt bằng hiệu quả ở mọi mức FSTS.' },
   { id: 'jp',   flag: '🇯🇵', name: 'Nhật Bản', regime: 'strong', note: 'Thể chế mạnh trưởng thành – đường cong phẳng gần tuyến tính, điểm ngoặt vượt ngoài vùng quan sát.' },
-  { id: 'sids', flag: '🏝️', name: 'Đảo nhỏ Thái Bình Dương (SIDS)', regime: 'fip', note: 'Kịch bản mô phỏng đặc biệt: FIP – "hình phạt quốc tế hóa cưỡng bức": thị trường nội địa quá nhỏ buộc doanh nghiệp ra biển sớm, càng quốc tế hóa hiệu quả càng giảm, không có điểm ngoặt.' },
+  { id: 'sids', flag: '🏝️', name: 'Đảo nhỏ Thái Bình Dương (SIDS)', regime: 'fip', note: 'Kịch bản mô phỏng đặc biệt: FIP (Forced Internationalization Penalty – thiệt hại khi buộc phải quốc tế hóa sớm): thị trường nội địa quá nhỏ buộc doanh nghiệp ra biển sớm, càng quốc tế hóa hiệu quả càng giảm, không có điểm ngoặt.' },
   { id: 'asia', flag: '🌏', name: 'Toàn châu Á (50 nền kinh tế)', regime: 'pooled', note: 'Kịch bản mô phỏng gộp toàn châu Á: chữ U ngược với điểm ngoặt ≈ 43,6% FSTS – mức quốc tế hóa "vừa đủ sâu" là tối ưu.' },
 ];
 function ipPerf(m, x, tci, dai) {
@@ -61,6 +61,19 @@ const LEVELS = {
 
 /* ---------- logic thuần (không DOM) – dùng chung cho trang và cho kiểm thử ---------- */
 function ieMarket(id) { return IP_MARKETS.find(m => m.id === id) || IP_MARKETS[0]; }
+// 01/12/2026: mô phỏng tính theo NHÓM THỂ CHẾ, không theo từng nước. Nói rõ khi nước đang xem dùng chung đường cong
+// với nước khác (Việt Nam – Trung Quốc – Ấn Độ; Singapore – Nhật Bản), để người học không tưởng biểu đồ bị đứng.
+const IE_NHOM = { transition: ['thể chế chuyển đổi', 'transition-institutions'], strong: ['thể chế mạnh', 'strong-institutions'] };
+function ieCungNhom(id, vi) {
+  const m = ieMarket(id), peers = IP_MARKETS.filter(k => k.regime === m.regime && k.id !== m.id);
+  if (!peers.length || !IE_NHOM[m.regime]) return '';
+  const names = peers.map(k => (vi ? k.name : IP_EN[k.id].name)).join(', ');
+  const sh = IP_MARKETS.find(k => k.regime === m.regime && k.shield);
+  const g = IE_NHOM[m.regime][vi ? 0 : 1];
+  return vi
+    ? 'Cùng nhóm ' + g + ' với ' + names + ': mô phỏng dùng chung một đường cong' + (sh ? ', riêng Singapore có thêm «lá chắn số»' : '') + '. Các nước khác nhau ở bối cảnh, không ở công thức.'
+    : 'Same ' + g + ' group as ' + names + ': the simulation uses one shared curve' + (sh ? ', except for Singapore\'s added "digital shield"' : '') + '. The countries differ in context, not in the formula.';
+}
 function ieLevel(xp) { return Math.floor(xp / 100); }
 function ieLevelName(xp, lang) { return LEVELS[lang === 'vi' ? 'vi' : 'en'][Math.min(3, ieLevel(xp))]; }
 /* Ba nhiệm vụ "Kiểm tra" (chỉ số 0–2) xét trạng thái hiện tại của thanh trượt. */
@@ -74,7 +87,7 @@ function ieCheck(ci, s) {
 const IE_MCQ_ORDER = { 3: [1, 0, 2], 4: [0, 2, 1] };
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { IP_MARKETS, ipPerf, IP_EN, IE_MODES, START_XP, REL0, LEVELS, STORE, ieMarket, ieLevel, ieLevelName, ieCheck, IE_MCQ_ORDER };
+  module.exports = { IP_MARKETS, ipPerf, IP_EN, IE_MODES, START_XP, REL0, LEVELS, STORE, ieMarket, ieCungNhom, ieLevel, ieLevelName, ieCheck, IE_MCQ_ORDER };
 }
 
 /* ================= GIAO DIỆN ================= */
@@ -87,7 +100,7 @@ if (typeof document !== 'undefined') (function () {
       xpp: 'Điểm kinh nghiệm', badges: 'Kiểu thị trường đã khám phá', pick: 'Chọn nhóm của bạn', teamSub: 'T01 – T05 · mỗi nhóm có XP riêng.', step: 'BƯỚC', chooseM: 'Chọn thị trường',
       fsts: 'Mức quốc tế hóa – FSTS', fstsH: '% doanh thu từ nước ngoài', tci: 'Năng lực công nghệ (TCI)', tciH: 'Nâng mặt bằng hiệu quả ở mọi mức FSTS', dai: 'Ứng dụng số (DAI)', daiH: 'Ở Singapore còn tạo "lá chắn số"',
       perf: 'Hiệu quả hoạt động kinh doanh của doanh nghiệp (điểm)', peak: 'đỉnh ≈', reg: { transition: 'Thể chế chuyển đổi', strong: 'Thể chế mạnh', fip: 'Đảo nhỏ (SIDS)', pooled: 'Gộp châu Á' },
-      vFipHi: 'Lumina: bạn đang thấy FIP vận hành – ở SIDS, mỗi % FSTS thêm vào lại bào mòn hiệu quả. Bài học: quốc tế hóa không phải lúc nào cũng tốt!', vFipLo: 'Lumina: giữ FSTS thấp là hợp lý ở SIDS – thị trường nội địa nhỏ nhưng quốc tế hóa cưỡng bức còn tệ hơn.',
+      vFipHi: 'Lumina: bạn đang thấy FIP vận hành – ở SIDS, mỗi % FSTS thêm vào lại bào mòn hiệu quả. Bài học: quốc tế hóa không phải lúc nào cũng tốt!', vFipLo: 'Lumina: giữ FSTS thấp là hợp lý ở SIDS – thị trường nội địa nhỏ nhưng bị buộc quốc tế hóa sớm còn tệ hơn.',
       vStrong: 'Lumina: thể chế mạnh hấp thụ chi phí phối hợp – cứ tự tin vươn xa', vShield: ', và đầu tư DAI để kích hoạt "lá chắn số"!',
       vOver: 'Lumina: bạn đã vượt điểm ngoặt – chi phí phối hợp, thanh khoản ngoại tệ và quản trị đa thị trường đang nuốt lợi ích. Lùi về gần 43% nhé.', vUnder: 'Lumina: còn dư địa – tăng dần FSTS để hưởng lợi ích học hỏi và quy mô, đỉnh nằm quanh 43%.', vOpt: 'Lumina: vùng tối ưu! Mức quốc tế hóa "vừa đủ sâu" đúng vùng đẹp nhất của mô phỏng.',
       cmp: 'So sánh 4 kiểu thị trường', cmpNote: 'Cùng mức năng lực số hiện tại. Chuyển đổi: chữ U ngược · Thể chế mạnh: gần tuyến tính · SIDS: giảm đơn điệu · Gộp châu Á: đỉnh ≈ 43,6%.',
@@ -278,7 +291,8 @@ if (typeof document !== 'undefined') (function () {
     if (m.regime === 'fip') verdict = S.x > 30 ? t.vFipHi : t.vFipLo;
     else if (m.regime === 'strong') verdict = t.vStrong + (m.shield ? t.vShield : '.');
     else verdict = S.x > 55 ? t.vOver : S.x < 20 ? t.vUnder : t.vOpt;
-    txt('note', vi ? m.note : enM.note); txt('verdict', verdict);
+    const nhom = ieCungNhom(m.id, vi);
+    txt('note', (vi ? m.note : enM.note) + (nhom ? ' ' + nhom : '')); txt('verdict', verdict);
 
     // step 2
     txt('cmpT', t.cmp); txt('step2', t.step + ' 2'); txt('cmpNote', t.cmpNote);
