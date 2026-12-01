@@ -1,14 +1,8 @@
 name: Academia 3D quality checks
 
 on:
-  pull_request:
-    paths:
-      - 'academia3d-v2.html'
-      - 'css/**'
-      - 'js/**'
-      - 'assets/**'
-      - '.htmlvalidate.json'
-      - '.github/workflows/academia3d-quality.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:
