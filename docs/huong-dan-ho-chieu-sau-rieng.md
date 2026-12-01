@@ -42,6 +42,27 @@ Sau buổi chơi, người học có thể:
 - **Ván lưu cũ** có tỷ trọng lẻ tự mở ở «Chia chi tiết» kèm một dòng báo; trang không âm thầm đổi quyết định đã lưu. Đối thủ ảo vẫn chia lẻ như cũ.
 - **Thảo luận gợi ý:** «Vì sao lô 2 đi Đài Loan dù hạn mức chỉ 50 t?», «Để trống một lô ở chợ là an toàn hay bỏ lỡ?».
 
+## 2d · Dải hành trình và Hồ sơ thương vụ (đặc tả 016)
+
+Màn kết quả mỗi vụ, ở cả ba bản, có thêm hai phần. Cả hai chỉ đọc kết quả vụ, không đổi luật hay điểm.
+
+- **Dải hành trình:** Vườn → Thương lái → Đóng gói → Cấp đông → Giấy tờ → Ra cửa → các cửa → Khách cuối.
+  - Khâu lô có đi qua thì sáng.
+  - Cửa bị chặn hay lô bị tiêu hủy thì viền đỏ.
+  - Kèm câu «Ai ăn trái của bạn?» theo kênh và phương thức thâm nhập của từng kênh.
+- **Nút «📑 Hồ sơ thương vụ»:** mở 26 khâu chia 7 nhóm, gồm chốt thương vụ, tại vườn, nhà đóng gói, giấy tờ xuất, lên đường, cửa nhập, tới tay khách.
+  - Mỗi khâu ghi **Ai / Giấy / Tiền / Rủi ro**.
+  - Mặc định chỉ hiện khâu vụ này có đi; bấm «Mọi khâu» để xem cả khâu bỏ qua và lý do.
+  - Cột «Tiền» lấy số của chính vụ ấy: giá vựa, tiền mua trái, hao hụt, phí cấp đông, logistics, thuế 17 % ở Đài Loan, và phép tính lợi nhuận.
+  - Đầu hồ sơ ghi loại thương vụ: ở lại nội địa, tiểu ngạch, chính ngạch, hoặc chế biến/đông lạnh.
+
+Gợi ý câu hỏi khi debrief (SR-1, SR-3):
+
+1. Lô chính ngạch vụ này cần những giấy tờ nào mà lô tiểu ngạch không cần? Thiếu giấy nào thì bị trả hàng?
+2. Nếu hợp đồng ghi FOB thay vì CIF, ai trả cước tàu và ai chịu rủi ro khi container hỏng lạnh trên biển?
+3. Vì sao C/O giúp hàng đi Trung Quốc được thuế ưu đãi, còn hàng đi Đài Loan vẫn chịu 17 %?
+4. Ở khâu «Đối soát», vì sao trả nhà vườn tiền mặt ngay mà thu nhà nhập theo chứng từ sau lại làm doanh nghiệp kẹt vốn?
+
 ## 3 · Nguồn dữ kiện
 
 Quy định, mốc thời gian và biến cố đều có trích nguồn hiển thị ngay trong trò chơi (khóa trong ngoặc vuông). Nguồn chính:
