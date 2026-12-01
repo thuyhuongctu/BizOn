@@ -39,18 +39,17 @@ const PAGES = { 'game.html': 'bat-nghiep', 'BizOn Game 3D.html': 'bat-nghiep', '
   'lab/cmr-lab.html': 'lab', 'lab/ie-lab.html': 'lab', 'lab/nha-may-fdi.html': 'lab', 'lab/khoi-nghiep-tinh-huong.html': 'lab', 'lab/day-chuyen-sau-rieng.html': 'lab',
   'lab/hanh-trinh-sau-rieng.html': 'lab', 'lab/pitch-goi-von.html': 'pitch', 'lab/pitch-quy.html': 'pitch', 'man-hinh-lop-hoc.html': 'lop-hoc' };
 assert.equal(Object.keys(PAGES).length, 22);
-// Trang công cụ không thuộc hồ sơ quyền tác giả, được sửa tiếp sau khi gắn cổng (vẫn kiểm đúng một dòng nạp cổng):
-// man-hinh-lop-hoc.html – đặc tả 015 «đội cần giúp» (30/11/2026).
-const SUA_TIEP = new Set(['man-hinh-lop-hoc.html']);
 let goc = null;
 try { goc = execFileSync('git', ['log', '--diff-filter=A', '--format=%H', '-1', '--', 'js/cong-giay-phep.js'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch (e) {}
 for (const [f, g] of Object.entries(PAGES)) {
   const s = R(f), dong = s.split('\n').filter(l => l.includes('cong-giay-phep.js'));
   assert.equal(dong.length, 1, f + ': đúng một dòng nạp cổng');
   assert.equal(dong[0], '<script src="' + (f.startsWith('lab/') ? '../' : '') + 'js/cong-giay-phep.js" defer data-game="' + g + '"></script>', f + ': dòng nạp đúng mẫu');
-  if (goc && !SUA_TIEP.has(f)) {   // so với bản ngay trước commit thêm cổng: chỉ một dòng thêm, không dòng nào bị xóa hay sửa
-    let truoc = null; try { truoc = execFileSync('git', ['show', goc + '^:' + f], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) {}   // CI lấy kho nông: không có bản trước thì bỏ qua
-    if (truoc !== null) assert.equal(s.split('\n').filter(l => !l.includes('cong-giay-phep.js')).join('\n'), truoc, f + ': ngoài dòng nạp cổng, tệp giữ nguyên từng ký tự');
+  if (goc) {   // commit thêm cổng chỉ thêm đúng một dòng, không xóa hay sửa dòng nào (so bản TẠI commit ấy với bản ngay trước nó;
+    // so với bản hiện tại thì mọi PR sửa trang về sau đều hỏng test này)
+    const tai = rev => { try { return execFileSync('git', ['show', rev + ':' + f], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; } };
+    const luc = tai(goc), truoc = tai(goc + '^');   // CI lấy kho nông: không có bản trước thì bỏ qua
+    if (luc !== null && truoc !== null) assert.equal(luc.split('\n').filter(l => !l.includes('cong-giay-phep.js')).join('\n'), truoc, f + ': ngoài dòng nạp cổng, tệp giữ nguyên từng ký tự');
   }
 }
 const MIEN_PHI = ['index.html', 'games.html', 'ben-phu-sa.html', 'ben-phu-sa-v2.html', 'ben-phu-sa-v8.html', 'ben-phu-sa-3d.html', 'hub-3d.html', 'bang-chung.html', 'truong-hoc-thuat.html', 'lab/cvp-studio.html', 'lab/bo-do-tien-quyet.html', 'Trang Giang Vien.dc.html'];

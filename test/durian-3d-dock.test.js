@@ -35,7 +35,7 @@ assert.match(tpl, /if \(dockOn\) \{[\s\S]*?out\.goal = Object\.assign\(\{\}, out
 assert.match(tpl, /out\.chain = \{ show: !s\.focus && !s\.talk, chips: \[/);
 assert.match(tpl, /t: tr2\('CHẶNG 1 · VƯỜN', 'STAGE 1 · ORCHARD'\)/);
 assert.match(tpl, /t: tr2\('CHẶNG 2 · NHÀ MÁY', 'STAGE 2 · PLANT'\), b: A\.pack \? tr2\('Đóng gói · PHC', 'Packing · PHC'\)/);
-assert.match(tpl, /t: tr2\('CHẶNG 3 · CẢNG & KÊNH', 'STAGE 3 · PORT & CHANNELS'\), b: topCh \? chName\(topCh\) \+ ' ' \+ alloc\[topCh\] \+ '%'/);
+assert.match(tpl, /t: tr2\('CHẶNG 3 · CẢNG & KÊNH', 'STAGE 3 · PORT & CHANNELS'\), b: topCh \? chName\(topCh\) \+ ' ' \+ Math\.round\(alloc\[topCh\]\) \+ '%'/);   // 3 lô: tỷ trọng 100/3 nên làm tròn khi hiện (#1256)
 assert.match(tpl, /t: tr2\('CHẶNG 4 · BÁN LẺ & KẾT QUẢ', 'STAGE 4 · RETAIL & RESULTS'\)/);
 assert.match(tpl, /<sc-if value="\{\{ chain\.show \}\}">\s*<div style="position:absolute;left:184px;right:376px;bottom:16px;/);
 

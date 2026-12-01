@@ -382,7 +382,8 @@ function makeBoat(s = 1, sail = true) {
 }
 const boat = makeBoat(1.1); const DOCK = new THREE.Vector3(HOME.x + 2.8, 0, HOME.z + 6.2);
 boat.position.copy(DOCK); boat.rotation.y = Math.PI / 2;
-const TEAM = ['ceo', 'cfo', 'cmo', 'coo', 'sec']; const landed = [];
+const TEAM = ['ceo', 'cfo', 'cmo', 'coo', 'sec']; const landed = []; const _wa = new THREE.Vector3(), _wb = new THREE.Vector3();
+window.__bp3dLanded = () => landed.map(o => Object.assign({ walking: !!o.r.userData.walk }, CLAY.tdState(o.r) || {}));   // cho test
 let landMode = localStorage.getItem('bizon-bp3d-land') || 'ceo';
 function landParty(I, quiet) {
   if (!quiet) sfx('cheer');
@@ -392,6 +393,9 @@ function landParty(I, quiet) {
     const r = CLAY.build(id, n > 1 ? 1.15 : 1.35), a = n > 1 ? Math.PI * (0.35 + 0.75 * k / (n - 1)) : Math.PI * 0.6, rad = n > 1 ? 0.95 : 0.6;
     r.position.set(fx + Math.cos(a) * rad, G0, fz + Math.sin(a) * rad); r.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)) * 0.35 + 0.3;
     r.userData.s = r.scale.x; r.userData.pop = quiet ? 1 : -k * 0.18; r.scale.setScalar(quiet ? r.userData.s : 0.001); I.g.add(r);
+    // Đổ bộ (30/11/2026): từ mép đảo phía bến thuyền đi bộ vào chỗ đứng (tranh động «đi»), tới nơi thì reo rồi đứng thở
+    if (!quiet) { const m = islands.indexOf(I), dir = m >= 0 ? HOME.clone().sub(IPOS[m]).setY(0).normalize() : new THREE.Vector3(0, 0, 1), x1 = r.position.x, z1 = r.position.z;
+      r.userData.walk = { x0: x1 + dir.x * IR * 0.75, z0: z1 + dir.z * IR * 0.75, x1, z1, t: -k * 0.22 }; r.position.set(r.userData.walk.x0, G0, r.userData.walk.z0); r.userData.pop = 1; r.scale.setScalar(r.userData.s); }
     landed.push({ r, cheer: quiet ? 0 : 3.2 + k * 0.15 }); if (!quiet && k === 0) setTimeout(() => sfx('cheer'), 900); window.__bp3dScarf && window.__bp3dScarf(r); return r;
   });
 }
@@ -1002,6 +1006,14 @@ function frame() {
   clayAnim.forEach((c, i) => CLAY.animate(c, t, 'idle', i));
   crew.forEach((c, i) => { if (!(c.userData.wave > 0)) CLAY.animate(c, t, i === 0 ? 'talk' : 'idle', i * 0.9); });
   landed.forEach((o, i) => { const u = o.r.userData; u.pop = Math.min(1, u.pop + dt * 1.2); o.r.scale.setScalar(Math.max(0.001, u.s * ease(Math.max(0, u.pop))));
+    const w = u.walk;
+    if (w && w.t < 1) {   // đang đi từ mép đảo vào chỗ đứng: chọn tờ theo hướng đi trên màn hình
+      w.t += dt / 1.4; const k = ease(Math.max(0, w.t)), a = o.r.getWorldPosition(_wa).project(cam);
+      o.r.position.set(w.x0 + (w.x1 - w.x0) * k, G0, w.z0 + (w.z1 - w.z0) * k); o.r.updateMatrixWorld();
+      const b = o.r.getWorldPosition(_wb).project(cam), sx = b.x - a.x, sy = b.y - a.y;
+      if (Math.abs(sx) + Math.abs(sy) > 1e-5) { u.tdDir = Math.abs(sy) > Math.abs(sx) * 1.2 ? (sy < 0 ? 'di-truoc' : 'di-sau') : 'di-ngang'; u.tdLat = sx < 0 ? -1 : 1; }
+      CLAY.animate(o.r, t, w.t > 0 ? 'walk' : 'idle', i * 1.1); if (w.t >= 1) { u.walk = null; o.cheer = Math.max(o.cheer, 1.6); }
+      return; }
     o.cheer = Math.max(0, o.cheer - dt); CLAY.animate(o.r, t, o.cheer > 0 ? 'cheer' : 'idle', i * 1.1); o.r.position.y = G0; });
   // thuyền sen
   const bk = sync.boatKey || 'dock';

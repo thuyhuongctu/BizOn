@@ -37,6 +37,9 @@ const DP2 = (() => {
 
   let APP = null, RIVALS = null;
   const ui = { view: 'decide', adv: false, help: false, model: false, err: '', setup: { cls: '', team: '', roleId: 'exporter' } };
+  // Gửi theo 3 lô (đặc tả 014): chế độ nhập theo máy, không lưu vào ván. prev giữ thứ tự gửi lô; note báo khi tự chuyển chế độ.
+  const Lo = window.DurianLots;
+  const LOT = { mode: Lo ? Lo.getMode() : 'chitiet', prev: null, note: '', v: null };
 
   /* ---------- ván: cùng khoá và cùng cấu trúc với bản lớp học ---------- */
   function load() {
@@ -182,7 +185,25 @@ const DP2 = (() => {
   }
 
   /* ---------- thẻ quyết định một vụ ---------- */
+  const curEff = () => { const ev = E.eventFor(D, g()), d = dec(); return (ev && d.option != null && ev.options[d.option] ? ev.options[d.option].eff : null) || {}; };
+  // Đổi 3 lô → alloc, ghi CHANGE_ALLOC_<kênh> như thanh trượt
+  function lotSet(lots, open) {
+    const d = dec(), nv = Lo.lotsToAlloc(D, lots, open);
+    Lo.allocDiff(D, d.alloc, nv).forEach(([id, o, v]) => logEv('CHANGE_ALLOC_' + id, o, v));
+    d.alloc = nv; LOT.prev = lots; save();
+  }
+  // Tính khối lô của vụ; ván có tỷ trọng lẻ thì tự sang «Chia chi tiết» và báo một dòng (không tự đổi quyết định đã lưu)
+  function lotView() {
+    LOT.v = null;
+    if (!Lo || LOT.mode !== 'lo') return null;
+    const v = Lo.view(D, g(), dec(), curEff(), LOT.prev);
+    if (!v) { LOT.mode = 'chitiet'; LOT.note = T('Vụ này đang chia kênh lẻ (không chia đều 3 lô), nên mở ở «Chia chi tiết». Bấm «Gửi theo 3 lô» nếu muốn quy tròn.', 'This season\'s split is uneven (not 3 equal lots), so it opens in “Detailed split”. Tap “Ship in 3 lots” to round it.'); return null; }
+    if (Lo.allocDiff(D, dec().alloc, v.alloc).length) lotSet(v.lots, v.open);   // lô ở cửa vừa đóng trả về chợ
+    LOT.prev = v.lots; LOT.v = v;
+    return v;
+  }
   function viewDecide() {
+    const lv = lotView();
     const G = g(), d = dec(), s = season(), n = G.n, r = role(), a = G.assets, ev = E.eventFor(D, G), ok = okIds(), nz = norm(), sh = sheet();
     const sig = E.intelSignals(D, G, d.intel);
     const f = E.forecast(D, G, JSON.parse(JSON.stringify(d)));
@@ -209,9 +230,10 @@ const DP2 = (() => {
 
       <p class="bp2-step"><span>3</span>${T('Chia sản lượng cho các kênh', 'Split output across channels')}</p>
       <div id="dp2-atlas">${atlasBlock()}</div>
-      <div class="dp2-ch">${D.channels.map(c => { const e = ok.includes(c.id); const cap = c.cap === null ? '' : `${T('tối đa', 'max')} ${nf(c.id === 'BORDER' ? c.cap * (1 - (s.borderCut || 0)) : c.cap)} ${T('tấn', 't')} · `;
+      ${lv ? (Lo.injectCss(), Lo.lotsHtml(D, lv, lang())) : (Lo ? (Lo.injectCss(), Lo.backHtml(lang())) : '') + (LOT.note ? `<p class="bn2-small" role="status">${esc(LOT.note)}</p>` : '')}
+      ${lv ? '' : `<div class="dp2-ch">${D.channels.map(c => { const e = ok.includes(c.id); const cap = c.cap === null ? '' : `${T('tối đa', 'max')} ${nf(c.id === 'BORDER' ? c.cap * (1 - (s.borderCut || 0)) : c.cap)} ${T('tấn', 't')} · `;
         return `<div class="row ${e ? '' : 'lock'}"><div><b>${c.emoji} ${esc(nm(c))}</b><small>${e ? cap + T('giá ×', 'price ×') + nf(c.priceMult, 2) : '🔒 ' + T('cần ', 'needs ') + c.needs.map(k => nd[k]).join(' + ')}</small></div>
-          <input type="range" min="0" max="100" step="5" value="${d.alloc[c.id] || 0}" data-ch="${c.id}" ${e ? '' : 'disabled'} aria-label="${esc(nm(c))}"><output id="dp2-pct-${c.id}">${e ? pct(nz[c.id] || 0) : '—'}</output></div>`; }).join('')}</div>
+          <input type="range" min="0" max="100" step="5" value="${d.alloc[c.id] || 0}" data-ch="${c.id}" ${e ? '' : 'disabled'} aria-label="${esc(nm(c))}"><output id="dp2-pct-${c.id}">${e ? pct(nz[c.id] || 0) : '—'}</output></div>`; }).join('')}</div>`}
       ${warnCN ? `<div class="dp2-warn">⚠ ${T(`Chỉ ${pct(coded)} sản lượng (hàng từ vùng có mã) đi được chính ngạch; phần dư sẽ dồn về nội địa.`, `Only ${pct(coded)} of output (fruit from coded areas) can go official; the rest falls back to the domestic market.`)}</div>` : ''}
 
       <button type="button" class="bp2-more" data-act="adv" aria-expanded="${ui.adv}">${T('Nâng cao: mua tin thị trường', 'Advanced: buy market information')} (${d.intel.length}/2)</button>
@@ -255,6 +277,7 @@ const DP2 = (() => {
       <table class="bp2-table" style="margin-top:10px"><thead><tr><th>${T('Kênh', 'Channel')}</th><th>${T('Tấn', 'Tonnes')}</th><th>${T('Giá', 'Price')}</th><th>${T('Doanh thu', 'Revenue')}</th><th>${T('Tình trạng', 'Status')}</th></tr></thead><tbody>
         ${r.byChannel.filter(c => c.qty > 0.5).map(c => { const ch = D.channels.find(x => x.id === c.id); return `<tr><td>${ch.emoji} ${esc(nm(ch))}</td><td>${nf(c.qty)}</td><td>${nf(c.price)}</td><td>${money(c.revenue)}</td><td class="${c.status === 'ok' ? 'pos' : 'neg'}">${ST[c.status] || esc(c.status)}</td></tr>`; }).join('')}</tbody></table>
       ${r.audit ? `<div class="bp2-note">${AUDIT[r.audit] || ''}</div>` : ''}${(r.notes || []).map(x => NOTES[x] ? `<div class="bp2-note">${NOTES[x]}</div>` : '').join('')}
+      ${window.DurianChain ? (window.DurianChain.injectCss(), window.DurianChain.journeyHtml(D, r, G.roleId, lang())) : ''}
       <h3 style="font-size:17px;margin:16px 0 6px">${T('Đấu trường: lợi nhuận vụ', 'Arena: season profit')}</h3>
       <div class="dp2-arena">${rows.map(x => `<div class="row ${x.me ? 'me' : ''}"><span>${x.me ? '⭐ <b>' + esc(x.name) + '</b>' : esc(x.name)}</span><div class="bar"><i style="width:${Math.max(2, 100 * Math.abs(x.p) / mx)}%"></i></div><b class="${x.p >= 0 ? 'pos' : 'neg'}">${money(x.p)}</b></div>`).join('')}</div>
       <div class="dp2-kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>${T('Dự báo', 'Forecast')}</span><b>${money(fc)}</b></div><div><span>${T('Thực tế', 'Actual')}</span><b>${money(r.profit)}</b></div><div><span>${T('Sai lệch', 'Gap')}</span><b class="${r.profit - fc >= 0 ? 'pos' : 'neg'}">${sgnMoney(r.profit - fc)}</b></div></div>
@@ -336,6 +359,17 @@ const DP2 = (() => {
     if (act === 'discard') { if (confirm(T('Xoá hẳn ván đang lưu trên máy này?', 'Permanently delete the saved game on this device?'))) { store.del(SAVE_KEY); render(); } return; }
     if (act === 'again') { if (!confirm(T('Ván mới sẽ xoá ván này khỏi máy (tải dữ liệu ở bản lớp học trước nếu cần). Tiếp tục?', 'A new game deletes this one from the device (export data in the classroom edition first if needed). Continue?'))) return; store.del(SAVE_KEY); APP = null; RIVALS = null; render(); window.scrollTo(0, 0); return; }
     if (!APP) return;
+    if (act === 'lot-send' && LOT.v) { lotSet(Lo.send(LOT.prev, v), LOT.v.open); render(); return; }
+    if (act === 'lot-undo' && LOT.v) { lotSet(Lo.undo(LOT.prev).lots, LOT.v.open); render(); return; }
+    if (act === 'lot-mode' && Lo) {
+      if (v === 'lo' && !Lo.allocToLots(D, dec().alloc)) {
+        const open = Lo.openIds(D, g(), curEff()), lots = Lo.roundToLots(D, dec().alloc, open);
+        const txt = lots.map((id, i) => T('Lô ', 'Lot ') + (i + 1) + ' → ' + (id ? nm(D.channels.find(c => c.id === id)) : T('chợ nội địa', 'domestic market'))).join('; ');
+        if (!confirm(T('Tỷ trọng đang lẻ. Quy tròn thành 3 lô: ', 'The split is uneven. Round it to 3 lots: ') + txt + '?')) return;
+        lotSet(lots, open);
+      }
+      LOT.mode = v === 'lo' ? 'lo' : 'chitiet'; LOT.note = ''; Lo.setMode(LOT.mode); render(); return;
+    }
     if (act === 'adv') { ui.adv = !ui.adv; render(); return; }
     if (act === 'opt') { setDec('option', +v); render(); return; }
     if (act === 'pri') { setDec('priority', v); render(); return; }
