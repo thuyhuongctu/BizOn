@@ -35,8 +35,9 @@ async function moSanh(browser, reduce, team, cap) {
       const v = await p.evaluate(() => ({ img: getComputedStyle(document.querySelector('#chub .pi')).display, pt: getComputedStyle(document.querySelector('#chub .pt')).display, bg: document.querySelector('#chub .pt').style.backgroundImage }));
       check(v.img === 'none' && v.pt === 'block' && /cfo-dung-v2\.webp/.test(v.bg), 'ảnh tĩnh ẩn, khung tranh động hiện tờ «đứng» của CFO');
       await p.waitForFunction(() => document.getElementById('chub').__tranhDong().daNap.length === 4, null, { timeout: 20000 }).catch(() => {});
-      const di = async (k, want) => { await p.keyboard.down(k); await p.waitForTimeout(500); const t = await p.evaluate(() => document.getElementById('chub').__tranhDong()); await p.keyboard.up(k); await p.waitForTimeout(700); return t; };
-      const d = await di('d'), a = await di('a'), w = await di('w'), s = await di('s');
+      // máy CI chậm (WebGL phần mềm, vài giây mới xong một khung hình): chờ tới khi đúng thay vì ngủ một khoảng cố định rồi đọc
+      const di = async (k, want, lat) => { await p.keyboard.down(k); await p.waitForFunction(([w, l]) => { const t = document.getElementById('chub').__tranhDong(); return t.to === w && (l == null || t.lat === l); }, [want, lat], { timeout: 15000 }).catch(() => {}); const t = await p.evaluate(() => document.getElementById('chub').__tranhDong()); await p.keyboard.up(k); await p.waitForTimeout(700); return t; };
+      const d = await di('d', 'di-ngang', 1), a = await di('a', 'di-ngang', -1), w = await di('w', 'di-sau'), s = await di('s', 'di-truoc');
       check(d.to === 'di-ngang' && d.lat === 1 && a.to === 'di-ngang' && a.lat === -1, 'đi sang phải: tờ «ngang»; sang trái: lật gương');
       check(w.to === 'di-sau' && s.to === 'di-truoc', 'đi lên màn hình: «đi sau» (quay lưng); đi xuống: «đi trước»');
       check(d.dem > 0 && s.dem > 0, 'khung hình chạy khi đi');
