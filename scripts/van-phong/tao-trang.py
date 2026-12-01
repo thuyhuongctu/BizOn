@@ -42,7 +42,7 @@ GAME = {
                   ('Lumina là cố vấn học tập của Bến Phù Sa, chạy theo luật chứ không dùng AI. Lời Lumina hiện thành bong bóng chữ cạnh màn chơi, nhắc đội điều cần để ý; quyết định vẫn là của đội.',
                    "Lumina is Bến Phù Sa's learning advisor, rule-based rather than AI. Her lines appear as speech bubbles beside the game, pointing out what to watch; the decision stays with the team."),
                   (('Cố vấn học tập', 'Learning advisor'), [('Nhắc điều cần để ý', 'Points out what to watch'), ('Đội tự chọn', 'The team decides')]), giua=True),
-            nguoi('ceo', 'bps-ceo', ('Minh Long', 'Minh Long'), ('CEO', 'CEO'), ('Bến chốt', 'Dock call'), 'ghe',
+            nguoi('ceo', 'bps-ceo-v2', ('Minh Long', 'Minh Long'), ('CEO', 'CEO'), ('Bến chốt', 'Dock call'), 'ghe',
                   ('Tuần này <em>đậu bến nào.</em>', 'Which dock <em>this week.</em>'),
                   ('CEO chốt bến: tuần này ghe đậu ở đâu. Trong bản chơi nhóm, CEO mỗi tuần còn nghe thêm một tin vỉa hè, kể cả tuần chạy ghe.',
                    'The CEO picks the dock: where the boat moors this week. In team play the CEO also hears one extra street tip each week, even on boat weeks.'),

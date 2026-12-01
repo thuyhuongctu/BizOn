@@ -40,12 +40,14 @@ async function vao(browser, pos, reduce) {
     const ready = await p.waitForFunction(() => window.__hsr3d.avatarTD && window.__hsr3d.avatarTD.sanSang, null, { timeout: 30000 }).then(() => true, () => false);
     check(ready, 'chọn vị trí COO: tranh động của COO Bảo Ngọc tải xong');
     if (ready) {
+      // máy CI chậm (WebGL phần mềm, vài giây mới xong một khung hình): chờ tới khi đúng thay vì ngủ một khoảng cố định rồi đọc
+      await p.waitForFunction(() => !window.__hsr3d.avatarCard.g.visible, null, { timeout: 20000 }).catch(() => {});
       check(await p.evaluate(() => !window.__hsr3d.avatarCard.g.visible), 'ảnh nón lá ẩn khi tranh động đã sẵn sàng');
       await p.waitForTimeout(800);
       check((await p.evaluate(() => window.__hsr3d.avatarTD.thongSo())).to === 'dung', 'đứng yên: tờ «dung» (đứng thở)');
       // trong game: bấm W thì đi và khung hình chạy
       await p.evaluate(() => { const h = window.__hsr3d; h.player.position.set(0, 0, 22); h.setState({ focus: null, talk: null, near: null }); });
-      await p.keyboard.down('w'); await p.waitForTimeout(600);
+      await p.keyboard.down('w'); await p.waitForFunction(() => { const t = window.__hsr3d.avatarTD.thongSo(); return t.to.startsWith('di-') && t.dem > 0; }, null, { timeout: 20000 }).catch(() => {});
       const tw = await p.evaluate(() => window.__hsr3d.avatarTD.thongSo()); await p.keyboard.up('w');
       check(tw.to.startsWith('di-') && tw.dem > 0, 'bấm W: tờ đi, khung hình chạy (' + tw.to + ')');
       // logic chọn tờ (độc lập với tốc độ khung hình của máy CI): một tranh động riêng, máy quay đặt ở phía +z của nhân vật
@@ -68,6 +70,7 @@ async function vao(browser, pos, reduce) {
     const mates = await p.waitForFunction(() => { const h = window.__hsr3d; return ['ceo', 'cmo', 'cfo', 'sec'].every(id => h.npcs[id] && h.npcs[id].td && h.npcs[id].td.sanSang); }, null, { timeout: 30000 }).then(() => true, () => false);
     check(mates, '4 bạn đội (CEO, CMO, CFO, SEC) có tranh động khi người chơi giữ vị trí COO');
     if (mates) {
+      await p.waitForFunction(() => ['ceo', 'cmo', 'cfo', 'sec'].every(id => !window.__hsr3d.npcs[id].card.visible), null, { timeout: 20000 }).catch(() => {});
       const m = await p.evaluate(() => { const h = window.__hsr3d; return ['ceo', 'cmo', 'cfo', 'sec'].map(id => ({ card: h.npcs[id].card.visible, nap: h.npcs[id].td.thongSo().daNap })); });
       check(m.every(x => !x.card), 'ảnh tĩnh của bạn đội ẩn khi tranh động đã sẵn sàng');
       check(m.every(x => x.nap.includes('dung')) && m.some(x => x.nap.length < 4), 'bạn đội nạp tờ đứng trước, tờ đi chỉ nạp khi cần (không tải hết cùng lúc)');
@@ -82,7 +85,7 @@ async function vao(browser, pos, reduce) {
 
     const r3 = await vao(browser, 'ceo', true);
     const ok3 = await r3.p.waitForFunction(() => window.__hsr3d.avatarTD && window.__hsr3d.avatarTD.sanSang, null, { timeout: 30000 }).then(() => true, () => false);
-    if (ok3) { await r3.p.keyboard.down('w'); await r3.p.waitForTimeout(700); const ts = await r3.p.evaluate(() => window.__hsr3d.avatarTD.thongSo()); await r3.p.keyboard.up('w');
+    if (ok3) { await r3.p.keyboard.down('w'); await r3.p.waitForFunction(() => window.__hsr3d.avatarTD.thongSo().to === 'di-sau', null, { timeout: 20000 }).catch(() => {}); const ts = await r3.p.evaluate(() => window.__hsr3d.avatarTD.thongSo()); await r3.p.keyboard.up('w');
       check(ts.to === 'di-sau' && ts.dem === 0, 'giảm chuyển động: vẫn đổi hướng nhưng khung hình đứng yên'); }
     else check(false, 'giảm chuyển động: tranh động CEO tải xong');
     await r3.ctx.close();
