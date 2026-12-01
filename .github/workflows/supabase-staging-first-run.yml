@@ -2,21 +2,8 @@
 name: BizOn Supabase Staging CI
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/supabase-staging-first-run.yml'
-      - 'scripts/release/verify-supabase-staging-management.mjs'
-      - 'scripts/release/bootstrap-supabase-staging-key.mjs'
-      - 'scripts/release/verify-supabase-staging.mjs'
-      - 'scripts/release/validate-supabase-staging-template.mjs'
-      - 'test/supabase-staging-key-bootstrap.test.js'
-      - 'test/supabase-staging-gate.test.js'
-      - 'supabase/migrations/**'
-  schedule:
-    # 02:30 Asia/Ho_Chi_Minh (UTC+7); GitHub schedules may start a few minutes late.
-    - cron: '30 19 * * *'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

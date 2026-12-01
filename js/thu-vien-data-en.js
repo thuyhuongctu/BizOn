@@ -2,6 +2,19 @@
    Khoá = tên tệp ảnh (cột đầu của mỗi mục trong BZ_LIB) hoặc audioId với mục nhạc.
    Mục nào thiếu ở đây thì trang giữ nguyên bản tiếng Việt. */
 window.BZ_LIB_EN={
+/* mv – The Symphony of Decisions */
+"mv3d/symphony-of-decisions/san-ben.webp":["BizOn Wharf square", "Lumina, Tu Phan, Tèo Soi and the five-person team welcome visitors at BizOn Wharf · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/chong-sach.webp":["Ten years of thick books", "Rival Alpha in a graduation cap among stacks of books outside the Bật Nghiệp head office · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/trinh-chieu.webp":["The shiny slide deck", "Alpha presents «Porter’s Five Forces» while the team listens · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/diep-khuc.webp":["Chorus on the wharf", "«Learning business means playing for real»: the team and both advisors on the square · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/ban-tin.webp":["The «Breaking news» bulletin", "Tèo Soi anchors from the pier: «MBA ≠ Cash flow» · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/ong-sep.webp":["The «star» boss", "Alpha in a crown on a pedestal, staff gathered round · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/balance-sheet.webp":["The «Balance sheet» boat", "A boat carrying the balance sheet slowly sinks beside the floating-market boat · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/cau-tau.webp":["Down the pier", "The five team members walk out to the cargo ship, where Lumina and Tu Phan wait · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/do-vui.webp":["The «Reality quiz»", "The question board set up in front of the BizOn Arcade stilt house · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/ho-chieu.webp":["Passport in hand", "Late afternoon on the wharf: Lumina holds up the passport, the team ready to board · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/thanh-long.webp":["The dragon over the wharf", "Final chorus: the cloud-riding dragon carries the team over BizOn Wharf · MV «The Symphony of Decisions»"],
+"mv3d/symphony-of-decisions/ket.webp":["Finale", "The whole wharf cheers under confetti at sunset · MV «The Symphony of Decisions»"],
 /* mv – Southern Horizons */
 "mv3d/southern-horizons/thuyen3-no.webp":["Dragon boat in Norway", "The whole crew in bunad on a frozen fjord · MV «Southern Horizons»"],
 "mv3d/southern-horizons/can-no.webp":["Norway close-up", "Tu Phan, Lumina, the CEO and Tèo Soi before red wooden houses · MV «Southern Horizons»"],

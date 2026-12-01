@@ -1,22 +1,9 @@
 name: Legacy state adapter
 
 on:
-  pull_request:
-    paths:
-      - 'js/core/game-state.js'
-      - 'js/core/legacy-state-adapter.js'
-      - 'test/legacy-state-adapter.test.js'
-      - 'docs/architecture/LEGACY-STATE-INVENTORY.md'
-      - '.github/workflows/legacy-state-adapter.yml'
-  push:
-    branches:
-      - 'feat/legacy-state-adapter'
-    paths:
-      - 'js/core/game-state.js'
-      - 'js/core/legacy-state-adapter.js'
-      - 'test/legacy-state-adapter.test.js'
-
-# Chỉ cần đọc mã nguồn; không ghi gì lên kho (rà soát 03/11/2026)
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 permissions:
   contents: read
 

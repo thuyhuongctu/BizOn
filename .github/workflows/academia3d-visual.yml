@@ -1,15 +1,8 @@
 name: Homepage visual QA
 
 on:
-  pull_request:
-    paths:
-      - 'index.html'
-      - 'academia3d-v2.html'
-      - 'css/bizon-clay.css'
-      - 'js/bizon-clay-nav.js'
-      - 'js/bizon-clay-footer.js'
-      - 'js/bizon-clay-i18n.js'
-      - '.github/workflows/academia3d-visual.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

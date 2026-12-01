@@ -1,18 +1,9 @@
 name: Ho Chieu Sau Rieng
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'lab/ho-chieu-sau-rieng*'
-      - 'test/ho-chieu-sau-rieng.test.js'
-      - '.github/workflows/ho-chieu-sau-rieng.yml'
-  pull_request:
-    paths:
-      - 'lab/ho-chieu-sau-rieng*'
-      - 'test/ho-chieu-sau-rieng.test.js'
-      - '.github/workflows/ho-chieu-sau-rieng.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
+  workflow_dispatch:
 
 permissions:
   contents: read

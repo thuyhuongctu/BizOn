@@ -1,17 +1,8 @@
 name: Play Store Submission Kit
 
 on:
-  pull_request:
-    paths:
-      - 'play-store/**'
-      - 'scripts/release/capture-play-store-assets.mjs'
-      - 'test/play-store-submission-kit.test.js'
-      - 'app/**'
-      - 'game.html'
-      - 'brand-passport-learning.html'
-      - 'assets/icons/icon-512.png'
-      - 'docs/release/GOOGLE_PLAY_DATA_SAFETY_DRAFT.md'
-      - '.github/workflows/play-store-submission-kit.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

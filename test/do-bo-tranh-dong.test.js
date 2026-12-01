@@ -38,7 +38,8 @@ async function mo(browser, trang, reduce) {
       const di = await p.waitForFunction(() => window.__bp3dLanded().some(o => o.walking && /^di-/.test(o.to || '')), null, { timeout: 60000 }).then(() => true, () => false);
       check(di, 'trong lúc đi dùng tờ «đi» (chân bước)');
       const xong = await p.waitForFunction(() => window.__bp3dLanded().every(o => !o.walking), null, { timeout: 120000 }).then(() => true, () => false);
-      await p.waitForTimeout(2500);
+      // máy CI chậm: đội vừa dừng thì tờ «dung» chưa kịp thay sau 2,5 giây (hỏng trên CI ngày 1/12/2026); chờ tới khi đúng, tối đa 30 giây
+      await p.waitForFunction(() => window.__bp3dLanded().every(o => o.san && o.to === 'dung'), null, { timeout: 30000 }).catch(() => {});
       const s1 = await p.evaluate(() => window.__bp3dLanded());
       check(xong && s1.every(o => o.san && o.to === 'dung'), 'tới chỗ đứng: thôi đi, đứng thở bằng tờ «dung»');
     }

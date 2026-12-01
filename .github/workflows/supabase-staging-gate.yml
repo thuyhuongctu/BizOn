@@ -1,18 +1,8 @@
 name: BizOn Supabase Staging Gate
 
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/supabase-staging-gate.yml'
-      - 'scripts/release/bootstrap-supabase-staging-key.mjs'
-      - 'scripts/release/verify-supabase-staging.mjs'
-      - 'scripts/release/validate-supabase-staging-template.mjs'
-      - 'test/supabase-staging-key-bootstrap.test.js'
-      - 'test/supabase-staging-gate.test.js'
-      - 'config/supabase-staging.env.example'
-      - 'docs/learning/BIZON_SUPABASE_STAGING_GATE_V1.md'
-      - 'docs/learning/SUPABASE_STAGING_OPERATOR_CHECKLIST_V1.md'
-      - 'supabase/migrations/20260802000000_bp_learning_traces.sql'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
     inputs:
       confirm_project_ref:

@@ -1,23 +1,8 @@
 name: Web App Update Channel
 
 on:
-  pull_request:
-    paths:
-      - 'app/release.html'
-      - 'app/sw.js'
-      - 'app/version.json'
-      - 'js/app-shell/update-manager.js'
-      - 'test/web-app-update-channel.test.js'
-      - '.github/workflows/web-app-update-channel.yml'
-      - 'docs/release/WEB_UPDATE_CHANNEL_V1.md'
-  push:
-    branches: ['main']
-    paths:
-      - 'app/release.html'
-      - 'app/sw.js'
-      - 'app/version.json'
-      - 'js/app-shell/update-manager.js'
-      - 'test/web-app-update-channel.test.js'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

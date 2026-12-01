@@ -1,14 +1,8 @@
 name: BizOn Homepage Release Gate
 
 on:
-  pull_request:
-    paths:
-      - 'index.html'
-      - 'academia3d-v2.html'
-      - 'classic-home.html'
-      - 'assets/**'
-      - 'css/**'
-      - '.github/workflows/homepage-release-gate.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

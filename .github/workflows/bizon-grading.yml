@@ -1,12 +1,8 @@
 name: Bat Nghiep grading
 
 on:
-  pull_request:
-    paths:
-      - 'js/bizon-grading.js'
-      - 'js/backend.js'
-      - 'test/bizon-grading.test.js'
-      - '.github/workflows/bizon-grading.yml'
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
 
 permissions:

@@ -1,42 +1,9 @@
 name: Existing BizOn Asset Inventory
 
 on:
+  # 30/11/2026: kho riêng tư, phút Actions có giới hạn → workflow phụ chỉ chạy tay (bấm «Run workflow»).
+  # tests.yml vẫn chạy mọi test/*.test.js trên PR; xem docs/BRANCH-POLICY.md mục A5.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'assets/**'
-      - 'index.html'
-      - 'app/**'
-      - 'game.html'
-      - 'games.html'
-      - 'lumina.html'
-      - 'brand-passport*.html'
-      - 'css/bizon-existing-assets.css'
-      - 'js/app-shell/existing-assets.js'
-      - 'js/app-shell/unified-app.js'
-      - 'js/app-shell/app-shell.js'
-      - 'scripts/assets/inventory-existing-assets.mjs'
-      - 'test/existing-assets-integration.test.js'
-      - 'docs/design/EXISTING_ASSET_USAGE_MAP_V1.md'
-      - '.github/workflows/existing-assets-inventory.yml'
-  pull_request:
-    paths:
-      - 'assets/**'
-      - 'index.html'
-      - 'app/**'
-      - 'game.html'
-      - 'games.html'
-      - 'lumina.html'
-      - 'brand-passport*.html'
-      - 'css/bizon-existing-assets.css'
-      - 'js/app-shell/existing-assets.js'
-      - 'js/app-shell/unified-app.js'
-      - 'js/app-shell/app-shell.js'
-      - 'scripts/assets/inventory-existing-assets.mjs'
-      - 'test/existing-assets-integration.test.js'
-      - 'docs/design/EXISTING_ASSET_USAGE_MAP_V1.md'
-      - '.github/workflows/existing-assets-inventory.yml'
 
 permissions:
   contents: read
