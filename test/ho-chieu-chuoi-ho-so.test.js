@@ -92,7 +92,9 @@ check(/data-dd-open3d/.test(tpl) && /openDossier/.test(tpl), 'bản 3D có nút 
       await pg.click('[data-dd-filter="0"]');
       check(await pg.evaluate(() => [...document.querySelectorAll('#dd-dlg .dd-step')].every(x => x.offsetParent !== null) && document.querySelector('[data-dd-filter="0"]').getAttribute('aria-pressed') === 'true'), '«Mọi khâu»: hiện cả khâu bỏ qua');
       check(await pg.evaluate(() => [...document.querySelectorAll('#dd-dlg button')].every(b => b.getBoundingClientRect().height >= 44)), 'mọi nút trong hộp thoại cao ≥ 44 px');
-      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      // Chờ hộp thoại đóng thật (sự kiện close rồi remove) thay vì đợi cứng 200 ms: máy CI chậm có lúc chưa kịp xong
+      await pg.keyboard.press('Escape');
+      await pg.waitForFunction(() => !document.getElementById('dd-dlg'), null, { timeout: 5000 }).catch(() => {});
       check(await pg.evaluate(() => !document.getElementById('dd-dlg')), 'Esc đóng hộp thoại');
     }
     await pg.setViewportSize({ width: 1280, height: 900 });

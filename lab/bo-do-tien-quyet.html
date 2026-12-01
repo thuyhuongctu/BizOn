@@ -12,43 +12,72 @@
 <link rel="stylesheet" href="../css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="../css/bizon-clay.css">
 <style>
+  /* 01/12/2026: giao diện sinh động hơn – mỗi cấp một màu, biểu tượng, đường nối tiên quyết, lộ trình theo bước */
   body{font-family:var(--clay-sans);background:var(--clay-bg);color:var(--clay-ink)}
-  .pq-wrap{max-width:1160px;margin:0 auto;padding:24px clamp(16px,4vw,32px) 56px}
+  .pq-wrap{max-width:1180px;margin:0 auto;padding:24px clamp(16px,4vw,32px) 56px}
   .pq-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
   .pq-top a{font-weight:800;font-size:14px;color:var(--clay-teal);text-decoration:none}
-  .pq-head h1{font-size:clamp(28px,4vw,40px);color:var(--clay-ink);margin:.2rem 0 .5rem}
+  .pq-head h1{font-size:clamp(28px,4vw,44px);color:var(--clay-ink);margin:.2rem 0 .5rem;letter-spacing:-.02em}
   .pq-head p{color:var(--clay-ink-2);max-width:62ch;line-height:1.6;margin:0}
-  .pq-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
-  .pq-col{display:flex;flex-direction:column;gap:14px}
-  .pq-col h2{font-family:var(--clay-mono);font-size:11px;letter-spacing:.14em;color:var(--clay-sub);margin:0 0 2px;text-transform:uppercase}
-  .pq-node{appearance:none;width:100%;text-align:left;cursor:pointer;padding:16px 18px;border:0;border-radius:22px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm);color:var(--clay-ink);font:inherit;transition:transform .2s,box-shadow .2s,outline-color .2s;outline:3px solid transparent;outline-offset:3px}
-  .pq-node:hover{transform:translateY(-2px)}
+  .pq-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:13px;font-weight:700;color:var(--clay-ink-2)}
+  .pq-legend span{display:inline-flex;align-items:center;gap:8px}
+  .pq-legend i{display:inline-block;width:26px;height:0;border-top:4px solid var(--c);border-radius:4px}
+  .pq-legend i.dash{border-top-style:dashed}
+  .pq-board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px;margin-top:26px;padding:20px;border-radius:var(--clay-r-xl);background:var(--clay-tray);box-shadow:var(--clay-tray-shadow);align-items:start}
+  #links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  .pq-edge{fill:none;stroke:var(--clay-sub);stroke-opacity:.28;stroke-width:2.5;stroke-linecap:round;transition:stroke .25s,stroke-opacity .25s,stroke-width .25s}
+  .pq-edge.on{stroke:var(--clay-orange);stroke-opacity:1;stroke-width:4}
+  .pq-edge.nx{stroke:var(--clay-teal);stroke-opacity:1;stroke-width:4;stroke-dasharray:8 7}
+  .pq-edge.off{stroke-opacity:.1}
+  .pq-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px}
+  .pq-col h2{align-self:flex-start;font-family:var(--clay-mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:#033337;margin:0;padding:6px 12px;border-radius:999px;background:var(--lv);text-transform:uppercase;box-shadow:var(--clay-btn-shadow)}
+  .pq-node{position:relative;appearance:none;width:100%;text-align:left;cursor:pointer;padding:14px 16px 16px;border:0;border-radius:var(--clay-r);background:var(--clay-card);box-shadow:var(--clay-shadow-sm);color:var(--clay-ink);font:inherit;transition:transform .2s,box-shadow .2s,outline-color .2s,opacity .25s;outline:3px solid transparent;outline-offset:3px}
+  .pq-board.intro .pq-node{animation:pq-pop .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i) * 60ms)}
+  .pq-node::before{content:"";position:absolute;left:14px;right:14px;top:0;height:5px;border-radius:0 0 6px 6px;background:var(--lv)}
+  .pq-node:hover{transform:translateY(-3px);box-shadow:var(--clay-shadow)}
   .pq-node:focus-visible{outline-color:var(--clay-teal)}
+  .pq-node .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .pq-node .ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--lv);font-size:22px;box-shadow:var(--clay-btn-shadow)}
+  .pq-node .no{margin-left:auto;font-family:var(--clay-mono);font-size:11px;font-weight:700;color:var(--clay-sub)}
   .pq-node .nm{display:block;font-family:var(--clay-head);font-weight:800;font-size:16px;line-height:1.3}
   .pq-node .ds{display:block;font-size:13px;line-height:1.5;color:var(--clay-ink-2);margin-top:.35rem}
-  .pq-node.is-sel{outline-color:var(--clay-teal);transform:translateY(-3px)}
+  .pq-node.is-sel{outline-color:var(--clay-teal);transform:translateY(-4px) scale(1.02);box-shadow:var(--clay-shadow)}
   .pq-node.is-need{outline-color:var(--clay-orange)}
-  .pq-node.is-next{background:var(--clay-card-2,var(--clay-card));border:2px dashed rgba(3,51,55,.2)}
-  .pq-panel{margin-top:30px;padding:26px;border-radius:26px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm)}
-  .pq-panel h2{font-size:22px;color:var(--clay-ink);margin:0 0 .4rem}
+  .pq-node.is-next{outline-color:var(--clay-teal);outline-style:dashed}
+  .pq-node.is-dim{opacity:.42}
+  @keyframes pq-pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+  .pq-panel{margin-top:30px;padding:26px;border-radius:var(--clay-r-lg);background:var(--clay-card);box-shadow:var(--clay-shadow)}
+  .pq-panel h2{font-size:22px;color:var(--clay-ink);margin:0 0 .4rem;display:flex;align-items:center;gap:10px}
+  .pq-panel h2 .ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--lv,var(--clay-tray));font-size:21px}
   .pq-panel .sub{color:var(--clay-ink-2);line-height:1.6;margin:0 0 1rem}
+  .pq-panel h3{font-family:var(--clay-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-sub);margin:0 0 .6rem}
+  .pq-path{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:b}
+  .pq-path li{display:flex;align-items:center;gap:10px}
+  .pq-path li:not(:last-child)::after{content:"→";color:var(--clay-orange);font-weight:800}
+  .pq-path button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;cursor:pointer;padding:8px 14px;border-radius:16px;background:var(--clay-tray);color:var(--clay-ink);font:700 14px var(--clay-head);text-align:left}
+  .pq-path button small{font:700 10px var(--clay-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--clay-sub)}
+  .pq-path li.cur button{background:var(--clay-teal);color:#fff}
+  .pq-path li.cur button small{color:#D9F0F2}
   .pq-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .pq-cols h3{font-family:var(--clay-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-sub);margin:0 0 .5rem}
   .pq-cols ul{margin:0;padding-left:1.1rem;color:var(--clay-ink);line-height:1.7}
-  .pq-cols li button{background:none;border:0;padding:0;font:inherit;color:var(--clay-teal);font-weight:700;cursor:pointer;text-decoration:underline}
+  .pq-cols li button{background:none;border:0;padding:0;text-align:left;font:inherit;color:var(--clay-teal);font-weight:700;cursor:pointer;text-decoration:underline}
   .pq-cols .none{color:var(--clay-sub);font-style:italic}
-  .pq-lab{display:inline-block;margin-top:14px;font-weight:800;color:var(--clay-teal);text-decoration:none}
+  .pq-lab{display:inline-block;margin-top:16px;padding:11px 18px;border-radius:999px;background:var(--clay-orange);color:var(--clay-on-orange);font-weight:800;text-decoration:none;box-shadow:var(--clay-btn-shadow)}
   .pq-hint{font-size:13px;color:var(--clay-sub);margin-top:18px}
   .pq-lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--clay-tray)}
   .pq-lang button{border:0;cursor:pointer;padding:6px 11px;border-radius:999px;background:transparent;color:var(--clay-sub);font:800 12px var(--clay-head)}
   .pq-lang button[aria-pressed="true"]{background:var(--clay-teal);color:#fff}
   @media (max-width:900px){
-    .pq-board{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .pq-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
   }
   @media (max-width:560px){
-    .pq-board{grid-template-columns:minmax(0,1fr)}
+    .pq-board{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}
+    #links{display:none}
     .pq-cols{grid-template-columns:minmax(0,1fr)}
     .pq-panel{padding:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pq-board.intro .pq-node,.pq-node,.pq-edge{animation:none;transition:none}
   }
 </style>
 </head>
@@ -64,9 +93,10 @@
     <div class="clay-eyebrow" data-en="Lab · Prerequisite map">Lab · Bản đồ tiên quyết</div>
     <h1 data-en="In what order should you learn?">Học theo thứ tự nào?</h1>
     <p data-en="Each tile is one concept in the contribution-margin chain. Tap a tile to see what you need to master first and what it unlocks next.">Mỗi ô là một kiến thức trong chuỗi Số dư đảm phí. Bấm một ô để xem những kiến thức cần nắm trước và những kiến thức mở ra sau nó.</p>
+    <div class="pq-legend" aria-hidden="true"><span><i style="--c:var(--clay-orange)"></i><span data-en="needed before the selected tile">cần nắm trước ô đang chọn</span></span><span><i class="dash" style="--c:var(--clay-teal)"></i><span data-en="unlocked next">mở ra sau</span></span></div>
   </header>
 
-  <div class="pq-board" id="board" role="group" aria-label="Các kiến thức trong chuỗi" data-en-aria="Concepts in the chain"></div>
+  <div class="pq-board intro" id="board" role="group" aria-label="Các kiến thức trong chuỗi" data-en-aria="Concepts in the chain"><svg id="links" aria-hidden="true"></svg><div id="cols" style="display:contents"></div></div>
 
   <section class="pq-panel" id="panel" aria-live="polite"></section>
 
@@ -77,14 +107,14 @@
   // Đồ thị tiên quyết do BizOn tự xây dựng cho chuỗi CM/CMR.
   // Không dùng dữ liệu chương trình của bên khác.
   const NODES = [
-    { id: 'chi-phi',   nm: 'Phân loại chi phí',                 ds: 'Tách biến phí và định phí. Đây là điểm xuất phát của mọi phép tính.', nmEn: 'Cost classification', dsEn: 'Separate variable and fixed costs. This is where every calculation starts.', needs: [],                         lab: null },
-    { id: 'cm',        nm: 'Giá bán và số dư đảm phí (CM)',      ds: 'CM = Giá bán − Biến phí đơn vị. Phần CM trả định phí trước khi có lãi.', nmEn: 'Selling price and contribution margin (CM)', dsEn: 'CM = Selling price − Unit variable cost. CM covers fixed costs before any profit.', needs: ['chi-phi'],                lab: 'cmr-lab.html' },
-    { id: 'cmr',       nm: 'Tỷ lệ CMR',                          ds: 'CMR = CM / Giá bán. Cho biết mỗi đồng doanh thu còn lại bao nhiêu để trả định phí.', nmEn: 'CM ratio (CMR)', dsEn: 'CMR = CM / Selling price. How much of each unit of revenue is left to cover fixed costs.', needs: ['cm'],             lab: 'cmr-lab.html' },
-    { id: 'bep',       nm: 'Điểm hòa vốn (BEP)',                 ds: 'BEP = Định phí / CM đơn vị. Số lượng bán để lợi nhuận bằng 0.', nmEn: 'Break-even point (BEP)', dsEn: 'BEP = Fixed costs / Unit CM. The quantity sold at which profit is zero.', needs: ['cm'],                     lab: 'cvp-studio.html' },
-    { id: 'an-toan',   nm: 'Vùng an toàn và đòn bẩy',            ds: 'So sánh doanh số thực với BEP. Đòn bẩy cho biết lợi nhuận nhạy thế nào khi doanh số đổi.', nmEn: 'Margin of safety and leverage', dsEn: 'Compare actual sales with BEP. Leverage shows how sensitive profit is to changes in sales.', needs: ['cmr', 'bep'], lab: 'cmr-lab.html' },
-    { id: 'thu-gia',   nm: 'Thử nghiệm giá và biến phí',         ds: 'Đổi giá hoặc biến phí rồi xem BEP và CMR thay đổi ra sao.', nmEn: 'Testing price and variable cost', dsEn: 'Change the price or variable cost and see how BEP and CMR move.', needs: ['bep'],                    lab: 'cvp-studio.html' },
-    { id: 'loi-nhuan', nm: 'Lợi nhuận mục tiêu',                 ds: 'Tính số lượng cần bán để đạt một mức lãi đặt trước.', nmEn: 'Target profit', dsEn: 'Work out the quantity needed to reach a preset profit.', needs: ['bep'],                           lab: 'cvp-studio.html' },
-    { id: 'chien-luoc',nm: 'Quyết định chiến lược',              ds: 'Chọn giá, quy mô và kênh bán dựa trên các chỉ số đã tính.', nmEn: 'Strategic decision', dsEn: 'Choose price, scale and sales channel from the computed indicators.', needs: ['an-toan', 'thu-gia', 'loi-nhuan'], lab: null },
+    { ic: '🧾', id: 'chi-phi',   nm: 'Phân loại chi phí',                 ds: 'Tách biến phí và định phí. Đây là điểm xuất phát của mọi phép tính.', nmEn: 'Cost classification', dsEn: 'Separate variable and fixed costs. This is where every calculation starts.', needs: [],                         lab: null },
+    { ic: '🏷️', id: 'cm',        nm: 'Giá bán và số dư đảm phí (CM)',      ds: 'CM = Giá bán − Biến phí đơn vị. Phần CM trả định phí trước khi có lãi.', nmEn: 'Selling price and contribution margin (CM)', dsEn: 'CM = Selling price − Unit variable cost. CM covers fixed costs before any profit.', needs: ['chi-phi'],                lab: 'cmr-lab.html' },
+    { ic: '📊', id: 'cmr',       nm: 'Tỷ lệ CMR',                          ds: 'CMR = CM / Giá bán. Cho biết mỗi đồng doanh thu còn lại bao nhiêu để trả định phí.', nmEn: 'CM ratio (CMR)', dsEn: 'CMR = CM / Selling price. How much of each unit of revenue is left to cover fixed costs.', needs: ['cm'],             lab: 'cmr-lab.html' },
+    { ic: '⚖️', id: 'bep',       nm: 'Điểm hòa vốn (BEP)',                 ds: 'BEP = Định phí / CM đơn vị. Số lượng bán để lợi nhuận bằng 0.', nmEn: 'Break-even point (BEP)', dsEn: 'BEP = Fixed costs / Unit CM. The quantity sold at which profit is zero.', needs: ['cm'],                     lab: 'cvp-studio.html' },
+    { ic: '🛟', id: 'an-toan',   nm: 'Vùng an toàn và đòn bẩy',            ds: 'So sánh doanh số thực với BEP. Đòn bẩy cho biết lợi nhuận nhạy thế nào khi doanh số đổi.', nmEn: 'Margin of safety and leverage', dsEn: 'Compare actual sales with BEP. Leverage shows how sensitive profit is to changes in sales.', needs: ['cmr', 'bep'], lab: 'cmr-lab.html' },
+    { ic: '🧪', id: 'thu-gia',   nm: 'Thử nghiệm giá và biến phí',         ds: 'Đổi giá hoặc biến phí rồi xem BEP và CMR thay đổi ra sao.', nmEn: 'Testing price and variable cost', dsEn: 'Change the price or variable cost and see how BEP and CMR move.', needs: ['bep'],                    lab: 'cvp-studio.html' },
+    { ic: '🎯', id: 'loi-nhuan', nm: 'Lợi nhuận mục tiêu',                 ds: 'Tính số lượng cần bán để đạt một mức lãi đặt trước.', nmEn: 'Target profit', dsEn: 'Work out the quantity needed to reach a preset profit.', needs: ['bep'],                           lab: 'cvp-studio.html' },
+    { ic: '🧭', id: 'chien-luoc',nm: 'Quyết định chiến lược',              ds: 'Chọn giá, quy mô và kênh bán dựa trên các chỉ số đã tính.', nmEn: 'Strategic decision', dsEn: 'Choose price, scale and sales channel from the computed indicators.', needs: ['an-toan', 'thu-gia', 'loi-nhuan'], lab: null },
   ];
 
   const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
@@ -113,11 +143,11 @@
 
   // Ngôn ngữ chung toàn site (localStorage bizon-lang); nút VI/EN ở đầu trang đổi và lưu lại.
   const T = {
-    vi: { levels: ['Bắt đầu', 'Nền tảng', 'Đo lường', 'Ứng dụng', 'Ra quyết định'], lvl: 'Cấp ', pick: 'Chọn một kiến thức',
-          pickSub: 'Bấm một ô trên bản đồ để xem thứ tự học. Các ô đậm viền cam là những kiến thức cần nắm trước ô đang chọn.',
+    vi: { levels: ['Bắt đầu', 'Nền tảng', 'Đo lường', 'Ứng dụng', 'Ra quyết định'], lvl: 'Cấp ', pick: 'Chọn một kiến thức', path: 'Lộ trình', step: 'Bước ',
+          pickSub: 'Bấm một ô trên bản đồ để xem thứ tự học. Ô viền cam là kiến thức cần nắm trước ô đang chọn, ô viền xanh nét đứt là kiến thức mở ra sau.',
           need: 'Cần nắm trước', none: 'Không cần kiến thức nào trước – đây là điểm bắt đầu.', next: 'Mở ra sau', last: 'Đây là kiến thức cuối chuỗi.', lab: 'Thực hành trong lab →' },
-    en: { levels: ['Start', 'Foundation', 'Measure', 'Apply', 'Decide'], lvl: 'Level ', pick: 'Pick a concept',
-          pickSub: 'Tap a tile on the map to see the learning order. Tiles with a bold orange outline are what you need before the selected one.',
+    en: { levels: ['Start', 'Foundation', 'Measure', 'Apply', 'Decide'], lvl: 'Level ', pick: 'Pick a concept', path: 'Learning path', step: 'Step ',
+          pickSub: 'Tap a tile on the map to see the learning order. Orange-outlined tiles are what you need before the selected one; dashed teal tiles are unlocked next.',
           need: 'Master first', none: 'Nothing needed first – this is the starting point.', next: 'Unlocks next', last: 'This is the last concept in the chain.', lab: 'Practise in the lab →' }
   };
   let lang = 'vi';
@@ -131,23 +161,45 @@
     document.querySelectorAll('[data-en-aria]').forEach(el => { if (el.dataset.viAria == null) el.dataset.viAria = el.getAttribute('aria-label'); el.setAttribute('aria-label', lang === 'en' ? el.dataset.enAria : el.dataset.viAria); });
     document.querySelectorAll('.pq-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
-  const board = document.getElementById('board');
+  const board = document.getElementById('board'), colsEl = document.getElementById('cols'), links = document.getElementById('links');
+  const LV = ['#7FD3DC', '#FFD58A', '#A9DCC4', '#F4B6C2', '#C9B8F2'];
+  const order = id => NODES.indexOf(byId[id]);
+  // Lộ trình: các kiến thức cần nắm trước (theo cấp, rồi theo thứ tự trong danh sách) và cuối cùng là ô đang chọn
+  const pathOf = id => [...allPrereqs(id)].sort((a, b) => level[a] - level[b] || order(a) - order(b)).concat(id);
+  // Đường nối: từ cạnh phải ô cần nắm trước tới cạnh trái ô mở ra sau (đường cong mềm, có mũi tên)
+  function drawLinks() {
+    const box = board.getBoundingClientRect(), pre = selected ? allPrereqs(selected) : new Set();
+    const svg = ['<defs>', ['a', 'on', 'nx'].map(k => `<marker id="pq-m-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${k === 'on' ? 'var(--clay-orange)' : k === 'nx' ? 'var(--clay-teal)' : 'var(--clay-sub)'}" ${k === 'a' ? 'fill-opacity=".4"' : ''}/></marker>`).join(''), '</defs>'];
+    NODES.forEach(n => n.needs.forEach(f => {
+      const a = board.querySelector(`[data-id="${f}"]`), b = board.querySelector(`[data-id="${n.id}"]`); if (!a || !b) return;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top, x2 = rb.left - box.left - 4, y2 = rb.top + rb.height / 2 - box.top, dx = Math.max(16, (x2 - x1) / 2);
+      const on = selected && pre.has(f) && (pre.has(n.id) || n.id === selected), nx = selected && f === selected;
+      const k = on ? 'on' : nx ? 'nx' : 'a', cls = 'pq-edge' + (on ? ' on' : nx ? ' nx' : selected ? ' off' : '');
+      svg.push(`<path class="${cls}" data-from="${f}" data-to="${n.id}" marker-end="url(#pq-m-${k})" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1 + dx).toFixed(1)} ${y1.toFixed(1)} ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`);
+    }));
+    links.innerHTML = svg.join('');
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => drawLinks()).observe(board);
+  addEventListener('resize', drawLinks);
   const panel = document.getElementById('panel');
   let selected = null;
 
   function renderBoard() {
-    const prereqs = selected ? allPrereqs(selected) : new Set();
+    const prereqs = selected ? allPrereqs(selected) : new Set(), nexts = selected ? dependents(selected) : [];
     const cols = [];
     NODES.forEach(n => { (cols[level[n.id]] = cols[level[n.id]] || []).push(n); });
-    board.innerHTML = cols.map((nodes, li) => `
-      <div class="pq-col">
+    colsEl.innerHTML = cols.map((nodes, li) => `
+      <div class="pq-col" style="--lv:${LV[li] || LV[LV.length - 1]}">
         <h2>${String(li + 1).padStart(2, '0')} · ${T[lang].levels[li] || T[lang].lvl + (li + 1)}</h2>
         ${nodes.map(n => {
           const cls = ['pq-node',
             n.id === selected ? 'is-sel' : '',
             prereqs.has(n.id) ? 'is-need' : '',
-            (selected && !prereqs.has(n.id) && n.id !== selected) ? 'is-next' : ''].join(' ');
-          return `<button type="button" class="${cls}" data-id="${n.id}" aria-pressed="${n.id === selected}">
+            nexts.includes(n.id) ? 'is-next' : '',
+            (selected && !prereqs.has(n.id) && !nexts.includes(n.id) && n.id !== selected) ? 'is-dim' : ''].join(' ');
+          return `<button type="button" class="${cls}" data-id="${n.id}" aria-pressed="${n.id === selected}" style="--i:${order(n.id)}">
+            <span class="hd"><span class="ic" aria-hidden="true">${n.ic}</span><span class="no">${String(order(n.id) + 1).padStart(2, '0')}</span></span>
             <span class="nm">${nm(n)}</span>
             <span class="ds">${ds(n)}</span>
           </button>`;
@@ -165,9 +217,12 @@
     const pre = [...allPrereqs(selected)];
     const next = dependents(selected);
     const item = id => `<li><button type="button" data-go="${id}">${nm(byId[id])}</button></li>`;
+    const steps = pathOf(selected).map((id, i) => `<li${id === selected ? ' class="cur"' : ''}><button type="button" data-go="${id}"><small>${T[lang].step}${i + 1}</small>${nm(byId[id])}</button></li>`).join('');
     panel.innerHTML = `
-      <h2>${nm(n)}</h2>
+      <h2 style="--lv:${LV[level[selected]]}"><span class="ic" aria-hidden="true">${n.ic}</span>${nm(n)}</h2>
       <p class="sub">${ds(n)}</p>
+      <h3>${T[lang].path}</h3>
+      <ol class="pq-path">${steps}</ol>
       <div class="pq-cols">
         <div>
           <h3>${T[lang].need}</h3>
@@ -181,7 +236,7 @@
       ${n.lab ? `<a class="pq-lab" href="${n.lab}">${T[lang].lab}</a>` : ''}`;
   }
 
-  function render() { applyStatic(); renderBoard(); renderPanel(); }
+  function render() { applyStatic(); renderBoard(); renderPanel(); drawLinks(); }
 
   document.querySelectorAll('.pq-lang button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang === 'en' ? 'en' : 'vi';
@@ -205,6 +260,10 @@
   });
 
   render();
+  // Ô hiện lên có hiệu ứng nảy: vẽ lại đường nối khi hiệu ứng xong và khi phông chữ nạp xong
+  // Chỉ nảy lúc mở trang; bấm ô vẽ lại bảng nhưng không nảy lại
+  setTimeout(() => { board.classList.remove('intro'); drawLinks(); }, 1100);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLinks);
 </script>
 <script src="../js/thong-ke.js" defer></script>
 </body>
