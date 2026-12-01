@@ -46,7 +46,9 @@ let chromium; try { chromium = require('playwright').chromium; } catch (e) { con
     await page.waitForFunction(() => window.ClayHub.state().vx >= 379, null, { timeout: 15000 });
     assert.ok(await page.evaluate(() => window.ClayHub.state().vx) <= 380.01, 'không vượt trần');
     await page.waitForTimeout(150); const p2 = await pos();
-    assert.match(p2.tf, /rotate\(/, 'có lắc vai khi đi');
+    // Thuyền trưởng thuộc đội 5 vai đi bằng tranh động (30/11/2026, test/sanh-2d-tranh-dong.test.js); chưa tải xong thì ảnh tĩnh lắc vai
+    const td2 = await page.evaluate(() => document.getElementById('chub').__tranhDong());
+    if (td2.san) assert.equal(td2.to, 'di-ngang', 'tranh động: đi sang phải dùng tờ «ngang»'); else assert.match(p2.tf, /rotate\(/, 'có lắc vai khi đi');
     // Thả phím: vận tốc giảm dần qua các giá trị trung gian rồi mới về 0 (trượt thêm một đoạn ngắn)
     const xUp = await page.evaluate(() => window.ClayHub.state().x);
     await page.keyboard.up('d');

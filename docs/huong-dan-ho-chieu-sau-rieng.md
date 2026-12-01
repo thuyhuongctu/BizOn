@@ -32,6 +32,37 @@ Sau buổi chơi, người học có thể:
 - **Xuất dữ liệu:** bảng đội–vụ (CSV: quyết định, dự báo, kết quả, đối thủ, chỉ số thích nghi, đúng hạn), nhật ký sự kiện (CSV: `event_id, timestamp, class_id, team_id, round_id, role, event_type, old_value, new_value, device_session, committed`) và toàn bộ (JSON). Không lưu họ tên.
 - **Rubric gợi ý:** kết quả game 20% · lập luận trước quyết định 20% · phân tích tài chính – vận hành 15% · thích nghi 15% · nhật ký SEC 15% · hợp tác 10% · báo cáo cuối 5%.
 
+## 2c · Gửi theo 3 lô và «Chia chi tiết»
+
+- **Gửi theo 3 lô (mặc định ở bản lớp học, bản gọn và bản 3D):** sản lượng bán được của vụ chia thành 3 lô bằng nhau, mỗi lô ghi số tấn. CMO chạm một cửa đang mở để gửi lô kế tiếp; nhiều lô vào cùng một cửa cũng được. Lô để trống về chợ nội địa. «Rút lô vừa gửi» trả lô cuối về chợ.
+- **Cửa khóa** ghi lý do (thiếu mã vùng trồng và mã đóng gói, thiếu hầm đông, thiếu kiểm nghiệm, cửa khẩu đóng, mã chính ngạch tạm dừng, biến cố đóng cửa) và «xin hôm nay thì vụ sau mới kịp» khi lý do là một khoản đầu tư. Cửa đóng giữa ván thì lô đã gửi vào đó tự về chợ, có một dòng báo.
+- **Vượt hạn mức** (tiểu ngạch 260 t, đông lạnh 220 t, Đài Loan 50 t, Nhật 30 t): khối lô báo số tấn vượt, phần vượt về nội địa như engine vẫn tính.
+- **Không đổi luật:** mỗi lô đúng 1/3 trong tỷ trọng kênh gửi vào engine. Kết quả một ván chơi bằng lô bằng hệt kết quả nhập tỷ trọng trực tiếp (kiểm bằng test cho 4 doanh nghiệp × 2 hạt giống × 6 vụ).
+- **«Chia chi tiết»:** trả lại 6 thanh trượt như trước, cho lớp cần so dữ liệu với học kỳ cũ hoặc muốn chia lẻ (vd. 20/50/30). Máy nhớ lựa chọn này (không ghi vào ván lưu). Bấm «Gửi theo 3 lô» để quay lại; nếu tỷ trọng đang lẻ, trang hỏi trước khi quy tròn.
+- **Ván lưu cũ** có tỷ trọng lẻ tự mở ở «Chia chi tiết» kèm một dòng báo; trang không âm thầm đổi quyết định đã lưu. Đối thủ ảo vẫn chia lẻ như cũ.
+- **Thảo luận gợi ý:** «Vì sao lô 2 đi Đài Loan dù hạn mức chỉ 50 t?», «Để trống một lô ở chợ là an toàn hay bỏ lỡ?».
+
+## 2d · Dải hành trình và Hồ sơ thương vụ (đặc tả 016)
+
+Màn kết quả mỗi vụ, ở cả ba bản, có thêm hai phần. Cả hai chỉ đọc kết quả vụ, không đổi luật hay điểm.
+
+- **Dải hành trình:** Vườn → Thương lái → Đóng gói → Cấp đông → Giấy tờ → Ra cửa → các cửa → Khách cuối.
+  - Khâu lô có đi qua thì sáng.
+  - Cửa bị chặn hay lô bị tiêu hủy thì viền đỏ.
+  - Kèm câu «Ai ăn trái của bạn?» theo kênh và phương thức thâm nhập của từng kênh.
+- **Nút «📑 Hồ sơ thương vụ»:** mở 26 khâu chia 7 nhóm, gồm chốt thương vụ, tại vườn, nhà đóng gói, giấy tờ xuất, lên đường, cửa nhập, tới tay khách.
+  - Mỗi khâu ghi **Ai / Giấy / Tiền / Rủi ro**.
+  - Mặc định chỉ hiện khâu vụ này có đi; bấm «Mọi khâu» để xem cả khâu bỏ qua và lý do.
+  - Cột «Tiền» lấy số của chính vụ ấy: giá vựa, tiền mua trái, hao hụt, phí cấp đông, logistics, thuế 17 % ở Đài Loan, và phép tính lợi nhuận.
+  - Đầu hồ sơ ghi loại thương vụ: ở lại nội địa, tiểu ngạch, chính ngạch, hoặc chế biến/đông lạnh.
+
+Gợi ý câu hỏi khi debrief (SR-1, SR-3):
+
+1. Lô chính ngạch vụ này cần những giấy tờ nào mà lô tiểu ngạch không cần? Thiếu giấy nào thì bị trả hàng?
+2. Nếu hợp đồng ghi FOB thay vì CIF, ai trả cước tàu và ai chịu rủi ro khi container hỏng lạnh trên biển?
+3. Vì sao C/O giúp hàng đi Trung Quốc được thuế ưu đãi, còn hàng đi Đài Loan vẫn chịu 17 %?
+4. Ở khâu «Đối soát», vì sao trả nhà vườn tiền mặt ngay mà thu nhà nhập theo chứng từ sau lại làm doanh nghiệp kẹt vốn?
+
 ## 3 · Nguồn dữ kiện
 
 Quy định, mốc thời gian và biến cố đều có trích nguồn hiển thị ngay trong trò chơi (khóa trong ngoặc vuông). Nguồn chính:
@@ -66,5 +97,5 @@ Ghi lại để khi phân tích dữ liệu, giảng viên tách được lớp 
 | Ngày | Thay đổi | Ảnh hưởng tới dữ liệu |
 |---|---|---|
 | 30/11/2026 | **Atlas giao thương:** bản đồ tuyến xuất khẩu ở bước chia kênh (bản lớp học, bản gọn, «Bàn chia kênh» bản 3D). Tuyến vàng là kênh có hàng, nét đứt là cửa khóa kèm lý do. | Không đổi cách nhập: vẫn chia kênh bằng thanh trượt. |
-| (PR 2, chưa phát hành) | **Gửi theo 3 lô** thành cách nhập mặc định; nút «Chia chi tiết» trả lại thanh trượt. | Tỷ trọng kênh thường là bội số 1/3; nhật ký vẫn ghi `CHANGE_ALLOC_<kênh>`. |
+| (PR 2, ngày gộp ghi khi phát hành) | **Gửi theo 3 lô** thành cách nhập mặc định ở cả ba bản; nút «Chia chi tiết» trả lại thanh trượt. Ván mới mở với 3 lô trống (cả vụ ở chợ nội địa) thay cho tỷ trọng mặc định của doanh nghiệp; sang vụ sau giữ nguyên 3 lô, kênh vừa mở không được rải sẵn %. | Tỷ trọng kênh thường là bội số 1/3 (lưu giá trị 100/3 chính xác); nhật ký vẫn ghi `CHANGE_ALLOC_<kênh>`, mỗi lần gửi hoặc rút lô ghi hai dòng (kênh đích và `DOM`). Bản 3D vẫn ghi `CHANGE_ALLOC` gộp như trước. |
 | (PR 3, chưa phát hành) | **Lấy trái** thành bước riêng; doanh nghiệp chọn 3 mức nguồn hàng có mã (100 %, 50 %, 0 %). | `linked` thường là 0, 0,5 hoặc 1. |
