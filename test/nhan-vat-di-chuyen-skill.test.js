@@ -23,5 +23,5 @@ for (const k of ['ceo-dung', 'ceo-di-truoc', 'ceo-di-ngang', 'ceo-di-sau', 'lumi
   assert.equal(j.fps, /-di-/.test(k) ? 24 : 8, k + ': fps');
 }
 assert.ok(!/claude|anthropic/i.test(skill), 'không ghi tên công cụ AI trong skill');
-assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 1045, 'sw.js ≥ v1045');
+assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 1046, 'sw.js ≥ v1046');
 console.log('nhan-vat-di-chuyen-skill: ok');
