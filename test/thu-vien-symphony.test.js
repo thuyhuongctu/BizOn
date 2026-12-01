@@ -16,5 +16,5 @@ for (const [f, ten, ghi] of sy) {
   assert.ok(E[f] && E[f][0] && /«The Symphony of Decisions»/.test(E[f][1]), 'thiếu bản tiếng Anh: ' + f);
 }
 assert.equal((read('js/thu-vien-clay.js').match(/«The Symphony of Decisions»/g) || []).length >= 2, true, 'ghi chú mục MV 3D chưa nhắc The Symphony of Decisions ở cả hai thứ tiếng');
-assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 1040, 'sw.js ≥ v1040');
+assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 1042, 'sw.js ≥ v1042');
 console.log('thu-vien-symphony: ok (' + sy.length + ' ảnh)');
