@@ -121,8 +121,9 @@ let chromium; try { chromium = require('playwright').chromium; } catch (e) { con
     const pg = await cx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
     await pg.goto(BASE + '/lab/ho-chieu-sau-rieng-3d.html', { waitUntil: 'load' });
     const nut = pg.getByText('📘 Cách chơi', { exact: true }).first();
-    await nut.waitFor({ state: 'attached', timeout: 30000 }); await nut.evaluate(e => e.click());
-    await pg.waitForSelector('.bz-explain .hp-row', { timeout: 10000 }).catch(() => {});
+    // trang 3D đóng gói khởi động chậm trên máy CI (WebGL phần mềm): 30 giây không đủ, hỏng 2/5 lượt CI ngày 1/12/2026
+    await nut.waitFor({ state: 'attached', timeout: 120000 }); await nut.evaluate(e => e.click());
+    await pg.waitForSelector('.bz-explain .hp-row', { timeout: 30000 }).catch(() => {});
     const r = await pg.evaluate(() => ({ h: [...document.querySelectorAll('.hp-h')].map(x => x.textContent),
       rows: document.querySelectorAll('.bz-explain .hp-row').length, a: (document.querySelector('.bz-explain a[href$="#tham-so-sau-rieng"]') || {}).textContent || '' }));
     ok(r.h[r.h.length - 1] === '🔍 Mô hình hoạt động thế nào?', '3D: mục cuối của Cách chơi là thẻ mô hình');
