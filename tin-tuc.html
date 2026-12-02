@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- Tin tức (đặc tả 017, PR 4 – 02/12/2026): danh sách tin dựng từ window.BZ_NEWS (js/tin-tuc-data.js), cùng nguồn với khối «Tin mới» trên trang chủ. Lọc theo loại bằng nút aria-pressed và ?loai=. -->
+<link rel="canonical" href="https://bizonland.com/tin-tuc.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/tin-tuc.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/tin-tuc.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/tin-tuc.html">
+<meta property="og:url" content="https://bizonland.com/tin-tuc.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="News · BizOn">Tin tức · BizOn</title>
+<meta name="description" data-en-content="What is new at BizOn: features, classes, music, research and press, newest first." content="BizOn có gì mới: tính năng, lớp học, âm nhạc, nghiên cứu và báo chí, tin mới nhất trước.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/tin-tuc.css">
+<style>
+  .tt-wrap{max-width:860px;margin:0 auto 56px}
+  .tt-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+  .tt-bar p{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--clay-sub)}
+  .tt-more{margin:24px 0 0;font-size:15px}
+  .tt-more a{display:inline-block;padding:12px 0;font-weight:800;color:var(--clay-accent)}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tin tức · BizOn">
+<meta property="og:description" content="BizOn có gì mới: tính năng, lớp học, âm nhạc, nghiên cứu và báo chí.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="js/capture-guard.js"></script>
+</head>
+<body class="clay">
+
+<main class="clay-main">
+  <section class="clay-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="htext">
+        <span class="clay-eyebrow" data-en="Resources">Tài nguyên</span>
+        <h1 data-en="News">Tin tức</h1>
+        <p class="lead" data-en="What is new at BizOn: new features, classes, songs, research and press coverage. Newest first; pick a type to filter.">BizOn có gì mới: tính năng, lớp học, bài hát, nghiên cứu và báo chí. Tin mới nhất ở trên; chọn một loại để lọc.</p>
+      </div>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+  <div class="tt-wrap">
+    <div class="tt-bar">
+      <div class="tt-loc" id="tt-loc" role="group" aria-label="Lọc tin theo loại" data-en-aria="Filter news by type"></div>
+      <p aria-live="polite"><span id="tt-dem" data-en="items">tin</span></p>
+    </div>
+    <ul class="tt-list" id="tt-list">
+      <li><noscript><a href="so-do-trang.html">Sơ đồ trang</a></noscript></li>
+    </ul>
+    <p id="tt-empty" hidden data-en="No news of this type yet.">Chưa có tin thuộc loại này.</p>
+    <p class="tt-more"><a href="bao-chi.html" data-en="BizOn and the team in the press →">BizOn và đội ngũ trên báo →</a> · <a href="am-nhac.html" data-en="Music Library →">Kho Âm nhạc →</a> · <a href="hoi-dap.html" data-en="FAQ →">Hỏi đáp →</a></p>
+  </div>
+</main>
+
+<script src="js/site-vnmap.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+<script src="js/tin-tuc-data.js" defer></script>
+<script src="js/tin-tuc.js" defer></script>
+</body>
+</html>

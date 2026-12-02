@@ -35,7 +35,7 @@ const VAI = {
   cmo: { nhan: { vi: 'CMO', en: 'CMO' }, ten: 'Mạnh Chi' }, coo: { nhan: { vi: 'COO', en: 'COO' }, ten: 'Bảo Ngọc' },
   sec: { nhan: { vi: 'Thư ký', en: 'Secretary' }, ten: 'Gia Hân' },
 };
-// Nhãn chính sách theo trang Chính sách (đặc tả 013): Gói Khám phá (Arcade, Bến Phù Sa) miễn phí; các game còn lại cần mã lớp từ 04/01/2027.
+// Nhãn chính sách theo trang Chính sách (đặc tả 013): Gói Khám phá (Arcade, Bến Phù Sa) miễn phí; các game còn lại cần mã lớp từ 02/12/2026.
 // Game trang Chính sách chưa nói rõ thì không ghi nhãn.
 const MIEN_PHI = { vi: 'Miễn phí', en: 'Free' }, MA_LOP = { vi: 'Cần mã lớp', en: 'Class code' };
 const HOI = { vi: 'Hỏi', en: 'Ask' };

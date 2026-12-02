@@ -6,8 +6,10 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const ROOT = path.join(__dirname, '..'), R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 let chromium; try { chromium = require('playwright').chromium; } catch (e) { chromium = require('playwright-core').chromium; }
-const home = R('index.html');
-assert.equal(home, R('academia3d-v2.html'), 'index.html phải giống hệt academia3d-v2.html');
+assert.equal(R('index.html'), R('academia3d-v2.html'), 'index.html phải giống hệt academia3d-v2.html');
+// 02/12/2026 (đặc tả 017, PR 3): khối «Công cụ bổ trợ» chuyển sang games.html#cong-cu; trang chủ còn một dòng liên kết
+const home = R('games.html');
+assert.ok(R('index.html').includes('href="games.html#cong-cu"'), 'trang chủ có liên kết tới Công cụ bổ trợ');
 const i = home.indexOf('<li class="hp-tool" id="hp-tinh-huong">');
 assert.ok(i > 0, 'có thẻ «Học qua tình huống»');
 // Thẻ «Lab thực hành» có thêm Phòng luyện pitch (đặc tả 010), mô tả «Năm lab»
@@ -29,7 +31,7 @@ const v = +R('sw.js').match(/bizon-v(\d+)/)[1]; assert.ok(v >= 1007, 'sw.js ph�
     const p = await b.newPage({ viewport: { width: w, height: 800 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route(/\.(mp4|mp3|m4a|woff2?)(\?|$)/, r => r.abort());
     await p.addInitScript(l => { try { localStorage.setItem('bizon-lang', l); } catch (e) {} }, lang);
-    await p.goto(BASE + '/index.html', { waitUntil: 'load', timeout: 60000 });
+    await p.goto(BASE + '/games.html', { waitUntil: 'load', timeout: 60000 });
     await p.locator('#hp-tinh-huong').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
     const c = await p.$eval('#hp-tinh-huong', el => ({ links: [...el.querySelectorAll('.hp-tool-links a')].map(a => [a.getAttribute('href'), a.textContent.trim(), a.getBoundingClientRect().height]), kick: el.querySelector('.hp-tool-kicker').textContent.trim(), img: el.querySelector('img').complete && el.querySelector('img').naturalWidth > 0 }));
     check(c.links.length === 2, w + ': hai liên kết (vùng chạm 44 px kiểm ở test/vung-cham-44.test.js)');

@@ -17,6 +17,7 @@ const src = fs.readFileSync(path.join(ROOT, 'js/bizon-clay-nav.js'), 'utf8');
 const m = src.match(/var SITE = window\.BZ_SITE = window\.BZ_SITE \|\| (\{[\s\S]*?\n {2}\});/);
 assert.ok(m, 'bizon-clay-nav.js có khối dữ liệu BZ_SITE');
 const SITE = JSON.parse(JSON.stringify(vm.runInNewContext('(' + m[1] + ')')));   // đưa về realm của test để so sánh deepEqual
+const SUB = SITE.groups.reduce((a, g) => a + g.items.length, 0);   // 22 từ 02/12/2026 (Tài nguyên thêm Tin tức, Hỏi đáp)
 assert.equal(SITE.groups.length, 5, 'menu có đúng 5 nhóm');
 assert.deepEqual(SITE.groups.map(g => g.vi), ['Trò chơi', 'Giải pháp', 'Nghiên cứu', 'Tài nguyên', 'Giới thiệu']);
 assert.deepEqual(SITE.groups.map(g => g.en), ['Games', 'Solutions', 'Research', 'Resources', 'About']);
@@ -42,8 +43,10 @@ const { chromium } = require('playwright');
     const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(page + ' ' + w + ': ' + e.message));
     await p.addInitScript(l => { try { localStorage.setItem('bizon-lang', l); } catch (e) {} }, lang);
-    await p.route(/\.(woff2?|mp3|m4a|mp4)(\?|$)/, r => r.abort()); await p.route(/supabase\.co/, r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
-    await p.goto(BASE + '/' + page, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(400);
+    // Đo bề rộng menu bằng đúng phông của trang (assets/fonts, tải tại chỗ): chặn phông thì chữ hiện bằng phông dự phòng
+    // của máy, trên máy CI (DejaVu Sans) rộng hơn khoảng 66 px nên test hỏng dù trang thật không tràn (02/12/2026).
+    await p.route(/\.(mp3|m4a|mp4)(\?|$)/, r => r.abort()); await p.route(/supabase\.co/, r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+    await p.goto(BASE + '/' + page, { waitUntil: 'load', timeout: 60000 }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
     return { ctx, p };
   };
   for (const [w, page, lang] of [[1100, 'index.html', 'vi'], [1280, 'bang-chung.html', 'vi'], [1440, 'games.html', 'en']]) {
@@ -91,7 +94,7 @@ const { chromium } = require('playwright');
     });
     ok(d.heads.join('|') === (lang === 'en' ? 'Games|Solutions|Research|Resources|About' : 'Trò chơi|Giải pháp|Nghiên cứu|Tài nguyên|Giới thiệu'), tag + ': bảng có 5 tiêu đề nhóm ' + d.heads.join('|'));
     ok(d.first === (lang === 'en' ? 'Home' : 'Trang chủ') && d.focus, tag + ': mục đầu «' + d.first + '», tiêu điểm vào mục đầu');
-    ok(d.n === 21 && !d.small, tag + ': 21 mục (Trang chủ + 20 trang con), mục nào cũng ≥ 44 px (' + d.small + ' mục thấp)');
+    ok(d.n === SUB + 1 && !d.small, tag + ': ' + (SUB + 1) + ' mục (Trang chủ + ' + SUB + ' trang con), mục nào cũng ≥ 44 px (' + d.small + ' mục thấp)');
     ok(/Classroom evidence|Bằng chứng lớp học/.test(d.cur || ''), tag + ': trang hiện tại được đánh dấu («' + d.cur + '»)');
     ok(d.sw <= 0, tag + ': không tràn ngang');
     await ctx.close();

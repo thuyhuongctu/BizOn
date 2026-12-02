@@ -37,6 +37,8 @@
         { href:'dinh-huong.html',          vi:'Định hướng tác động vùng', en:'Regional impact statement', dvi:'Đồng bằng sông Cửu Long và hội nhập', den:'The Mekong Delta and global integration' }
       ]},
       { id:'tai-nguyen', vi:'Tài nguyên', en:'Resources', items: [
+        { href:'tin-tuc.html',               vi:'Tin tức', en:'News', dvi:'BizOn có gì mới', den:'What is new at BizOn' },
+        { href:'hoi-dap.html',               vi:'Hỏi đáp', en:'FAQ', dvi:'Câu hỏi thường gặp, chia 4 nhóm', den:'Frequently asked, in 4 groups' },
         { href:'huong-dan.html',             vi:'Hướng dẫn chơi', en:'How to play', dvi:'Từng bước cho người mới', den:'Step by step for newcomers' },
         { href:'thu-vien.html',              vi:'Thư viện Sáng tạo', en:'Creative Library', dvi:'Tranh, video, MV, tình huống', den:'Art, videos, music videos, cases' },
         { href:'am-nhac.html',               vi:'Kho Âm nhạc', en:'Music Library', dvi:'Bài hát BizOn và lời', den:'BizOn songs and lyrics' },
@@ -51,12 +53,12 @@
     ],
     /* Nút chính (chị chọn 02/12/2026): «Chơi thử miễn phí» – Bến Phù Sa thuộc Gói Khám phá miễn phí (đặc tả 013) */
     cta: { href:'ben-phu-sa.html', vi:'Chơi thử miễn phí', en:'Try it free', svi:'Chơi thử', sen:'Try free' },
-    /* Hàng pháp lý cuối chân trang (đặc tả 017, PR 2) */
+    /* Hàng pháp lý cuối chân trang (đặc tả 017, PR 2). 02/12/2026 (chị chọn): bỏ «Sơ đồ trang» khỏi hàng này cho gọn;
+       trang so-do-trang.html vẫn còn, vẫn có trong sitemap.xml */
     legal: [
       { href:'dieu-khoan.html',  vi:'Điều khoản sử dụng', en:'Terms of use' },
       { href:'chinh-sach.html',  vi:'Chính sách dữ liệu & quyền riêng tư', en:'Data & privacy policy' },
-      { href:'tiep-can.html',    vi:'Tuyên bố tiếp cận', en:'Accessibility statement' },
-      { href:'so-do-trang.html', vi:'Sơ đồ trang', en:'Site map' }
+      { href:'tiep-can.html',    vi:'Tuyên bố tiếp cận', en:'Accessibility statement' }
     ],
     /* Mạng xã hội chính thức: chỉ thêm kênh khi chị gửi link (làm rõ 02/12/2026). Bỏ tham số theo dõi ?si= */
     social: [
