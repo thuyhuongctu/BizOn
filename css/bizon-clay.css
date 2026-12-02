@@ -223,14 +223,34 @@ main[tabindex="-1"]:focus{outline:none}
    ========================================================================== */
 #clay-footer{background:var(--clay-foot);color:var(--clay-foot-fg);margin-top:64px}
 #clay-footer .cf-wave{height:30px;background:radial-gradient(circle at 30px 0,var(--clay-bg) 29px,transparent 30px) 0 0/60px 30px repeat-x}
-#clay-footer .cf-inner{max-width:1080px;margin:0 auto;padding:28px 24px 40px;font-size:13px;line-height:1.6}
+#clay-footer .cf-inner{max-width:1200px;margin:0 auto;padding:28px 24px 40px;font-size:13px;line-height:1.6}
 #clay-footer .cf-top{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:32px;align-items:start}
 #clay-footer .cf-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #clay-footer .cf-brand p{margin:0;max-width:30ch;color:var(--clay-foot-fg)}
 #clay-footer .cf-logo{display:inline-flex;align-items:center;color:#fff;font-family:var(--clay-sans);font-weight:800;font-size:26px;letter-spacing:-.045em;line-height:1}
 #clay-footer .cf-o{position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em}
 #clay-footer .cf-o::after{content:"";position:absolute;right:.06em;top:50%;width:.26em;height:.26em;margin-top:-.13em;border-radius:50%;background:var(--clay-gold)}
-#clay-footer .cf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#clay-footer .cf-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+/* Chân trang chuẩn quốc tế (đặc tả 017, PR 2): mạng xã hội, đổi ngôn ngữ, hàng pháp lý */
+#clay-footer .cf-col summary{display:block;list-style:none;cursor:default}
+#clay-footer .cf-col summary::-webkit-details-marker{display:none}
+@media (max-width:560px){
+  #clay-footer nav.cf-cols{grid-template-columns:1fr;gap:0}   /* nav.: thắng quy tắc 2 cột ≤ 820 px đứng sau */
+  #clay-footer .cf-col{border-top:1px solid rgba(207,231,231,.16)}
+  #clay-footer .cf-col summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer}
+  #clay-footer .cf-col summary h4{margin:0}
+  #clay-footer .cf-col summary::after{content:"";width:8px;height:8px;margin-right:6px;border-right:2px solid #CFE7E7;border-bottom:2px solid #CFE7E7;transform:rotate(45deg)}
+  #clay-footer .cf-col[open] summary::after{transform:rotate(225deg)}
+  #clay-footer .cf-col[open]{padding-bottom:8px}
+  #clay-footer .cf-col summary:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+}
+#clay-footer .cf-social{display:flex;flex-wrap:wrap;gap:8px}
+#clay-footer .cf-lang{display:inline-flex;gap:4px;padding:4px;border-radius:var(--clay-r-pill);background:rgba(0,0,0,.18)}
+#clay-footer .cf-lang button{min-height:44px;padding:0 14px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-foot-fg);font:inherit;font-weight:800;cursor:pointer}
+#clay-footer .cf-lang button[aria-pressed="true"]{background:#0B4A4F;color:var(--clay-foot-link)}
+#clay-footer .cf-lang button:focus-visible,#clay-footer a:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+#clay-footer .cf-legal-links{font-weight:700}
+@media (min-width:821px) and (max-width:1099px){ #clay-footer .cf-top{grid-template-columns:1fr} #clay-footer .cf-cols{grid-template-columns:repeat(3,minmax(0,1fr))} }
 #clay-footer .cf-cols h4{margin:0 0 8px;font-family:var(--clay-head);font-size:13px;font-weight:800;color:#CFE7E7;letter-spacing:.02em}
 #clay-footer .cf-cols a{display:flex;align-items:center;min-height:44px;padding:3px 0;color:var(--clay-foot-fg)}
 #clay-footer .cf-cols a:hover{color:var(--clay-foot-link)}

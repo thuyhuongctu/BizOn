@@ -45,15 +45,20 @@
 
 ## Giai đoạn 3 – Câu chuyện 2: Chân trang và Điều khoản (P2) – PR 2
 
-- [ ] T007 [US2] Viết `test/chan-trang-chuan.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
+- [X] T007 [US2] Viết `test/chan-trang-chuan.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
   - **Trên 10 trang:** 5 cột khớp `BZ_SITE.groups`; hàng pháp lý đủ 4 liên kết và dòng ©; mọi liên kết mở được (đọc tệp trên đĩa, không 404).
   - **Mạng xã hội:** có `aria-label` và `rel="noopener"`.
   - **Màn 390 px:** cột thành khối gập/mở; liên kết ≥ 44 px; không tràn ngang.
   - **`dieu-khoan.html`:** đủ h1, ngày hiệu lực, mục lục neo, VI/EN, canonical, có trong sitemap; câu chữ miễn phí khớp trang Chính sách.
-- [ ] T008 [US2] Dựng lại `bizon-clay-footer.js` từ `BZ_SITE`: khối thương hiệu, 5 cột, mạng xã hội, hàng pháp lý. Thêm CSS và sinh lại chrome.
-- [ ] T009 [P] [US2] Soạn `dieu-khoan.html` song ngữ (8 mục), theo khung `chinh-sach.html`. **Chị duyệt câu chữ trước khi gộp.**
-- [ ] T010 [P] [US2] Tạo `so-do-trang.html`, dựng danh sách trang từ `BZ_SITE`, có canonical.
-- [ ] T011 [US2] Thêm hai trang mới vào `sitemap.xml` và `sw.js`. Sửa kỳ vọng 16 bộ test chạm chân trang.
+- [X] T008 [US2] Dựng lại `bizon-clay-footer.js` từ `BZ_SITE`: khối thương hiệu, 5 cột, mạng xã hội, hàng pháp lý. Thêm CSS và sinh lại chrome.
+- [X] T009 [P] [US2] Soạn `dieu-khoan.html` song ngữ (8 mục), theo khung `chinh-sach.html`. **Chị duyệt câu chữ trước khi gộp.**
+- [X] T010 [P] [US2] Tạo `so-do-trang.html`, dựng danh sách trang từ `BZ_SITE`, có canonical.
+- [X] T011 [US2] Thêm hai trang mới vào `sitemap.xml` và `sw.js`. Sửa kỳ vọng 16 bộ test chạm chân trang.
+
+> **Ghi chú khi làm PR 2 (02/12/2026):**
+> - **Cột «Trò chơi» ở chân trang:** giữ đúng 5 bản 3D theo Hành trình 3 bậc, như chị duyệt ngày 12/11/2026. Chân trang là lối vào chơi thẳng. Bốn cột còn lại khớp trang con của nhóm; BizOn Arcade nằm ở cột «Tài nguyên».
+> - **Điện thoại (≤ 560 px):** cột chân trang gập lại, bấm tiêu đề để mở, để trang không dài thêm nửa màn hình.
+> - **Câu chữ Điều khoản:** chờ chị duyệt trước khi gộp.
 
 ## Giai đoạn 4 – Câu chuyện 3: Trang chủ 8 khối (P3) – PR 3
 

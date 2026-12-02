@@ -34,7 +34,7 @@ test('kho báo chí liệt kê đủ mọi bài, mới nhất trước', () => {
 });
 
 test('kho báo chí có lối vào từ chân trang, Đội ngũ, Bằng chứng và sw.js', () => {
-  assert.ok(/href:'bao-chi\.html'/.test(read('js/bizon-clay-footer.js')), 'chân trang thiếu Kho báo chí');
+  assert.ok(/href:'bao-chi\.html'/.test(read('js/bizon-clay-nav.js')), 'menu và chân trang (cùng đọc BZ_SITE trong bizon-clay-nav.js, đặc tả 017) thiếu Báo chí');
   assert.ok(read('sw.js').includes("'./bao-chi.html'"), 'sw.js thiếu bao-chi.html');
   for (const f of ['doi-ngu.html', 'bang-chung.html'])
     assert.ok(read(f).includes('href="bao-chi.html"'), f + ' thiếu liên kết tới kho báo chí');
