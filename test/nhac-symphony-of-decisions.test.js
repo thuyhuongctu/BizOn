@@ -52,9 +52,9 @@ const ID = 'symphony-of-decisions', GOC = 'assets/audio/' + ID + '.mp3', NHE = '
       await q.clock.setFixedTime(new Date(ngay));
       await q.addInitScript(() => localStorage.setItem('bizon-lang', 'vi'));
       await q.goto(BASE + '/index.html', { waitUntil: 'load', timeout: 60000 }); await q.waitForTimeout(500);
-      const st = await q.evaluate(() => { const a = document.getElementById('hp-song-symphony'); const r = a && a.getBoundingClientRect(); return { vis: !!a && !a.hidden && r.height > 0, h: r ? r.height : 0, anim: a ? getComputedStyle(a.querySelector('.hp-eq i')).animationName : '', sw: document.documentElement.scrollWidth, umk: Math.round(document.querySelector('.hp-hero .hp-news:not(.hp-le)').getBoundingClientRect().top) }; });
+      const st = await q.evaluate(() => { const a = document.getElementById('hp-song-symphony'); const r = a && a.getBoundingClientRect(); return { vis: !!a && !a.hidden && r.height > 0, h: r ? r.height : 0, anim: a ? getComputedStyle(a.querySelector('.hp-eq i')).animationName : '', sw: document.documentElement.scrollWidth, umk: [...document.querySelectorAll('.hp-hero .hp-news')].filter(x => !x.hidden && x.getBoundingClientRect().height > 0).length }; });
       assert.equal(st.vis, hien, ngay + ': thông báo bài hát mới ' + (hien ? 'hiện' : 'ẩn'));
-      if (hien) { assert.ok(st.h >= 44, 'thông báo cao ≥ 44 px'); assert.equal(st.anim, rm ? 'none' : 'hpEq', rm ? 'giảm chuyển động: cột sóng đứng yên' : 'cột sóng nhạc nhảy'); assert.ok(st.umk < 900, 'tin UMK vẫn nằm trong màn đầu 900 px: ' + st.umk); }
+      if (hien) { assert.ok(st.h >= 44, 'thông báo cao ≥ 44 px'); assert.equal(st.anim, rm ? 'none' : 'hpEq', rm ? 'giảm chuyển động: cột sóng đứng yên' : 'cột sóng nhạc nhảy'); assert.ok(st.umk <= 1, 'trang chủ hiện tối đa 1 viên tin (đặc tả 017): ' + st.umk); }
       assert.ok(st.sw <= 360, ngay + ': trang chủ 360 px không tràn ngang');
       assert.deepEqual(e2, [], ngay + ': trang chủ không lỗi JS');
       await c.close();

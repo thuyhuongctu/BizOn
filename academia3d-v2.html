@@ -26,6 +26,7 @@
 <script src="js/bizon-boot.js"></script>
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/tin-tuc.css">
 <style>
   /* Trang chủ — cảnh hero đất sét động */
   .hp-hero{position:relative;overflow:hidden;padding:56px 0 0}
@@ -92,7 +93,7 @@
   .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;border-radius:50%;background:#F2C98A;box-shadow:inset 0 -14px 0 rgba(140,80,20,.18),inset 0 8px 0 rgba(255,255,255,.45),0 30px 40px -20px rgba(110,70,30,.5)}
   .hp-river{position:relative;height:150px;margin-top:-150px;z-index:3;pointer-events:none}
   .hp-wave{position:absolute;left:0;right:0;bottom:0}
-  .hp-sec{max-width:1200px;margin:0 auto;padding:96px 24px}
+  .hp-sec{max-width:1200px;margin:0 auto;padding:40px 24px}   /* 96 → 48 px (đặc tả 017, PR 3), 48 → 40 px (PR 4: chỗ cho khối «Tin mới») */
   .hp-eyebrow{font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)}
   .hp-h2{margin:6px 0 0;font-size:var(--clay-fs-h2);text-wrap:balance}
   .hp-cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
@@ -197,6 +198,8 @@
   .cn-refresh{flex:none}
   @media (max-width:420px){ #clay-nav .cn-dlwrap{display:none} .cn-refresh{width:32px;height:32px;font-size:15px} }
   @media (max-width:330px){ .cn-refresh{display:none} } /* máy cực hẹp: không đủ chỗ cho cả nút làm mới */
+  /* 1 100–1 279 px (02/12/2026): 5 nhóm menu sát mép; trang chủ ẩn nút làm mới (trình duyệt đã có) và thu đệm nút nhóm cho dư chỗ */
+  @media (min-width:1100px) and (max-width:1279px){ .cn-refresh{display:none} #clay-nav .cn-gbtn{padding:0 7px} }
   /* Bản tối «đất sét đêm» (data-theme do js/bizon-boot.js đặt; bản in giữ sáng) */
   @media screen{
     html[data-theme="dark"] .hp-game{box-shadow:inset 0 -9px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,236,210,.10),0 0 0 1px rgba(255,230,200,.08),0 30px 44px -26px rgba(0,0,0,.8)}
@@ -209,6 +212,80 @@
     html[data-theme="dark"] .cn-refresh{box-shadow:var(--clay-tray-shadow)}
   }
 .hp-news{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin-top:14px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)}.hp-news b{flex:none;padding:4px 10px;border-radius:999px;background:#E8762D;color:#033337;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.hp-news span{min-width:0}.hp-news:hover{color:var(--clay-teal)}.hp-news[hidden]{display:none}.hp-news.hp-le b{background:#26777A;color:#fff}.hp-news.hp-song b{display:inline-flex;align-items:center;gap:6px;background:#033337;color:#FFD58A}.hp-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.hp-eq i{display:block;width:3px;height:4px;border-radius:2px;background:currentColor;animation:hpEq .9s ease-in-out infinite}.hp-eq i:nth-child(2){animation-delay:.18s}.hp-eq i:nth-child(3){animation-delay:.36s}@keyframes hpEq{0%,100%{height:3px}50%{height:12px}}.hp-news.hp-song{animation:hpSong 2.6s ease-in-out infinite}@keyframes hpSong{0%,100%{box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 10px 18px -12px rgba(110,70,30,.5)}50%{box-shadow:inset 0 -4px 0 rgba(110,70,30,.1),0 0 0 4px rgba(255,213,138,.55),0 10px 22px -10px rgba(224,162,27,.7)}}@media (prefers-reduced-motion:reduce){.hp-eq i,.hp-news.hp-song{animation:none}.hp-eq i{height:8px}}
+
+  /* Trang chủ gọn (đặc tả 017, PR 3, 02/12/2026; chị chọn): 4 thẻ game nhỏ một hàng trên máy tính; dòng «Bản khác / Cho lớp học»
+     gập trong «Bản khác & cho lớp học»; công cụ bổ trợ chuyển sang games.html#cong-cu */
+  .hp-games{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+  .hp-game{border-radius:28px;padding:10px}
+  .hp-game-media{aspect-ratio:16/9;border-radius:20px}
+  .hp-game-body{padding:14px 8px 6px;gap:8px}
+  .hp-game h3{font-size:clamp(21px,1.9vw,25px)}
+  .hp-game p{font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .hp-game-cta{gap:10px 14px}
+  .hp-game-tr{right:10px;top:10px;padding:0 12px 0 6px}
+  .hp-game-lv{left:10px;top:10px}
+  .hp-more-ver{width:100%;font-size:14px;font-weight:700;color:var(--clay-sub)}
+  .hp-more-ver summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+  .hp-more-ver summary:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px;border-radius:8px}
+  .hp-more-ver .hp-alt{margin-top:4px}
+  .hp-tools-link{margin:22px 0 0;font-size:15px;font-weight:800}
+  .hp-tools-link a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+
+  /* Dải số có nguồn và khối «Nghiên cứu & đội ngũ» bản ngắn (đặc tả 017, PR 3) */
+  .hp-stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+  .hp-stats a{text-decoration:none;display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:18px 20px;border-radius:24px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-shadow-sm)}
+  .hp-stats b{font-family:var(--clay-head);font-size:clamp(24px,2.4vw,30px);font-weight:800;line-height:1.1;color:var(--clay-teal)}
+  .hp-stats span{font-size:14px;line-height:1.45;color:var(--clay-sub)}
+  .hp-more-bc{margin-top:18px}
+  .hp-more-bc-in{display:grid;gap:16px;margin-top:12px}
+  .hp-more-bc-in>div[style*="margin-top:72px"]{margin-top:8px !important}
+  .hp-people{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+  .hp-people li{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border-radius:24px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm)}
+  .hp-people b{font-family:var(--clay-head);font-size:21px;font-weight:800;color:var(--clay-ink)}
+  .hp-people span{font-size:14.5px;line-height:1.5;color:var(--clay-sub)}
+  .hp-people-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-weight:800;font-size:15px}
+  .hp-pt{display:grid;gap:28px 48px;align-items:start}
+  @media (min-width:960px){ .hp-pt{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:28px 36px}
+    .hp-pt-l .hp-people{grid-template-columns:repeat(2,minmax(0,1fr))} .hp-pt-l .hp-people li{padding:14px 18px}
+    .hp-pt-l .hp-people-links{gap:4px 14px;margin-top:8px;font-size:14px} .hp-pt-l .hp-h2{max-width:none !important} }
+  .hp-tin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+  .hp-tin-head h2{margin:0;font-family:var(--clay-head);font-size:24px;font-weight:800;line-height:1.2;color:var(--clay-ink)}
+  .hp-tin-all{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+  .hp-tin-list{gap:10px}
+  .hp-tin-list .tt-item article{padding:12px 18px;border-radius:18px}
+  .hp-tin-list .tt-meta{margin-bottom:2px}
+  .hp-tin-list .tt-t{font-size:16px}
+  .hp-tin-list .tt-s{display:none}
+  @media (max-width:640px){ #hp-su-viet img{display:none} .hp-pt{gap:18px} .hp-tin-list{gap:8px} .hp-tin-list .tt-item article{padding:10px 16px}
+    .hp-people-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:14px;margin-top:10px} }
+  .hp-people-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+
+  /* Gọn thêm (đặc tả 017, PR 3): mô tả game 3 dòng; điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
+  .hp-game p{-webkit-line-clamp:3}
+  @media (max-width:560px){
+    .hp-game-media{aspect-ratio:2/1}
+    .hp-game p{-webkit-line-clamp:2}
+    section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+    section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"] a{padding:8px !important;border-radius:20px !important;gap:8px !important}
+    section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"] a > div:last-child > div:first-child{font-size:17px !important}
+    section[style*="--clay-ink"] div[style*="minmax(min(100%,200px)"] a > div:last-child > div + div{display:none}
+  }
+
+  /* Thẻ Cổng Trò Chơi Sử Việt gọn hơn trên trang chủ: đoạn kể chuyện 3 dòng, câu trích 2 dòng (chữ đầy đủ vẫn còn cho trình đọc màn hình) */
+  #hp-su-viet > div > div:nth-child(4){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #hp-su-viet > div > div:nth-child(6){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+  #hp-su-viet{margin-top:16px !important}
+  #hp-su-viet > div > div:nth-child(5){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:0 !important;border-bottom:10px solid transparent}   /* nửa dòng thứ 3 không lộ ra vùng đệm dưới */
+  #hp-su-viet img{max-height:180px !important}
+
+  /* Dải Hành trình trên trang chủ chỉ giữ tên chặng; quy tắc mang hành trang sang bậc sau đọc đầy đủ ở hanh-trinh.html */
+  .hp-journey-steps small{display:none}
+  .hp-journey{padding:18px 22px}
+
+  @media (max-width:560px){ .hp-game-kicker{display:none} }   /* điện thoại: nhãn bậc đã có trên ảnh («Bậc 1») */
+
+  .hp-games{margin-top:22px} .hp-stats{margin-top:20px} .hp-people{margin-top:18px} .hp-journey{margin-top:20px}
+
   /* Giao diện tối (02/12/2026): teal và vàng được nâng sáng, nên chữ/biểu tượng trên nền teal, vàng đổi sang màu sẫm; nhãn cam nâu cố định đổi sang cam sáng */
   @media screen{
     html[data-theme="dark"] .hp-more-i.play,html[data-theme="dark"] .hp-intro-dot,html[data-theme="dark"] .hp-journey-steps li b{color:#062A2E}
@@ -244,8 +321,8 @@
         </nav>
         <a class="hp-news hp-le" id="hp-le-20-11" href="ngay-nha-giao-20-11.html" data-tu="2026-11-10" data-den="2026-11-30" hidden><b>20/11</b><span data-en="Thank you, teachers · write a card for your teacher with Tèo Soi →">Tri ân thầy cô · viết thiệp gửi thầy cô cùng Tèo Soi →</span></a>
         <a class="hp-news hp-song hp-le" id="hp-song-symphony" href="am-nhac.html#symphony-of-decisions" data-tu="2026-12-01" data-den="2027-01-31" hidden><b><span class="hp-eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-en="New song">Bài hát mới</span></b><span data-en="«The Symphony of Decisions» · the BizOn Land theme song · watch the 3D MV →">«The Symphony of Decisions» · bài hát chủ đề BizOn Land · xem MV 3D →</span></a>
+        <a class="hp-news hp-le" id="hp-umk" href="bang-chung.html#lop-quoc-te-umk" data-tu="2026-11-13" data-den="2026-11-30" hidden><b data-en="New">Tin mới</b><span data-en="17–19 Nov 2026 · 160 students from UM Kendari (Indonesia) learn and play Bật Nghiệp 3D on Zoom with Can Tho University →">17–19/11/2026 · 160 sinh viên UM Kendari (Indonesia) học và chơi Bật Nghiệp 3D qua Zoom cùng ĐH Cần Thơ →</span></a>
         <script>(function(){var d=new Date(),k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);[].forEach.call(document.querySelectorAll('.hp-le'),function(a){if(k>=a.dataset.tu&&k<=a.dataset.den)a.hidden=false;});})();</script>
-        <a class="hp-news" href="bang-chung.html#lop-quoc-te-umk"><b data-en="New">Tin mới</b><span data-en="17–19 Nov 2026 · 160 students from UM Kendari (Indonesia) learn and play Bật Nghiệp 3D on Zoom with Can Tho University →">17–19/11/2026 · 160 sinh viên UM Kendari (Indonesia) học và chơi Bật Nghiệp 3D qua Zoom cùng ĐH Cần Thơ →</span></a>
         <p class="hp-lead" data-en="Business simulation games: you make the decisions, the game shows the result and explains why. The same decisions always give the same result, so instructors can grade fairly and the class can compare. Lumina, the advisor, asks questions so you draw your own lessons.">Trò chơi mô phỏng kinh doanh: bạn ra quyết định, game cho thấy kết quả và giải thích vì sao. Cùng quyết định luôn cho cùng kết quả, nên thầy cô chấm công bằng và cả lớp so sánh được với nhau. Cố vấn Lumina đặt câu hỏi để bạn tự rút ra bài học.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">
           <a class="hp-cta" style="background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -7px 0 rgba(110,70,30,.12),inset 0 4px 0 rgba(255,255,255,.9),0 16px 24px -14px rgba(110,70,30,.45))" href="#cong" data-en="See all simulations">Xem tất cả trò chơi</a>
@@ -277,7 +354,7 @@
   </section>
 
   <!-- NGHIÊN CỨU · HỢP TÁC (28/11/2026): sinh viên, giảng viên đã có lối vào ở màn đầu; mục này chỉ giữ hai nhóm chưa có -->
-  <section style="background:var(--clay-teal-2);padding:8px 0 96px">
+  <section style="background:var(--clay-teal-2);padding:8px 0 44px">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
       <div class="hp-eyebrow" style="color:#FFFFFF" data-en="Research and partnerships">Nghiên cứu và hợp tác</div>
       <h2 class="hp-h2" style="max-width:18em;color:#fff" data-en="Here for research or a partnership?">Bạn đến để nghiên cứu hay hợp tác?</h2>
@@ -301,7 +378,7 @@
   <!-- PRODUCTS -->
   <section id="cong" class="hp-sec">
     <div class="hp-eyebrow" data-en="Three levels · four games · one continuous journey · three support tools">Ba bậc · bốn trò chơi · một hành trình liền mạch · ba công cụ bổ trợ</div>
-    <h2 class="hp-h2" style="max-width:18em" data-en="Learn business by making consequential decisions.">Học kinh doanh bằng những quyết định có hệ quả.</h2>
+    <h2 class="hp-h2" style="max-width:26em" data-en="Learn business by making consequential decisions.">Học kinh doanh bằng những quyết định có hệ quả.</h2>
     <p class="hp-games-lead" data-en-html="Level 1 is the recommended starting point. Play each level on its own, or play all three as <a href=&quot;#hp-journey&quot;>one continuous journey</a> with the same team. Every game has a 3D version and a 2D version.">Nên bắt đầu từ Bậc 1. Chơi từng bậc riêng, hoặc chơi cả ba bậc thành <a href="#hp-journey">một hành trình liền mạch</a> với cùng một đội. Trò chơi nào cũng có bản 3D và bản 2D.</p>
     <ol class="hp-games">
       <li class="hp-game">
@@ -311,7 +388,7 @@
           <h3>Bến Phù Sa</h3>
           <p data-en="A riverside street-vendor start-up on Bến Phù Sa's floating market: pick a Method, Product and Location each week, and learn when to test cheap and when to scale.">Khởi nghiệp gánh hàng rong trên sông nước Bến Phù Sa: mỗi tuần chọn Phương thức – Món hàng – Địa điểm, học khi nào nên thử nhanh và khi nào nên nhân rộng.</p>
           <ul class="hp-game-meta"><li data-en="5 weeks">5 tuần</li><li data-en="Solo or team">Một mình hoặc nhóm</li></ul><span class="hp-gia" data-gia="mien-phi" data-en="✓ Free">✓ Miễn phí</span>
-          <div class="hp-game-cta"><a class="hp-play" href="ben-phu-sa-3d.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="ben-phu-sa-v8.html" data-en="3D · team play">3D · chơi nhóm</a><a href="ben-phu-sa.html" data-en="2D">2D</a><a href="ben-phu-sa-v2.html" data-en="Lean 2D">Bản gọn</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-ben-phu-sa.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></div>
+          <div class="hp-game-cta"><a class="hp-play" href="ben-phu-sa-3d.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><details class="hp-more-ver"><summary data-en="Other versions &amp; for classes">Bản khác &amp; cho lớp học</summary><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="ben-phu-sa-v8.html" data-en="3D · team play">3D · chơi nhóm</a><a href="ben-phu-sa.html" data-en="2D">2D</a><a href="ben-phu-sa-v2.html" data-en="Lean 2D">Bản gọn</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-ben-phu-sa.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></details></div>
         </div>
       </li>
       <li class="hp-game lv2">
@@ -321,7 +398,7 @@
           <h3>Bật Nghiệp</h3>
           <p data-en="Build and operate a business through multi-round strategic decisions in a Vietnamese context.">Xây dựng và điều hành doanh nghiệp qua các vòng quyết định chiến lược trong bối cảnh Việt Nam.</p>
           <ul class="hp-game-meta"><li data-en="6 rounds">6 vòng</li><li data-en="Teams of 5 roles">Đội 5 vai</li></ul><span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
-          <div class="hp-game-cta"><a class="hp-play" href="BizOn Game 3D.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="game.html" data-en="2D">2D</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-doi.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></div>
+          <div class="hp-game-cta"><a class="hp-play" href="BizOn Game 3D.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><details class="hp-more-ver"><summary data-en="Other versions &amp; for classes">Bản khác &amp; cho lớp học</summary><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="game.html" data-en="2D">2D</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-doi.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></details></div>
         </div>
       </li>
       <li class="hp-game lv3">
@@ -331,7 +408,7 @@
           <h3 data-en="Brand Passport">Hộ Chiếu Thương Hiệu</h3>
           <p data-en="Take a Vietnamese brand across borders through market intelligence, entry strategy, adaptation and resilience.">Đưa thương hiệu Việt vượt biên giới bằng thông tin thị trường, phương thức thâm nhập, thích nghi và sức chống chịu.</p>
           <ul class="hp-game-meta"><li data-en="6 quarters">6 quý</li><li data-en="7 markets">7 thị trường</li></ul><span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
-          <div class="hp-game-cta"><a class="hp-play" href="Ho Chieu Thuong Hieu 3D.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="brand-passport.html" data-en="2D">2D</a><a href="brand-passport-v2.html" data-en="Lean 2D">Bản gọn</a><a href="Ho Chieu Mini 3D.html" data-en="Lite 3D">Rút gọn 3D</a><a href="Ho Chieu Mini.dc.html" data-en="Lite 2D">Rút gọn 2D</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-hc-thuong-hieu.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></div>
+          <div class="hp-game-cta"><a class="hp-play" href="Ho Chieu Thuong Hieu 3D.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><details class="hp-more-ver"><summary data-en="Other versions &amp; for classes">Bản khác &amp; cho lớp học</summary><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="brand-passport.html" data-en="2D">2D</a><a href="brand-passport-v2.html" data-en="Lean 2D">Bản gọn</a><a href="Ho Chieu Mini 3D.html" data-en="Lite 3D">Rút gọn 3D</a><a href="Ho Chieu Mini.dc.html" data-en="Lite 2D">Rút gọn 2D</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-hc-thuong-hieu.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></details></div>
         </div>
       </li>
       <li class="hp-game lv3">
@@ -341,7 +418,7 @@
           <h3 data-en="Durian Passport">Hộ Chiếu Sầu Riêng</h3>
           <p data-en="Take Vietnamese durian to the world over 6 seasons on a walkable 3D map: planting-area codes, the China phytosanitary protocol, official vs border trade, frozen and premium markets. Teams of 5 roles compete against rule-based virtual rivals.">Đưa sầu riêng Việt ra thế giới qua 6 vụ trên bản đồ 3D đi lại được: mã số vùng trồng, nghị định thư kiểm dịch với Trung Quốc, chính ngạch – tiểu ngạch, đông lạnh và thị trường cao cấp. Đội 5 vai đấu với các đối thủ ảo theo luật tất định.</p>
           <ul class="hp-game-meta"><li data-en="6 seasons">6 vụ</li><li data-en="Teams of 5 roles">Đội 5 vai</li></ul><span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
-          <div class="hp-game-cta"><a class="hp-play" href="lab/ho-chieu-sau-rieng-3d.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="lab/ho-chieu-sau-rieng.html" data-en="2D">2D</a><a href="lab/ho-chieu-sau-rieng-v2.html" data-en="Lean 2D">Bản gọn</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-hc-sau-rieng.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></div>
+          <div class="hp-game-cta"><a class="hp-play" href="lab/ho-chieu-sau-rieng-3d.html"><span data-en="Play in 3D">Chơi bản 3D</span><span aria-hidden="true">→</span></a><details class="hp-more-ver"><summary data-en="Other versions &amp; for classes">Bản khác &amp; cho lớp học</summary><div class="hp-alt"><span data-en="Other versions:">Bản khác:</span><a href="lab/ho-chieu-sau-rieng.html" data-en="2D">2D</a><a href="lab/ho-chieu-sau-rieng-v2.html" data-en="Lean 2D">Bản gọn</a></div><div class="hp-alt hp-lop"><span data-en="For class:">Cho lớp học:</span><a href="lop-hoc.html" data-en="Classroom playbook">Kịch bản lớp học</a><a href="van-phong-hc-sau-rieng.html" data-en="🏢 Team office">🏢 Văn phòng đội</a></div></details></div>
         </div>
       </li>
     </ol>
@@ -355,65 +432,16 @@
       <span class="hp-gia" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span>
       <span class="hp-journey-cta"><span data-en="Start the journey">Bắt đầu hành trình</span><span aria-hidden="true">→</span></span>
     </a>
-    <div class="hp-tools-head"><h3 data-en="Support tools">Công cụ bổ trợ</h3><p data-en="Use alongside the games to practise one model or skill at a time.">Dùng kèm trò chơi để luyện riêng từng mô hình hoặc kỹ năng.</p></div>
-    <ul class="hp-tools">
-      <li class="hp-tool">
-        <div class="hp-tool-img"><img src="assets/hc/item/forecast.png" alt="" loading="lazy"></div>
-        <div>
-          <div class="hp-tool-kicker" data-en="STRATEGY MODEL">MÔ HÌNH CHIẾN LƯỢC</div>
-          <h4>IE Lab</h4>
-          <p data-en="Experiment with internationalization assumptions and observe how strategic variables change outcomes.">Thử nghiệm các giả định quốc tế hóa và quan sát các biến số chiến lược làm thay đổi kết quả ra sao.</p>
-          <div class="hp-tool-links"><a href="lab/ie-lab.html" data-en="Explore the model">Khám phá mô hình</a></div>
-        </div>
-      </li>
-      <li class="hp-tool" id="hp-aibis">
-        <div class="hp-tool-img"><img src="assets/hc/item/network.png" alt="" loading="lazy"></div>
-        <div>
-          <div class="hp-tool-kicker" data-en="STRATEGY MODEL">MÔ HÌNH CHIẾN LƯỢC</div>
-          <h4>AIBIS <span class="hp-tool-tag" data-en="Preview · illustrative data">Bản xem thử · số liệu minh hoạ</span></h4>
-          <p data-en="Suggests how to enter a market: ranks six entry modes (export, licensing, joint venture, strategic alliance, wholly-owned FDI, digital entry) from a firm profile and a country profile.">Gợi ý cách thâm nhập thị trường: xếp hạng sáu phương thức (xuất khẩu, cấp phép, liên doanh, liên minh chiến lược, FDI 100 %, kênh số) theo hồ sơ doanh nghiệp và hồ sơ quốc gia.</p>
-          <div class="hp-tool-links"><a href="aibis-entry-mode-preview.html" data-en="Try the model">Xem thử mô hình</a><a href="ho-chieu-thuong-hieu.html" data-en="Used in Brand Passport">Dùng trong Hộ Chiếu Thương Hiệu</a></div>
-        </div>
-      </li>
-      <li class="hp-tool">
-        <div class="hp-tool-img"><img src="assets/cmr-lab/dragon-magnifier-cut.webp" alt="" loading="lazy" style="padding:6%"></div>
-        <div>
-          <div class="hp-tool-kicker" data-en="PRACTICUM LABS">LAB THỰC HÀNH</div>
-          <h4 data-en="Practicum labs">Lab thực hành</h4>
-          <p data-en="Five labs, each fits in one class session:">Năm lab, mỗi lab gọn trong một buổi học:</p>
-          <ul class="hp-tool-list"><li data-en="CMR Lab: work out how much of each sale is left to cover fixed costs (the contribution margin ratio).">CMR Lab: tính mỗi đồng doanh thu còn lại bao nhiêu để bù định phí (tỷ lệ số dư đảm phí).</li><li data-en="CVP Lab: find how much you must sell to break even, from costs, volume and profit.">CVP Lab: tìm mức bán để hòa vốn, từ quan hệ chi phí – sản lượng – lợi nhuận.</li><li data-en="Gravity Lab: see how the size of economies and the distance between them shape trade and foreign direct investment (FDI) into Viet Nam.">Gravity Lab: xem quy mô nền kinh tế và khoảng cách giữa các nước ảnh hưởng thế nào đến thương mại và vốn đầu tư nước ngoài (FDI) vào Việt Nam.</li><li data-en="FDI Lab: run a foreign-invested factory for 8 quarters, handling local content, rules of origin and transshipment.">FDI Lab: điều hành một nhà máy vốn nước ngoài qua 8 quý, xử lý tỷ lệ nội địa hóa, quy tắc xuất xứ và hàng trung chuyển.</li><li data-en="Pitch room: a team pitches for 7 minutes by role to a virtual investment board, answers its questions, then scores itself and checks three key figures.">Phòng luyện pitch: đội trình bày 7 phút theo vai trước Hội đồng đầu tư ảo, trả lời câu hỏi, rồi tự chấm và kiểm ba con số chính.</li></ul>
-          <div class="hp-tool-links"><a href="lab/cmr-lab.html">CMR Lab</a><a href="lab/cvp-studio.html">CVP Lab</a><a href="https://gravity.bizonland.com/">Gravity Lab</a><a href="lab/nha-may-fdi.html">FDI Lab</a><a href="lab/pitch-goi-von.html" data-en="Pitch room">Phòng luyện pitch</a></div>
-        </div>
-      </li>
-      <li class="hp-tool" id="hp-tinh-huong">
-        <div class="hp-tool-img"><img src="assets/cham/anh-v2/thu-vien.webp" alt="" loading="lazy" style="padding:6%"></div>
-        <div>
-          <div class="hp-tool-kicker" data-en="CASE STUDIES">HỌC QUA TÌNH HUỐNG</div>
-          <h4 data-en="Cases">Tình huống</h4>
-          <p data-en="Business cases from the Mekong Delta, each opening a game or a decision set:">Tình huống kinh doanh ở ĐBSCL, mỗi tình huống mở sang một trò chơi hoặc một bộ quyết định:</p>
-          <ul class="hp-tool-list"><li data-en="Case library: filter cases by discipline, region and level.">Thư viện tình huống: lọc case theo ngành học, vùng và bậc.</li><li data-en="Startup cases: choose an option, give a reason, see what happens and why. Fictional cases, no score.">Tình huống khởi nghiệp: chọn phương án, ghi lý do, xem hệ quả và «Vì sao?». Tình huống giả định, không chấm điểm.</li></ul>
-          <div class="hp-tool-links"><a href="thu-vien-tinh-huong.html" data-en="Case library">Thư viện tình huống</a><a href="lab/khoi-nghiep-tinh-huong.html" data-en="Startup cases">Tình huống khởi nghiệp</a></div>
-        </div>
-      </li>
-      <li class="hp-tool">
-        <div class="hp-tool-img"><img src="assets/character/arcade-rong-bay-sau-rieng-cut.webp" alt="" loading="lazy" style="padding:6%"></div>
-        <div>
-          <div class="hp-tool-kicker" data-en="SKILL DRILLS">LUYỆN KỸ NĂNG</div>
-          <h4>Arcade</h4>
-          <p data-en="Short, focused simulations for practicing one business skill or decision pattern at a time.">Các mô phỏng ngắn, tập trung để luyện một kỹ năng hoặc một mẫu quyết định kinh doanh.</p>
-          <div class="hp-tool-links"><a href="games.html" data-en="Practice a skill">Luyện một kỹ năng</a></div>
-        </div>
-      </li>
-    </ul>
+    <p class="hp-tools-link"><a href="games.html#cong-cu"><span data-en="Support tools: IE Lab, AIBIS, practice Labs, case library">Công cụ bổ trợ: IE Lab, AIBIS, Lab thực hành, Thư viện tình huống</span> →</a></p>
   </section>
 
   <!-- TRAILERS -->
   <section style="position:relative;background:var(--clay-ink);color:#E1F2F5">
     <div style="height:36px;background:radial-gradient(circle at 36px 0,var(--clay-bg) 35px,transparent 36px) 0 0/72px 36px repeat-x" aria-hidden="true"></div>
-    <div style="max-width:1200px;margin:0 auto;padding:56px 24px 96px">
+    <div style="max-width:1200px;margin:0 auto;padding:28px 24px 44px">
       <div class="hp-eyebrow" style="color:#FFD58A" data-en="Trailer · built from real in-game footage">Trailer · dựng từ hình ảnh trong game</div>
       <h2 class="hp-h2" style="color:#fff" data-en="Watch before you play.">Xem trước khi bắt đầu.</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:36px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:28px">
         <a style="display:flex;flex-direction:column;gap:14px;padding:12px;border-radius:30px;background:#0B4A4F;color:#E1F2F5;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2),inset 0 5px 0 rgba(255,255,255,.08)" href="assets/video/bizon-trailer-v6-720p.mp4" data-trailer="assets/video/bizon-trailer-v6-720p.mp4" data-poster="assets/video/bizon-trailer-poster.webp" data-title="Bật Nghiệp" data-title-en="Bật Nghiệp">
           <div style="position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#022225"><img src="assets/video/bizon-trailer-poster.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy"><span class="hp-vplay" aria-hidden="true">▶</span></div>
           <div style="padding:0 8px 8px"><div style="font-family:var(--clay-head);font-size:24px;font-weight:700;color:#fff">Bật Nghiệp</div><div style="margin-top:2px;font-size:14px;color:#9CC9C9" data-en="A 6-round market arena · English narration · with music · 1:30">Đấu trường 6 vòng thị trường · thuyết minh tiếng Anh · có nhạc · 1:30</div></div>
@@ -456,6 +484,17 @@
           <a style="padding:13px 20px;border-radius:18px;background:var(--clay-card);color:var(--clay-ink);font-weight:800;font-size:14px;box-shadow:inset 0 -5px 0 rgba(110,70,30,.12),0 12px 20px -14px rgba(110,70,30,.5)" href="lumina.html" data-en="How Lumina works →">Cách Lumina hoạt động →</a>
         </div>
       </div>
+
+    </div>
+    <!-- Dải số có nguồn (đặc tả 017, PR 3; chị chọn 02/12/2026): mỗi con số dẫn tới nguồn của nó -->
+    <ul class="hp-stats" aria-label="BizOn qua các con số" data-en-aria="BizOn in numbers">
+      <li><a href="bang-chung.html#quy-mo"><b>n = 40</b><span data-en="students in the retrospective BizArena evidence">sinh viên trong bằng chứng hồi cứu BizArena</span></a></li>
+      <li><a href="bang-chung.html#lop-quoc-te-umk"><b>160</b><span data-en="students, 32 teams · international class with UM Kendari, 11/2026">sinh viên, 32 đội · lớp quốc tế cùng UM Kendari, 11/2026</span></a></li>
+      <li><a href="bang-chung.html#nguon-du-lieu"><b>15</b><span data-en="knowledge questions in the pre–post survey">câu kiến thức trong khảo sát trước–sau</span></a></li>
+      <li><a href="hanh-trinh.html"><b data-en="3 levels · 4 games">3 bậc · 4 game</b><span data-en="one continuous learning journey">một hành trình học liền mạch</span></a></li>
+    </ul>
+    <details class="hp-more-ver hp-more-bc"><summary data-en="More: three commitments and the path from research to learning design">Xem thêm: ba cam kết và lộ trình từ nghiên cứu đến thiết kế học tập</summary>
+      <div class="hp-more-bc-in">
       <div style="display:flex;flex-direction:column;gap:16px">
         <div style="display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:20px;border-radius:26px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -7px 0 rgba(110,70,30,.08),inset 0 4px 0 #fff,0 18px 26px -20px rgba(110,70,30,.5))">
           <div style="width:56px;height:56px;border-radius:50%;background:var(--clay-c1);display:grid;place-items:center;font-family:var(--clay-head);font-weight:800;font-size:20px;color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -5px 0 rgba(0,0,0,.1),inset 0 3px 0 rgba(255,255,255,.5))">01</div>
@@ -470,9 +509,7 @@
           <div><div style="font-family:var(--clay-head);font-size:22px;font-weight:800;line-height:1.15" data-en="Learning evidence">Đo lường học tập</div><p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--clay-sub)" data-en="Game mechanics connect with learning outcomes, pre/post measures and documented limitations.">Cơ chế game được liên kết với chuẩn đầu ra, đo lường trước–sau và các giới hạn được công bố.</p></div>
         </div>
       </div>
-    </div>
-
-    <div style="margin-top:72px;padding:34px 28px;border-radius:36px;background:var(--clay-tray);box-shadow:inset 0 6px 12px rgba(110,70,30,.15)">
+<div style="margin-top:72px;padding:34px 28px;border-radius:36px;background:var(--clay-tray);box-shadow:inset 0 6px 12px rgba(110,70,30,.15)">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
         <div style="font-family:var(--clay-head);font-size:32px;font-weight:800" data-en="From theory to decision.">Từ lý thuyết đến quyết định.</div>
         <div class="hp-eyebrow" style="color:#9F4612" data-en="Research → learning design">Từ nghiên cứu đến thiết kế học tập</div>
@@ -487,36 +524,35 @@
         <li style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px"><span style="width:64px;height:64px;border-radius:50%;background:var(--clay-c3);display:grid;place-items:center;font-family:var(--clay-head);font-size:22px;font-weight:800;color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -6px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.55),0 12px 16px -10px rgba(110,70,30,.6))">07</span><span style="font-family:var(--clay-head);font-size:19px;font-weight:800;line-height:1.14" data-en="Evidence">Bằng chứng</span><span style="font-size:13px;line-height:1.4;color:var(--clay-sub)" data-en="Observable learning artifacts">Sản phẩm học tập quan sát được</span></li>
       </ol>
     </div>
+      </div>
+    </details>
+
+
   </section>
 
   <!-- PEOPLE + MUSIC -->
   <section class="hp-sec" style="padding-top:0">
+    <div class="hp-pt">
+    <div class="hp-pt-l">
     <div class="hp-eyebrow" data-en="People & intellectual identity">Con người và bản sắc trí tuệ</div>
-    <h2 class="hp-h2" style="max-width:20em" data-en="Research-led, locally grounded, globally oriented.">Dẫn dắt bởi nghiên cứu, bắt nguồn từ Việt Nam, hướng đến toàn cầu.</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:36px">
-      <article style="display:grid;grid-template-columns:68px 1fr;gap:18px;padding:26px;border-radius:30px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.55))">
-        <div style="width:68px;height:68px;border-radius:24px;display:grid;place-items:center;background:var(--clay-teal);color:#fff;font-family:var(--clay-head);font-weight:800;font-size:24px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.25)">TH</div>
-        <div><h3 style="margin:0;font-family:var(--clay-head);font-weight:800;font-size:26px;line-height:1.14" data-en="Do Thuy Huong">Đỗ Thùy Hương</h3><div style="margin-top:4px;font-size:14px;font-weight:700;color:var(--clay-teal)" data-en="Founder & Project Lead · PhD Candidate in Business Administration, Can Tho University">Sáng lập &amp; Chủ nhiệm dự án · Nghiên cứu sinh Quản trị Kinh doanh, Đại học Cần Thơ</div><p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--clay-sub)" data-en="Research in internationalization strategy, firm performance, meta-analysis, quantitative methods and AI-assisted management research.">Nghiên cứu chiến lược quốc tế hóa, hiệu quả hoạt động kinh doanh của doanh nghiệp, meta-analysis, phương pháp định lượng và ứng dụng AI trong nghiên cứu quản trị.</p></div>
-      </article>
-      <article style="display:grid;grid-template-columns:68px 1fr;gap:18px;padding:26px;border-radius:30px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 22px 30px -22px rgba(110,70,30,.55))">
-        <div style="width:68px;height:68px;border-radius:24px;display:grid;place-items:center;background:var(--clay-orange);color:#1F0E02;font-family:var(--clay-head);font-weight:800;font-size:24px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.25)">AT</div>
-        <div><h3 style="margin:0;font-family:var(--clay-head);font-weight:800;font-size:26px;line-height:1.14" data-en="Assoc. Prof. Dr. Phan Anh Tu">PGS.TS. Phan Anh Tú</h3><div style="margin-top:4px;font-size:14px;font-weight:700;color:var(--clay-teal)" data-en="Co-founder & Chief Academic Advisor">Đồng sáng lập &amp; Cố vấn học thuật trưởng</div><p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--clay-sub)" data-en="Academic direction, model review, classroom implementation design and alignment between simulations and learning outcomes.">Định hướng học thuật, phản biện mô hình, thiết kế triển khai trong lớp học và bảo đảm sự gắn kết giữa mô phỏng với mục tiêu đào tạo.</p></div>
-      </article>
+    <h2 class="hp-h2" style="max-width:30em" data-en="Research-led, locally grounded, globally oriented.">Dẫn dắt bởi nghiên cứu, bắt nguồn từ Việt Nam, hướng đến toàn cầu.</h2>
+    <!-- Nghiên cứu & đội ngũ, bản ngắn (đặc tả 017, PR 3): tiểu sử đầy đủ ở doi-ngu.html, tầm nhìn ở dinh-huong.html, nhạc ở am-nhac.html -->
+    <ul class="hp-people">
+      <li><b data-en="Do Thuy Huong">Đỗ Thùy Hương</b><span data-en="Founder &amp; project lead · PhD candidate in Business Administration, Can Tho University">Sáng lập &amp; Chủ nhiệm dự án · Nghiên cứu sinh Quản trị Kinh doanh, Đại học Cần Thơ</span></li>
+      <li><b data-en="Assoc. Prof. Dr. Phan Anh Tu">PGS.TS. Phan Anh Tú</b><span data-en="Co-founder &amp; chief academic advisor">Đồng sáng lập &amp; Cố vấn học thuật trưởng</span></li>
+    </ul>
+    <p class="hp-people-links"><a href="doi-ngu.html" data-en="Team &amp; mission →">Đội ngũ &amp; sứ mệnh →</a><a href="dinh-huong.html" data-en="Vision · regional impact 2030 →">Tầm nhìn · tác động vùng 2030 →</a><a href="bang-chung.html" data-en="Classroom evidence →">Bằng chứng lớp học →</a><a href="am-nhac.html" data-en="Music library →">Kho Âm nhạc →</a></p>
     </div>
-    <a style="margin-top:22px;display:block;padding:24px 28px;border-radius:32px;background:var(--clay-c2);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(0,0,0,.07),inset 0 5px 0 rgba(255,255,255,.5),0 24px 32px -22px rgba(110,70,30,.55))" href="dinh-huong.html">
-      <span style="display:block;font-family:var(--clay-head);font-size:16px;font-weight:700;color:#7A4A12" data-en="Vision · Regional impact">Tầm nhìn · Tác động vùng</span>
-      <span style="display:block;margin-top:4px;font-family:var(--clay-head);font-size:clamp(21px,2.4vw,28px);font-weight:800;line-height:1.3" data-en="A Mekong Delta where young people do not have to leave home to build a livelihood – starting enterprises on their own soil and bringing Vietnamese products to the world.">Một Đồng bằng sông Cửu Long nơi người trẻ không phải rời quê mới có thể lập nghiệp – khởi nghiệp trên chính đất phù sa và đưa sản phẩm Việt ra thế giới.</span>
-      <span style="margin-top:14px;display:inline-flex;padding:10px 16px;border-radius:999px;background:var(--clay-card);font-weight:800;font-size:14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)" data-en="Mission, values &amp; 2030 indicators →">Sứ mệnh, giá trị &amp; chỉ báo 2030 →</span>
-    </a>
-    <a style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:center;gap:20px;padding:20px 28px;border-radius:32px;background:var(--clay-c3);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(0,0,0,.07),inset 0 5px 0 rgba(255,255,255,.5),0 24px 32px -22px rgba(150,60,80,.6))" href="am-nhac.html">
-      <div>
-        <div style="font-family:var(--clay-head);font-size:16px;font-weight:700;color:#7A2338" data-en="Immersive learning layer">Lớp trải nghiệm nhập vai</div>
-        <div style="margin-top:2px;font-family:var(--clay-head);font-size:30px;font-weight:800;line-height:1.14" data-en="Soundtrack for deeper learning.">Âm nhạc cho trải nghiệm học sâu hơn.</div>
-        <div style="margin-top:6px;font-size:14px;color:#5B2232">Brand Passport OST · From the Mekong · Across the Markets · Vietnam to the World</div>
-        <div style="margin-top:14px;display:inline-flex;padding:10px 16px;border-radius:999px;background:var(--clay-card);font-weight:800;font-size:14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)" data-en="Open BizOn Soundtrack →">Mở kho âm nhạc →</div>
+    <!-- TIN MỚI (đặc tả 017, PR 4): 3 tin đầu của window.BZ_NEWS (js/tin-tuc-data.js), cùng nguồn với trang Tin tức.
+         Trang chủ chỉ hiện ngày, loại, tiêu đề; tóm tắt ở tin-tuc.html. Máy tính: cột phải cạnh khối đội ngũ. -->
+    <section class="hp-tin" id="hp-tin" aria-labelledby="hp-tin-h">
+      <div class="hp-tin-head">
+        <h2 class="hp-h3" id="hp-tin-h" data-en="Latest news">Tin mới</h2>
+        <a class="hp-tin-all" href="tin-tuc.html" data-en="All news →">Xem tất cả tin →</a>
       </div>
-      <img src="assets/character/bizon-duo-music.webp" alt="" style="width:100%;max-height:220px;object-fit:contain" loading="lazy">
-    </a>
+      <ul class="tt-list hp-tin-list" id="hp-tin-moi" data-so="3"></ul>
+    </section>
+    </div>
     <a id="hp-su-viet" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:center;gap:20px;padding:20px 28px;border-radius:32px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 32px -22px rgba(110,70,30,.55))" href="https://games.jemappellehuong.com/" target="_blank" rel="noopener">
       <div>
         <div style="font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-teal)" data-en="Same author · Vân Đồn, a BizOn story from 1149">Cùng tác giả · Vân Đồn, câu chuyện BizOn từ năm 1149</div>
@@ -548,6 +584,8 @@
 <script src="js/bizon-clay-nav.js" defer></script>
 <script src="js/bizon-clay-footer.js" defer></script>
 <script src="js/tranh-dong-2d.js" defer></script>
+<script src="js/tin-tuc-data.js" defer></script>
+<script src="js/tin-tuc.js" defer></script>
 <script>
 /* Nút "làm mới trang" — chỉ trang chủ, bơm vào thanh nav đất sét chung sau khi nav.js dựng xong */
 document.addEventListener('DOMContentLoaded', function(){
