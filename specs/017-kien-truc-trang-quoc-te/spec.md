@@ -271,3 +271,13 @@ Mọi trang chính và trang con theo cùng một khung:
   - Trên trang chủ có thêm nút phụ «Dành cho giảng viên & trường» / «For instructors & institutions», dẫn tới nhóm Giải pháp.
 - **H:** Mạng xã hội ở chân trang? → **Đ:** **Giữ YouTube hiện có.** Hàng mạng xã hội làm sẵn để thêm kênh khác khi chị gửi link chính thức. Không tự thêm kênh nào chưa có link.
 - **H:** Trang Điều khoản sử dụng? → **Đ:** **Em soạn bản nháp song ngữ, chị duyệt câu chữ** trước khi gộp PR chứa trang này (FR-005).
+
+### Phiên 02/12/2026 (khi làm PR 3)
+
+- **H:** Khối 4 trò chơi, dải Hành trình và 4 công cụ bổ trợ dài 3,9 màn hình. Rút gọn thế nào?
+  - **Đ:** Thẻ game gọn, 4 thẻ một hàng trên máy tính. Dòng «Bản khác / Cho lớp học» gập lại.
+  - Công cụ bổ trợ chuyển sang trang Trò chơi (`games.html#cong-cu`); trang chủ còn một dòng liên kết.
+- **H:** Hai khối «Việc học có thể được quan sát» và «Dẫn dắt bởi nghiên cứu» dài 2,6 màn. Làm gì?
+  - **Đ:** Gộp thành dải 4 con số có nguồn cộng một khối ngắn «Nghiên cứu & đội ngũ».
+  - Tiểu sử, tầm nhìn và kho nhạc có sẵn ở trang con, trang chủ chỉ dẫn sang.
+  - Ba cam kết và lộ trình «Từ lý thuyết đến quyết định» viết riêng cho trang chủ, nên gập trong «Xem thêm», không xóa.
