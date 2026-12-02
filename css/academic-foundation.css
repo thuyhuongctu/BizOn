@@ -206,7 +206,7 @@
 .af-step .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .af-step.a{background:var(--clay-c5)}.af-step.a .n{background:#03474F}.af-step.a .k{color:var(--af-tteal)}
 .af-step.b{background:var(--clay-cream-deep)}.af-step.b .n{background:#7A4A0E}.af-step.b .k{color:var(--af-tbrown)}
-.af-step.l{background:var(--af-peach);font-weight:600;color:var(--af-trust2);box-shadow:inset 0 0 0 2px #E8762D}.af-step.l .n{background:#C2581B}.af-step.l .k{color:var(--af-trust)}
+.af-step.l{background:var(--af-peach);font-weight:600;color:var(--af-trust2);box-shadow:inset 0 0 0 2px #E8762D}.af-step.l .n{background:#B04F17}.af-step.l .k{color:var(--af-trust)}
 @media (max-width:899px){.af-flow{grid-template-columns:minmax(0,1fr)}.af-flow .ar::before{content:"↓"}}
 
 /* --- 04 Tái lập: khối tối + mô phỏng mã băm --- */

@@ -83,6 +83,11 @@
     html[data-theme="dark"] .bz-date,html[data-theme="dark"] .bz-item blockquote{color:var(--clay-ink)}
   }
   @media print{ #clay-nav,#clay-footer,.bz-filter,.bz-help{display:none!important} .bz-item{box-shadow:none;border:1px solid #ddd;break-inside:avoid} }
+  /* Giao diện tối (02/12/2026): nút lọc đang chọn trên nền teal sáng dùng chữ sẫm; dòng tác giả, ghi chú bản quyền sáng hơn */
+  @media screen{
+    html[data-theme="dark"] .bz-filter button[aria-pressed="true"]{color:#062A2E}
+    html[data-theme="dark"] .bz-by,html[data-theme="dark"] .bz-credit{color:#A9C0C1}
+  }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kho báo chí · BizOn">
