@@ -5,7 +5,7 @@
  *   aria-expanded đổi; Esc đóng và trả tiêu điểm về ☰; bấm ra ngoài thì đóng; bấm một mục thì sang trang đó;
  * - ≤ 440 px: nút sáng/tối chuyển vào bảng và vẫn đổi được chế độ; bảng có lối tải app;
  * - tiếng Anh: nhãn nút và mục bảng bằng tiếng Anh;
- * - máy tính (1 280 px): không có ☰, hàng mục trang trên thanh như cũ; máy tính bảng 900 px vẫn có hàng 2 như cũ;
+ * - máy tính: không có ☰; từ 02/12/2026 màn ≥ 1 480 px để mục trang trên thanh, 821–1 479 px ở hàng 2 (xem test/menu-du-muc-may-tinh.test.js);
  * - css/bizon-clay-chrome.css được sinh lại (trang công cụ cũ cũng có menu mới); không lỗi JS. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
@@ -88,11 +88,11 @@ const { chromium } = require('playwright');
     ok(lb === 'Open menu' && p.chu[0] === 'Home' && /Light \/ dark/.test(p.theme || ''), 'EN: nhãn «' + lb + '», mục «' + p.chu[0] + '», nút «' + p.theme + '»');
     ok(await pg.getAttribute('#clay-nav .cn-menu', 'aria-label') === 'Close menu', 'EN: bảng mở thì nhãn nút là «Close menu»');
     await ctx.close(); }
-  // máy tính và máy tính bảng ngang: như cũ
-  for (const [w, h, coLinks] of [[1280, 860, true], [900, 700, false]]) {
+  // máy tính và máy tính bảng ngang: ≥ 1480 px mục trang trên thanh, 821–1479 px ở hàng 2 (02/12/2026)
+  for (const [w, h, coLinks] of [[1600, 900, true], [1280, 860, false], [900, 700, false]]) {
     const { ctx, pg } = await mo(w, h, 'index.html');
     const d = await doc(pg);
-    ok(!d.menu && (coLinks ? d.links : d.row2), w + ' px: không có ☰, mục trang ' + (coLinks ? 'trên thanh' : 'ở hàng 2') + ' như cũ');
+    ok(!d.menu && (coLinks ? d.links : d.row2), w + ' px: không có ☰, mục trang ' + (coLinks ? 'trên thanh' : 'ở hàng 2'));
     await ctx.close();
   }
   ok(!errs.length, 'không lỗi JS' + (errs.length ? ': ' + errs[0] : ''));
