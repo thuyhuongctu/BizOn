@@ -33,6 +33,7 @@ assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 964, 'sw.j
       await p.addInitScript(([l, t]) => { try { localStorage.setItem('bizon-lang', l); localStorage.setItem('bizon-theme', t); } catch (e) {} }, [lang, theme]);
       await p.goto(BASE + '/index.html?lang=' + lang, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(500);
       await p.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+      await p.evaluate(() => document.querySelectorAll('.hp-more-ver').forEach(d => { d.open = true; }));   // 02/12/2026 (đặc tả 017, PR 3): «Bản khác & cho lớp học» gập sẵn
       const r = await p.evaluate(() => [...document.querySelectorAll('.hp-game')].map(li => {
         const tops = [...li.querySelectorAll('.hp-game-meta li')].map(x => Math.round(x.getBoundingClientRect().top));
         const play = li.querySelector('.hp-play'), lop = li.querySelector('.hp-lop'), ban = li.querySelector('.hp-alt:not(.hp-lop)');

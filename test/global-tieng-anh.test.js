@@ -14,7 +14,8 @@ assert.ok(+(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/bizon-v(\d+
 const VN = /[àáạảãâầấậẩẫăằắặẳẵẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 // Tên riêng được giữ nguyên ở bản tiếng Anh (cả tên game, địa danh ở menu/chân trang chung) và nhãn vốn đã song ngữ
 const ALLOW = ["Je m'appelle Hương sans frontières", "Je m'appelle Hương", 'Đỗ Thùy Hương', 'Phan Anh Tú', 'Bật Nghiệp',
-  'Bến Phù Sa', 'Hoàng Sa', 'Trường Sa', 'Minh Long', 'Cần Thơ', 'Việt Nam', 'Hương', 'Tú', 'Ngôn ngữ / Language'];
+  'Bến Phù Sa', 'Hoàng Sa', 'Trường Sa', 'Minh Long', 'Cần Thơ', 'Việt Nam', 'Hương', 'Tú', 'Ngôn ngữ / Language',
+  'Tiếng Việt'];   // nút chọn ngôn ngữ ở chân trang ghi tên tiếng bằng chính tiếng đó (chuẩn chung)
 const strip = s => ALLOW.reduce((a, n) => a.split(n).join(''), s);
 
 // Mọi nút chữ và thuộc tính đọc được (aria-label/title/alt/placeholder) của phần tử đang hiển thị
