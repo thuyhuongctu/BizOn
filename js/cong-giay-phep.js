@@ -189,14 +189,18 @@
       thuLan(ds, i + 1, lyDoCuoi && lyDoCuoi !== 'mang' ? lyDoCuoi : x.ly_do, x.het_han || het);
     });
   }
+  var daHoiNgay = false;
   function chay() {
-    if (homNay < ngayBat) {
-      // ngày bật có thể đã đổi trên máy chủ: hỏi bằng mã mẫu (không ghi nhật ký mã sai) để biết ngày mới. Từ 02/12/2026: hỏi lại khi
-      // cấu hình đã lưu quá CAU_HINH_CU giờ hoặc chưa có dấu thời gian (bản cũ nhớ mãi ngày 04/01/2027 nên không bao giờ khóa).
-      if (core.cauHinhCu(cfg, Date.now())) hoi('DEMO-2026').then(function () { ngayBat = cfg.ngay_bat_khoa || ngayBat; if (homNay < ngayBat) baoSapKhoa(); else chay(); });
-      else baoSapKhoa();
+    // Ngày bật có thể đã đổi trên máy chủ: cấu hình trên máy chưa có, không có dấu thời gian hoặc cũ hơn CAU_HINH_CU giờ thì hỏi máy chủ
+    // TRƯỚC (bằng mã đang có, hoặc mã mẫu DEMO-2026 không ghi nhật ký mã sai), rồi mới xét. 02/12/2026: bản cũ chỉ hỏi khi hôm nay còn trước ngày đã nhớ,
+    // nên máy đã nhớ 04/01/2027 không bao giờ khóa, còn máy chưa nhớ gì thì theo ngày mặc định dù máy chủ để ngày khác.
+    if (!daHoiNgay && core.cauHinhCu(cfg, Date.now())) {
+      daHoiNgay = true;
+      var q0 = LS.get(KHOA_QUYEN), ds0 = core.maUngVien(location.search, LS.entries());   // có mã thật thì hỏi bằng mã đó (máy chủ trả kèm ngày)
+      hoi(ds0[0] || (q0 && q0.ma) || 'DEMO-2026').then(function () { ngayBat = cfg.ngay_bat_khoa || ngayBat; hanNho = cfg.han_nho_ngay || hanNho; chay(); });
       return;
     }
+    if (homNay < ngayBat) { baoSapKhoa(); return; }
     var q = LS.get(KHOA_QUYEN), ds = core.maUngVien(location.search, LS.entries());
     if (core.quyenHopLe(q, game, homNay, hanNho) && (!ds.length || ds[0] === q.ma)) {
       xong('vao'); hoi(q.ma).then(function (kq) { if (kq && kq !== 'thieu-ham' && core.xet(kq, game).vao) luu(q.ma, kq); });   // làm mới ngầm

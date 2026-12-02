@@ -91,7 +91,7 @@ async function mo(b, url, { mang = 'ok', w = 1280, lang = 'vi', luu = null, cho 
     if (mang === 'mat') return r.abort();
     if (mang === 'thieu') return r.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ code: 'PGRST202', message: 'Could not find the function public.bizon_kiem_quyen' }) });
     const kq = MA[ma] || { hop_le: false, ly_do: 'khong_co' };
-    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...kq, ngay_bat_khoa: '2027-01-04', han_nho_ngay: 10 }) });
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...kq, ngay_bat_khoa: '2026-12-02', han_nho_ngay: 10 }) });
   });
   await pg.goto(BASE + '/' + url, { waitUntil: 'domcontentloaded', timeout: 90000 });
   // chờ cổng xét xong (trang có cổng) thay vì chờ cố định: máy CI chậm hơn máy thử nhiều
@@ -132,8 +132,11 @@ async function nhap(pg, ma) {
   // c. Máy thử không có ?cong_ngay=: cổng không chạy
   { const { ctx, pg } = await mo(b, 'game.html'); ok(!(await trangThai(pg)).co, 'máy thử không có ?cong_ngay=: cổng không chạy'); await ctx.close(); }
   // d. Trước ngày bật: dòng báo không bắt chuột, không chặn
-  { const { ctx, pg, errs: e } = await mo(b, 'game.html?cong_ngay=2026-12-15'); errs.push(...e); const s = await trangThai(pg);
-    ok(!s.phu && /Từ 04\/01\/2027/.test(s.bao) && s.baoChuot === 'none', 'trước ngày bật: chỉ dòng báo, không chặn, không bắt chuột'); await ctx.close(); }
+  { const { ctx, pg, errs: e } = await mo(b, 'game.html?cong_ngay=2026-11-25'); errs.push(...e); const s = await trangThai(pg);
+    ok(!s.phu && /Từ 02\/12\/2026/.test(s.bao) && s.baoChuot === 'none', 'trước ngày bật: chỉ dòng báo, không chặn, không bắt chuột'); await ctx.close(); }
+  // d2. 02/12/2026: máy đã nhớ ngày cũ 04/01/2027 (bản trước) thì hỏi lại máy chủ (trả 02/12/2026) và khóa
+  { const { ctx, pg, errs: e } = await mo(b, 'game.html?cong_ngay=2026-12-15', { luu: { 'bizon-cong-cau-hinh': JSON.stringify({ ngay_bat_khoa: '2027-01-04', han_nho_ngay: 10 }) } }); errs.push(...e);
+    const s = await trangThai(pg); ok(s.phu && /Cần mã lớp/.test(s.chu), 'máy nhớ ngày cũ 04/01/2027: hỏi lại máy chủ rồi khóa'); await ctx.close(); }
   // e. ?lop= hợp lệ: vào thẳng, nhớ quyền; mở game khác cùng quyền không hỏi lại máy chủ trước khi vào
   { const { ctx, pg, errs: e, goi } = await mo(b, 'BizOn%20Game%203D.html?cong_ngay=2027-02-01&lop=lop-ok'); errs.push(...e); const s = await trangThai(pg);
     ok(!s.phu && JSON.parse(s.quyen || '{}').ma === 'LOP-OK' && goi[0] === 'LOP-OK', '?lop= hợp lệ: vào thẳng, lưu quyền'); await ctx.close(); }
