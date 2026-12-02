@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="canonical" href="https://bizonland.com/lab/bo-do-tien-quyet.html">
 <script src="../js/bizon-lang.js"></script>
+<script src="../js/vendor/rough.min.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title data-en="Prerequisite map · CM &amp; CMR">Bản đồ tiên quyết · CM &amp; CMR</title>
 <meta name="description" data-en-content="Prerequisite map for the contribution-margin chain: which concept to master before which." content="Bản đồ tiên quyết của chuỗi kiến thức Số dư đảm phí: kiến thức nào cần nắm trước khi học kiến thức nào.">
@@ -26,7 +27,7 @@
   .pq-board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px;margin-top:26px;padding:20px;border-radius:var(--clay-r-xl);background:var(--clay-tray);box-shadow:var(--clay-tray-shadow);align-items:start}
   #links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
   .pq-edge{fill:none;stroke:var(--clay-sub);stroke-opacity:.28;stroke-width:2.5;stroke-linecap:round;transition:stroke .25s,stroke-opacity .25s,stroke-width .25s}
-  .pq-edge.on{stroke:var(--clay-orange);stroke-opacity:1;stroke-width:4}
+  .pq-edge.on{stroke:var(--clay-orange);stroke-opacity:1;stroke-width:3}
   .pq-edge.nx{stroke:var(--clay-teal);stroke-opacity:1;stroke-width:4;stroke-dasharray:8 7}
   .pq-edge.off{stroke-opacity:.1}
   .pq-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px}
@@ -167,6 +168,13 @@
   // Lộ trình: các kiến thức cần nắm trước (theo cấp, rồi theo thứ tự trong danh sách) và cuối cùng là ô đang chọn
   const pathOf = id => [...allPrereqs(id)].sort((a, b) => level[a] - level[b] || order(a) - order(b)).concat(id);
   // Đường nối: từ cạnh phải ô cần nắm trước tới cạnh trái ô mở ra sau (đường cong mềm, có mũi tên)
+  // 02/12/2026: đường nối như vẽ tay bằng Rough.js (MIT, js/vendor/rough.min.js). Mỗi đường có hạt giống cố định theo
+  // cặp kiến thức nên vẽ lại không rung nét. Không nạp được Rough.js thì giữ đường cong mềm như trước.
+  const seedOf = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; };
+  function veTay(d, seed) {
+    const R = window.rough; if (!R) return d;
+    try { const g = R.generator(); return g.toPaths(g.path(d, { roughness: 2.2, bowing: 4, seed })).map(p => p.d).join(' '); } catch (e) { return d; }
+  }
   function drawLinks() {
     const box = board.getBoundingClientRect(), pre = selected ? allPrereqs(selected) : new Set();
     const svg = ['<defs>', ['a', 'on', 'nx'].map(k => `<marker id="pq-m-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${k === 'on' ? 'var(--clay-orange)' : k === 'nx' ? 'var(--clay-teal)' : 'var(--clay-sub)'}" ${k === 'a' ? 'fill-opacity=".4"' : ''}/></marker>`).join(''), '</defs>'];
@@ -176,11 +184,13 @@
       const x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top, x2 = rb.left - box.left - 4, y2 = rb.top + rb.height / 2 - box.top, dx = Math.max(16, (x2 - x1) / 2);
       const on = selected && pre.has(f) && (pre.has(n.id) || n.id === selected), nx = selected && f === selected;
       const k = on ? 'on' : nx ? 'nx' : 'a', cls = 'pq-edge' + (on ? ' on' : nx ? ' nx' : selected ? ' off' : '');
-      svg.push(`<path class="${cls}" data-from="${f}" data-to="${n.id}" marker-end="url(#pq-m-${k})" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1 + dx).toFixed(1)} ${y1.toFixed(1)} ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`);
+      const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1 + dx).toFixed(1)} ${y1.toFixed(1)} ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      svg.push(`<path class="${cls}${window.rough ? ' ve-tay' : ''}" data-from="${f}" data-to="${n.id}" marker-end="url(#pq-m-${k})" d="${veTay(d, seedOf(f + '>' + n.id))}"/>`);
     }));
     links.innerHTML = svg.join('');
   }
   if (window.ResizeObserver) new ResizeObserver(() => drawLinks()).observe(board);
+  addEventListener('DOMContentLoaded', drawLinks);
   addEventListener('resize', drawLinks);
   const panel = document.getElementById('panel');
   let selected = null;
