@@ -1,6 +1,8 @@
 /* TỰ SINH từ css/bizon-clay.css bởi scripts/build-clay-chrome.mjs – đừng sửa tay.
    Chỉ gồm biến màu + #clay-nav + #clay-footer cho trang công cụ cũ. */
 :root{
+  /* 02/12/2026: một thang chữ chung cho tiêu đề mục (h2) và đoạn dẫn ngay dưới tiêu đề ở mọi trang (trước đây h2 lệch 28–52 px, đoạn dẫn 13–17 px) */
+  --clay-fs-h2:clamp(28px,3.4vw,40px);--clay-fs-lead:16px;
   /* Nền & bề mặt */
   --clay-bg:#FBF4E8;        /* nền kem */
   --clay-card:#FFFBF4;      /* thẻ */
