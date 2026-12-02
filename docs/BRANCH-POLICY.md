@@ -98,6 +98,7 @@ Bộ test đầy đủ (`tests.yml`) mất khoảng 40 phút mỗi lượt, nên
 - không chạy trên PR nháp; chạy khi PR được mở ở trạng thái sẵn sàng, khi **bỏ chế độ nháp**, và ở mỗi lần đẩy sau đó;
 - không chạy lại sau mỗi lần gộp vào `main` (PR đã chạy trên đúng nội dung, vì `main` luôn được đưa vào nhánh trước khi gộp);
 - chạy một lượt mỗi tuần trên `main` (tối Chủ nhật giờ UTC, tức sáng thứ Hai giờ Việt Nam); cần chạy trên PR nháp thì bấm «Run workflow»;
+- từ 02/12/2026, PR chỉ chạy **test liên quan tới tệp đã đổi** (`scripts/chon-test.mjs`: test nhắc tới tên tệp đổi, test đã đổi, vài test canh chung). Đổi tệp dùng chung cho cả site (`js/site-ui.js`, `js/bizon-lang.js`, `js/bizon-clay-*.js`, `css/`, trang chủ, `tests.yml`…) hoặc chọn ra quá 120 tệp thì chạy bộ đầy đủ. Lịch tuần và «Run workflow» luôn chạy bộ đầy đủ. Xem trước danh sách: `node scripts/chon-test.mjs <tệp…>`;
 - các workflow riêng theo đường dẫn giữ nguyên (chỉ chạy khi tệp liên quan đổi);
 - chủ kho đặt hạn mức chi tiêu cho Actions trong Settings → Billing.
 

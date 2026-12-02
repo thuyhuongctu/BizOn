@@ -6,6 +6,8 @@ name: Tests – chạy mọi bộ test
 # 29/11/2026 (đặc tả 013, câu chuyện 5): kho chuyển sang riêng tư nên phút CI có giới hạn. Bộ test đầy đủ (~40 phút)
 # không chạy trên PR nháp và không chạy lại sau mỗi lần gộp (PR đã chạy trên đúng nội dung, vì main luôn được đưa vào nhánh
 # trước khi gộp). Mỗi thứ Hai chạy một lượt trên main; cần chạy trên PR nháp thì bấm «Run workflow».
+# 02/12/2026: bộ đầy đủ nay mất 50–75 phút; 2000 phút miễn phí tháng 12 hết ngay ngày thứ hai. PR chỉ chạy test liên quan tới
+# tệp đã đổi (scripts/chon-test.mjs; đổi tệp dùng chung cho cả site thì vẫn chạy đầy đủ). Lịch tuần và «Run workflow»: bộ đầy đủ.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -35,6 +37,23 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # PR: commit gộp refs/pull/N/merge có cha thứ nhất là đầu nhánh đích → HEAD^1..HEAD là đúng phần PR đổi
+      - name: Chọn test liên quan
+        id: chon
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only HEAD^1 HEAD > /tmp/doi.txt
+            echo "Tệp đổi:"; cat /tmp/doi.txt
+            node scripts/chon-test.mjs $(cat /tmp/doi.txt) > /tmp/chon.txt
+          else
+            echo FULL > /tmp/chon.txt
+          fi
+          echo "Test sẽ chạy:"; cat /tmp/chon.txt
+          if grep -qx FULL /tmp/chon.txt; then echo "full=1" >> "$GITHUB_OUTPUT"; else echo "full=0" >> "$GITHUB_OUTPUT"; fi
+          if grep -qx FULL /tmp/chon.txt || grep -qE 'kiem-video|bia-trailer' /tmp/chon.txt; then echo "ffmpeg=1" >> "$GITHUB_OUTPUT"; else echo "ffmpeg=0" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-node@v4
         with:
@@ -50,13 +69,19 @@ jobs:
       # ffmpeg cho phần chạy thật của test/kiem-video.test.js và test/bia-trailer-bat-nghiep.test.js.
       # Máy chủ apt có lúc rất chậm: cài gọn, và nếu hết giờ thì vẫn chạy test (các test video tự bỏ qua khi thiếu ffmpeg).
       - name: Cài ffmpeg
+        if: steps.chon.outputs.ffmpeg == '1'
         timeout-minutes: 8
         continue-on-error: true
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
 
       # scripts/run-tests.mjs tự bật máy chủ tĩnh ở 127.0.0.1:8899 cho các bộ test trình duyệt
       - name: npm test
+        if: steps.chon.outputs.full == '1'
         run: npm test
+
+      - name: Test liên quan tới PR
+        if: steps.chon.outputs.full != '1'
+        run: node scripts/run-tests.mjs $(cat /tmp/chon.txt)
 
       - name: Lưu ảnh chụp QA
         if: always()
