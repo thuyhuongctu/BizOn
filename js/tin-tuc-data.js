@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'bat-khoa-ma-lop', ngay:'2026-12-02', loai:'lop-hoc', href:'dieu-khoan.html#goi-kham-pha',
+      vi:{ t:'Từ 02/12/2026, các game ngoài Gói Khám phá cần mã lớp',
+           s:'Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab còn lại và Phòng luyện pitch cần mã lớp của giảng viên có giấy phép. Lớp đã có mã trước ngày này dùng tiếp đến hết 30/6/2027; Gói Khám phá vẫn miễn phí.' },
+      en:{ t:'From 2 Dec 2026, games outside the Discovery Pack need a class code',
+           s:'Bật Nghiệp, Brand Passport, Durian Passport, the 3-Level Journey, the other Labs and the Pitch Room need a class code from a licensed instructor. Classes that already had a code keep working until 30 Jun 2027; the Discovery Pack stays free.' } },
     { id:'bo-cuc-moi', ngay:'2026-12-02', loai:'tinh-nang', href:'so-do-trang.html',
       vi:{ t:'Website gọn hơn: menu 5 nhóm, chân trang mới, trang Điều khoản',
            s:'Menu gom thành 5 nhóm: Trò chơi, Giải pháp, Nghiên cứu, Tài nguyên, Giới thiệu. Chân trang có Điều khoản sử dụng, Chính sách dữ liệu và Tuyên bố tiếp cận.' },
@@ -33,10 +38,10 @@
       en:{ t:'Durian Passport now tells the supply-chain story',
            s:'New: a journey strip from orchard to port, «Who eats your fruit?» by channel, a trade Atlas and shipping in 3 lots.' } },
     { id:'goi-kham-pha', ngay:'2026-11-30', loai:'lop-hoc', href:'dieu-khoan.html#goi-kham-pha',
-      vi:{ t:'Gói Khám phá miễn phí; từ 04/01/2027 các game còn lại cần mã lớp',
-           s:'BizOn Arcade, Bến Phù Sa, video, Bằng chứng, Học thuật, CVP Lab và Bản đồ tiên quyết miễn phí, không cần tài khoản. Mã lớp tạo trước 04/01/2027 dùng được đến hết 30/6/2027.' },
-      en:{ t:'Free Discovery Pack; from 4 Jan 2027 the other games need a class code',
-           s:'BizOn Arcade, Bến Phù Sa, videos, Evidence, Academic pages, CVP Lab and the Prerequisite Map are free, with no account. Class codes created before 4 Jan 2027 keep working until 30 Jun 2027.' } },
+      vi:{ t:'Gói Khám phá miễn phí; các game còn lại cần mã lớp',
+           s:'BizOn Arcade, Bến Phù Sa, video, Bằng chứng, Học thuật, CVP Lab và Bản đồ tiên quyết miễn phí, không cần tài khoản. Mã lớp tạo trước 02/12/2026 dùng được đến hết 30/6/2027.' },
+      en:{ t:'Free Discovery Pack; the other games need a class code',
+           s:'BizOn Arcade, Bến Phù Sa, videos, Evidence, Academic pages, CVP Lab and the Prerequisite Map are free, with no account. Class codes created before 2 Dec 2026 keep working until 30 Jun 2027.' } },
     { id:'phong-pitch', ngay:'2026-11-26', loai:'tinh-nang', href:'lab/pitch-goi-von.html',
       vi:{ t:'Phòng luyện pitch gọi vốn: cả lớp làm Hội đồng nhà đầu tư',
            s:'Đội trình bày trong 7 phút theo vai, Hội đồng hỏi và phản ứng theo luật, có rubric và bảng tổng kết xuất CSV.' },

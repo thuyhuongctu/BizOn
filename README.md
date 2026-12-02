@@ -174,7 +174,7 @@ If you use BizOn in teaching or research, please cite:
 
 ✅ **Discovery Pack (free, no account):** BizOn Arcade, Bến Phù Sa (all versions), videos and trailers, the Evidence and Academic pages, CVP Lab, the Prerequisite Map and the introductory pages, at the official URL.
 
-🔑 **Class code required from 4 January 2027:** Bật Nghiệp (including the Cái Mép port), Brand Passport, Durian Passport, the 3-Level Journey, the other Labs, the Pitch Room and the instructor tools. Students enter a class code created by an instructor covered by a valid licence (per institution e-mail domain, or per instructor). Institutions can request a **one-semester trial code** from the authors. Class codes created before 4 January 2027 keep working under a transitional licence until 30 June 2027. **Can Tho University** uses the two pillars under a written licence granted by the authors; the licence names the authors as owners and does not transfer any right.
+🔑 **Class code required from 2 December 2026:** Bật Nghiệp (including the Cái Mép port), Brand Passport, Durian Passport, the 3-Level Journey, the other Labs, the Pitch Room and the instructor tools. Students enter a class code created by an instructor covered by a valid licence (per institution e-mail domain, or per instructor). Institutions can request a **one-semester trial code** from the authors. Class codes created before 2 December 2026 keep working under a transitional licence until 30 June 2027. **Can Tho University** uses the two pillars under a written licence granted by the authors; the licence names the authors as owners and does not transfer any right.
 
 ❌ **Always requires a written license:**
 - copying or re-deploying the source;

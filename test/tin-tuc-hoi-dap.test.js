@@ -18,7 +18,7 @@ const FAQ = JSON.parse(JSON.stringify(box.window.BZ_FAQ));
 
 /* ---- Nguồn tin ---- */
 assert.deepEqual(TYPES.map(t => t.id), ['tinh-nang', 'lop-hoc', 'am-nhac', 'nghien-cuu', 'bao-chi'], '5 loại tin');
-assert.ok(NEWS.length >= 10 && NEWS.length <= 15, 'có 10–15 tin (' + NEWS.length + ')');
+assert.ok(NEWS.length >= 10, 'có ít nhất 10 tin (' + NEWS.length + '; bản đầu 15 tin, thêm dần)');
 assert.equal(new Set(NEWS.map(n => n.id)).size, NEWS.length, 'id tin không trùng');
 for (let i = 0; i < NEWS.length; i++) {
   const n = NEWS[i];
@@ -55,11 +55,11 @@ const cs = R('chinh-sach.html');
 const dec = s => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 const ddOf = key => { const m = cs.slice(cs.indexOf('data-en="' + key + '"')).match(/<dd data-en="([^"]*)">([\s\S]*?)<\/dd>/); return { en: dec(m[1]), vi: dec(m[2]).trim() }; };
 const q = id => FAQ.flatMap(g => g.items).find(i => i.id === id);
-const free = ddOf('Discovery Pack (free)'), code = ddOf('Requires a class code (from 4 January 2027)');
+const free = ddOf('Discovery Pack (free)'), code = ddOf('Requires a class code (from 2 December 2026)');
 assert.equal(q('giay-phep-1').vi.a, free.vi, 'Hỏi đáp «miễn phí» (VI) chép đúng trang Chính sách');
 assert.equal(q('giay-phep-1').en.a, free.en, 'Hỏi đáp «miễn phí» (EN) chép đúng trang Chính sách');
-assert.ok(code.vi.startsWith(q('giay-phep-2').vi.a.replace('Từ 04/01/2027: ', '')), 'Hỏi đáp «mã lớp» (VI) chép đúng trang Chính sách');
-assert.ok(code.en.startsWith(q('giay-phep-2').en.a.replace('From 4 January 2027: ', '')), 'Hỏi đáp «mã lớp» (EN) chép đúng trang Chính sách');
+assert.ok(code.vi.startsWith(q('giay-phep-2').vi.a.replace('Từ 02/12/2026: ', '')), 'Hỏi đáp «mã lớp» (VI) chép đúng trang Chính sách');
+assert.ok(code.en.startsWith(q('giay-phep-2').en.a.replace('From 2 December 2026: ', '')), 'Hỏi đáp «mã lớp» (EN) chép đúng trang Chính sách');
 assert.ok(code.vi.includes(q('giay-phep-4').vi.a.split(' Liên hệ')[0]), 'Hỏi đáp «dùng thử» chép đúng trang Chính sách');
 
 /* ---- Đăng ký trang ---- */
