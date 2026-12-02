@@ -26,6 +26,7 @@
 <script src="js/bizon-boot.js"></script>
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/tin-tuc.css">
 <style>
   /* Trang chủ — cảnh hero đất sét động */
   .hp-hero{position:relative;overflow:hidden;padding:56px 0 0}
@@ -92,7 +93,7 @@
   .hp-base{position:absolute;left:4%;right:4%;bottom:15%;height:20%;border-radius:50%;background:#F2C98A;box-shadow:inset 0 -14px 0 rgba(140,80,20,.18),inset 0 8px 0 rgba(255,255,255,.45),0 30px 40px -20px rgba(110,70,30,.5)}
   .hp-river{position:relative;height:150px;margin-top:-150px;z-index:3;pointer-events:none}
   .hp-wave{position:absolute;left:0;right:0;bottom:0}
-  .hp-sec{max-width:1200px;margin:0 auto;padding:48px 24px}   /* 96 → 48 px (đặc tả 017, PR 3: trang chủ gọn) */
+  .hp-sec{max-width:1200px;margin:0 auto;padding:40px 24px}   /* 96 → 48 px (đặc tả 017, PR 3), 48 → 40 px (PR 4: chỗ cho khối «Tin mới») */
   .hp-eyebrow{font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)}
   .hp-h2{margin:6px 0 0;font-size:var(--clay-fs-h2);text-wrap:balance}
   .hp-cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
@@ -243,6 +244,20 @@
   .hp-people b{font-family:var(--clay-head);font-size:21px;font-weight:800;color:var(--clay-ink)}
   .hp-people span{font-size:14.5px;line-height:1.5;color:var(--clay-sub)}
   .hp-people-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-weight:800;font-size:15px}
+  .hp-pt{display:grid;gap:28px 48px;align-items:start}
+  @media (min-width:960px){ .hp-pt{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:28px 36px}
+    .hp-pt-l .hp-people{grid-template-columns:repeat(2,minmax(0,1fr))} .hp-pt-l .hp-people li{padding:14px 18px}
+    .hp-pt-l .hp-people-links{gap:4px 14px;margin-top:8px;font-size:14px} .hp-pt-l .hp-h2{max-width:none !important} }
+  .hp-tin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+  .hp-tin-head h2{margin:0;font-family:var(--clay-head);font-size:24px;font-weight:800;line-height:1.2;color:var(--clay-ink)}
+  .hp-tin-all{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+  .hp-tin-list{gap:10px}
+  .hp-tin-list .tt-item article{padding:12px 18px;border-radius:18px}
+  .hp-tin-list .tt-meta{margin-bottom:2px}
+  .hp-tin-list .tt-t{font-size:16px}
+  .hp-tin-list .tt-s{display:none}
+  @media (max-width:640px){ #hp-su-viet img{display:none} .hp-pt{gap:18px} .hp-tin-list{gap:8px} .hp-tin-list .tt-item article{padding:10px 16px}
+    .hp-people-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:14px;margin-top:10px} }
   .hp-people-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
 
   /* Gọn thêm (đặc tả 017, PR 3): mô tả game 3 dòng; điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
@@ -257,8 +272,10 @@
   }
 
   /* Thẻ Cổng Trò Chơi Sử Việt gọn hơn trên trang chủ: đoạn kể chuyện 3 dòng, câu trích 2 dòng (chữ đầy đủ vẫn còn cho trình đọc màn hình) */
-  #hp-su-viet > div > div:nth-child(4){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-  #hp-su-viet > div > div:nth-child(5){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #hp-su-viet > div > div:nth-child(4){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #hp-su-viet > div > div:nth-child(6){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+  #hp-su-viet{margin-top:16px !important}
+  #hp-su-viet > div > div:nth-child(5){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:0 !important;border-bottom:10px solid transparent}   /* nửa dòng thứ 3 không lộ ra vùng đệm dưới */
   #hp-su-viet img{max-height:180px !important}
 
   /* Dải Hành trình trên trang chủ chỉ giữ tên chặng; quy tắc mang hành trang sang bậc sau đọc đầy đủ ở hanh-trinh.html */
@@ -515,6 +532,8 @@
 
   <!-- PEOPLE + MUSIC -->
   <section class="hp-sec" style="padding-top:0">
+    <div class="hp-pt">
+    <div class="hp-pt-l">
     <div class="hp-eyebrow" data-en="People & intellectual identity">Con người và bản sắc trí tuệ</div>
     <h2 class="hp-h2" style="max-width:30em" data-en="Research-led, locally grounded, globally oriented.">Dẫn dắt bởi nghiên cứu, bắt nguồn từ Việt Nam, hướng đến toàn cầu.</h2>
     <!-- Nghiên cứu & đội ngũ, bản ngắn (đặc tả 017, PR 3): tiểu sử đầy đủ ở doi-ngu.html, tầm nhìn ở dinh-huong.html, nhạc ở am-nhac.html -->
@@ -523,6 +542,17 @@
       <li><b data-en="Assoc. Prof. Dr. Phan Anh Tu">PGS.TS. Phan Anh Tú</b><span data-en="Co-founder &amp; chief academic advisor">Đồng sáng lập &amp; Cố vấn học thuật trưởng</span></li>
     </ul>
     <p class="hp-people-links"><a href="doi-ngu.html" data-en="Team &amp; mission →">Đội ngũ &amp; sứ mệnh →</a><a href="dinh-huong.html" data-en="Vision · regional impact 2030 →">Tầm nhìn · tác động vùng 2030 →</a><a href="bang-chung.html" data-en="Classroom evidence →">Bằng chứng lớp học →</a><a href="am-nhac.html" data-en="Music library →">Kho Âm nhạc →</a></p>
+    </div>
+    <!-- TIN MỚI (đặc tả 017, PR 4): 3 tin đầu của window.BZ_NEWS (js/tin-tuc-data.js), cùng nguồn với trang Tin tức.
+         Trang chủ chỉ hiện ngày, loại, tiêu đề; tóm tắt ở tin-tuc.html. Máy tính: cột phải cạnh khối đội ngũ. -->
+    <section class="hp-tin" id="hp-tin" aria-labelledby="hp-tin-h">
+      <div class="hp-tin-head">
+        <h2 class="hp-h3" id="hp-tin-h" data-en="Latest news">Tin mới</h2>
+        <a class="hp-tin-all" href="tin-tuc.html" data-en="All news →">Xem tất cả tin →</a>
+      </div>
+      <ul class="tt-list hp-tin-list" id="hp-tin-moi" data-so="3"></ul>
+    </section>
+    </div>
     <a id="hp-su-viet" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:center;gap:20px;padding:20px 28px;border-radius:32px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 24px 32px -22px rgba(110,70,30,.55))" href="https://games.jemappellehuong.com/" target="_blank" rel="noopener">
       <div>
         <div style="font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-teal)" data-en="Same author · Vân Đồn, a BizOn story from 1149">Cùng tác giả · Vân Đồn, câu chuyện BizOn từ năm 1149</div>
@@ -554,6 +584,8 @@
 <script src="js/bizon-clay-nav.js" defer></script>
 <script src="js/bizon-clay-footer.js" defer></script>
 <script src="js/tranh-dong-2d.js" defer></script>
+<script src="js/tin-tuc-data.js" defer></script>
+<script src="js/tin-tuc.js" defer></script>
 <script>
 /* Nút "làm mới trang" — chỉ trang chủ, bơm vào thanh nav đất sét chung sau khi nav.js dựng xong */
 document.addEventListener('DOMContentLoaded', function(){

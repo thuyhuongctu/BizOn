@@ -37,6 +37,8 @@
         { href:'dinh-huong.html',          vi:'Định hướng tác động vùng', en:'Regional impact statement', dvi:'Đồng bằng sông Cửu Long và hội nhập', den:'The Mekong Delta and global integration' }
       ]},
       { id:'tai-nguyen', vi:'Tài nguyên', en:'Resources', items: [
+        { href:'tin-tuc.html',               vi:'Tin tức', en:'News', dvi:'BizOn có gì mới', den:'What is new at BizOn' },
+        { href:'hoi-dap.html',               vi:'Hỏi đáp', en:'FAQ', dvi:'Câu hỏi thường gặp, chia 4 nhóm', den:'Frequently asked, in 4 groups' },
         { href:'huong-dan.html',             vi:'Hướng dẫn chơi', en:'How to play', dvi:'Từng bước cho người mới', den:'Step by step for newcomers' },
         { href:'thu-vien.html',              vi:'Thư viện Sáng tạo', en:'Creative Library', dvi:'Tranh, video, MV, tình huống', den:'Art, videos, music videos, cases' },
         { href:'am-nhac.html',               vi:'Kho Âm nhạc', en:'Music Library', dvi:'Bài hát BizOn và lời', den:'BizOn songs and lyrics' },

@@ -1,12 +1,14 @@
 /* Menu máy tính hiện đủ mục, không bị cắt. 02/12/2026 (#1281): 10 mục phẳng bị cắt mất «Bằng chứng», «Pilot», «Đội ngũ»
  * ở mọi màn máy tính. Từ đặc tả 017 (cùng ngày), menu là 5 nhóm thả xuống, nên kiểm lại theo cấu trúc mới:
  * - ≥ 1 100 px: đủ 5 nút nhóm, nằm trọn trong khung (không phải cuộn), không chồng cụm nút bên phải;
- * - bấm từng nhóm: bảng mở nằm trọn trong màn hình, đủ trang con (tổng 20 trang trên 5 nhóm);
+ * - bấm từng nhóm: bảng mở nằm trọn trong màn hình, đủ trang con (tổng bằng số trang con trong BZ_SITE);
  * - < 1 100 px: nhóm vào bảng ☰ (xem test/menu-dien-thoai.test.js);
  * - trang chủ và trang Trò chơi, VI và EN, 1 100 · 1 280 · 1 366 · 1 440 · 1 536 · 1 920 px; trang không tràn ngang; không lỗi JS. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const R = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+/* Số trang con lấy từ BZ_SITE (từ 02/12/2026, đặc tả 017 PR 4: nhóm «Tài nguyên» có thêm Tin tức, Hỏi đáp) */
+const SUB = (() => { const m = R('js/bizon-clay-nav.js').match(/var SITE = window\.BZ_SITE = window\.BZ_SITE \|\| (\{[\s\S]*?\n {2}\});/); return require('node:vm').runInNewContext('(' + m[1] + ')').groups.reduce((a, g) => a + g.items.length, 0); })();
 const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 for (const f of ['css/bizon-clay.css', 'css/bizon-clay-chrome.css']) {
   const c = R(f);
@@ -43,7 +45,7 @@ const { chromium } = require('playwright');
       ok(dd.open && dd.inside && dd.n >= 3, tag + ': bảng «' + g + '» mở và nằm trọn trong màn hình');
       tong += dd.n;
     }
-    ok(tong === 20, tag + ': tổng ' + tong + ' trang con, cần 20');
+    ok(tong === SUB, tag + ': tổng ' + tong + ' trang con, cần ' + SUB);
     await ctx.close();
   }
   ok(!errs.length, 'không lỗi JS' + (errs.length ? ': ' + errs[0] : ''));

@@ -10,6 +10,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const R = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+/* Số trang con lấy từ BZ_SITE (từ 02/12/2026, đặc tả 017 PR 4: nhóm «Tài nguyên» có thêm Tin tức, Hỏi đáp) */
+const SUB = (() => { const m = R('js/bizon-clay-nav.js').match(/var SITE = window\.BZ_SITE = window\.BZ_SITE \|\| (\{[\s\S]*?\n {2}\});/); return require('node:vm').runInNewContext('(' + m[1] + ')').groups.reduce((a, g) => a + g.items.length, 0); })();
 const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 const nav = R('js/bizon-clay-nav.js');
 assert.match(nav, /class="cn-menu" aria-expanded="false" aria-controls="cn-panel"/, 'nút ☰ có aria-expanded, aria-controls');
@@ -58,7 +60,7 @@ const { chromium } = require('playwright');
     ok(d.du >= 8, tag + ': thanh còn dư ' + Math.round(d.du) + ' px (≥ 8 px, phòng phông chữ máy CI rộng hơn)');
     await pg.click('#clay-nav .cn-menu'); await pg.waitForTimeout(150);
     const p = await bang(pg);
-    ok(p.mo && p.n === 21 && p.exp === 'true' && p.dau, tag + ': bấm ☰: bảng mở, đủ 21 mục (Trang chủ + 5 nhóm × 4 trang), aria-expanded = true, tiêu điểm vào mục đầu');
+    ok(p.mo && p.n === SUB + 1 && p.exp === 'true' && p.dau, tag + ': bấm ☰: bảng mở, đủ ' + (SUB + 1) + ' mục (Trang chủ + ' + SUB + ' trang con của 5 nhóm), aria-expanded = true, tiêu điểm vào mục đầu (' + p.n + ')');
     ok(!p.nho && p.trong, tag + ': mọi nút trong bảng ≥ 44 px, bảng nằm trong màn hình');
     if (url === 'games.html') ok(p.cur === 'Tất cả trò chơi', tag + ': đánh dấu trang hiện tại («' + p.cur + '»)');
     ok(p.app >= 2, tag + ': bảng có lối tải app (Android, iPhone)');

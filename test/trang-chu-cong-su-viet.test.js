@@ -37,7 +37,7 @@ for (const f of ['index.html', 'academia3d-v2.html']) {
     return {
       href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'), text: a.textContent,
       w: r.width, h: r.height, imgOk: !!(img && img.complete && img.naturalWidth > 0) || (img && img.loading === 'lazy'),
-      afterMusic: !!(prev && prev.classList.contains('hp-people-links') && prev.querySelector('a[href="am-nhac.html"]')),   // 02/12/2026 (đặc tả 017): thẻ Âm nhạc gọn thành liên kết trong khối «Nghiên cứu & đội ngũ»
+      afterMusic: !!(prev && (prev.classList.contains('hp-people-links') ? prev : prev.querySelector('.hp-people-links')) && prev.querySelector('a[href="am-nhac.html"]')),   // từ 02/12/2026 (PR 4): hàng liên kết nằm trong cột trái .hp-pt, cột phải là «Tin mới»   // 02/12/2026 (đặc tả 017): thẻ Âm nhạc gọn thành liên kết trong khối «Nghiên cứu & đội ngũ»
       overflow: document.documentElement.scrollWidth - window.innerWidth,
     };
   });
