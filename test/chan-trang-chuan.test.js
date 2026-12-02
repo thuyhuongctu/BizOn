@@ -3,7 +3,7 @@
  * - dieu-khoan.html, so-do-trang.html: canonical, có trong sitemap.xml và sw.js; Điều khoản trích đúng câu chữ Gói Khám phá và
  *   mã lớp của trang Chính sách (nguyên tắc II), có ngày cập nhật, mục lục neo tới đủ 8 mục, song ngữ;
  * - trên 6 trang (gốc và thư mục con), 1 440 px và 390 px, VI/EN: 5 cột chân trang mang tên 5 nhóm menu, cột 2–5 khớp trang con của
- *   nhóm; hàng pháp lý đủ 4 liên kết + dòng © năm hiện tại; mạng xã hội có nhãn, mở tab mới với rel="noopener"; liên kết ≥ 44 px;
+ *   nhóm; hàng pháp lý đủ 3 liên kết (từ 02/12/2026 bỏ «Sơ đồ trang», trang vẫn còn) + dòng © năm hiện tại; mạng xã hội có nhãn, mở tab mới với rel="noopener"; liên kết ≥ 44 px;
  *   nút ngôn ngữ ở chân trang đổi được VI ↔ EN; mọi liên kết nội bộ ở chân trang mở được; không tràn ngang; không lỗi JS;
  * - Sơ đồ trang liệt kê đủ trang của 5 nhóm và hàng pháp lý. */
 'use strict';
@@ -13,7 +13,7 @@ const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 const m = R('js/bizon-clay-nav.js').match(/var SITE = window\.BZ_SITE = window\.BZ_SITE \|\| (\{[\s\S]*?\n {2}\});/);
 assert.ok(m, 'đọc được BZ_SITE');
 const SITE = JSON.parse(JSON.stringify(vm.runInNewContext('(' + m[1] + ')')));
-assert.deepEqual(SITE.legal.map(l => l.href), ['dieu-khoan.html', 'chinh-sach.html', 'tiep-can.html', 'so-do-trang.html'], 'hàng pháp lý đủ 4 trang');
+assert.deepEqual(SITE.legal.map(l => l.href), ['dieu-khoan.html', 'chinh-sach.html', 'tiep-can.html'], 'hàng pháp lý đủ 3 trang (chị chọn bỏ «Sơ đồ trang» ở chân trang, 02/12/2026)');
 for (const l of SITE.legal) assert.ok(fs.existsSync(path.join(ROOT, l.href)) && l.vi && l.en, l.href + ' có trên đĩa, có nhãn VI/EN');
 assert.deepEqual(SITE.social.map(x => x.href), ['https://www.youtube.com/@jemappellehuong'], 'mạng xã hội: chỉ kênh YouTube chính thức (thêm kênh khi chị gửi link)');
 for (const f of ['dieu-khoan.html', 'so-do-trang.html']) {
@@ -60,7 +60,7 @@ const { chromium } = require('playwright');
       const want = SITE.groups[i].items.map(x => x.href);
       ok(want.every(hf => d.cols[i] && d.cols[i].a.map(rel).includes(hf)), tag + ': cột «' + groupNames[i] + '» có đủ trang con của nhóm');
     }
-    ok(JSON.stringify(d.legal.map(l => rel(l.href))) === JSON.stringify(SITE.legal.map(l => l.href)) && d.legal.every(l => l.h >= 44), tag + ': hàng pháp lý đủ 4 liên kết, mỗi liên kết ≥ 44 px');
+    ok(JSON.stringify(d.legal.map(l => rel(l.href))) === JSON.stringify(SITE.legal.map(l => l.href)) && d.legal.every(l => l.h >= 44), tag + ': hàng pháp lý đủ 3 liên kết, mỗi liên kết ≥ 44 px');
     ok(d.copy.includes('© ' + YEAR), tag + ': dòng © năm ' + YEAR);
     ok(d.soc.length >= 1 && d.soc.every(s => s.label && s.target === '_blank' && /noopener/.test(s.rel) && s.h >= 44), tag + ': mạng xã hội có nhãn, mở tab mới, rel="noopener", ≥ 44 px');
     ok(!d.small.length, tag + ': mọi liên kết và nút ở chân trang ≥ 44 px (' + d.small.slice(0, 3).join(' | ') + ')');
