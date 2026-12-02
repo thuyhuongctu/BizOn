@@ -266,6 +266,13 @@
   @media (max-width:560px){ .hp-game-kicker{display:none} }   /* điện thoại: nhãn bậc đã có trên ảnh («Bậc 1») */
 
   .hp-games{margin-top:22px} .hp-stats{margin-top:20px} .hp-people{margin-top:18px} .hp-journey{margin-top:20px}
+
+  /* Giao diện tối (02/12/2026): teal và vàng được nâng sáng, nên chữ/biểu tượng trên nền teal, vàng đổi sang màu sẫm; nhãn cam nâu cố định đổi sang cam sáng */
+  @media screen{
+    html[data-theme="dark"] .hp-more-i.play,html[data-theme="dark"] .hp-intro-dot,html[data-theme="dark"] .hp-journey-steps li b{color:#062A2E}
+    html[data-theme="dark"] .hp-game-tr span:first-child,html[data-theme="dark"] .hp-vplay{color:#2A1E10}
+    html[data-theme="dark"] .hp-eyebrow[style*="9F4612"]{color:#F29A62 !important}
+  }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BizOn – Business Decision Simulation Ecosystem">
