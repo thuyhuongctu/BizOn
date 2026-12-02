@@ -21,7 +21,7 @@ for (const h of ['truong-hoc-thuat.html', 'lab/ie-lab.html', 'bang-chung.html', 
 assert.doesNotMatch(muc, /data-en="Students">|data-en="Instructors">/, 'không còn thẻ Sinh viên, Giảng viên');
 for (const h of ['ben-phu-sa-3d.html', 'game.html', 'ho-chieu-thuong-hieu.html']) assert.ok(html.includes('href="' + h + '"'), 'trang chủ vẫn có liên kết ' + h);
 assert.match(html, /href="lab\/ho-chieu-sau-rieng[^"]*\.html"/, 'trang chủ vẫn có liên kết Hộ Chiếu Sầu Riêng');
-assert.match(R('js/bizon-clay-nav.js'), /\{ href:'giang-vien\.html',\s*vi:'Giảng viên'/, 'menu chung có mục Giảng viên');
+assert.match(R('js/bizon-clay-nav.js'), /\{ href:'giang-vien\.html',\s*vi:'Cho giảng viên'/, 'menu chung có mục «Cho giảng viên» (nhóm Giải pháp, đặc tả 017)');
 const gv = R('giang-vien.html');
 assert.ok(gv.includes('Trang Giang Vien.dc.html') && gv.includes('id="thang-diem"'), 'trang Giảng viên có Bảng điều khiển lớp và mục Thang điểm');
 assert.ok(+(R('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 1020, 'sw.js tăng phiên bản');

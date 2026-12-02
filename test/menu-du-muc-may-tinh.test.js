@@ -1,42 +1,47 @@
-/* Menu máy tính hiện đủ 10 mục (02/12/2026). Trước đây thanh menu rộng tối đa 1 200 px nhưng 10 mục cần ~900 px (EN) và
- * ~940 px (VI), trong khi chỗ trống chỉ ~700 px: «Bằng chứng / Evidence», «Pilot», «Đội ngũ / About» bị cắt mất ở mọi màn
- * máy tính, kể cả 1 920 px, và không có dấu hiệu cuộn. Nay ≥ 1 480 px thanh nới tới 1 480 px, 821–1 479 px mục trang
- * xuống hàng 2 và cụm nút bên phải dạt về mép phải. Kiểm ở trang chủ và một trang khác, VI và EN:
- * - đủ 10 mục, mục nào cũng nằm trọn trong khung (không phải cuộn), danh sách không tràn;
- * - đúng chỗ: ≥ 1 480 px trên thanh, < 1 480 px ở hàng 2; cụm nút bên phải sát mép phải thanh;
- * - trang không tràn ngang; không lỗi JS; hai tệp CSS có cùng quy tắc. */
+/* Menu máy tính hiện đủ mục, không bị cắt. 02/12/2026 (#1281): 10 mục phẳng bị cắt mất «Bằng chứng», «Pilot», «Đội ngũ»
+ * ở mọi màn máy tính. Từ đặc tả 017 (cùng ngày), menu là 5 nhóm thả xuống, nên kiểm lại theo cấu trúc mới:
+ * - ≥ 1 100 px: đủ 5 nút nhóm, nằm trọn trong khung (không phải cuộn), không chồng cụm nút bên phải;
+ * - bấm từng nhóm: bảng mở nằm trọn trong màn hình, đủ trang con (tổng 20 trang trên 5 nhóm);
+ * - < 1 100 px: nhóm vào bảng ☰ (xem test/menu-dien-thoai.test.js);
+ * - trang chủ và trang Trò chơi, VI và EN, 1 100 · 1 280 · 1 366 · 1 440 · 1 536 · 1 920 px; trang không tràn ngang; không lỗi JS. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const R = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 for (const f of ['css/bizon-clay.css', 'css/bizon-clay-chrome.css']) {
   const c = R(f);
-  assert.match(c, /@media \(max-width:1479px\)\{\s*#clay-nav \.cn-links\{display:none\}\s*#clay-nav \.cn-row2\{display:flex\}/, f + ': < 1480 px mục trang ở hàng 2');
-  assert.match(c, /@media \(min-width:1480px\)\{\s*#clay-nav\{max-width:1480px\}/, f + ': ≥ 1480 px thanh rộng 1480 px');
+  assert.doesNotMatch(c, /cn-row2/, f + ': không còn hàng 2 (menu 5 nhóm vừa một hàng)');
+  assert.match(c, /#clay-nav \.cn-links\{[^}]*\}/, f + ': có hộp nhóm');
+  assert.doesNotMatch(c.match(/#clay-nav \.cn-links\{[^}]*\}/)[0], /overflow-x:auto/, f + ': hộp nhóm không cuộn ngang (bảng thả xuống không bị cắt)');
 }
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const errs = []; let fails = 0;
   const ok = (c, m) => { if (!c) { fails++; console.error('✗ ' + m); } };
-  for (const pg of ['index.html', 'games.html']) for (const lang of ['vi', 'en']) for (const w of [1200, 1280, 1366, 1440, 1479, 1480, 1536, 1920]) {
+  for (const pg of ['index.html', 'games.html']) for (const lang of ['vi', 'en']) for (const w of [1100, 1280, 1366, 1440, 1536, 1920]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(pg + ' ' + w + ': ' + e.message));
     await p.addInitScript(l => { try { localStorage.setItem('bizon-lang', l); } catch (e) {} }, lang);
     await p.route(/\.(woff2?|mp3|m4a|mp4)(\?|$)/, r => r.abort()); await p.route(/supabase\.co/, r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
     await p.goto(BASE + '/' + pg, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(400);
-    const d = await p.evaluate(() => {
-      const n = document.getElementById('clay-nav'), vis = e => e && getComputedStyle(e).display !== 'none';
-      const box = [n.querySelector('.cn-links'), n.querySelector('.cn-row2')].find(vis);
-      const br = box.getBoundingClientRect(), bar = n.querySelector('.cn-bar').getBoundingClientRect(), rr = n.querySelector('.cn-right').getBoundingClientRect();
-      const a = [...box.querySelectorAll('a')].map(x => { const r = x.getBoundingClientRect(); return { t: x.textContent.trim(), inside: r.left >= br.left - 1 && r.right <= br.right + 1 && r.width > 0 }; });
-      return { where: box.classList.contains('cn-links') ? 'bar' : 'row2', n: a.length, out: a.filter(x => !x.inside).map(x => x.t), scroll: box.scrollWidth - box.clientWidth, gapRight: Math.round(bar.right - rr.right), sw: document.documentElement.scrollWidth - innerWidth };
-    });
     const tag = pg + ' ' + lang + ' ' + w + ' px';
-    ok(d.n === 10, tag + ': có ' + d.n + ' mục, cần 10');
-    ok(!d.out.length && d.scroll <= 1, tag + ': mục bị cắt ' + JSON.stringify(d.out) + ', phần thừa ' + d.scroll + ' px');
-    ok(d.where === (w >= 1480 ? 'bar' : 'row2'), tag + ': mục trang ở ' + d.where);
-    ok(d.gapRight <= 24, tag + ': cụm nút bên phải cách mép phải ' + d.gapRight + ' px');
-    ok(d.sw <= 0, tag + ': trang tràn ngang ' + d.sw + ' px');
+    const d = await p.evaluate(() => {
+      const n = document.getElementById('clay-nav'), box = n.querySelector('.cn-links'), br = box.getBoundingClientRect();
+      const bt = [...box.querySelectorAll('.cn-gbtn')].map(x => { const r = x.getBoundingClientRect(); return r.left >= br.left - 1 && r.right <= br.right + 1 && r.width > 0; });
+      return { vis: getComputedStyle(box).display !== 'none', n: bt.length, inside: bt.every(Boolean), scroll: box.scrollWidth - box.clientWidth,
+        overlap: br.right - n.querySelector('.cn-right').getBoundingClientRect().left, sw: document.documentElement.scrollWidth - innerWidth };
+    });
+    ok(d.vis && d.n === 5 && d.inside && d.scroll <= 1, tag + ': 5 nhóm nằm trọn trên thanh (phần thừa ' + d.scroll + ' px)');
+    ok(d.overlap <= 0, tag + ': nhóm không chồng cụm nút phải (' + d.overlap + ' px)');
+    ok(d.sw <= 0, tag + ': trang không tràn ngang ' + d.sw + ' px');
+    let tong = 0;
+    for (const g of ['tro-choi', 'giai-phap', 'nghien-cuu', 'tai-nguyen', 'gioi-thieu']) {
+      await p.click('.cn-gbtn[data-g="' + g + '"]'); await p.waitForTimeout(60);
+      const dd = await p.evaluate(id => { const el = document.getElementById(id), r = el.getBoundingClientRect(); return { open: !el.hidden, inside: r.left >= 0 && r.right <= innerWidth, n: el.querySelectorAll('a').length }; }, 'cn-drop-' + g);
+      ok(dd.open && dd.inside && dd.n >= 3, tag + ': bảng «' + g + '» mở và nằm trọn trong màn hình');
+      tong += dd.n;
+    }
+    ok(tong === 20, tag + ': tổng ' + tong + ' trang con, cần 20');
     await ctx.close();
   }
   ok(!errs.length, 'không lỗi JS' + (errs.length ? ': ' + errs[0] : ''));

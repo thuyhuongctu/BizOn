@@ -14,7 +14,7 @@ const JARGON = /engine|tất định|xác định|khoa học mở|deterministic|
 
 const html = R('index.html');
 assert.ok(fs.readFileSync(path.join(__dirname, '..', 'index.html')).equals(fs.readFileSync(path.join(__dirname, '..', 'academia3d-v2.html'))), 'index.html trùng byte academia3d-v2.html');
-assert.match(R('js/bizon-clay-nav.js'), /var CTA = \{ href:'ben-phu-sa\.html'/, 'nút «Bắt đầu» trỏ tới Bậc 1 – Bến Phù Sa');
+assert.match(R('js/bizon-clay-nav.js'), /cta: \{ href:'ben-phu-sa\.html'/, 'nút chính («Chơi thử miễn phí» từ 02/12/2026) trỏ tới Bậc 1 – Bến Phù Sa');
 assert.match(html, /data-door="khach" href="ben-phu-sa\.html"/, 'cửa thứ ba tới Bến Phù Sa');
 assert.match(html, /data-en="I'm learning on my own">Tôi tự học</, 'cửa thứ ba: «Tôi tự học» / «I\'m learning on my own»');
 assert.match(html, /data-en="Start at level 1: Bến Phù Sa\. Free, no sign-in\.">Bắt đầu từ Bậc 1: Bến Phù Sa\./, 'cửa thứ ba nói rõ bắt đầu từ Bậc 1');

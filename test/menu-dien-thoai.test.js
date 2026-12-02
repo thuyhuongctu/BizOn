@@ -14,7 +14,8 @@ const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 const nav = R('js/bizon-clay-nav.js');
 assert.match(nav, /class="cn-menu" aria-expanded="false" aria-controls="cn-panel"/, 'nút ☰ có aria-expanded, aria-controls');
 assert.match(nav, /<button type="button" class="cn-menu"/, 'nút ☰ là button có type');
-for (const f of ['css/bizon-clay.css', 'css/bizon-clay-chrome.css']) assert.match(R(f), /@media \(max-width:820px\)\{\s*#clay-nav \.cn-row2\{display:none\}/, f + ': ≤ 820 px ẩn hàng 2');
+// 02/12/2026 (đặc tả 017): menu 5 nhóm; ≤ 1 099 px thanh không đủ chỗ cho 5 nhóm nên dùng nút ☰ (trước đây ≤ 820 px, có hàng 2)
+for (const f of ['css/bizon-clay.css', 'css/bizon-clay-chrome.css']) assert.match(R(f), /@media \(max-width:1099px\)\{\s*#clay-nav \.cn-links\{display:none\}\s*#clay-nav \.cn-menu\{display:grid\}/, f + ': ≤ 1 099 px: ☰ thay 5 nhóm');
 assert.ok(+(R('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 1019, 'sw.js tăng phiên bản');
 
 const { chromium } = require('playwright');
@@ -37,7 +38,7 @@ const { chromium } = require('playwright');
     const can = con.reduce((a, e) => a + e.getBoundingClientRect().width, 0) + (parseFloat(getComputedStyle(rr).columnGap) || 0) * (con.length - 1);
     const du = rr.getBoundingClientRect().right - n.querySelector('.cn-brand').getBoundingClientRect().right - (parseFloat(getComputedStyle(bar).columnGap) || 0) - can;   // chỗ dư thật trên thanh
     return { du, navH: n.getBoundingClientRect().height, barTran: bar.scrollWidth - bar.clientWidth, sw: document.documentElement.scrollWidth - innerWidth,
-      menu: getComputedStyle(m).display !== 'none' ? Math.min(mr.width, mr.height) : 0, row2: getComputedStyle(r2).display !== 'none',
+      menu: getComputedStyle(m).display !== 'none' ? Math.min(mr.width, mr.height) : 0, row2: !!r2 && getComputedStyle(r2).display !== 'none',
       links: getComputedStyle(n.querySelector('.cn-links')).display !== 'none', theme: (n.querySelector('.cn-theme') && getComputedStyle(n.querySelector('.cn-theme')).display !== 'none') };
   });
   const bang = pg => pg.evaluate(() => {
@@ -57,9 +58,9 @@ const { chromium } = require('playwright');
     ok(d.du >= 8, tag + ': thanh còn dư ' + Math.round(d.du) + ' px (≥ 8 px, phòng phông chữ máy CI rộng hơn)');
     await pg.click('#clay-nav .cn-menu'); await pg.waitForTimeout(150);
     const p = await bang(pg);
-    ok(p.mo && p.n === 10 && p.exp === 'true' && p.dau, tag + ': bấm ☰: bảng mở, đủ 10 mục, aria-expanded = true, tiêu điểm vào mục đầu');
+    ok(p.mo && p.n === 21 && p.exp === 'true' && p.dau, tag + ': bấm ☰: bảng mở, đủ 21 mục (Trang chủ + 5 nhóm × 4 trang), aria-expanded = true, tiêu điểm vào mục đầu');
     ok(!p.nho && p.trong, tag + ': mọi nút trong bảng ≥ 44 px, bảng nằm trong màn hình');
-    if (url === 'games.html') ok(p.cur === 'Trò chơi', tag + ': đánh dấu trang hiện tại («' + p.cur + '»)');
+    if (url === 'games.html') ok(p.cur === 'Tất cả trò chơi', tag + ': đánh dấu trang hiện tại («' + p.cur + '»)');
     ok(p.app >= 2, tag + ': bảng có lối tải app (Android, iPhone)');
     if (url === 'index.html' || url === 'games.html') ok(url === 'index.html' ? (w <= 500) === await pg.isVisible('#clay-nav .cn-preload') : !(await pg.isVisible('#clay-nav .cn-preload')), tag + ': nút «⟳ Làm mới trang» trong bảng chỉ có ở trang chủ ≤ 500 px');
     if (w <= 500 && url !== 'lab/ie-lab.html') {
@@ -76,7 +77,7 @@ const { chromium } = require('playwright');
     if (url === 'index.html' && w === 360) {
       await pg.click('#clay-nav .cn-menu');
       await Promise.all([pg.waitForURL(/games\.html/, { timeout: 15000 }), pg.click('#clay-nav .cn-plinks a[href="games.html"]')]);
-      ok(/games\.html$/.test(pg.url()), tag + ': bấm «Trò chơi» trong bảng thì sang trang Trò chơi');
+      ok(/games\.html$/.test(pg.url()), tag + ': bấm «Tất cả trò chơi» trong bảng thì sang trang Trò chơi');
     }
     await ctx.close();
   }
@@ -88,11 +89,11 @@ const { chromium } = require('playwright');
     ok(lb === 'Open menu' && p.chu[0] === 'Home' && /Light \/ dark/.test(p.theme || ''), 'EN: nhãn «' + lb + '», mục «' + p.chu[0] + '», nút «' + p.theme + '»');
     ok(await pg.getAttribute('#clay-nav .cn-menu', 'aria-label') === 'Close menu', 'EN: bảng mở thì nhãn nút là «Close menu»');
     await ctx.close(); }
-  // máy tính và máy tính bảng ngang: ≥ 1480 px mục trang trên thanh, 821–1479 px ở hàng 2 (02/12/2026)
-  for (const [w, h, coLinks] of [[1600, 900, true], [1280, 860, false], [900, 700, false]]) {
+  // máy tính: ≥ 1 100 px 5 nhóm trên thanh, không có ☰; máy tính bảng ngang 900 px dùng ☰ (đặc tả 017, 02/12/2026)
+  for (const [w, h, coLinks] of [[1600, 900, true], [1280, 860, true], [1100, 800, true], [900, 700, false]]) {
     const { ctx, pg } = await mo(w, h, 'index.html');
     const d = await doc(pg);
-    ok(!d.menu && (coLinks ? d.links : d.row2), w + ' px: không có ☰, mục trang ' + (coLinks ? 'trên thanh' : 'ở hàng 2'));
+    ok(coLinks ? (!d.menu && d.links) : (d.menu >= 40 && !d.links), w + ' px: ' + (coLinks ? '5 nhóm trên thanh, không có ☰' : 'có ☰, nhóm ẩn khỏi thanh'));
     await ctx.close();
   }
   ok(!errs.length, 'không lỗi JS' + (errs.length ? ': ' + errs[0] : ''));
