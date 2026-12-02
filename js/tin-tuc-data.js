@@ -14,9 +14,9 @@
   window.BZ_NEWS = [
     { id:'bo-cuc-moi', ngay:'2026-12-02', loai:'tinh-nang', href:'so-do-trang.html',
       vi:{ t:'Website gọn hơn: menu 5 nhóm, chân trang mới, trang Điều khoản',
-           s:'Menu gom thành 5 nhóm: Trò chơi, Giải pháp, Nghiên cứu, Tài nguyên, Giới thiệu. Chân trang có Điều khoản sử dụng, Chính sách dữ liệu, Tuyên bố tiếp cận và Sơ đồ trang.' },
+           s:'Menu gom thành 5 nhóm: Trò chơi, Giải pháp, Nghiên cứu, Tài nguyên, Giới thiệu. Chân trang có Điều khoản sử dụng, Chính sách dữ liệu và Tuyên bố tiếp cận.' },
       en:{ t:'A tidier website: a 5-group menu, a new footer, a Terms page',
-           s:'The menu now has 5 groups: Games, Solutions, Research, Resources, About. The footer links to the Terms of Use, the Data policy, the Accessibility statement and the Site map.' } },
+           s:'The menu now has 5 groups: Games, Solutions, Research, Resources, About. The footer links to the Terms of Use, the Data policy and the Accessibility statement.' } },
     { id:'symphony-of-decisions', ngay:'2026-12-01', loai:'am-nhac', href:'am-nhac.html#symphony-of-decisions', tu:'2026-12-01', den:'2027-01-31',
       vi:{ t:'Bài hát mới «The Symphony of Decisions»',
            s:'Bài hát chủ đề BizOn Land, có MV 3D và lời bài hát. Nghe trong Kho Âm nhạc hoặc ở máy hát của Bến BizOn 3D.' },

@@ -53,12 +53,12 @@
     ],
     /* Nút chính (chị chọn 02/12/2026): «Chơi thử miễn phí» – Bến Phù Sa thuộc Gói Khám phá miễn phí (đặc tả 013) */
     cta: { href:'ben-phu-sa.html', vi:'Chơi thử miễn phí', en:'Try it free', svi:'Chơi thử', sen:'Try free' },
-    /* Hàng pháp lý cuối chân trang (đặc tả 017, PR 2) */
+    /* Hàng pháp lý cuối chân trang (đặc tả 017, PR 2). 02/12/2026 (chị chọn): bỏ «Sơ đồ trang» khỏi hàng này cho gọn;
+       trang so-do-trang.html vẫn còn, vẫn có trong sitemap.xml */
     legal: [
       { href:'dieu-khoan.html',  vi:'Điều khoản sử dụng', en:'Terms of use' },
       { href:'chinh-sach.html',  vi:'Chính sách dữ liệu & quyền riêng tư', en:'Data & privacy policy' },
-      { href:'tiep-can.html',    vi:'Tuyên bố tiếp cận', en:'Accessibility statement' },
-      { href:'so-do-trang.html', vi:'Sơ đồ trang', en:'Site map' }
+      { href:'tiep-can.html',    vi:'Tuyên bố tiếp cận', en:'Accessibility statement' }
     ],
     /* Mạng xã hội chính thức: chỉ thêm kênh khi chị gửi link (làm rõ 02/12/2026). Bỏ tham số theo dõi ?si= */
     social: [
