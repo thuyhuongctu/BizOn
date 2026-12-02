@@ -334,6 +334,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
 
 <script src="pitch-goi-von-data.js"></script>
 <script src="pitch-goi-von-core.js"></script>
+<script src="../js/tranh-dong-co-dien.js"></script>
 <script src="pitch-goi-von-3d.js"></script>
 <script>
 (function () {
@@ -510,7 +511,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     P3.napThree('../js/vendor/three.min.js').then(() => {
       if (S.phase !== 'hoi-dap' || p3) return;
       $('phong-3d').hidden = false; $('hoi-dong').hidden = true;
-      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang });
+      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang, goc: '../' });
       $('note-3d').textContent = ''; veCau();
     }).catch(() => { p3Hong = true; p3 = null; phang(true); });
   }
@@ -572,7 +573,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
       d.querySelector('img').src = h.anh; d.querySelector('b').textContent = ten(h); d.querySelector('small').textContent = ten(h.vaiTro); hd.appendChild(d);
     });
     const ng = D.HOI_DONG.find(h => h.id === c.hoi);
-    if (p3) { try { p3.hoi(c.hoi); p3.ngonNgu(lang); $('phong-3d').setAttribute('aria-label', t('aria3d')(ten(ng))); } catch (e) { p3Hong = true; p3 = null; phang(true); } }
+    if (p3) { try { p3.hoi(c.hoi); if (p3.luotVai) p3.luotVai(c.vai); p3.ngonNgu(lang); $('phong-3d').setAttribute('aria-label', t('aria3d')(ten(ng))); } catch (e) { p3Hong = true; p3 = null; phang(true); } }
     $('chip-cau').innerHTML = '';
     [ten(ng) + ' ' + t('hoi'), c.p + ' · ' + ten(D.PASTOR[c.p]), tenVai(c.vai)].forEach(s => { const sp = document.createElement('span'); sp.className = 'chip'; sp.textContent = s; $('chip-cau').appendChild(sp); });
     $('cau').textContent = ten(c);

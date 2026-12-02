@@ -10,7 +10,11 @@
  * Chỉ vẽ khi khung đang hiện trên màn hình và thẻ trình duyệt đang mở.
  * Đặc tả 012, PR 3: phanUng([{ ai, dongTac }]) cho động tác theo bảng luật (gật, cau mày, nghiêng tới, ghi chép, chuông của Lumina),
  * chạy 1,6 giây. Giảm chuyển động: chỉ đổi trạng thái tĩnh (cau mày = ảnh ngả đỏ, ghi chép = nghiêng ảnh), không nhún, không lắc.
- * Dùng: PitchPhong3D.mount(canvas, { hoiDong, lumina, lang }) → { hoi(id), phanUng(ds), ngonNgu(l), trangThai(), dispose() } */
+ * Đặc tả 018, PR 1 (02/12/2026): năm vai đội (CEO, CFO, CMO, COO, Thư ký) đứng một hàng trước bàn, quay lưng về máy quay, nhìn Hội
+ * đồng, bằng tranh động của Bến BizOn (js/tranh-dong-co-dien.js, nạp trước tệp này; không có thì cảnh vẫn chạy, không có đội).
+ * luotVai(vai): vai được Hội đồng hỏi (câu hỏi có trường vai; ceo_mo, ceo_chot → CEO) bước lên trong vòng sáng, bốn người còn lại mờ đi;
+ * vai cũ đi về hàng. Phòng 3D chỉ hiện ở phần hỏi đáp nên «người đang nói» là người trả lời câu đang hỏi.
+ * Dùng: PitchPhong3D.mount(canvas, { hoiDong, lumina, lang, doi, goc }) → { hoi(id), luotVai(vai), phanUng(ds), ngonNgu(l), trangThai(), dispose() } */
 (function (root) {
   'use strict';
 
@@ -115,12 +119,39 @@
       const quang = new THREE.Mesh(new THREE.CircleGeometry(1.9, 48), new THREE.MeshBasicMaterial({ color: 0xF2C96B, transparent: true, opacity: 0.55 }));
       quang.position.set(X[i], 4.3, -2.32); quang.visible = false; scene.add(quang);
       const sp = anh(h.anh, 5.2); sp.position.set(X[i], 3.1, -1.1); scene.add(sp);
-      const ten = bangTen(h); ten.position.set(X[i], 1.25, 1.57); scene.add(ten);
+      const ten = bangTen(h); ten.position.set(X[i], 6.75, -2.3); scene.add(ten);   // 02/12/2026 (đặc tả 018): bảng tên lên trên đầu, đội đứng trước bàn không che
       thanhVien.push({ id: h.id, sp, vong, den, ten, quang, goc: 5.2 });
     });
     let luminaSp = null;
     if (lumina) { const sp = anh(lumina, 4.2); sp.position.set(-9.6, 2.1, 0.6); scene.add(sp); luminaSp = { id: 'lumina', sp, goc: 4.2, x: -9.6, y: 2.1 }; }
     thanhVien.forEach((t, i) => { t.x = X[i]; t.y = 3.1; });
+    // Đội đang pitch (đặc tả 018): hàng ngang z = HANG, cùng khoảng cách tới máy quay; người nói bước lên z = LEN
+    const TD = root.BizOnTranhDong, HE_SO = 3.6, HANG = 4.6, LEN = HANG - 0.6 * HE_SO;
+    const THU_TU = ['cmo', 'cfo', 'ceo', 'coo', 'sec'], XD = [-6, -3, 0, 3, 6];
+    const doi = [];
+    let luot = null;
+    if (TD && opts.doi !== false) {
+      THU_TU.forEach((v, i) => {
+        try {
+          const t = TD.tao(THREE, v, { heSo: HE_SO, giam: tinh, goc: opts.goc || '' }); t.dat(XD[i], HANG, Math.PI); scene.add(t.root);
+          const vg = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.25, 40), new THREE.MeshBasicMaterial({ color: 0xC9A24A, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
+          vg.rotation.x = -Math.PI / 2; vg.position.y = 0.04; vg.visible = false; t.root.add(vg);
+          doi.push({ vai: v, x: XD[i], t, vg });
+        } catch (e) { /* thiếu tranh: bỏ qua người này, cảnh vẫn chạy */ }
+      });
+    }
+    /** Đến lượt vai nào nói (ceo_mo, ceo_chot → CEO). null: cả đội đứng hàng, sáng như nhau. */
+    function luotVai(vai) {
+      const v = vai ? String(vai).replace(/_(mo|chot)$/, '') : null;
+      luot = THU_TU.indexOf(v) >= 0 ? v : null;
+      doi.forEach(d => {
+        const on = d.vai === luot;
+        d.t.sang(!luot || on); d.vg.visible = on;
+        if (on) d.t.diToi(d.x, LEN, () => { d.t.quay(Math.PI); veLai(); });
+        else d.t.diToi(d.x, HANG, () => { d.t.quay(Math.PI); veLai(); });
+      });
+      veLai();
+    }
     const DAI = 1600;   // ms một động tác
     let dangPU = [];      // [{ m, dongTac, t }]
 
@@ -188,18 +219,22 @@
         thanhVien.forEach(m => { const on = m.id === hoiId, s = on ? 1.08 + Math.sin(t * 2.2) * 0.015 : 1; const r = m.sp.scale.x / m.sp.scale.y; m.sp.scale.set(m.goc * s * r, m.goc * s, 1); });
       } else thanhVien.forEach(m => { const on = m.id === hoiId, s = on ? 1.08 : 1; const r = m.sp.scale.x / m.sp.scale.y; m.sp.scale.set(m.goc * s * r, m.goc * s, 1); });
       apDongTac(performance.now());
+      const bay = performance.now(), dt = (bay - (ve.truoc || bay)) / 1000; ve.truoc = bay;
+      let dong = false; doi.forEach(d => { if (d.t.capNhat(dt, cam)) dong = true; });
+      const choTranh = doi.some(d => !d.t.sanSang && !d.t.hong) && bay - t0 < 15000;   // giảm chuyển động: vẽ tiếp đến khi tờ sprite về
       renderer.render(scene, cam); khung++;
-      if (!tinh) tiep();
+      if (!tinh || dong || choTranh) tiep();
     }
     function tiep() { if (!raf && chay && hien && !document.hidden) raf = requestAnimationFrame(ve); }
     function veLai() { tiep(); }
     tiep();
 
     return {
-      hoi, phanUng, ngonNgu,
-      trangThai: () => ({ hoi: hoiId, sanSang: tong > 0 && daTai >= tong, khung, nhanVat: thanhVien.length, tinh, phanUng: dangPU.map(x => ({ ai: x.m.id, dongTac: x.dongTac })) }),
+      hoi, luotVai, phanUng, ngonNgu,
+      trangThai: () => ({ hoi: hoiId, sanSang: tong > 0 && daTai >= tong, khung, nhanVat: thanhVien.length, tinh, phanUng: dangPU.map(x => ({ ai: x.m.id, dongTac: x.dongTac })),
+        luot, doi: doi.map(d => Object.assign(d.t.thongSo(), { vai: d.vai, vong: d.vg.visible })), cam: { x: cam.position.x, y: cam.position.y, z: cam.position.z } }),
       dispose() {
-        chay = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect();
+        chay = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); doi.forEach(d => d.t.huy());
         document.removeEventListener('visibilitychange', visib);
         scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
         renderer.dispose();
