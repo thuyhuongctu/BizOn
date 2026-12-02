@@ -193,3 +193,9 @@ Dò liên kết trên `index.html`, `games.html`, `giai-phap.html`, `huong-dan.h
 Ảnh hưởng tới yêu cầu:
 - Câu chuyện 1: đội đứng **quay lưng**, dùng khung đầu của `di-sau` khi đứng yên. Kịch bản 1 đổi «đứng thở bằng tờ `dung`» thành «đứng quay lưng (khung đầu `di-sau`)». Người đang nói vẫn dùng `di-sau` khi bước lên.
 - Câu chuyện 3: mục Sa bàn có hai phòng «bí mật».
+
+### Ghi chú khi làm PR 1 (02/12/2026, PR #1294)
+
+- Phòng Hội đồng 3D chỉ hiện ở phần **Hội đồng hỏi** (phần trình bày chạy đồng hồ trên trang 2D). Vì vậy «người đang nói»
+  trong Câu chuyện 1 là **vai được Hội đồng hỏi** ở câu hiện tại: vai đó bước lên vòng sáng, các vai khác đứng tối hơn ở hàng sau.
+- Bảng tên của Hội đồng nâng lên trên đầu các thành viên để đội đứng phía trước không che.
