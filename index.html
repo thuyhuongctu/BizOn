@@ -26,6 +26,7 @@
 <script src="js/bizon-boot.js"></script>
 <link rel="stylesheet" href="css/bizon-clay-fonts.css">
 <link rel="stylesheet" href="css/bizon-clay.css">
+<link rel="stylesheet" href="css/tin-tuc.css">
 <style>
   /* Trang chủ — cảnh hero đất sét động */
   .hp-hero{position:relative;overflow:hidden;padding:56px 0 0}
@@ -241,6 +242,12 @@
   .hp-people b{font-family:var(--clay-head);font-size:21px;font-weight:800;color:var(--clay-ink)}
   .hp-people span{font-size:14.5px;line-height:1.5;color:var(--clay-sub)}
   .hp-people-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-weight:800;font-size:15px}
+  .hp-tin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:16px}
+  .hp-tin-head .hp-h2{margin:0}
+  .hp-tin-all{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
+  .hp-tin-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  .hp-tin-list .tt-s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  @media (max-width:640px){ .hp-tin-list .tt-s{-webkit-line-clamp:2} }
   .hp-people-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay-teal);text-decoration:underline;text-underline-offset:3px}
 
   /* Gọn thêm (đặc tả 017, PR 3): mô tả game 3 dòng; điện thoại: ảnh thẻ game thấp hơn, trailer 2 cột */
@@ -527,6 +534,14 @@
       <img src="assets/covers/cong-tro-choi-su-viet.webp" alt="" width="800" height="500" style="width:100%;height:auto;max-height:220px;object-fit:cover;border-radius:22px" loading="lazy">
     </a>
   </section>
+  <!-- TIN MỚI (đặc tả 017, PR 4): 3 tin đầu của window.BZ_NEWS (js/tin-tuc-data.js), cùng nguồn với trang Tin tức -->
+  <section class="hp-sec hp-tin" id="hp-tin" aria-labelledby="hp-tin-h" style="padding-top:0">
+    <div class="hp-tin-head">
+      <h2 class="hp-h2" id="hp-tin-h" data-en="Latest news">Tin mới</h2>
+      <a class="hp-tin-all" href="tin-tuc.html" data-en="All news →">Xem tất cả tin →</a>
+    </div>
+    <ul class="tt-list hp-tin-list" id="hp-tin-moi" data-so="3"></ul>
+  </section>
   <dialog id="hp-trailer" class="hp-dlg" aria-labelledby="hp-trailer-title">
     <div class="hp-dlg-bar"><span id="hp-trailer-title">Trailer</span><button type="button" class="hp-dlg-x" data-close aria-label="Đóng" data-en-aria="Close">✕</button></div>
     <video controls playsinline preload="none"></video>
@@ -545,6 +560,8 @@
 <script src="js/bizon-clay-nav.js" defer></script>
 <script src="js/bizon-clay-footer.js" defer></script>
 <script src="js/tranh-dong-2d.js" defer></script>
+<script src="js/tin-tuc-data.js" defer></script>
+<script src="js/tin-tuc.js" defer></script>
 <script>
 /* Nút "làm mới trang" — chỉ trang chủ, bơm vào thanh nav đất sét chung sau khi nav.js dựng xong */
 document.addEventListener('DOMContentLoaded', function(){

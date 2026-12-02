@@ -80,14 +80,20 @@
 
 ## Giai đoạn 5 – Câu chuyện 4: Tin tức và Hỏi đáp (P4) – PR 4
 
-- [ ] T015 [US4] Viết `test/tin-tuc-hoi-dap.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
+- [X] T015 [US4] Viết `test/tin-tuc-hoi-dap.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
   - **Tin tức:** lọc «Âm nhạc» chỉ còn tin âm nhạc, có «The Symphony of Decisions»; `?loai=` chạy; tin mới nhất đứng đầu.
   - **Hỏi đáp:** `hoi-dap.html#<id>` mở đúng câu và cuộn tới; câu trả lời về miễn phí và mã lớp khớp trang Chính sách.
   - **Trang chủ:** khối 3 tin khớp 3 tin đầu của `BZ_NEWS`.
   - **Chung:** VI/EN, 390 px, canonical, có trong sitemap.
-- [ ] T016 [P] [US4] Viết `js/tin-tuc-data.js` (10–15 tin, **chị duyệt danh sách**) và `tin-tuc.html`.
-- [ ] T017 [P] [US4] Viết `js/hoi-dap-data.js` (gom từ `huong-dan.html`, `truong-giang-vien.html`) và `hoi-dap.html`. Thêm liên kết «Xem toàn bộ Hỏi đáp» ở hai trang cũ.
-- [ ] T018 [US4] Cho khối «Tin mới» trên trang chủ và viên tin đọc từ `BZ_NEWS`. Thêm trang và tệp mới vào `sitemap.xml`, `sw.js`.
+- [X] T016 [P] [US4] Viết `js/tin-tuc-data.js` (10–15 tin, **chị duyệt danh sách**) và `tin-tuc.html`.
+- [X] T017 [P] [US4] Viết `js/hoi-dap-data.js` (gom từ `huong-dan.html`, `truong-giang-vien.html`) và `hoi-dap.html`. Thêm liên kết «Xem toàn bộ Hỏi đáp» ở hai trang cũ.
+- [X] T018 [US4] Cho khối «Tin mới» trên trang chủ và viên tin đọc từ `BZ_NEWS`. Thêm trang và tệp mới vào `sitemap.xml`, `sw.js`.
+
+> **Ghi chú PR 4 (02/12/2026):**
+> - **Danh sách tin:** 15 tin từ 13/11 đến 02/12/2026, lấy từ PR đã gộp và viên tin trên trang chủ. **Chị duyệt trước khi gộp.**
+> - **Viên tin ở đầu trang chủ:** vẫn viết sẵn trong HTML (cần chạy khi chưa có JS và giữ test cũ). Test kiểm từng viên có tin cùng địa chỉ và cùng khoảng ngày trong `BZ_NEWS`.
+> - **Hỏi đáp:** 19 câu, chép nguyên văn từ trang nguồn. Câu 1–5 nhóm Sinh viên trích từ hướng dẫn Bật Nghiệp; nhóm Trường & giấy phép và Kỹ thuật & dữ liệu chép từ trang Chính sách.
+> - **Menu:** nhóm «Tài nguyên» thêm Tin tức và Hỏi đáp, thành 6 trang con.
 
 ## Giai đoạn 6 – Câu chuyện 5: Khung trang con (P5) – PR 5
 
