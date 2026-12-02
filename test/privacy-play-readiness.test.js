@@ -13,7 +13,7 @@ assert.match(policy, /GitHub Pages/);
 assert.match(policy, /Supabase/);
 assert.match(policy, /Internet access only|quyền Internet/i);
 assert.match(policy, /bricoleur@bizonland\.com/);
-assert.match(policy, /30\/09\/2026|September 30, 2026/);
+assert.match(policy, /cập nhật \d{2}\/\d{2}\/2026|updated [A-Z][a-z]+ \d{1,2}, 2026/);   // 02/12/2026: cập nhật vì bật khóa mã lớp sớm
 assert.match(policy, /user-agent|chẩn đoán|diagnostic|crash log/i);
 assert.match(policy, /12 tháng|12 months/i);
 assert.match(policy, /90 ngày|90 days/i);

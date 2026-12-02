@@ -1,6 +1,6 @@
 /* Phạm vi miễn phí (đặc tả 013, câu chuyện 1, Hương duyệt 29/11/2026). Kiểm:
  * - LICENSE (VI và EN), README, Chính sách, Giải pháp nêu cùng một «Gói Khám phá»: Arcade, Bến Phù Sa, video và trailer,
- *   Bằng chứng, Học thuật, CVP Lab, Bản đồ tiên quyết; phần còn lại cần mã lớp từ 04/01/2027; giấy phép chuyển tiếp đến 30/6/2027;
+ *   Bằng chứng, Học thuật, CVP Lab, Bản đồ tiên quyết; phần còn lại cần mã lớp từ 02/12/2026; giấy phép chuyển tiếp đến 30/6/2027;
  * - không trang công khai nào còn hứa «mỗi cơ sở dùng thử một học kỳ», «cả hai ứng dụng miễn phí»; lời mời cuối video chỉ hứa Bến Phù Sa;
  * - thẻ game trên trang chủ, games.html (Lab), vao-lop.html, hub-3d.html (danh sách và nhãn trong cảnh 3D) có nhãn
  *   «Miễn phí» hoặc «Cần mã lớp» đúng từng game, song ngữ; không tràn ngang ở 360 px; không lỗi JS;
@@ -17,14 +17,14 @@ const lic = R('LICENSE'), licVi = lic.slice(0, lic.indexOf('ENGLISH SUMMARY')), 
 assert.match(licVi, /GÓI KHÁM PHÁ/, 'LICENSE có mục Gói Khám phá');
 for (const g of GOI_VI) assert.ok(licVi.includes(g), 'LICENSE (VI) có ' + g);
 for (const g of GOI_EN) assert.ok(licEn.includes(g), 'LICENSE (EN) có ' + g);
-assert.ok(licVi.includes('04/01/2027') && licVi.includes('30/6/2027') && licEn.includes('4 January 2027') && licEn.includes('30 June 2027'), 'LICENSE ghi ngày hiệu lực và hạn chuyển tiếp');
+assert.ok(licVi.includes('02/12/2026') && licVi.includes('30/6/2027') && licEn.includes('2 December 2026') && licEn.includes('30 June 2027'), 'LICENSE ghi ngày hiệu lực và hạn chuyển tiếp');
 assert.match(licVi, /mã dùng thử/, 'LICENSE nói cách xin mã dùng thử');
 assert.doesNotMatch(lic, /GIẢNG DẠY PHI THƯƠNG MẠI|NON-COMMERCIAL classroom teaching/, 'bỏ quyền dùng mọi game cho giảng dạy phi thương mại');
 for (const f of ['README.md', 'chinh-sach.html', 'giai-phap.html']) {
   const s = R(f);
   assert.match(s, /Gói Khám phá|Discovery Pack/, f + ': gọi tên Gói Khám phá');
   for (const g of ['Arcade', 'Bến Phù Sa', 'CVP Lab']) assert.ok(s.includes(g), f + ': có ' + g);
-  assert.ok(s.includes('04/01/2027') || s.includes('4 January 2027'), f + ': có ngày bật');
+  assert.ok(s.includes('02/12/2026') || s.includes('2 December 2026'), f + ': có ngày bật');
 }
 const cs = R('chinh-sach.html');
 for (const g of GOI_VI) assert.ok(cs.includes(g), 'chinh-sach.html (VI) có ' + g);

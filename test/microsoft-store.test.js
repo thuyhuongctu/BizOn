@@ -1,6 +1,6 @@
 /* Bộ hồ sơ Microsoft Store (30/11/2026, docs/microsoft-store.md): manifest đủ cho PWABuilder (ảnh chụp ngang/dọc đúng
  * kích thước, danh mục, hướng xoay dùng được trên máy tính), 5 ảnh 1920×1080 để tải lên Partner Center, và câu chữ trang
- * Store khớp phạm vi miễn phí của đặc tả 013 (không hứa miễn phí cho cả app, ghi mã lớp từ 04/01/2027, dữ liệu chỉ gửi
+ * Store khớp phạm vi miễn phí của đặc tả 013 (không hứa miễn phí cho cả app, ghi mã lớp từ 02/12/2026, dữ liệu chỉ gửi
  * khi có mã lớp). */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
@@ -45,7 +45,7 @@ const doc = read('docs/microsoft-store.md');
 for (const f of shots) assert.ok(doc.includes(f), 'hướng dẫn liệt kê ' + f);
 assert.match(doc, /https:\/\/bizonland\.com\/chinh-sach\.html/, 'URL chính sách quyền riêng tư');
 assert.match(doc, /storedeveloper\.microsoft\.com/, 'lối đăng ký miễn phí cho cá nhân');
-assert.match(doc, /Gói Khám phá/); assert.match(doc, /04\/01\/2027/); assert.match(doc, /4 January 2027/);
+assert.match(doc, /Gói Khám phá/); assert.match(doc, /02\/12\/2026/); assert.match(doc, /2 December 2026/);
 assert.match(doc, /mã lớp/); assert.match(doc, /class code/);
 assert.match(doc, /Khi nhập mã lớp, kết quả từng vòng được gửi cho giảng viên/, 'khai dữ liệu đúng: chỉ gửi khi có mã lớp');
 assert.doesNotMatch(doc, /hoàn toàn miễn phí|miễn phí hoàn toàn|completely free|100% free|Không thu thập dữ liệu\./i, 'không hứa miễn phí cho cả app, không nói sai về dữ liệu');

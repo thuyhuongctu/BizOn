@@ -23,7 +23,7 @@ for (const f of ['dieu-khoan.html', 'so-do-trang.html']) {
   assert.ok(R('sw.js').includes("'./" + f + "'"), f + ': có trong danh sách tải trước của sw.js');
 }
 const dk = R('dieu-khoan.html'), cs = R('chinh-sach.html');
-for (const key of ['Discovery Pack (free)', 'Requires a class code (from 4 January 2027)']) {
+for (const key of ['Discovery Pack (free)', 'Requires a class code (from 2 December 2026)']) {
   const ddOf = s => (s.slice(s.indexOf('data-en="' + key + '"')).match(/<dd data-en="([^"]*)">([\s\S]*?)<\/dd>/) || []).slice(1, 3).join('|');
   assert.equal(ddOf(dk), ddOf(cs), 'Điều khoản trích đúng câu chữ «' + key + '» của trang Chính sách');
 }

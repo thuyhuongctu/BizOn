@@ -17,6 +17,16 @@ const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 const { core } = require('../js/cong-giay-phep.js');
 
 // 1. Hàm thuần
+// 02/12/2026: bật khóa sớm từ hôm nay; cấu hình ngày bật lưu trên máy phải được hỏi lại (bản cũ nhớ mãi 04/01/2027 nên không bao giờ khóa)
+assert.match(R('js/cong-giay-phep.js'), /NGAY_BAT_MAC_DINH = '2026-12-02'/, 'ngày bật mặc định 02/12/2026');
+assert.equal(core.cauHinhCu({ ngay_bat_khoa: '2027-01-04' }, Date.now()), true, 'cấu hình cũ không có dấu thời gian: hỏi lại máy chủ');
+assert.equal(core.cauHinhCu({ ngay_bat_khoa: '2026-12-02', luc: Date.now() - 3600e3 }, Date.now()), false, 'mới hỏi 1 giờ trước: dùng luôn');
+assert.equal(core.cauHinhCu({ ngay_bat_khoa: '2026-12-02', luc: Date.now() - 7 * 3600e3 }, Date.now()), true, 'quá 6 giờ: hỏi lại');
+assert.equal(core.cauHinhCu(null, Date.now()), true);
+{ const mg = R('supabase/migrations/20261202010000_bat_khoa_som.sql');
+  assert.match(mg, /set default date '2026-12-02'/); assert.match(mg, /update public\.bizon_cau_hinh set ngay_bat_khoa = date '2026-12-02'/);
+  assert.doesNotMatch(mg, /drop |delete |truncate/i, 'migration bật khóa sớm không xóa gì');
+  assert.ok(R('.github/workflows/supabase-migrate.yml').includes('- 20261202010000_bat_khoa_som.sql'), 'migration bật khóa sớm có trong danh sách áp'); }
 assert.equal(core.normCode(' kt330h-hk2 '), 'KT330H-HK2'); assert.equal(core.normCode('sai mã!'), '');
 assert.equal(core.homNay(new Date(2027, 0, 5), '', 'bizonland.com'), '2027-01-05');
 assert.equal(core.homNay(new Date(2027, 0, 5), '', '127.0.0.1'), null, 'máy thử không có ?cong_ngay= thì cổng không chạy');

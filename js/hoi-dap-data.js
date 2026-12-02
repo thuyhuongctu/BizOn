@@ -160,11 +160,11 @@ window.BZ_FAQ = [
     "id": "giay-phep-2",
     "vi": {
      "q": "Phần nào cần mã lớp?",
-     "a": "Từ 04/01/2027: Bật Nghiệp (gồm Cảng Cái Mép), Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab còn lại, Phòng luyện pitch và công cụ giảng viên. Sinh viên nhập mã lớp do giảng viên tạo; giảng viên đó thuộc trường có giấy phép (theo tên miền email) hoặc được cấp giấy phép riêng."
+     "a": "Từ 02/12/2026: Bật Nghiệp (gồm Cảng Cái Mép), Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab còn lại, Phòng luyện pitch và công cụ giảng viên. Sinh viên nhập mã lớp do giảng viên tạo; giảng viên đó thuộc trường có giấy phép (theo tên miền email) hoặc được cấp giấy phép riêng."
     },
     "en": {
      "q": "Which parts need a class code?",
-     "a": "From 4 January 2027: Bật Nghiệp (including the Cái Mép port), Brand Passport, Durian Passport, the 3-Level Journey, the other Labs, the Pitch Room and the instructor tools. Students enter a class code created by an instructor whose institution (by e-mail domain) or who personally holds a valid licence."
+     "a": "From 2 December 2026: Bật Nghiệp (including the Cái Mép port), Brand Passport, Durian Passport, the 3-Level Journey, the other Labs, the Pitch Room and the instructor tools. Students enter a class code created by an instructor whose institution (by e-mail domain) or who personally holds a valid licence."
     },
     "nguon": "chinh-sach.html#shtt"
    },
@@ -172,11 +172,11 @@ window.BZ_FAQ = [
     "id": "giay-phep-3",
     "vi": {
      "q": "Lớp đang dùng mã lớp hiện có thì sao?",
-     "a": "Mọi mã lớp tạo trước 04/01/2027 vẫn dùng được theo giấy phép chuyển tiếp đến hết 30/6/2027. Đại học Cần Thơ sử dụng theo giấy phép bằng văn bản do tác giả cấp."
+     "a": "Mọi mã lớp tạo trước 02/12/2026 vẫn dùng được theo giấy phép chuyển tiếp đến hết 30/6/2027. Đại học Cần Thơ sử dụng theo giấy phép bằng văn bản do tác giả cấp."
     },
     "en": {
      "q": "What about classes already using a class code?",
-     "a": "Every class code created before 4 January 2027 keeps working under a transitional licence until 30 June 2027. Can Tho University uses the games under a written licence granted by the authors."
+     "a": "Every class code created before 2 December 2026 keeps working under a transitional licence until 30 June 2027. Can Tho University uses the games under a written licence granted by the authors."
     },
     "nguon": "chinh-sach.html#shtt"
    },

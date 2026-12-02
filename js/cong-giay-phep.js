@@ -5,7 +5,7 @@
  *   <script src="js/cong-giay-phep.js" defer data-game="bat-nghiep"></script>
  * data-game: bat-nghiep | hcth | hcsr | hanh-trinh | lab | pitch | lop-hoc.
  *
- * - Trước ngày bật khóa (máy chủ trả ngày_bat_khoa, mặc định 04/01/2027): chỉ hiện một dòng báo ngắn, không chặn,
+ * - Trước ngày bật khóa (máy chủ trả ngày_bat_khoa, mặc định 02/12/2026): chỉ hiện một dòng báo ngắn, không chặn,
  *   không bắt chuột (pointer-events: none), tự ẩn sau 8 giây, mỗi máy một lần trong 7 ngày.
  * - Từ ngày bật: có quyền nhớ còn hạn (≤ 10 ngày từ lần xác nhận, ≤ hạn giấy phép, đúng game) thì vào thẳng và làm mới
  *   ngầm; không thì thử mã ở ?lop= và các mã lớp đã lưu (khóa *-class của cổng đăng nhập game), gọi bizon_kiem_quyen;
@@ -18,7 +18,7 @@
 (function (root) {
   'use strict';
   var GAMES = ['bat-nghiep', 'hcth', 'hcsr', 'hanh-trinh', 'lab', 'pitch', 'lop-hoc'];
-  var NGAY_BAT_MAC_DINH = '2027-01-04', HAN_NHO_MAC_DINH = 10;
+  var NGAY_BAT_MAC_DINH = '2026-12-02', HAN_NHO_MAC_DINH = 10, CAU_HINH_CU = 6;   // 02/12/2026: chị cho khóa sớm từ hôm nay (trước là 04/01/2027)
   var KHOA_QUYEN = 'bizon-quyen-v1', KHOA_CAU_HINH = 'bizon-cong-cau-hinh', KHOA_BAO = 'bizon-cong-bao-luc';
 
   // ---------- hàm thuần (test trong Node: require('js/cong-giay-phep.js').core) ----------
@@ -32,6 +32,8 @@
       var d = now || new Date();
       return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     },
+    // Cấu hình ngày bật đã lưu trên máy có cần hỏi lại máy chủ không (chưa có, không có dấu thời gian, hoặc cũ hơn CAU_HINH_CU giờ)
+    cauHinhCu: function (c, now) { return !c || !c.ngay_bat_khoa || !c.luc || now - c.luc > CAU_HINH_CU * 3600e3; },
     congNgay: function (ngay, so) { var d = new Date(ngay + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + so); return d.toISOString().slice(0, 10); },
     // Quyền nhớ trên máy còn dùng được cho game này hôm nay?
     quyenHopLe: function (q, game, homNay, hanNho) {
@@ -105,7 +107,7 @@
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) {
         if (r.status === 404 || (j && /PGRST202|Could not find the function/.test(JSON.stringify(j)))) return 'thieu-ham';
         if (!r.ok || !j) return null;
-        if (j.ngay_bat_khoa) { cfg = { ngay_bat_khoa: j.ngay_bat_khoa, han_nho_ngay: j.han_nho_ngay || HAN_NHO_MAC_DINH }; LS.set(KHOA_CAU_HINH, cfg); }
+        if (j.ngay_bat_khoa) { cfg = { ngay_bat_khoa: j.ngay_bat_khoa, han_nho_ngay: j.han_nho_ngay || HAN_NHO_MAC_DINH, luc: Date.now() }; LS.set(KHOA_CAU_HINH, cfg); }
         return j; }); })
       .catch(function () { return null; }).then(function (x) { clearTimeout(t); return x; });
   }
@@ -189,8 +191,9 @@
   }
   function chay() {
     if (homNay < ngayBat) {
-      // ngày bật có thể đã đổi trên máy chủ: hỏi một lần bằng mã mẫu (không ghi nhật ký mã sai) để biết ngày mới
-      if (!cfg.ngay_bat_khoa) hoi('DEMO-2026').then(function () { ngayBat = cfg.ngay_bat_khoa || ngayBat; if (homNay < ngayBat) baoSapKhoa(); else chay(); });
+      // ngày bật có thể đã đổi trên máy chủ: hỏi bằng mã mẫu (không ghi nhật ký mã sai) để biết ngày mới. Từ 02/12/2026: hỏi lại khi
+      // cấu hình đã lưu quá CAU_HINH_CU giờ hoặc chưa có dấu thời gian (bản cũ nhớ mãi ngày 04/01/2027 nên không bao giờ khóa).
+      if (core.cauHinhCu(cfg, Date.now())) hoi('DEMO-2026').then(function () { ngayBat = cfg.ngay_bat_khoa || ngayBat; if (homNay < ngayBat) baoSapKhoa(); else chay(); });
       else baoSapKhoa();
       return;
     }
