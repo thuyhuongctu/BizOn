@@ -70,8 +70,8 @@ Menu chính đổi từ 10 mục phẳng thành **5 nhóm**, mỗi nhóm mở ra
 
 | Nhóm (VI / EN) | Trang con (giữ nguyên địa chỉ) |
 |---|---|
-| **Trò chơi / Games** | Tất cả trò chơi (`games.html`), Hành trình 3 bậc (`hanh-trinh.html`), Vũ trụ BizOn (`universe.html`), Bến BizOn 3D (`hub-3d.html`), các Lab (`lop-hoc.html`) |
-| **Giải pháp / Solutions** | Cho sinh viên (`hanh-trinh.html#…` hoặc `ben-phu-sa.html`), Cho giảng viên (`giang-vien.html`), Cho trường & đối tác (`giai-phap.html`), Giấy phép & chính sách (`chinh-sach.html#…`) |
+| **Trò chơi / Games** | Tất cả trò chơi (`games.html`), Vũ trụ BizOn (`universe.html`), Bến BizOn 3D (`hub-3d.html`), các Lab (`lop-hoc.html`) |
+| **Giải pháp / Solutions** | Cho sinh viên: Hành trình 3 bậc (`hanh-trinh.html`), Cho giảng viên (`giang-vien.html`), Cho trường & đối tác (`giai-phap.html`), Giấy phép & chính sách (`chinh-sach.html#…`) |
 | **Nghiên cứu / Research** | Trường học thuật (`truong-hoc-thuat.html`), Bằng chứng lớp học (`bang-chung.html`), Thiết kế nghiên cứu (`thiet-ke-nghien-cuu.html`), Định hướng tác động vùng (`dinh-huong.html`) |
 | **Tài nguyên / Resources** | Tin tức (`tin-tuc.html`, mới), Hỏi đáp (`hoi-dap.html`, mới), Hướng dẫn (`huong-dan.html`), Thư viện Sáng tạo (`thu-vien.html`), Kho Âm nhạc (`am-nhac.html`), Phim (`phim-dua-trai-ra-bien.html`) |
 | **Giới thiệu / About** | Đội ngũ & sứ mệnh (`doi-ngu.html`), Báo chí (`bao-chi.html`), Tuyển dụng (`tuyen-dung.html`), Liên hệ (`lien-he.html`) |
@@ -104,7 +104,7 @@ Chân trang mới gồm:
 - **Bên trái:** logo, một câu giới thiệu, nút đổi ngôn ngữ VI/EN.
 - **Năm cột liên kết:** khớp đúng 5 nhóm của menu.
 - **Hàng mạng xã hội.**
-- **Hàng pháp lý cuối trang:** © năm hiện tại BizOn · Điều khoản sử dụng · Chính sách dữ liệu & quyền riêng tư · Tuyên bố tiếp cận · Sơ đồ trang (`sitemap.xml` hoặc trang sơ đồ).
+- **Hàng pháp lý cuối trang:** © năm hiện tại BizOn · Điều khoản sử dụng · Chính sách dữ liệu & quyền riêng tư · Tuyên bố tiếp cận · Sơ đồ trang (`so-do-trang.html`, mới).
 
 Trang mới **`dieu-khoan.html`** (Điều khoản sử dụng):
 - Nêu ai được dùng, phạm vi Gói Khám phá miễn phí và phần cần mã lớp (khớp nguyên tắc II và đặc tả 013), quyền tác giả nội dung, giới hạn trách nhiệm, luật áp dụng, cách liên hệ.
@@ -115,7 +115,7 @@ Trang mới **`dieu-khoan.html`** (Điều khoản sử dụng):
 **Cách thử độc lập:** mở 10 trang, cuộn xuống cuối, kiểm đủ các liên kết trong hàng pháp lý, và kiểm 5 cột khớp menu.
 
 **Kịch bản nghiệm thu:**
-1. **Cho** bất kỳ trang nào có chân trang chung, **thì** hàng pháp lý có đủ 4 liên kết và dòng ©. Mọi liên kết mở được (không 404).
+1. **Cho** bất kỳ trang nào có chân trang chung, **thì** hàng pháp lý có đủ 4 liên kết (Điều khoản, Chính sách dữ liệu, Tiếp cận, Sơ đồ trang) và dòng ©. Mọi liên kết mở được (không 404).
 2. **Cho** `dieu-khoan.html`, **thì** trang có h1, ngày hiệu lực, mục lục neo tới từng mục, song ngữ, `<link rel="canonical">`, và có trong `sitemap.xml`.
 3. **Cho** điện thoại 390 px, **thì** 5 cột xếp thành các khối gập/mở (hoặc 2 cột), mỗi liên kết ≥ 44 px, không tràn ngang.
 4. **Cho** hàng mạng xã hội, **thì** mỗi biểu tượng có nhãn chữ cho trình đọc màn hình và mở ra tab mới với `rel="noopener"`.
@@ -217,7 +217,7 @@ Mọi trang chính và trang con theo cùng một khung:
 - **FR-003:** Không đổi tên, xóa hay chuyển hướng tệp nào. Mọi địa chỉ hiện có vẫn trả về đúng trang. Các tệp thuộc hồ sơ quyền tác giả chỉ được sửa nội dung và bố cục, không sửa logic.
 
 **Chân trang và pháp lý (P2)**
-- **FR-004:** Chân trang có 5 cột khớp 5 nhóm menu, hàng mạng xã hội, và hàng pháp lý: ©, Điều khoản, Chính sách dữ liệu, Tiếp cận, Sơ đồ trang.
+- **FR-004:** Chân trang có 5 cột khớp 5 nhóm menu, hàng mạng xã hội, và hàng pháp lý: ©, Điều khoản, Chính sách dữ liệu, Tiếp cận, Sơ đồ trang (`so-do-trang.html`). Mỗi trang chỉ thuộc **một** nhóm, để breadcrumb và dấu «nhóm hiện tại» không mơ hồ.
 - **FR-005:** Có trang `dieu-khoan.html` song ngữ với ngày hiệu lực và mục lục. Câu chữ khớp chính sách miễn phí và mã lớp (nguyên tắc II).
 
 **Trang chủ (P3)**
@@ -248,7 +248,7 @@ Mọi trang chính và trang con theo cùng một khung:
 - **SC-001:** Menu cấp 1 giảm từ 10 mục xuống ≤ 6. Trong thử nghiệm tìm đường với 5 nhiệm vụ (câu chuyện 1) trên ít nhất 5 người chưa từng dùng BizOn, **≥ 80 %** nhiệm vụ thành công ở lần thử đầu, mỗi nhiệm vụ ≤ 2 lần bấm.
 - **SC-002:** Trang chủ ngắn từ 10,4 xuống **≤ 6 màn hình** (1 440 px) và từ 19,2 xuống **≤ 12 màn hình** (390 px). Phần tử bấm được trong màn đầu ≤ 12.
 - **SC-003:** **100 %** địa chỉ trong `sitemap.xml` vẫn mở được (0 lỗi 404) và đến được trong ≤ 2 lần bấm.
-- **SC-004:** Có đủ 7 trang chính theo khung tham chiếu: Trang chủ, Sản phẩm (Trò chơi), Giới thiệu, Tin tức, Liên hệ, Hỏi đáp, Điều khoản, cộng Chính sách dữ liệu (đã có).
+- **SC-004:** Có đủ 8 loại trang chính theo khung tham chiếu: Trang chủ, Sản phẩm (Trò chơi), Giới thiệu, Tin tức, Liên hệ, Hỏi đáp, Điều khoản, Chính sách dữ liệu. Hiện thiếu 3: Tin tức, Hỏi đáp, Điều khoản.
 - **SC-005:** 12 trang chính đạt cùng một khung: 1 h1, breadcrumb, đoạn dẫn 16 px, khối «Bước tiếp theo». Tất cả 0 lỗi html-validate, không tràn ngang ở 360/390 px.
 
 ## Giả định
@@ -263,4 +263,11 @@ Mọi trang chính và trang con theo cùng một khung:
 
 ## Làm rõ
 
-_(Sẽ ghi câu trả lời của chị ở đây, kèm ngày.)_
+### Phiên 02/12/2026
+
+- **H:** Menu chính sắp thế nào? → **Đ:** **5 nhóm thả xuống**: Trò chơi · Giải pháp · Nghiên cứu · Tài nguyên · Giới thiệu, đúng như câu chuyện 1 và FR-001.
+- **H:** Nút hành động chính ghi gì? → **Đ:** **«Chơi thử miễn phí» / «Try it free»**, dẫn tới Bến Phù Sa, thuộc Gói Khám phá miễn phí theo nguyên tắc II.
+  - Nút này thay «Bắt đầu» ở menu.
+  - Trên trang chủ có thêm nút phụ «Dành cho giảng viên & trường» / «For instructors & institutions», dẫn tới nhóm Giải pháp.
+- **H:** Mạng xã hội ở chân trang? → **Đ:** **Giữ YouTube hiện có.** Hàng mạng xã hội làm sẵn để thêm kênh khác khi chị gửi link chính thức. Không tự thêm kênh nào chưa có link.
+- **H:** Trang Điều khoản sử dụng? → **Đ:** **Em soạn bản nháp song ngữ, chị duyệt câu chữ** trước khi gộp PR chứa trang này (FR-005).
