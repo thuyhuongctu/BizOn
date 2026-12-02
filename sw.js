@@ -1,7 +1,7 @@
 /* BizOn Bật Nghiệp 2026 – Service Worker (offline app shell)
  * © 2026 Đỗ Thùy Hương & Phan Anh Tú. Bảo lưu mọi quyền. */
 
-const CACHE = 'bizon-v1055';
+const CACHE = 'bizon-v1056';
 const SHELL = [
   './',
   './index.html',
@@ -160,6 +160,8 @@ const SHELL = [
   './bao-chi.html',
   './chinh-sach.html',
   './tiep-can.html',
+  './dieu-khoan.html',
+  './so-do-trang.html',
   './css/tw.css',
   // Phông tự host. Nạp sẵn cả bảng khai báo lẫn hai tập ký tự mà trang tiếng Việt
   // thật sự dùng, để lần mở offline vẫn đúng kiểu chữ chứ không rơi về phông hệ thống.
@@ -236,6 +238,7 @@ const SHELL = [
   './js/academic-foundation.js',
   './js/bizon-clay-nav.js',
   './js/bizon-clay-footer.js',
+  './js/so-do-trang.js',
   './js/music-data.js',
   './js/music-lyrics.js',
   './js/am-nhac-clay.js',

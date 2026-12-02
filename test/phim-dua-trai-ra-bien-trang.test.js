@@ -31,7 +31,7 @@ assert.match(html, /<link rel="canonical" href="https:\/\/bizonland\.com\/phim-d
 assert.match(html, /js\/thong-ke\.js/);
 assert.ok(!/<iframe/.test(html) && !/youtube\.com\/embed/.test(html), 'không nhúng YouTube sẵn khi mở trang');
 assert.match(R('sitemap.xml'), /phim-dua-trai-ra-bien\.html/);
-for (const f of ['js/bizon-clay-footer.js', 'js/site-footer.js']) assert.match(R(f), /phim-dua-trai-ra-bien\.html/, f + ' có liên kết tới trang loạt phim');
+for (const f of ['js/bizon-clay-nav.js', 'js/site-footer.js']) assert.match(R(f), /phim-dua-trai-ra-bien\.html/, f + ' có liên kết tới trang loạt phim (chân trang đất sét đọc BZ_SITE trong bizon-clay-nav.js)');
 for (const f of ['phim-dua-trai-ra-bien.html', 'js/phim-data.js']) assert.ok(R('sw.js').includes("'./" + f + "'"), 'sw.js lưu sẵn ' + f);
 const v = +R('sw.js').match(/bizon-v(\d+)/)[1]; assert.ok(v >= 1009, 'sw.js phải ≥ bizon-v1009, đang ' + v);
 for (const m of html.matchAll(/src="(assets\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(ROOT, m[1])), 'ảnh có thật: ' + m[1]);

@@ -21,7 +21,7 @@ check(!/name="robots" content="noindex"/.test(hub) && hub.includes('<link rel="c
 check(read('sitemap.xml').includes('<loc>https://bizonland.com/hub-3d.html</loc>'), 'hub-3d.html có trong sitemap.xml');
 check(/name="robots" content="noindex"/.test(read('lab/ho-chieu-sau-rieng-3d.html')), 'Hộ Chiếu Sầu Riêng 3D vẫn noindex (chị chưa mở cho tìm kiếm)');
 
-const cot = (pg, ten) => pg.evaluate(t => { const h = [...document.querySelectorAll('#clay-footer h4')].find(x => x.textContent.trim() === t); return h ? [...h.parentElement.querySelectorAll('a')].map(a => ({ href: a.href, chu: a.textContent.trim() })) : null; }, ten);
+const cot = (pg, ten) => pg.evaluate(t => { const h = [...document.querySelectorAll('#clay-footer h4')].find(x => x.textContent.trim() === t); return h ? [...(h.closest('details') || h.parentElement).querySelectorAll('a')].map(a => ({ href: a.href, chu: a.textContent.trim() })) : null; }, ten);
 
 (async () => {
   const b = await chromium.launch();
@@ -35,8 +35,9 @@ const cot = (pg, ten) => pg.evaluate(t => { const h = [...document.querySelector
       const duongDan = (game || []).map(a => decodeURIComponent(new URL(a.href).pathname).replace(/^\//, ''));
       check(JSON.stringify(duongDan) === JSON.stringify(DICH), trang + ': cột «Trò chơi» đúng 5 game 3D theo thứ tự bậc (' + duongDan.join(' | ') + ')');
       check(game && game.every(a => /3D/.test(a.chu)) && !duongDan.some(d => CU.includes(d)), trang + ': chỉ có bản 3D, không còn bản 2D cũ');
-      const sangTao = await cot(pg, 'Sáng tạo');
-      check(sangTao && sangTao.some(a => /games\.html$/.test(a.href) && /Arcade/.test(a.chu)), trang + ': BizOn Arcade chuyển sang cột «Sáng tạo»');
+      // 02/12/2026 (đặc tả 017): 5 cột chân trang khớp 5 nhóm menu; cột «Sáng tạo» cũ thành «Tài nguyên», BizOn Arcade vẫn ở đó
+      const sangTao = await cot(pg, 'Tài nguyên');
+      check(sangTao && sangTao.some(a => /games\.html$/.test(a.href) && /Arcade/.test(a.chu)), trang + ': BizOn Arcade ở cột «Tài nguyên»');
       const ma = await pg.evaluate(async hs => Promise.all(hs.map(h => fetch(h, { method: 'HEAD' }).then(r => r.status, () => 0))), (game || []).map(a => a.href));
       check(ma.length === 5 && ma.every(s => s === 200), trang + ': cả 5 liên kết mở được (' + ma.join(', ') + ')');
       check(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth), trang + ': không tràn ngang ở ' + w + ' px');

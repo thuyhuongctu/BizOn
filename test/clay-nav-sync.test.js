@@ -115,6 +115,7 @@ test('Góc giảng viên: trang riêng gom công cụ, có lối vào trên menu
   for (const l of links.filter(x => !/^https:\/\//.test(x))) assert.ok(fs.existsSync(path.join(ROOT, l)), 'giang-vien.html trỏ tệp không tồn tại: ' + l);
   for (const l of links.filter(x => /^https?:\/\//.test(x))) assert.match(l, /^https:\/\//, 'liên kết ngoài phải là https: ' + l);
   assert.ok(/href:'giang-vien\.html'/.test(read('js/bizon-clay-nav.js')), 'menu thiếu mục Giảng viên');
-  assert.ok(/href:'giang-vien\.html'/.test(read('js/bizon-clay-footer.js')), 'chân trang thiếu Góc giảng viên');
+  // chân trang đọc 5 nhóm menu từ BZ_SITE (đặc tả 017): «Cho giảng viên» nằm ở cột Giải pháp
+  assert.ok(/href:'giang-vien\.html'/.test(read('js/bizon-clay-nav.js')) && read('js/bizon-clay-footer.js').includes('SITE.groups.map'), 'chân trang thiếu Góc giảng viên');
   assert.ok(read('sw.js').includes("'./giang-vien.html'"), 'sw.js thiếu giang-vien.html');
 });
