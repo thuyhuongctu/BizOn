@@ -43,8 +43,10 @@ const { chromium } = require('playwright');
     const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(page + ' ' + w + ': ' + e.message));
     await p.addInitScript(l => { try { localStorage.setItem('bizon-lang', l); } catch (e) {} }, lang);
-    await p.route(/\.(woff2?|mp3|m4a|mp4)(\?|$)/, r => r.abort()); await p.route(/supabase\.co/, r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
-    await p.goto(BASE + '/' + page, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(400);
+    // Đo bề rộng menu bằng đúng phông của trang (assets/fonts, tải tại chỗ): chặn phông thì chữ hiện bằng phông dự phòng
+    // của máy, trên máy CI (DejaVu Sans) rộng hơn khoảng 66 px nên test hỏng dù trang thật không tràn (02/12/2026).
+    await p.route(/\.(mp3|m4a|mp4)(\?|$)/, r => r.abort()); await p.route(/supabase\.co/, r => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+    await p.goto(BASE + '/' + page, { waitUntil: 'load', timeout: 60000 }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
     return { ctx, p };
   };
   for (const [w, page, lang] of [[1100, 'index.html', 'vi'], [1280, 'bang-chung.html', 'vi'], [1440, 'games.html', 'en']]) {
