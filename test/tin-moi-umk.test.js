@@ -18,10 +18,11 @@ assert.equal(b0.slice(8, 12).toString(), 'WEBP'); assert.ok(b0.length > 30000 &&
   try {
     for (const [w, lang] of [[1280, 'vi'], [360, 'en'], [390, 'vi']]) {
       const p = await b.newPage({ viewport: { width: w, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
+      await p.clock.setFixedTime(new Date('2026-11-20T09:00:00'));   // 02/12/2026 (đặc tả 017, PR 3): tin UMK hiện trong khoảng 13–30/11, trang chủ tối đa 1 viên tin
       await p.addInitScript(l => { try { localStorage.setItem('bizon-lang', l); } catch (e) {} }, lang);
       await p.route(/\.(woff2?|mp3|m4a|mp4)(\?|$)/, r => r.abort());
       await p.goto(BASE + '/index.html', { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(800);
-      const h = await p.evaluate(() => { const a = document.querySelector('.hp-hero .hp-news:not(.hp-le)'); const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), t: a.textContent, vis: r.width > 0 && r.top < innerHeight, ov: document.documentElement.scrollWidth - innerWidth }; });
+      const h = await p.evaluate(() => { const a = document.getElementById('hp-umk'); const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), t: a.textContent, vis: r.width > 0 && r.top < innerHeight, ov: document.documentElement.scrollWidth - innerWidth }; });
       assert.equal(h.href, 'bang-chung.html#lop-quoc-te-umk');
       assert.match(h.t, lang === 'en' ? /^New17–19 Nov 2026 · 160 students from UM Kendari/ : /^Tin mới17–19\/11\/2026 · 160 sinh viên UM Kendari/);
       assert.ok(h.vis, 'tin mới hiện ngay màn đầu'); assert.ok(h.ov <= 0, `trang chủ tràn ngang ${h.ov}px ở ${w}`);
@@ -37,6 +38,13 @@ assert.equal(b0.slice(8, 12).toString(), 'WEBP'); assert.ok(b0.length > 30000 &&
       assert.ok(c.iw <= c.kw, 'ảnh không rộng hơn thẻ'); assert.ok(c.ov <= 0, `bang-chung tràn ngang ${c.ov}px ở ${w}`);
       await p.close();
     }
+    { const p = await b.newPage({ viewport: { width: 390, height: 844 } });   // hết khoảng ngày thì tin UMK ẩn, chỉ còn tối đa 1 viên tin
+      await p.clock.setFixedTime(new Date('2026-12-05T09:00:00'));
+      await p.route(/\.(woff2?|mp3|m4a|mp4)(\?|$)/, r => r.abort());
+      await p.goto(BASE + '/index.html', { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(500);
+      const v = await p.evaluate(() => [document.getElementById('hp-umk').hidden, [...document.querySelectorAll('.hp-hero .hp-news')].filter(a => !a.hidden && a.getBoundingClientRect().height > 0).length]);
+      assert.ok(v[0] && v[1] <= 1, 'sau 30/11: tin UMK ẩn, trang chủ còn tối đa 1 viên tin (' + v[1] + ')');
+      await p.close(); }
     assert.deepEqual(errs, []);
     console.log('tin-moi-umk: ok');
   } finally { await b.close(); }

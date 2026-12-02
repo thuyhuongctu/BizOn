@@ -1,0 +1,23 @@
+/* Công cụ bổ trợ (IE Lab, AIBIS, Lab thực hành, Thư viện tình huống) – chuyển từ trang chủ sang trang Trò chơi (đặc tả 017, PR 3, 02/12/2026; chị chọn). Giữ nguyên kiểu dáng cũ. */
+.hp-tools-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:64px}
+.hp-tools-head h3{margin:0;font-family:var(--clay-head);font-size:24px;font-weight:800;color:var(--clay-ink)}
+.hp-tools-head p{margin:0;font-size:15px;color:var(--clay-sub)}
+.hp-tools{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.hp-tool{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start;padding:16px;border-radius:26px;background:var(--clay-card);box-shadow:var(--clay-shadow-sm)}
+.hp-tool-img{width:84px;height:84px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.05)}
+.hp-tool-img img{width:100%;height:100%;object-fit:contain}
+.hp-tool-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;color:#A84A14}
+.hp-tool h4{margin:3px 0 0;font-family:var(--clay-head);font-size:20px;font-weight:800;color:var(--clay-ink)}
+.hp-tool p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--clay-sub)}
+.hp-tool-list{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--clay-sub)}
+.hp-tool-list li{margin-top:2px}
+.hp-tool-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hp-tool-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#FDE7C8;color:#7A4A0E;font-family:var(--clay-body,inherit);font-size:13px;font-weight:800;letter-spacing:.02em;vertical-align:middle}
+.hp-tool-links{row-gap:16px}.hp-tool-links a{position:relative}
+.hp-tool-links a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+.hp-tool-links a{padding:6px 12px;border-radius:999px;background:var(--clay-tray);font-size:13px;font-weight:800;color:var(--clay-ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+@media (max-width:560px){ .hp-tool{grid-template-columns:68px 1fr} .hp-tool-img{width:68px;height:68px}  }
+html[data-theme="dark"] .hp-game.lv2 .hp-game-kicker,html[data-theme="dark"] .hp-tool-kicker{color:#F29A62}
+html[data-theme="dark"] .hp-tool-img{background:#F3E6CF} /* ô ảnh sáng: ảnh dùng mix-blend-mode:multiply */
+#cong-cu{scroll-margin-top:96px;margin-top:8px}
+#cong-cu .hp-tools-head{margin-top:24px}

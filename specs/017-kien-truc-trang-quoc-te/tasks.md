@@ -62,14 +62,21 @@
 
 ## Giai đoạn 4 – Câu chuyện 3: Trang chủ 8 khối (P3) – PR 3
 
-- [ ] T012 [US3] Viết `test/trang-chu-8-khoi.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
+- [X] T012 [US3] Viết `test/trang-chu-8-khoi.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
   - ≤ 6 màn hình ở 1 440 × 900 và ≤ 12 màn hình ở 390 × 844;
   - đúng thứ tự 8 khối (theo mốc `data-khoi`);
   - màn đầu có 1 h1, 2 nút hành động, ≤ 1 viên tin, ≤ 12 phần tử bấm được;
   - mỗi con số trong dải bằng chứng có liên kết nguồn;
   - `index.html` trùng byte `academia3d-v2.html`; logic vào lớp còn nguyên (test `loi-vao-tu-hoc` đạt).
-- [ ] T013 [US3] Sắp lại `index.html` theo 8 khối. Khối dài dời sang `games.html`, `truong-hoc-thuat.html`, `giai-phap.html` kèm liên kết «Xem thêm»; **không xóa nội dung**. Chép sang `academia3d-v2.html`.
-- [ ] T014 [US3] Chụp ảnh trước và sau ở 1 440 và 390 px, gửi chị duyệt cùng PR. Sửa kỳ vọng các test trang chủ cũ.
+- [X] T013 [US3] Sắp lại `index.html` theo 8 khối. Khối dài dời sang `games.html`, `truong-hoc-thuat.html`, `giai-phap.html` kèm liên kết «Xem thêm»; **không xóa nội dung**. Chép sang `academia3d-v2.html`.
+- [X] T014 [US3] Chụp ảnh trước và sau ở 1 440 và 390 px, gửi chị duyệt cùng PR. Sửa kỳ vọng các test trang chủ cũ.
+
+> **Ghi chú khi làm PR 3 (02/12/2026):** làm theo hai lựa chọn của chị ở mục Làm rõ.
+> - **Đo được:** trang chủ còn 5,96 màn (1 440 px, trước đây 10,4) và 11,96 màn (390 px, trước đây 19,2).
+> - **Mốc khối `data-khoi`:** chưa đặt. Test đo theo khối thật.
+> - **Chưa thêm** khối «3 bước cách hoạt động» và «Lời mời cuối trang», để giữ trong 6 màn.
+> - **Khối «3 tin mới»:** làm cùng PR 4, khi có nguồn tin `BZ_NEWS`.
+> - **Tin UMK:** có khoảng ngày 13–30/11/2026, nên trang chủ còn tối đa 1 viên tin.
 
 ## Giai đoạn 5 – Câu chuyện 4: Tin tức và Hỏi đáp (P4) – PR 4
 
