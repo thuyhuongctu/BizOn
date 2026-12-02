@@ -27,7 +27,7 @@ assert.equal((hub.match(/journeyKicker:'/g) || []).length, 2, 'từ điển VI +
 assert.ok(hub.includes("journeyTitle:'Nối ba bậc thành một hành trình: Từ Phù Sa ra Thế giới'") && hub.includes("journeyTitle:'Link the three levels into one journey: From the River Silt to the World'"));
 assert.ok(hub.includes(`'<a id="ar-journey" href="'+B+'hanh-trinh.html"`) && hub.includes("}).join('') + journey);"));
 assert.ok(read('universe.html').includes('<a class="go" href="hanh-trinh.html"') && read('universe.html').includes('data-en="Start the 3-level journey →">Bắt đầu hành trình 3 bậc →</a>'));
-assert.ok(read('js/bizon-clay-nav.js').includes("{ href:'hanh-trinh.html',       vi:'Hành trình',en:'Journey' },"));
+assert.match(read('js/bizon-clay-nav.js'), /\{ href:'hanh-trinh\.html', vi:'Cho sinh viên', en:'For students'/, 'menu (nhóm Giải pháp, đặc tả 017) có Hành trình 3 bậc «Cho sinh viên»');
 const man = JSON.parse(read('manifest.webmanifest'));
 assert.ok(Array.isArray(man.shortcuts) && man.shortcuts[0].url === './hanh-trinh.html' && man.shortcuts.length >= 2 && man.shortcuts.length <= 4, 'lối tắt PWA');
 for (const sc of man.shortcuts) { assert.ok(sc.name && sc.short_name && sc.icons && sc.icons[0].src.startsWith('assets/icons/'), 'lối tắt thiếu trường'); assert.ok(fs.existsSync(path.join(ROOT, sc.url.replace(/^\.\//, ''))), 'lối tắt trỏ tới trang không tồn tại: ' + sc.url); }
@@ -51,8 +51,9 @@ assert.match(read('sw.js'), /const CACHE = 'bizon-v\d+';/);
   await Promise.all([page.waitForNavigation({ waitUntil: 'load', timeout: 60000 }), page.click('#hp-journey')]);
   assert.match(page.url(), /\/hanh-trinh\.html$/); await page.waitForTimeout(400);
   assert.equal(await page.$eval('h1', e => e.textContent.trim()), 'Từ Phù Sa ra Thế giới');
-  // menu dùng chung có «Hành trình» và đánh dấu trang hiện tại
-  assert.equal(await page.$eval('#clay-nav a[href$="hanh-trinh.html"]', e => e.textContent.trim() + '|' + (e.getAttribute('aria-current') || '')), 'Hành trình|page');
+  // menu dùng chung (5 nhóm, đặc tả 017): mục «Cho sinh viên» của nhóm Giải pháp trỏ tới Hành trình 3 bậc và đánh dấu trang hiện tại
+  assert.equal(await page.$eval('#clay-nav .cn-drop a[href$="hanh-trinh.html"]', e => e.querySelector('b').textContent.trim() + '|' + (e.getAttribute('aria-current') || '')), 'Cho sinh viên|page');
+  assert.equal(await page.$eval('#clay-nav .cn-gbtn.is-current', e => e.textContent.trim()), 'Giải pháp');
   // Trung tâm trò chơi: thẻ hành trình đứng đầu, song ngữ
   await page.goto(`${BASE}/games.html`, { waitUntil: 'load', timeout: 60000 }); await page.waitForSelector('#ar-journey', { timeout: 20000 });
   assert.equal(await page.$eval('#ar-mains', e => e.lastElementChild.id), 'ar-journey');

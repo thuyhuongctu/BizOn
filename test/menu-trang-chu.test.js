@@ -10,9 +10,9 @@ let chromium; try { chromium = require('playwright').chromium; } catch (e) { chr
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 const nav = read('js/bizon-clay-nav.js');
-const first = nav.match(/var LINKS = \[[\s\S]*?\{ href:'([^']+)',\s*vi:'([^']+)',\s*en:'([^']+)'/);
-assert.ok(first, 'đọc được LINKS');
-assert.deepEqual(first.slice(1), ['index.html', 'Trang chủ', 'Home'], 'mục đầu menu là Trang chủ / Home');
+/* 02/12/2026 (đặc tả 017): menu máy tính là 5 nhóm thả xuống, về trang chủ bằng logo BizOn (có nhãn); bảng ☰ (≤ 1 099 px)
+   vẫn có mục chữ «Trang chủ / Home» đứng đầu. */
+assert.match(nav, /home: \{ href:'index\.html', vi:'Trang chủ', en:'Home' \}/, 'sơ đồ trang có mục Trang chủ / Home');
 assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 925, 'sw.js ≥ v925');
 
 (async () => {
@@ -37,7 +37,7 @@ assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 925, 'sw.js ≥ v92
       const st = await p.evaluate(() => {
         const vis = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
         const pick = sel => { const a = document.querySelector(sel); return a && { text: a.textContent.trim(), href: a.getAttribute('href'), cur: a.getAttribute('aria-current'), vis: vis(a), r: a.getBoundingClientRect().right }; };
-        return { links: pick('#clay-nav .cn-links a'), row2: pick('#clay-nav .cn-row2 a'), sw: document.documentElement.scrollWidth,
+        return { brand: pick('#clay-nav .cn-brand'), links: null, row2: null, sw: document.documentElement.scrollWidth,
           bar: (() => { const b = document.querySelector('#clay-nav .cn-bar'); return b ? b.scrollWidth - b.clientWidth : 0; })() };
       });
       // Điện thoại (≤ 820 px, 28/11/2026): menu một tầng, mục trang nằm trong bảng mở bằng nút ☰
@@ -45,8 +45,12 @@ assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 925, 'sw.js ≥ v92
         await p.click('#clay-nav .cn-menu');
         st.panel = await p.evaluate(() => { const a = document.querySelector('#clay-nav .cn-plinks a'); return a && { text: a.textContent.trim(), href: a.getAttribute('href'), cur: a.getAttribute('aria-current'), vis: a.getClientRects().length > 0, r: a.getBoundingClientRect().right }; });
       }
-      const shown = [st.links, st.row2, st.panel].filter(x => x && x.vis);
-      assert.ok(shown.length >= 1, tag + ': thấy mục Trang chủ trên menu');
+      if (w >= 1100) {   // máy tính: logo BizOn hiện, dẫn về trang chủ, có nhãn cho trình đọc màn hình
+        assert.ok(st.brand && st.brand.vis && st.brand.href === href, tag + ': logo BizOn dẫn về trang chủ (' + (st.brand && st.brand.href) + ')');
+        assert.equal(await p.getAttribute('#clay-nav .cn-brand', 'aria-label'), 'BizOn', tag + ': logo có nhãn');
+      }
+      const shown = [st.panel].filter(x => x && x.vis);
+      assert.ok(w >= 1100 || shown.length >= 1, tag + ': thấy mục Trang chủ trong bảng ☰');
       for (const x of shown) {
         assert.equal(x.text, lang === 'en' ? 'Home' : 'Trang chủ', tag + ': chữ của mục');
         assert.equal(x.href, href, tag + ': đích của mục');

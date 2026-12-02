@@ -15,15 +15,20 @@
 
 ## Giai đoạn 1 – Nền chung (đi cùng PR 1)
 
-- [ ] T001 Tạo `js/bizon-site-map.js` (`window.BZ_SITE`) với các phần:
+- [X] T001 Tạo `js/bizon-site-map.js` (`window.BZ_SITE`) với các phần:
   - `groups` (5 nhóm, mỗi trang con có nhãn và mô tả VI/EN);
   - `cta`, `legal`, `social`;
   - hàm `groupOf(path)`, đọc cả `<meta name="bizon-nav-current">`.
-- [ ] T002 Cho `bizon-clay-nav.js` và `bizon-clay-footer.js` tự nạp `bizon-site-map.js` khi trang chưa có, để không phải sửa tay 59 trang. Thêm tệp vào danh sách tải trước của `sw.js`.
+- [X] T002 Cho `bizon-clay-nav.js` và `bizon-clay-footer.js` tự nạp `bizon-site-map.js` khi trang chưa có, để không phải sửa tay 59 trang. Thêm tệp vào danh sách tải trước của `sw.js`.
+
+> **Ghi chú khi làm PR 1 (02/12/2026):**
+> - **Nơi đặt dữ liệu:** `window.BZ_SITE` nằm ở đầu `js/bizon-clay-nav.js`, không tách ra `js/bizon-site-map.js`. Lý do: tệp menu đã được nạp trên cả 74 trang, luôn trước chân trang, nên không phải tự nạp thêm tệp hay sửa tay từng trang.
+> - **Điểm ngắt ☰:** ≤ 1 099 px dùng nút ☰, thay vì ≤ 820 px như kế hoạch. Từ 821 đến 1 099 px, 5 nhóm cộng cụm nút bên phải không vừa một hàng.
+> - **Nút chính trên màn ≤ 640 px:** ghi bản ngắn «Chơi thử» / «Try free».
 
 ## Giai đoạn 2 – Câu chuyện 1: Menu 5 nhóm (P1) – PR 1
 
-- [ ] T003 [US1] Viết `test/menu-nhom.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
+- [X] T003 [US1] Viết `test/menu-nhom.test.js` và chạy cho thấy hỏng. Nội dung kiểm:
   - **Dữ liệu:** ≤ 6 mục cấp 1; mỗi địa chỉ chỉ thuộc một nhóm; mọi địa chỉ trong `BZ_SITE` tồn tại trên đĩa; mọi trang trong `sitemap.xml` có trong `BZ_SITE` hoặc chân trang (≤ 2 lần bấm).
   - **Màn 1 440, 1 280, 1 000 px:** 5 nút nhóm nằm trên một hàng; bấm mở bảng; Esc đóng và trả tiêu điểm; `aria-expanded` đổi; chỉ một bảng mở một lúc.
   - **Màn 390 px:** ☰ mở bảng có 5 tiêu đề nhóm; mục ≥ 44 px; không tràn ngang.
@@ -31,12 +36,12 @@
   - **Tiếng Anh:** nhãn và mô tả bằng tiếng Anh.
   - **CTA:** ghi «Chơi thử miễn phí» / «Try it free» và dẫn tới `ben-phu-sa.html`.
   - Không lỗi JS.
-- [ ] T004 [US1] Dựng lại `bizon-clay-nav.js`:
+- [X] T004 [US1] Dựng lại `bizon-clay-nav.js`:
   - nút nhóm theo mẫu disclosure, bảng `.cn-drop`;
   - bảng ☰ chia nhóm, CTA mới;
   - bỏ hàng 2 (`.cn-row2`) của #1281.
-- [ ] T005 [US1] Thêm CSS bảng thả xuống, nhóm hiện tại và bảng ☰ theo nhóm vào `css/bizon-clay.css`; chạy `node scripts/build-clay-chrome.mjs`.
-- [ ] T006 [US1] Sửa kỳ vọng các test cũ ghi cứng 10 mục hay hàng 2 (`menu-trang-chu`, `menu-dien-thoai`, `menu-du-muc-may-tinh`, `clay-nav-sync`, `vung-cham-44`, `dien-thoai-vung-cham`, …), ghi lý do trong PR. Chạy lại toàn bộ ~23 bộ chạm menu.
+- [X] T005 [US1] Thêm CSS bảng thả xuống, nhóm hiện tại và bảng ☰ theo nhóm vào `css/bizon-clay.css`; chạy `node scripts/build-clay-chrome.mjs`.
+- [X] T006 [US1] Sửa kỳ vọng các test cũ ghi cứng 10 mục hay hàng 2 (`menu-trang-chu`, `menu-dien-thoai`, `menu-du-muc-may-tinh`, `clay-nav-sync`, `vung-cham-44`, `dien-thoai-vung-cham`, …), ghi lý do trong PR. Chạy lại toàn bộ ~23 bộ chạm menu.
 
 ## Giai đoạn 3 – Câu chuyện 2: Chân trang và Điều khoản (P2) – PR 2
 

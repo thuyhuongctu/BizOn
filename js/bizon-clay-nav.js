@@ -11,22 +11,55 @@
   try{ if(window.top !== window.self) return; }catch(e){ return; }
   window.BIZON_NO_NAV = true; /* chặn site-nav.js cũ nếu vô tình được nạp */
 
-  var LINKS = [
-    /* Mục chữ «Trang chủ» (20/11/2026): logo BizOn vẫn về trang chủ, nhưng nhiều người không biết bấm logo */
-    { href:'index.html',            vi:'Trang chủ', en:'Home' },
-    { href:'universe.html',         vi:'Vũ trụ',    en:'Universe' },
-    { href:'games.html',            vi:'Trò chơi',  en:'Games' },
-    { href:'hanh-trinh.html',       vi:'Hành trình',en:'Journey' },
-    /* Góc giảng viên: đặt sớm để hàng menu cuộn ngang trên điện thoại vẫn thấy ngay */
-    { href:'giang-vien.html',       vi:'Giảng viên',en:'Instructors' },
-    { href:'lop-hoc.html',          vi:'Lớp học',   en:'Classroom' },
-    { href:'truong-hoc-thuat.html', vi:'Học thuật', en:'Academic' },
-    { href:'bang-chung.html',       vi:'Bằng chứng',en:'Evidence' },
-    { href:'giai-phap.html',        vi:'Pilot',     en:'Pilot' },
-    { href:'doi-ngu.html',          vi:'Đội ngũ',   en:'About' }
-  ];
-  /* Nút «Bắt đầu» (28/11/2026, rà UX trang chủ): đưa người mới vào Bậc 1 – Bến Phù Sa, như cửa «Tôi tự học»; trước đây vào Bật Nghiệp (Bậc 2) */
-  var CTA = { href:'ben-phu-sa.html', vi:'Bắt đầu', en:'Launch' };
+  /* Sơ đồ trang dùng chung (đặc tả 017, 02/12/2026): menu 5 nhóm theo chuẩn website quốc tế – Trò chơi · Giải pháp ·
+     Nghiên cứu · Tài nguyên · Giới thiệu. Mỗi trang chỉ thuộc MỘT nhóm để dấu «đang ở đâu» và breadcrumb không mơ hồ.
+     Chân trang (js/bizon-clay-footer.js) và breadcrumb đọc lại window.BZ_SITE; tệp này luôn nạp trước chân trang.
+     Không đổi địa chỉ trang nào (hồ sơ quyền tác giả). Logo «BizOn» về trang chủ; bảng ☰ có thêm mục «Trang chủ». */
+  var SITE = window.BZ_SITE = window.BZ_SITE || {
+    home: { href:'index.html', vi:'Trang chủ', en:'Home' },
+    groups: [
+      { id:'tro-choi', vi:'Trò chơi', en:'Games', items: [
+        { href:'games.html',    vi:'Tất cả trò chơi', en:'All games', dvi:'BizOn Arcade: chọn game theo bài học', den:'BizOn Arcade: pick a game by lesson' },
+        { href:'hub-3d.html',   vi:'Bến BizOn 3D',    en:'BizOn Pier 3D', dvi:'Thế giới 3D nối các game, máy hát, văn phòng đội', den:'The 3D world linking games, jukebox and team offices' },
+        { href:'universe.html', vi:'Vũ trụ BizOn',    en:'BizOn Universe', dvi:'Các thế giới, nhân vật và câu chuyện', den:'The worlds, characters and story' },
+        { href:'lop-hoc.html',  vi:'Kịch bản lớp học & Lab', en:'Classroom playbook & Labs', dvi:'Bốn Lab luyện sâu một khái niệm', den:'Four labs to practise one concept deeply' }
+      ]},
+      { id:'giai-phap', vi:'Giải pháp', en:'Solutions', items: [
+        { href:'hanh-trinh.html', vi:'Cho sinh viên', en:'For students', dvi:'Hành trình 3 bậc, từ Bến Phù Sa ra thế giới', den:'A 3-level journey from Bến Phù Sa to the world' },
+        { href:'giang-vien.html', vi:'Cho giảng viên', en:'For instructors', dvi:'Mở lớp, theo dõi đội, chấm và tổng kết', den:'Set up a class, follow teams, grade and debrief' },
+        { href:'giai-phap.html',  vi:'Cho trường & đối tác', en:'For institutions & partners', dvi:'Gói triển khai, Pilot và hợp tác', den:'Deployment packages, pilots and partnerships' },
+        { href:'chinh-sach.html', vi:'Giấy phép & quyền riêng tư', en:'Licence & privacy', dvi:'Gói Khám phá miễn phí, mã lớp, dữ liệu người học', den:'Free Discovery Pack, class codes, learner data' }
+      ]},
+      { id:'nghien-cuu', vi:'Nghiên cứu', en:'Research', items: [
+        { href:'truong-hoc-thuat.html',    vi:'Nền tảng học thuật', en:'Academic foundation', dvi:'Lý thuyết, chuẩn đầu ra, giới hạn', den:'Theory, learning outcomes, limits' },
+        { href:'bang-chung.html',          vi:'Bằng chứng lớp học', en:'Classroom evidence', dvi:'Kết quả đo trước–sau ở lớp thật', den:'Pre–post results from real classes' },
+        { href:'thiet-ke-nghien-cuu.html', vi:'Thiết kế nghiên cứu', en:'Research design', dvi:'Cách BizOn được đánh giá', den:'How BizOn is evaluated' },
+        { href:'dinh-huong.html',          vi:'Định hướng tác động vùng', en:'Regional impact statement', dvi:'Đồng bằng sông Cửu Long và hội nhập', den:'The Mekong Delta and global integration' }
+      ]},
+      { id:'tai-nguyen', vi:'Tài nguyên', en:'Resources', items: [
+        { href:'huong-dan.html',             vi:'Hướng dẫn chơi', en:'How to play', dvi:'Từng bước cho người mới', den:'Step by step for newcomers' },
+        { href:'thu-vien.html',              vi:'Thư viện Sáng tạo', en:'Creative Library', dvi:'Tranh, video, MV, tình huống', den:'Art, videos, music videos, cases' },
+        { href:'am-nhac.html',               vi:'Kho Âm nhạc', en:'Music Library', dvi:'Bài hát BizOn và lời', den:'BizOn songs and lyrics' },
+        { href:'phim-dua-trai-ra-bien.html', vi:'Phim «Đưa trái ra biển»', en:'Film «Fruit to the Sea»', dvi:'Loạt phim hoạt hình BizOn', den:'The BizOn animated series' }
+      ]},
+      { id:'gioi-thieu', vi:'Giới thiệu', en:'About', items: [
+        { href:'doi-ngu.html',    vi:'Đội ngũ & sứ mệnh', en:'Team & mission', dvi:'Ai làm BizOn và vì sao', den:'Who builds BizOn and why' },
+        { href:'bao-chi.html',    vi:'Báo chí', en:'Press', dvi:'BizOn và đội ngũ trên báo', den:'BizOn and the team in the press' },
+        { href:'tuyen-dung.html', vi:'Tuyển dụng', en:'Careers', dvi:'Cùng làm BizOn', den:'Work with us' },
+        { href:'lien-he.html',    vi:'Liên hệ & hợp tác', en:'Contact & partnerships', dvi:'Đặt lịch, hỏi giấy phép, hợp tác', den:'Book a call, ask about licences, partner' }
+      ]}
+    ],
+    /* Nút chính (chị chọn 02/12/2026): «Chơi thử miễn phí» – Bến Phù Sa thuộc Gói Khám phá miễn phí (đặc tả 013) */
+    cta: { href:'ben-phu-sa.html', vi:'Chơi thử miễn phí', en:'Try it free', svi:'Chơi thử', sen:'Try free' }
+  };
+  /* Nhóm và trang con của một địa chỉ (tên tệp, không phân biệt hoa thường) */
+  SITE.groupOf = SITE.groupOf || function(file){
+    file = String(file || '').toLowerCase();
+    for (var i = 0; i < SITE.groups.length; i++) for (var j = 0; j < SITE.groups[i].items.length; j++)
+      if (SITE.groups[i].items[j].href.toLowerCase() === file) return { group: SITE.groups[i], item: SITE.groups[i].items[j] };
+    return null;
+  };
+  var CTA = SITE.cta;
   var DL_ARIA = { vi:'Tải app BizOn', en:'Get the BizOn app' };
   var THEME_ARIA = { vi:'Chế độ tối', en:'Dark mode' };
   /* Menu điện thoại một tầng (28/11/2026, rà UX trang chủ): ≤ 820 px bỏ hàng menu thứ hai, thay bằng nút ☰ mở bảng danh sách trang */
@@ -52,11 +85,31 @@
   function u(h){ return /^(?:[a-z]+:|#|\/)/i.test(h) ? h : BASE + h; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
 
-  function linksHtml(){
-    return LINKS.map(function(l){
-      var cur = l.href.toLowerCase() === here ? ' aria-current="page"' : '';
-      return '<a href="'+u(l.href)+'"'+cur+' data-en="'+esc(l.en)+'">'+esc(l.vi)+'</a>';
+  var curHit = SITE.groupOf(here);
+  function link(it, desc){
+    var cur = it.href.toLowerCase() === here ? ' aria-current="page"' : '';
+    if (!desc) return '<a href="'+u(it.href)+'"'+cur+' data-en="'+esc(it.en)+'">'+esc(it.vi)+'</a>';
+    return '<a href="'+u(it.href)+'"'+cur+'><b data-en="'+esc(it.en)+'">'+esc(it.vi)+'</b>'
+      + '<span data-en="'+esc(it.den)+'">'+esc(it.dvi)+'</span></a>';
+  }
+  /* Máy tính: 5 nút nhóm theo mẫu «disclosure» (button + aria-expanded + aria-controls), mỗi nút mở một bảng trang con */
+  function groupsHtml(){
+    return SITE.groups.map(function(g){
+      var isCur = curHit && curHit.group === g;
+      return '<div class="cn-g">'
+        + '<button type="button" class="cn-gbtn'+(isCur ? ' is-current' : '')+'" aria-expanded="false" aria-controls="cn-drop-'+g.id+'" data-g="'+g.id+'">'
+          + '<span data-en="'+esc(g.en)+'">'+esc(g.vi)+'</span><span class="cn-caret" aria-hidden="true"></span></button>'
+        + '<div class="cn-drop" id="cn-drop-'+g.id+'" hidden>' + g.items.map(function(it){ return link(it, true); }).join('') + '</div>'
+      + '</div>';
     }).join('');
+  }
+  /* Điện thoại (bảng ☰): «Trang chủ» rồi 5 nhóm có tiêu đề, trang con xếp dưới */
+  function panelHtml(){
+    return '<div class="cn-plinks cn-phome">' + link(SITE.home) + '</div>'
+      + SITE.groups.map(function(g){
+        return '<div class="cn-pgroup"><p class="cn-ph" data-en="'+esc(g.en)+'">'+esc(g.vi)+'</p>'
+          + '<div class="cn-plinks">' + g.items.map(function(it){ return link(it); }).join('') + '</div></div>';
+      }).join('');
   }
 
   function dlMenuHtml(){
@@ -72,7 +125,7 @@
   nav.innerHTML =
     '<div class="cn-bar">'
     + '<a class="cn-brand" href="'+u('index.html')+'" aria-label="BizOn">Biz<span class="cn-o"></span>n</a>'
-    + '<div class="cn-links">' + linksHtml() + '</div>'
+    + '<div class="cn-links">' + groupsHtml() + '</div>'
     + '<div class="cn-right">'
       + '<div class="cn-lang" role="group" aria-label="Ngôn ngữ / Language">'
         + '<button type="button" data-lang="vi" aria-pressed="true">VI</button>'
@@ -83,13 +136,13 @@
         + '<button type="button" class="cn-dl" aria-haspopup="true" aria-expanded="false" aria-label="'+esc(DL_ARIA.vi)+'" data-en-aria="'+esc(DL_ARIA.en)+'">⬇</button>'
         + '<div class="cn-dlmenu" hidden>' + dlMenuHtml() + '</div>'
       + '</div>'
-      + '<a class="cn-cta" href="'+u(CTA.href)+'" data-en="'+esc(CTA.en)+'">'+esc(CTA.vi)+'</a>'
+      /* Màn hẹp (≤ 640 px) hiện bản ngắn «Chơi thử» để thanh không tràn ngang; bản đủ ẩn bằng CSS */
+      + '<a class="cn-cta" href="'+u(CTA.href)+'"><span class="cn-cta-l" data-en="'+esc(CTA.en)+'">'+esc(CTA.vi)+'</span><span class="cn-cta-s" data-en="'+esc(CTA.sen)+'">'+esc(CTA.svi)+'</span></a>'
       + '<button type="button" class="cn-menu" aria-expanded="false" aria-controls="cn-panel" aria-label="'+esc(MENU_ARIA.vi)+'" data-en-aria="'+esc(MENU_ARIA.en)+'"><span aria-hidden="true">☰</span></button>'
     + '</div>'
     + '</div>'
-    + '<div class="cn-row2">' + linksHtml() + '</div>'
     + '<div class="cn-panel" id="cn-panel" hidden>'
-      + '<div class="cn-plinks">' + linksHtml() + '</div>'
+      + panelHtml()
       + '<div class="cn-pextra">'
         + '<button type="button" class="cn-preload" hidden data-en="'+esc(PANEL_RELOAD.en)+'">'+esc(PANEL_RELOAD.vi)+'</button>'
         + (hasTheme ? '<button type="button" class="cn-ptheme" data-en="'+esc(PANEL_THEME.en)+'">'+esc(PANEL_THEME.vi)+'</button>' : '')
@@ -111,13 +164,36 @@
     document.body.insertBefore(skip, document.body.firstChild);
   }
 
-  /* Hàng 2 (màn hẹp): đánh dấu .cn-more khi còn mục khuất bên phải để CSS làm mờ mép */
-  var row2 = nav.querySelector('.cn-row2');
-  function syncMore(){ row2.classList.toggle('cn-more', row2.scrollLeft + row2.clientWidth < row2.scrollWidth - 4); }
-  row2.addEventListener('scroll', syncMore, { passive:true });
-  window.addEventListener('resize', syncMore);
-  window.addEventListener('bizon:langchange', syncMore);
-  syncMore();
+  /* Bảng thả xuống của 5 nhóm: bấm (hoặc Enter/Space) để mở; rê chuột mở trên máy có chuột thật (hover:hover).
+     Chỉ một bảng mở một lúc; Esc, bấm ra ngoài hay mở nhóm khác thì đóng. ↓ trên nút nhóm vào mục đầu; ↑/↓ đi giữa các mục. */
+  var gbtns = [].slice.call(nav.querySelectorAll('.cn-gbtn'));
+  function dropOf(b){ return document.getElementById(b.getAttribute('aria-controls')); }
+  function closeDrops(except, focusBtn){
+    gbtns.forEach(function(b){ if (b !== except && b.getAttribute('aria-expanded') === 'true') { b.setAttribute('aria-expanded', 'false'); dropOf(b).hidden = true; if (focusBtn) b.focus(); } });
+  }
+  function openDrop(b, focusFirst){
+    closeDrops(b); b.setAttribute('aria-expanded', 'true'); var d = dropOf(b); d.hidden = false;
+    if (focusFirst) { var a = d.querySelector('a'); if (a) a.focus(); }
+  }
+  var hoverOk = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches, hoverT = null, hoverAt = 0;
+  gbtns.forEach(function(b){
+    var wrap = b.parentNode, d = dropOf(b);
+    /* Rê chuột vừa mở bảng thì cú bấm ngay sau đó (chuột đi tới rồi bấm) giữ bảng mở, không đóng lại */
+    b.addEventListener('click', function(e){ e.stopPropagation(); if (b.getAttribute('aria-expanded') === 'true' && Date.now() - hoverAt > 400) closeDrops(); else openDrop(b); });
+    b.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown') { e.preventDefault(); openDrop(b, true); } });
+    d.addEventListener('keydown', function(e){
+      var items = [].slice.call(d.querySelectorAll('a')), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) { closeDrops(null, true); } else items[i - 1].focus(); }
+    });
+    if (hoverOk) {
+      wrap.addEventListener('mouseenter', function(){ clearTimeout(hoverT); if (b.getAttribute('aria-expanded') !== 'true') { hoverAt = Date.now(); openDrop(b); } });
+      wrap.addEventListener('mouseleave', function(){ clearTimeout(hoverT); hoverT = setTimeout(function(){ if (b.getAttribute('aria-expanded') === 'true') closeDrops(); }, 180); });
+    }
+  });
+  document.addEventListener('click', function(e){ if (!(e.target.closest && e.target.closest('.cn-g'))) closeDrops(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { var o = gbtns.filter(function(b){ return b.getAttribute('aria-expanded') === 'true'; })[0]; if (o) closeDrops(null, true); } });
+  nav.addEventListener('focusout', function(e){ if (e.relatedTarget && !(e.relatedTarget.closest && e.relatedTarget.closest('.cn-links'))) closeDrops(); });
 
   /* Nút ☰ (màn ≤ 820 px): mở/đóng bảng danh sách trang. Esc hoặc bấm ra ngoài thì đóng, trả tiêu điểm về nút */
   var menuBtn = nav.querySelector('.cn-menu'), panel = nav.querySelector('.cn-panel');
@@ -134,7 +210,7 @@
   /* .cn-theme: nút «Sáng / tối» trong bảng bấm hộ nút 🌙 đang ẩn; cú bấm đó nổi lên document, không được coi là bấm ra ngoài */
   document.addEventListener('click', function(e){ if (!panel.hidden && !panel.contains(e.target) && !menuBtn.contains(e.target) && !(e.target.closest && e.target.closest('.cn-theme,.cn-refresh'))) moMenu(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) moMenu(false, true); });
-  window.addEventListener('resize', function(){ if (!panel.hidden && window.innerWidth > 820) moMenu(false); });
+  window.addEventListener('resize', function(){ if (!panel.hidden && window.innerWidth > 1099) moMenu(false); });
   var pReload = panel.querySelector('.cn-preload');
   pReload.addEventListener('click', function(){ var r = nav.querySelector('.cn-refresh'); if (r) r.click(); });
   var pTheme = panel.querySelector('.cn-ptheme');
