@@ -15,7 +15,7 @@ Nhân vật và cố vấn (Lumina, thầy Tu Phan) gợi hướng và đặt c�
 Đối thủ trong game là «đối thủ ảo chạy theo luật»; Lumina là «cố vấn học tập, chạy theo luật», không gọi là AI.
 Câu chữ trên trang phải khớp đúng mã đang chạy (luật xếp hạng, số vòng, mục tiêu). Chính sách miễn phí theo
 trang Chính sách (đặc tả 013): **Gói Khám phá** miễn phí (Arcade, Bến Phù Sa, video, Bằng chứng, Học thuật, CVP Lab,
-Bản đồ tiên quyết); từ 04/01/2027 các game và Lab còn lại cần mã lớp của giảng viên có giấy phép hoặc mã dùng thử một
+Bản đồ tiên quyết); từ 02/12/2026 các game và Lab còn lại cần mã lớp của giảng viên có giấy phép hoặc mã dùng thử một
 học kỳ do chủ kho cấp. Không hứa «miễn phí» cho phần cần mã lớp. Không công khai chữ ký thật; chứng nhận chỉ in chữ ký in.
 
 ### III. Trang tĩnh, chạy được ở lớp học thật (KHÔNG THƯƠNG LƯỢNG)
@@ -57,4 +57,4 @@ Hiến chương đứng trên các mẫu của Spec Kit; `CLAUDE.md` của kho l
 Mọi kế hoạch (`/speckit-plan`) phải có mục «Kiểm theo hiến chương» liệt kê nguyên tắc nào bị ảnh hưởng.
 Sửa hiến chương bằng `/speckit-constitution`, nâng phiên bản và ghi ngày.
 
-**Phiên bản**: 1.1.0 | **Thông qua**: 2026-11-07 | **Sửa lần cuối**: 2026-11-29 (nguyên tắc II: phạm vi miễn phí theo đặc tả 013)
+**Phiên bản**: 1.1.0 | **Thông qua**: 2026-11-07 | **Sửa lần cuối**: 2026-12-02 (nguyên tắc II: bật khóa mã lớp sớm, từ 02/12/2026 thay cho 04/01/2027)

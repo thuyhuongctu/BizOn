@@ -8,7 +8,7 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
 assert.equal(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), fs.readFileSync(path.join(__dirname, '..', 'academia3d-v2.html'), 'utf8'), 'index.html giống hệt academia3d-v2.html');
-const PAGES = ['giang-vien.html', 'index.html', 'thiet-ke-nghien-cuu.html', 'am-nhac.html', 'bao-chi.html', 'truong-hoc-thuat.html', 'bang-chung.html', 'games.html', 'doi-ngu.html', 'dieu-khoan.html'];
+const PAGES = ['giang-vien.html', 'index.html', 'thiet-ke-nghien-cuu.html', 'am-nhac.html', 'bao-chi.html', 'truong-hoc-thuat.html', 'bang-chung.html', 'games.html', 'doi-ngu.html', 'dieu-khoan.html', 'tin-tuc.html', 'hoi-dap.html'];   // 02/12/2026: thêm hai trang mới của đặc tả 017 PR 4
 const OK_EXCEPT = /^«★» span\.star/;
 const { chromium } = require('playwright');
 (async () => {

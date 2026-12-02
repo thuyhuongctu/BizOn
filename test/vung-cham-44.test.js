@@ -38,7 +38,9 @@ const doVung = (sel, chiDoc) => [...document.querySelectorAll(sel)].filter(e => 
   try {
     for (const w of [360, 390]) {
       // ≤ 440 px (28/11/2026): nút sáng/tối chuyển vào bảng ☰ (đo trong test/menu-dien-thoai.test.js); trên thanh là nút ☰
-      await trang('index.html', w, ['#clay-nav .cn-menu', '#clay-nav .cn-lang button', '.hp-tool-links a', '.hp-alt a']);
+      // 02/12/2026 (đặc tả 017, PR 3): «Bản khác & cho lớp học» gập lại; công cụ bổ trợ chuyển sang games.html
+      await trang('index.html', w, ['#clay-nav .cn-menu', '#clay-nav .cn-lang button', '.hp-more-ver summary', '.hp-tools-link a']);
+      await trang('games.html', w, ['.hp-tool-links a']);
       await trang('truong-hoc-thuat.html', w, ['.af-copy', '.af-codes button', '.af-tabs button']);
     }
     // Chân trang: logo và nút Google Play cao ≥ 44 px

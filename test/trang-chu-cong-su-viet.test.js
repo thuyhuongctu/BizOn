@@ -37,7 +37,7 @@ for (const f of ['index.html', 'academia3d-v2.html']) {
     return {
       href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'), text: a.textContent,
       w: r.width, h: r.height, imgOk: !!(img && img.complete && img.naturalWidth > 0) || (img && img.loading === 'lazy'),
-      afterMusic: !!(prev && prev.getAttribute('href') === 'am-nhac.html'),
+      afterMusic: !!(prev && (prev.classList.contains('hp-people-links') ? prev : prev.querySelector('.hp-people-links')) && prev.querySelector('a[href="am-nhac.html"]')),   // từ 02/12/2026 (PR 4): hàng liên kết nằm trong cột trái .hp-pt, cột phải là «Tin mới»   // 02/12/2026 (đặc tả 017): thẻ Âm nhạc gọn thành liên kết trong khối «Nghiên cứu & đội ngũ»
       overflow: document.documentElement.scrollWidth - window.innerWidth,
     };
   });
@@ -46,7 +46,7 @@ for (const f of ['index.html', 'academia3d-v2.html']) {
     let r = await info(pg);
     assert.equal(r.href, URL_CONG);
     assert.equal(r.target, '_blank'); assert.match(r.rel || '', /noopener/);
-    assert.ok(r.afterMusic, 'thẻ cổng game phải nằm ngay sau thẻ Âm nhạc');
+    assert.ok(r.afterMusic, 'thẻ cổng game phải nằm ngay sau hàng liên kết (có Kho Âm nhạc) của khối đội ngũ');
     assert.match(r.text, /Cổng Trò Chơi Sử Việt/);
     assert.match(r.text, /Vân Đồn, câu chuyện BizOn từ năm 1149/); // 15/11: nói rõ Vân Đồn gắn với BizOn
     assert.match(r.text, /định thuế cảng, chọn mặt hàng/);

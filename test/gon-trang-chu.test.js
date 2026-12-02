@@ -19,7 +19,9 @@ assert.match(muc, /data-en="Researchers">Nhà nghiên cứu</, 'thẻ Nhà nghi�
 assert.match(muc, /data-en="Institutions · partners · funders">Nhà trường · đối tác · quỹ</, 'thẻ Nhà trường · đối tác · quỹ');
 for (const h of ['truong-hoc-thuat.html', 'lab/ie-lab.html', 'bang-chung.html', 'giai-phap.html']) assert.ok(muc.includes('href="' + h + '"'), 'hai thẻ giữ liên kết ' + h);
 assert.doesNotMatch(muc, /data-en="Students">|data-en="Instructors">/, 'không còn thẻ Sinh viên, Giảng viên');
-for (const h of ['ben-phu-sa-3d.html', 'game.html', 'ho-chieu-thuong-hieu.html']) assert.ok(html.includes('href="' + h + '"'), 'trang chủ vẫn có liên kết ' + h);
+for (const h of ['ben-phu-sa-3d.html', 'game.html']) assert.ok(html.includes('href="' + h + '"'), 'trang chủ vẫn có liên kết ' + h);
+// 02/12/2026 (đặc tả 017, PR 3): lối vào ho-chieu-thuong-hieu.html nằm trong thẻ AIBIS, đã chuyển sang games.html#cong-cu
+assert.ok(R('games.html').includes('href="ho-chieu-thuong-hieu.html"'), 'trang Trò chơi có liên kết ho-chieu-thuong-hieu.html');
 assert.match(html, /href="lab\/ho-chieu-sau-rieng[^"]*\.html"/, 'trang chủ vẫn có liên kết Hộ Chiếu Sầu Riêng');
 assert.match(R('js/bizon-clay-nav.js'), /\{ href:'giang-vien\.html',\s*vi:'Cho giảng viên'/, 'menu chung có mục «Cho giảng viên» (nhóm Giải pháp, đặc tả 017)');
 const gv = R('giang-vien.html');
