@@ -162,6 +162,8 @@ const SHELL = [
   './tiep-can.html',
   './dieu-khoan.html',
   './so-do-trang.html',
+  './tin-tuc.html',
+  './hoi-dap.html',
   './css/tw.css',
   // Phông tự host. Nạp sẵn cả bảng khai báo lẫn hai tập ký tự mà trang tiếng Việt
   // thật sự dùng, để lần mở offline vẫn đúng kiểu chữ chứ không rơi về phông hệ thống.
@@ -241,6 +243,11 @@ const SHELL = [
   './js/bizon-clay-footer.js',
   './js/so-do-trang.js',
   './css/cong-cu-bo-tro.css',
+  './js/tin-tuc-data.js',
+  './js/tin-tuc.js',
+  './css/tin-tuc.css',
+  './js/hoi-dap-data.js',
+  './js/hoi-dap.js',
   './js/music-data.js',
   './js/music-lyrics.js',
   './js/am-nhac-clay.js',
