@@ -85,8 +85,8 @@
     set('lop-sections', d.sec.map(sectionHtml).join(''));
 
     set('lop-cta',
-      '<h2 style="margin:0;font-family:var(--clay-head);font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14;color:#fff">'+esc(d.ctaT)+'</h2>'
-      + '<p style="margin:10px auto 0;max-width:34em;font-size:15px;line-height:1.6;color:#D6EEF2">'+esc(d.ctaB)+'</p>'
+      '<h2 style="margin:0;font-family:var(--clay-head);font-size:var(--clay-fs-h2);font-weight:800;line-height:1.14;color:#fff">'+esc(d.ctaT)+'</h2>'
+      + '<p style="margin:10px auto 0;max-width:34em;font-size:var(--clay-fs-lead);line-height:1.6;color:#D6EEF2">'+esc(d.ctaB)+'</p>'
       + '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px">'
         + '<a href="game.html" style="padding:12px 18px;border-radius:18px;font:800 15px var(--clay-head);box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.3),0 12px 18px -12px rgba(110,70,30,.6);background:var(--clay-gold);color:var(--clay-ink)">'+esc(d.c1)+'</a>'
         + '<a href="lien-he.html" style="padding:12px 18px;border-radius:18px;font:800 15px var(--clay-head);box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.3),0 12px 18px -12px rgba(110,70,30,.6);background:var(--clay-card);color:var(--clay-ink)">'+esc(d.c3)+'</a>'

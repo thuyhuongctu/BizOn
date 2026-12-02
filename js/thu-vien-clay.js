@@ -135,8 +135,8 @@
     var html = '';
     out.forEach(function(x){
       html += '<section style="margin-bottom:56px">';
-      html += '<h2 style="margin:0;font-family:var(--clay-head);font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.14">'+esc(x.h)+'</h2>';
-      if(x.note) html += '<p style="margin:8px 0 0;max-width:48em;font-size:15px;line-height:1.6;color:var(--clay-sub)">'+esc(x.note)+'</p>';
+      html += '<h2 style="margin:0;font-family:var(--clay-head);font-size:var(--clay-fs-h2);font-weight:800;line-height:1.14">'+esc(x.h)+'</h2>';
+      if(x.note) html += '<p style="margin:8px 0 0;max-width:48em;font-size:var(--clay-fs-lead);line-height:1.6;color:var(--clay-sub)">'+esc(x.note)+'</p>';
       html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,'+x.min+'),1fr));gap:18px;margin-top:20px">';
       x.items.forEach(function(it){
         var k = vis.length; vis.push(it);

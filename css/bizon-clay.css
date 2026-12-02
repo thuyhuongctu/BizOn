@@ -5,6 +5,8 @@
    ========================================================================== */
 
 :root{
+  /* 02/12/2026: một thang chữ chung cho tiêu đề mục (h2) và đoạn dẫn ngay dưới tiêu đề ở mọi trang (trước đây h2 lệch 28–52 px, đoạn dẫn 13–17 px) */
+  --clay-fs-h2:clamp(28px,3.4vw,40px);--clay-fs-lead:16px;
   /* Nền & bề mặt */
   --clay-bg:#FBF4E8;        /* nền kem */
   --clay-card:#FFFBF4;      /* thẻ */
@@ -136,9 +138,18 @@ main[tabindex="-1"]:focus{outline:none}
 }
 /* Hàng điều hướng thứ hai cho màn hình hẹp */
 #clay-nav .cn-row2{margin:8px auto 0;width:fit-content;max-width:100%;padding:5px;display:none;gap:4px;border-radius:var(--clay-r-pill);background:var(--clay-tray);box-shadow:var(--clay-tray-shadow),0 12px 20px -14px rgba(110,70,30,.5);overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:700;white-space:nowrap}
-@media (max-width:1199px){
+/* 02/12/2026: thanh menu rộng 1200 px không đủ chỗ cho 10 mục (tiếng Việt cần ~940 px, chỉ có ~700 px), nên «Bằng chứng»,
+   «Thí điểm», «Giới thiệu» bị cắt mất ở mọi màn máy tính. Nay ≤ 1479 px đưa mục trang xuống hàng 2 (đủ rộng);
+   ≥ 1480 px nới thanh tới 1480 px để cả 10 mục nằm gọn trên một hàng. */
+@media (max-width:1479px){
   #clay-nav .cn-links{display:none}
   #clay-nav .cn-row2{display:flex}
+}
+@media (min-width:1480px){
+  #clay-nav{max-width:1480px}
+}
+@media (min-width:821px) and (max-width:1479px){
+  #clay-nav .cn-right{grid-column:3}
 }
 /* Menu điện thoại một tầng (28/11/2026, rà UX trang chủ): ≤ 820 px bỏ hàng 2 (trước đây hai tầng cao ~150 px, dính suốt khi cuộn),
    thay bằng nút ☰ mở bảng danh sách trang ngay dưới thanh. ≤ 440 px nút sáng/tối chuyển vào bảng cho đủ chỗ. */
