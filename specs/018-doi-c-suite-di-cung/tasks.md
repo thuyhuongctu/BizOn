@@ -6,24 +6,24 @@
 
 ## Giai đoạn 1 – Nền chung (đi cùng PR 1)
 
-- [ ] T001 Viết `test/tranh-dong-co-dien.test.js` (Node, chưa cần trình duyệt), kiểm:
+- [X] T001 Viết `test/tranh-dong-co-dien.test.js` (Node, chưa cần trình duyệt), kiểm:
   - `chonTo` đúng ngưỡng `0,27π` / `0,73π`;
   - nhịp khung kẹp 0,6–1,7;
   - chiều cao theo `CAO_TRANH`;
   - giảm chuyển động trả về khung đầu.
-- [ ] T002 Viết `js/tranh-dong-co-dien.js` (`window.BizOnTranhDong`), không module. Thêm vào `sw.js`.
+- [X] T002 Viết `js/tranh-dong-co-dien.js` (`window.BizOnTranhDong`), không module. Thêm vào `sw.js`.
 
 ## Giai đoạn 2 – Câu chuyện 1: Đội trình bày ở phòng pitch 3D (P1) – PR 1
 
-- [ ] T003 [US1] Viết `test/pitch-doi-tranh-dong.test.js` (Playwright), kiểm:
+- [X] T003 [US1] Viết `test/pitch-doi-tranh-dong.test.js` (Playwright), kiểm:
   - có đủ 5 nhân vật, xếp một hàng, cùng khoảng cách tới máy quay, quay lưng;
   - chuyển đoạn thì đúng vai bước lên và sáng;
   - «giảm chuyển động» không bước;
   - bản phẳng không đổi; không lỗi JS;
   - VI/EN, 390 px.
-- [ ] T004 [US1] Thêm hàng đội và `luotVai(vai)` vào `lab/pitch-goi-von-3d.js`.
-- [ ] T005 [US1] `lab/pitch-goi-von.html`: nạp tệp chung, gọi `p3.luotVai` khi đoạn đổi. Chụp ảnh 6 đoạn để chị xem.
-- [ ] T006 [US1] Chạy lại các test `pitch-*` cũ, nâng `sw.js`.
+- [X] T004 [US1] Thêm hàng đội và `luotVai(vai)` vào `lab/pitch-goi-von-3d.js`.
+- [X] T005 [US1] `lab/pitch-goi-von.html`: nạp tệp chung, gọi `p3.luotVai` khi đoạn đổi. Chụp ảnh 6 đoạn để chị xem.
+- [X] T006 [US1] Chạy lại các test `pitch-*` cũ, nâng `sw.js`.
 
 ## Giai đoạn 3 – Câu chuyện 2: Bàn họp chiến lược (P2) – PR 2
 
