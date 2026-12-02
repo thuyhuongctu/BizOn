@@ -36,10 +36,10 @@ Hệ thống không giới hạn số sinh viên hay số đội trong một mã
 
 **Chấm điểm (chốt 07/11/2026):** 50% điểm game B1–B6 (Excel từ bảng điều khiển) · 30% rubric lập luận CLO-A…E · 20% hợp tác vai trò & bài học rút ra (Nhật ký đội) — chi tiết rubric, cách chấm theo từng vòng và sổ điểm mẫu: xem `docs/chuan-dau-ra-va-rubric.md` §4.1 hoặc bản trích gọn `docs/cham-diem-bat-nghiep.md`.
 
-### Giấy phép và mã dùng thử (từ 04/01/2027)
+### Giấy phép và mã dùng thử (từ 02/12/2026)
 
 Theo đặc tả 013: Gói Khám phá (Arcade, Bến Phù Sa, CVP Lab, video, Bằng chứng, Học thuật) luôn miễn phí. Từ ngày bật khóa
-(mặc định 04/01/2027), Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab khác và Phòng pitch
+(mặc định 02/12/2026), Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab khác và Phòng pitch
 mở bằng **mã lớp gắn với một giấy phép còn hạn**.
 
 - **Giảng viên:** đăng nhập Trang Giảng viên và tạo mã lớp như cũ. Nếu trường (theo tên miền email) hoặc chính thầy cô có giấy
@@ -50,7 +50,7 @@ mở bằng **mã lớp gắn với một giấy phép còn hạn**.
   ngày hết hạn thì tự lấy 6 tháng); gắn một mã lớp vào giấy phép khác; đổi ngày bật khóa.
 - **Sinh viên vào game:** gửi đường dẫn có mã lớp, ví dụ `https://bizonland.com/BizOn%20Game%203D.html?lop=KT330H-HK2`;
   sinh viên vào thẳng, không phải gõ. Mở không có mã thì gặp màn «Cần mã lớp» (gõ mã một lần; máy nhớ 10 ngày, kể cả khi mất mạng).
-  Mã lớp mẫu `DEMO-2026` luôn mở được. Trước ngày bật khóa, game chỉ hiện một dòng báo «Từ 04/01/2027 cần mã lớp», không chặn.
+  Mã lớp mẫu `DEMO-2026` luôn mở được. Trước ngày bật khóa, game chỉ hiện một dòng báo «Từ 02/12/2026 cần mã lớp», không chặn.
 - Trên máy chủ: migration `20261201000000_giay_phep.sql` và `20261202000000_giay_phep_demo.sql`, áp bằng workflow «Supabase – áp migration lên production» (gõ APPLY).
 
 ## 3. Ba đối thủ ảo – hành vi chính xác

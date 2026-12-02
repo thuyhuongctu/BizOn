@@ -20,7 +20,7 @@ check(exists('js/hub3d.js'), 'js/hub3d.js vẫn giữ trong kho');
 check(/Bến BizOn/.test(html) && !/dạo phố|Phố BizOn/i.test(html), 'tên trang là «Bến BizOn», không gọi là phố');
 const PLACES = ['hanh-trinh', 'ben-phu-sa', 'hc-thuong-hieu', 'bat-nghiep', 'hc-sau-rieng', 'arcade', 'lumina', 'thay-tu', 'may-hat', 'bang-tin', 'thanh-tich'];
 const policy = read('chinh-sach.html');
-check(/Gói Khám phá \(miễn phí\)/.test(policy) && /Cần mã lớp \(từ 04\/01\/2027\)/.test(policy), 'trang Chính sách: Gói Khám phá miễn phí, còn lại cần mã lớp (nguồn của nhãn, đặc tả 013)');
+check(/Gói Khám phá \(miễn phí\)/.test(policy) && /Cần mã lớp \(từ 02\/12\/2026\)/.test(policy), 'trang Chính sách: Gói Khám phá miễn phí, còn lại cần mã lớp (nguồn của nhãn, đặc tả 013)');
 
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 const st = pg => pg.evaluate(() => window.__benBizon.state());

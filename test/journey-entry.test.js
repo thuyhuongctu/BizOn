@@ -15,12 +15,12 @@ assert.match(home, /<a class="hp-journey" href="hanh-trinh.html" id="hp-journey"
 assert.ok(home.includes('data-en="Link the three levels into one journey: From the River Silt to the World">Nối ba bậc thành một hành trình: Từ Phù Sa ra Thế giới</h3>'));
 assert.ok(home.includes('<ul class="hp-journey-steps"><li><b>1</b>') && home.includes('<li><b>3</b><span data-en="Brand or Durian Passport">'));
 assert.ok(home.includes('data-en="Start the journey">Bắt đầu hành trình</span>'));
-assert.ok(home.indexOf('</ol>') < home.indexOf('id="hp-journey"') && home.indexOf('id="hp-journey"') < home.indexOf('<div class="hp-tools-head">'), 'dải hành trình đứng ngay sau danh sách bậc, trước công cụ bổ trợ');
+assert.ok(home.indexOf('</ol>') < home.indexOf('id="hp-journey"') && home.indexOf('id="hp-journey"') < home.indexOf('<p class="hp-tools-link">'), 'dải hành trình đứng ngay sau danh sách bậc, trước dòng liên kết công cụ bổ trợ');
 assert.ok(home.includes('thành <a href="#hp-journey">một hành trình liền mạch</a>'), 'lời dẫn nhảy tới dải');
 assert.ok(home.includes('một hành trình liền mạch · ba công cụ bổ trợ</div>'));
 assert.match(home, /\.hp-journey\{display:flex;/);
 // mọi phần tử chữ trong dải có data-en
-const strip = home.slice(home.indexOf('<a class="hp-journey"'), home.indexOf('<div class="hp-tools-head">'));
+const strip = home.slice(home.indexOf('<a class="hp-journey"'), home.indexOf('<p class="hp-tools-link">'));
 for (const m of strip.matchAll(/<(div|h3|p|span)\b([^>]*)>([^<]+)</g)) if (m[3].trim() && m[3].trim() !== '→') assert.ok(/\sdata-en=/.test(m[2]), 'thiếu data-en: ' + m[3].slice(0, 40));
 const hub = read('js/games-clay.js');
 assert.equal((hub.match(/journeyKicker:'/g) || []).length, 2, 'từ điển VI + EN');

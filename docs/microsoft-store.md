@@ -91,7 +91,7 @@ Bấm **Submit to the Store**.
   >
   > Cố vấn học tập Lumina gợi ý và đặt câu hỏi theo luật của game; đối thủ là đối thủ ảo chạy theo luật.
   >
-  > Gói Khám phá dùng ngay, không cần tài khoản: BizOn Arcade, Bến Phù Sa, video, trang Bằng chứng và Học thuật. Bật Nghiệp, các Hộ chiếu, Hành trình 3 bậc, các Lab và công cụ giảng viên mở bằng mã lớp do giảng viên cấp, từ ngày 04/01/2027.
+  > Gói Khám phá dùng ngay, không cần tài khoản: BizOn Arcade, Bến Phù Sa, video, trang Bằng chứng và Học thuật. Bật Nghiệp, các Hộ chiếu, Hành trình 3 bậc, các Lab và công cụ giảng viên mở bằng mã lớp do giảng viên cấp, từ ngày 02/12/2026.
   >
   > Không quảng cáo. Chơi ở chế độ thông thường thì dữ liệu chỉ lưu trên máy. Khi nhập mã lớp, kết quả từng vòng được gửi cho giảng viên chấm điểm, theo Chính sách quyền riêng tư.
   >
@@ -120,7 +120,7 @@ Bấm **Submit to the Store**.
   >
   > Lumina, a rule-based learning advisor, gives hints and asks questions; rivals are rule-based virtual competitors.
   >
-  > The Discovery pack works right away, with no account: BizOn Arcade, Ben Phu Sa, videos, and the Evidence and Academic pages. Bat Nghiep, the Passports, the 3-Level Journey, the Labs and instructor tools open with a class code from your instructor, from 4 January 2027.
+  > The Discovery pack works right away, with no account: BizOn Arcade, Ben Phu Sa, videos, and the Evidence and Academic pages. Bat Nghiep, the Passports, the 3-Level Journey, the Labs and instructor tools open with a class code from your instructor, from 2 December 2026.
   >
   > No ads. In normal play, data stays on your device. When you enter a class code, each round's results are sent to your instructor for grading, as described in the Privacy Policy.
   >
