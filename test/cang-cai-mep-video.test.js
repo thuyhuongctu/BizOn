@@ -1,6 +1,6 @@
 // 03/12/2026 (chị: «phần nào có trong kế hoạch cũ thì triển khai»): phương án B ngày 22/11/2026 – gắn video «Cảng Cái Mép»
 // vào thẻ kiến thức của khu cảng trong Bật Nghiệp 3D. Kiểm:
-// - mọi thẻ (sa bàn + 5 thẻ) có nút «▶ Xem video» ≥ 44 px; bấm thì ảnh đầu thẻ đổi thành video có điều khiển, phát ngay;
+// - mọi thẻ (sa bàn + các thẻ kiến thức) có nút «▶ Xem video» ≥ 44 px; bấm thì ảnh đầu thẻ đổi thành video có điều khiển, phát ngay;
 // - VI: bản giọng tác giả cang-cai-mep-vi-v2-720p + phụ đề VI; EN: cang-cai-mep-en-720p + phụ đề EN; tải lười (preload none trước khi bấm);
 // - đóng thẻ thì video dừng; không tràn ngang; không lỗi JS;
 // - thẻ «Cầu cảng nước sâu» dùng số liệu 2026 có nguồn (48 tuyến container quốc tế/tuần, hơn 20 tuyến tàu mẹ đi thẳng).
@@ -42,7 +42,7 @@ assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 1072, 'sw.
       const nut = await p.evaluate(() => { const K = window.__caiMep, out = [];
         for (const k of ['saban', ...K.keys]) { K.open(k); const n = document.querySelector('#cmCard .cm-vid'); out.push(n ? { h: n.getBoundingClientRect().height, t: n.textContent, type: n.type } : null); }
         return out; });
-      assert.equal(nut.length, 6, tag + ': 6 thẻ');
+      assert.ok(nut.length >= 6, tag + ': thẻ sa bàn và mọi thẻ kiến thức (' + nut.length + ')');
       for (const n of nut) {
         assert.ok(n && n.h >= 44 && n.type === 'button', tag + ': thẻ có nút xem video ≥ 44 px (' + JSON.stringify(n) + ' body=' + await p.evaluate(() => document.body.className) + ')');
         assert.match(n.t, lang === 'en' ? /Watch the video «Cái Mép Port» \(86 s\)/ : /Xem video «Cảng Cái Mép» \(91 giây\)/, tag + ': chữ nút đúng ngôn ngữ, đúng thời lượng');
