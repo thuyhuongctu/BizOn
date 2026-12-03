@@ -21,7 +21,7 @@ check(fs.existsSync(modPath), 'có js/cang-cai-mep-3d.js');
 const mod = fs.existsSync(modPath) ? read('js/cang-cai-mep-3d.js') : '';
 check(/export function buildPort\(/.test(mod), 'mô-đun xuất buildPort(ctx)');
 check(!/simulateRound|currentEvent|\bev\(|W\.eval|localStorage\.setItem/.test(mod), 'mô-đun không chạm luật chơi hay ván lưu (câu chuyện 1 không đổi số)');
-check((mod.match(/key: '(crane|ship|yard|customs|jam)'/g) || []).length === 5, 'mô-đun có đúng 5 thẻ kiến thức');
+check((mod.match(/key: '(crane|ship|yard|customs|jam|mekong)'/g) || []).length === 6, 'mô-đun có đúng 6 thẻ kiến thức (thêm «Từ miền Tây ra Cái Mép» 03/12/2026)');
 check(/24\.188 TEU/.test(mod) && /24,188 TEU/.test(mod) && /FOB/.test(mod) && /CIF/.test(mod) && /C\/O/.test(mod), 'thẻ có số liệu cảng và Incoterms, hồ sơ C/O (VI/EN)');
 const page = read('BizOn Game 3D.html');
 check(/import \{ buildPort \} from '\.\/js\/cang-cai-mep-3d\.js';/.test(page), 'trang 3D nhập buildPort');
@@ -52,14 +52,14 @@ check(/'\.\/js\/cang-cai-mep-3d\.js'/.test(read('sw.js')), 'sw.js lưu sẵn js/
       const fly = await page.evaluate(() => { const K = window.__caiMep; let n = 0;
         for (const k of K.keys) { const o = K.hits[k], v = o.getWorldPosition(new o.position.constructor()); v.project(K.camera); if (Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1) n++; }
         return n; });
-      check(fly >= 2, lang + ': máy quay bay tới cảng (' + fly + '/5 điểm chạm trong khung hình)');
+      check(fly >= 2, lang + ': máy quay bay tới cảng (' + fly + '/6 điểm chạm trong khung hình)');
       const r = await page.evaluate(() => {
         const K = window.__caiMep, out = [];
         for (const k of K.keys) { K.open(k); const c = document.getElementById('cmCard'); out.push({ k, shown: !!c && !c.hidden, title: (c.querySelector('h4') || {}).textContent || '', len: c.textContent.length }); }
         const c = document.getElementById('cmCard'), x = c.querySelector('button'), rb = x.getBoundingClientRect(), rc = c.getBoundingClientRect();
         return { cls: document.body.className, out, keys: K.keys.length, closeW: rb.width, closeH: rb.height, cardIn: rc.left >= 0 && rc.right <= innerWidth + 1, cardL: Math.round(rc.left), cardR: Math.round(rc.right), over: document.documentElement.scrollWidth - innerWidth };
       });
-      check(r.keys === 5 && r.out.every(o => o.shown && o.title && o.len > 120), lang + ': 5 điểm chạm mở 5 thẻ có nội dung (' + r.out.map(o => o.k).join(', ') + ')');
+      check(r.keys === 6 && r.out.every(o => o.shown && o.title && o.len > 120), lang + ': 6 điểm chạm mở 6 thẻ có nội dung (' + r.out.map(o => o.k).join(', ') + ')');
       check(lang === 'vi' ? r.out.some(o => /Hải quan/.test(o.title)) && r.out.some(o => /Khi cảng tắc/.test(o.title)) : r.out.some(o => /Customs/.test(o.title)) && r.out.some(o => /congested/i.test(o.title)), lang + ': tiêu đề thẻ đúng ngôn ngữ');
       check(r.closeW >= 44 && r.closeH >= 44, lang + ': nút đóng ≥ 44 px (' + Math.round(r.closeW) + '×' + Math.round(r.closeH) + ', body: ' + r.cls + ')');
       check(r.cardIn && r.over <= 1, lang + ': thẻ nằm trong màn hình, không tràn ngang (tràn ' + r.over + ' px, thẻ ' + r.cardL + '–' + r.cardR + ')');
