@@ -33,8 +33,8 @@ assert.ok(hd.includes("portVid:'assets/video/cang-cai-mep-en-720p.mp4'"), 'Hư�
 assert.ok(hd.includes('91 giây, giọng đọc của tác giả'), 'mô tả độ dài mới');
 // ghi nguồn, không đưa bản không dùng lên web, script có tùy chọn giọng
 assert.ok(/giọng thật của tác giả/.test(read('THIRD-PARTY-NOTICES.md')), 'THIRD-PARTY-NOTICES ghi giọng tác giả');
-const kd = read('scripts/release/khong-deploy.txt');
-assert.ok(kd.includes('assets/video/cang-cai-mep-vi-720p.mp4') && kd.includes('assets/video/cang-cai-mep-vi-v2.mp4') && !kd.includes('cang-cai-mep-vi-v2-720p'), 'không deploy bản cũ và bản 1080p, giữ bản 720p v2');
+const kd = read('scripts/release/khong-deploy.txt').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+assert.ok(kd.includes('assets/video/cang-cai-mep-vi-720p.mp4') && kd.includes('assets/video/cang-cai-mep-vi-v2.mp4') && !kd.includes('assets/video/cang-cai-mep-vi-v2-720p.mp4'), 'không deploy bản cũ và bản 1080p, giữ bản 720p v2');
 const sc = read('scripts/video/dung-cang-cai-mep.mjs');
 assert.ok(sc.includes("arg('--giong')") && sc.includes("arg('--phien')"), 'script dựng có --giong, --phien');
 assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 1068, 'sw.js ≥ v1068');
