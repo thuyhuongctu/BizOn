@@ -27,12 +27,12 @@
 
 ## Giai đoạn 3 – Câu chuyện 2: Bàn họp chiến lược (P2) – PR 2
 
-- [ ] T007 [US2] Viết `test/ban-hop-doi.test.js`, kiểm:
+- [X] T007 [US2] Viết `test/ban-hop-doi.test.js`, kiểm:
   - 5 nhân vật sau đúng 5 ghế, có bóng;
   - quay ra sau lưng thì thấy tranh sau;
   - bấm thì hiện nhãn VI/EN;
   - tải hỏng thì về ảnh tĩnh.
-- [ ] T008 [US2] Sửa `strategy-table-3d.html`: nạp tệp chung, dựng 5 nhân vật, dò tia khi bấm, nhãn. Nâng `sw.js`.
+- [X] T008 [US2] Sửa `strategy-table-3d.html`: nạp tệp chung, dựng 5 nhân vật, dò tia khi bấm, nhãn. Nâng `sw.js`.
 
 ## Giai đoạn 4 – Câu chuyện 3: Mục «Sa bàn 3D & logistics» (P3) – PR 3
 
