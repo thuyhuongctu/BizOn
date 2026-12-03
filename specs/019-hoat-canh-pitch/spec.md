@@ -1,6 +1,6 @@
 # Đặc tả 019 – Hoạt cảnh 3D «Một vòng pitch mẫu»
 
-**Nhánh**: `claude/hoat-canh-pitch` · **Ngày**: 03/12/2026 · **Trạng thái**: đang làm (một PR)
+**Nhánh**: `claude/hoat-canh-pitch` · **Ngày**: 03/12/2026 · **Trạng thái**: đã làm xong (một PR, chờ duyệt)
 
 ## Mô tả của chị
 

@@ -158,7 +158,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     <details class="the hoat-canh" id="hoat-canh">
       <summary data-k="hcTieuDe">🎬 Xem hoạt cảnh mẫu: một vòng pitch (90 giây)</summary>
       <p class="goi-y" data-k="hcMoTa">Đội 5 vai trình bày theo sáu đoạn, Hội đồng hỏi ba câu bằng giọng thật, Lumina giữ giờ. Xem trước khi vào phòng để biết nhịp của một vòng pitch.</p>
-      <video id="hc-video" controls preload="none" playsinline width="1280" height="720" poster="../assets/video/hoat-canh-pitch-vi-poster.webp">
+      <video id="hc-video" data-lang="vi" controls preload="none" playsinline width="1280" height="720" poster="../assets/video/hoat-canh-pitch-vi-poster.webp">
         <source src="../assets/video/hoat-canh-pitch-vi-720p.mp4" type="video/mp4">
         <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="../assets/video/subs/hoat-canh-pitch-vi.vi.vtt">
       </video>
@@ -451,11 +451,13 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-k]').forEach(el => { const v = T[lang][el.dataset.k]; if (typeof v === 'string') el.textContent = v; });
     $('nut-lang').textContent = lang === 'vi' ? 'EN' : 'VI';
-    { const v = $('hc-video'); if (v && v.dataset.lang !== lang) {   // hoạt cảnh mẫu: bản đúng ngôn ngữ trang
-      v.dataset.lang = lang; try { v.pause(); } catch (e) {}
+    { const v0 = $('hc-video'); if (v0 && v0.dataset.lang !== lang) {   // hoạt cảnh mẫu: bản đúng ngôn ngữ trang
+      // thay bằng thẻ video mới (preload none): đổi nguồn mà không tải video trước khi người xem bấm phát
+      try { v0.pause(); } catch (e) {}
+      const v = v0.cloneNode(false); v.dataset.lang = lang;
       v.poster = '../assets/video/hoat-canh-pitch-' + lang + '-poster.webp';
       v.innerHTML = '<source src="../assets/video/hoat-canh-pitch-' + lang + '-720p.mp4" type="video/mp4"><track kind="subtitles" srclang="' + lang + '" label="' + (lang === 'vi' ? 'Tiếng Việt' : 'English') + '" src="../assets/video/subs/hoat-canh-pitch-' + lang + '.' + lang + '.vtt">';
-      try { v.load(); } catch (e) {} } }
+      v0.replaceWith(v); } }
     $('nut-am').textContent = amBat ? t('amBat') : t('amTat');
     $('luat').innerHTML = ''; t('luat').forEach(s => { const li = document.createElement('li'); li.textContent = s; $('luat').appendChild(li); });
     const chon = $('nganh').value; $('nganh').innerHTML = '';
