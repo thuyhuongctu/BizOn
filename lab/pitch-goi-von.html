@@ -546,14 +546,16 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     });
   }
 
-  // Giọng đọc. Bản tiếng Việt: giọng thu thật của tác giả (D.GHI_AM, ../assets/audio/pitch/vi/<mã>.mp3, 03/12/2026).
-  // Câu chưa có bản thu, bản tiếng Anh, hay tệp tải hỏng: giọng của trình duyệt (Web Speech API). Máy không có giọng nào thì im lặng.
+  // Giọng đọc. Giọng thu thật của tác giả, tiếng Việt và tiếng Anh (D.GHI_AM, ../assets/audio/pitch/<vi|en>/<mã>.mp3, 03/12/2026).
+  // Câu chưa có bản thu (câu hỏi vặn tài chính) hay tệp tải hỏng: giọng của trình duyệt (Web Speech API). Máy không có giọng nào thì im lặng.
   // Mặc định bật trên màn rộng; các câu nói lần lượt (phản ứng của Hội đồng trước, câu hỏi sau), không chồng lên nhau.
   const coGiong = (() => { try { return !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'; } catch (e) { return false; } })();
   const MA_PU = {};
   D.PHAN_UNG.forEach(r => { if (r.loi.vi) MA_PU[r.tinHieu + '|' + r.loi.vi] = 'R-' + r.tinHieu + '-' + r.ai; else Object.keys(r.loi).forEach(id => { MA_PU[r.tinHieu + '|' + r.loi[id].vi] = 'R-' + r.tinHieu + '-' + id; }); });
-  const coGhiAm = () => ((D.GHI_AM && D.GHI_AM[lang]) || []).length > 0;
-  const tepGhiAm = ma => (ma && D.GHI_AM && (D.GHI_AM[lang] || []).includes(ma)) ? '../assets/audio/pitch/' + lang + '/' + ma + '.mp3' : null;
+  // ?ghiam=0: bỏ giọng thu, dùng giọng máy (để so sánh hay khi kiểm thử giọng máy).
+  const tatGhiAm = /[?&]ghiam=0(&|$)/.test(location.search);
+  const coGhiAm = () => !tatGhiAm && ((D.GHI_AM && D.GHI_AM[lang]) || []).length > 0;
+  const tepGhiAm = ma => (ma && coGhiAm() && (D.GHI_AM[lang] || []).includes(ma)) ? '../assets/audio/pitch/' + lang + '/' + ma + '.mp3' : null;
   let giongBat = false, giongDaChon = null, hangDoc = [], dangDoc = null, luotDoc = 0;
   try { giongDaChon = localStorage.getItem('bizon-pitch-giong'); } catch (e) {}
   function chonGiong() { if (!coGiong) return null; try { return (speechSynthesis.getVoices() || []).find(v => String(v.lang || '').toLowerCase().startsWith(lang)) || null; } catch (e) { return null; } }
