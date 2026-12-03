@@ -9,12 +9,12 @@ let chromium; try { chromium = require('playwright').chromium; } catch (e) { chr
 let fails = 0; const check = (ok, msg) => { console.log((ok ? '  ✓ ' : '  ✗ ') + msg); if (!ok) fails++; };
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const js = read('js/bps3d.js');
-check(/tranhDong\('tu-ganh-dung', 'assets\/character\/phu-sa\/tu-new\.png'/.test(js) && /tranhDong\('huong-phusa-dung', 'assets\/character\/phu-sa\/huong-new-v3\.webp'/.test(js), 'bến nhà dùng tranh động, ảnh tĩnh cũ làm đường lui');
+check(/tranhDong\('tu-ganh-dung', 'assets\/character\/phu-sa\/tu-new\.png'/.test(js) && /tranhDong\('huong-phusa-dung', 'assets\/character\/phu-sa\/huong-new-v4\.webp'/.test(js), 'bến nhà dùng tranh động, ảnh tĩnh cũ làm đường lui');
 for (const t of ['huong-phusa-dung', 'tu-ganh-dung']) {
   const j = JSON.parse(read('assets/character/tranh-dong/' + t + '.json'));
   check(j.quaLai === true && j.khung >= 12 && fs.statSync(path.join(__dirname, '..', 'assets/character/tranh-dong/' + t + '.webp')).size < 600000, t + ': tờ đứng thở hợp lệ, nhẹ hơn 600 KB');
 }
-check(fs.existsSync(path.join(__dirname, '..', 'assets/character/phu-sa/tu-new.png')) && fs.existsSync(path.join(__dirname, '..', 'assets/character/phu-sa/huong-new-v3.webp')), 'ảnh gốc giữ nguyên');
+check(fs.existsSync(path.join(__dirname, '..', 'assets/character/phu-sa/tu-new.png')) && fs.existsSync(path.join(__dirname, '..', 'assets/character/phu-sa/huong-new-v3.webp')) && fs.existsSync(path.join(__dirname, '..', 'assets/character/phu-sa/huong-new-v4.webp')), 'ảnh gốc giữ nguyên, v4 là tệp mới');
 check(read('assets/models/SOURCES.md').includes('huong-phusa-dung'), 'SOURCES.md ghi nguồn hai tờ sprite');
 check(!/di-chuyen-3d|BizOnDiChuyen/.test(js + read('ben-phu-sa-3d.html')), 'không nạp phần di chuyển dùng chung');
 check(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 841, 'sw.js ≥ bizon-v841');

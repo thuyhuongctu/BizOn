@@ -161,7 +161,7 @@ function datKhung(tr, k) {   // khung thứ k, tờ «quaLai» đi 0…K−1 r�
   tr.s.material.map.offset.set((n % j.cot) / j.cot, 1 - (Math.floor(n / j.cot) + 1) / j.hang); tr.khung = n;
 }
 const sTu = tranhDong('tu-ganh-dung', 'assets/character/phu-sa/tu-new.png', 3.25, -1.05);
-const sHg = tranhDong('huong-phusa-dung', 'assets/character/phu-sa/huong-new-v3.webp', 3.25, 1.0);
+const sHg = tranhDong('huong-phusa-dung', 'assets/character/phu-sa/huong-new-v4.webp', 3.25, 1.0);
 window.__bps3dTranh = () => [sTu, sHg].map(t => ({ ten: t.ten, sanSang: !!t.j && t.s.visible, hong: t.hong, khung: t.khung }));
 const RIMG = ['assets/character/rivals/alpha.webp', 'assets/character/rivals/mekong.webp', 'assets/character/rivals/star-v2.webp'];
 const RC = [0x7a7f8a, 0x9a8a78, 0x3f8a44];
