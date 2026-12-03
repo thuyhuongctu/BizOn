@@ -56,9 +56,24 @@
 
 ## Giai đoạn cuối – Hoàn thiện
 
-- [ ] T014 Xác nhận giả định «Phố Thị Trường 3D đã có đội» bằng ảnh chụp. Nếu chưa có thì thêm việc vào PR 2.
-- [ ] T015 Đo `perf-profile` ba cảnh trước và sau (SC-003), ghi vào PR cuối.
-- [ ] T016 Chụp mỗi cảnh ít nhất hai khung (một khung cả nhóm, một khung quay lưng), gửi chị duyệt. Theo bảng kiểm mục 7 của skill `nhan-vat-di-chuyen`.
+- [X] T014 Xác nhận giả định «Phố Thị Trường 3D đã có đội» bằng ảnh chụp. Nếu chưa có thì thêm việc vào PR 2.
+  - 03/12/2026: đúng. `bp3d-streets.js` dựng CEO, CMO, COO trước cửa hàng bằng `bp-clay-cast.js`; trang tải ba tờ «dung» (`ceo/cmo/coo-dung-v2`), không lỗi JS. Cảnh này chỉ dành chỗ cho ba vai nên không cần thêm việc.
+- [X] T015 Đo `perf-profile` ba cảnh trước và sau (SC-003), ghi vào PR cuối.
+  - 03/12/2026, mạng 4G giả lập (1,6 Mb/s, trễ 150 ms), CPU chậm ×4, 390×844, lần mở đầu (không bộ nhớ đệm, không service worker); trung vị 7 lần.
+    «Trước» là main tại `db1d95c8` (ngay trước PR 1), «sau» là main tại `95213d69`. Mốc đo: khung hình đầu sau khi `three-d-stage` sẵn sàng;
+    phòng pitch: từ lúc bấm «Kết thúc trình bày» tới khung hình đầu của phòng Hội đồng 3D.
+
+    | Cảnh | Trước | Sau | Chênh | Tải thêm |
+    |---|---|---|---|---|
+    | Bàn họp chiến lược 3D | 4 330 ms | 4 402 ms | +72 ms | +40 KB |
+    | Xưởng gốm 3D | 4 299 ms | 4 362 ms | +63 ms | +12 KB |
+    | Phòng pitch – Hội đồng 3D | 5 089 ms | 5 224 ms | +135 ms | +15 KB |
+
+    Cả ba tăng dưới 150 ms: **đạt SC-003**. Phòng pitch sát ngưỡng nhất; nếu sau này thêm nhân vật vào phòng này thì đo lại.
+- [X] T016 Chụp mỗi cảnh ít nhất hai khung (một khung cả nhóm, một khung quay lưng), gửi chị duyệt. Theo bảng kiểm mục 7 của skill `nhan-vat-di-chuyen`.
+  - 03/12/2026: đã gửi chị ảnh Bàn họp (cả nhóm nhìn chéo, máy quay sau lưng CFO và CMO), Xưởng gốm (cả nhóm, COO đi quay lưng) và phòng pitch
+    (năm vai đứng trình bày, quay lưng về máy quay, nhìn Hội đồng). Kiểm theo bảng mục 7: chân chạm sàn, có bóng, chiều cao theo `CAO_TRANH`,
+    không lơ lửng, không trượt chân (test `xuong-gom-doi`, `pitch-doi-tranh-dong`).
 
 ## Phụ thuộc
 
