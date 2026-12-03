@@ -428,7 +428,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
   // Đồng hồ: giờ thật + phần tua (chỉ test dùng __pitchTest.tua).
   let tua = 0;
   const dh = C.taoDongHo(() => performance.now() + tua);
-  const S = { phase: 'chuan-bi', som: [], doanTruoc: -1, daBao10: {}, daBaoQua: false, ket: null, cau: [], iCau: 0, dhCau: null, daBaoCau: false, da10Cau: false, ma: '', doi: '', pu: [], traLoi: [], luyen: false, gop: null, luyenDs: [], daDoc: [], giongBoQua: 0 };
+  const S = { phase: 'chuan-bi', som: [], doanTruoc: -1, daBao10: {}, daBaoQua: false, ket: null, cau: [], iCau: 0, dhCau: null, daBaoCau: false, da10Cau: false, ma: '', doi: '', pu: [], traLoi: [], luyen: false, gop: null, luyenDs: [], daDoc: [], giongBoQua: 0, daPhat: [], ghiAmHong: 0 };
 
   function hien(id) { ['man-chuan-bi', 'man-pitch', 'man-hoi-dap', 'man-tu-cham', 'man-ket-thuc'].forEach(m => { $(m).hidden = m !== id; }); }
   function tenVai(v) { const x = D.VAI[v]; return x.icon + ' ' + x[lang]; }
@@ -519,15 +519,15 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
   function batDauCau(truoc) {
     S.dhCau = C.taoDongHo(() => performance.now() + tua); S.dhCau.batDau(); S.daBaoCau = false; S.da10Cau = false; veCau();
     const c = S.cau[S.iCau];
-    phat(c.van ? 'lech-so' : 'bat-dau-cau', truoc);
-    docCau(ten(c)); $('nut-cau-tiep').focus();
+    imGiong(); phat(c.van ? 'lech-so' : 'bat-dau-cau', truoc);
+    docCau(ten(c), c.id); $('nut-cau-tiep').focus();
   }
 
   /* ---------- Hội đồng phản ứng theo luật (đặc tả 012, PR 3) ---------- */
   function phat(tinHieu, truoc) {
     const c = S.cau[S.iCau]; if (!c) return;
     S.pu = (truoc || []).concat(C.phanUng(tinHieu, c.hoi, D.PHAN_UNG));
-    vePU();
+    vePU(); S.pu.forEach(docPU);   // đọc to lời phản ứng (giọng thu thật nếu có), trước câu hỏi
     if (p3) { try { p3.phanUng(S.pu); } catch (e) {} }
   }
   function tenAi(id) { if (id === 'lumina') return 'Lumina'; const h = D.HOI_DONG.find(x => x.id === id); return h ? ten(h) : id; }
@@ -546,20 +546,49 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     });
   }
 
-  // Giọng đọc của trình duyệt (Web Speech API): mặc định bật trên màn rộng khi có giọng đúng ngôn ngữ; máy không có giọng thì im lặng.
+  // Giọng đọc. Bản tiếng Việt: giọng thu thật của tác giả (D.GHI_AM, ../assets/audio/pitch/vi/<mã>.mp3, 03/12/2026).
+  // Câu chưa có bản thu, bản tiếng Anh, hay tệp tải hỏng: giọng của trình duyệt (Web Speech API). Máy không có giọng nào thì im lặng.
+  // Mặc định bật trên màn rộng; các câu nói lần lượt (phản ứng của Hội đồng trước, câu hỏi sau), không chồng lên nhau.
   const coGiong = (() => { try { return !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'; } catch (e) { return false; } })();
-  let giongBat = false, giongDaChon = null;
+  const MA_PU = {};
+  D.PHAN_UNG.forEach(r => { if (r.loi.vi) MA_PU[r.tinHieu + '|' + r.loi.vi] = 'R-' + r.tinHieu + '-' + r.ai; else Object.keys(r.loi).forEach(id => { MA_PU[r.tinHieu + '|' + r.loi[id].vi] = 'R-' + r.tinHieu + '-' + id; }); });
+  const coGhiAm = () => ((D.GHI_AM && D.GHI_AM[lang]) || []).length > 0;
+  const tepGhiAm = ma => (ma && D.GHI_AM && (D.GHI_AM[lang] || []).includes(ma)) ? '../assets/audio/pitch/' + lang + '/' + ma + '.mp3' : null;
+  let giongBat = false, giongDaChon = null, hangDoc = [], dangDoc = null, luotDoc = 0;
   try { giongDaChon = localStorage.getItem('bizon-pitch-giong'); } catch (e) {}
   function chonGiong() { if (!coGiong) return null; try { return (speechSynthesis.getVoices() || []).find(v => String(v.lang || '').toLowerCase().startsWith(lang)) || null; } catch (e) { return null; } }
-  function macDinhGiong() { if (giongDaChon) giongBat = giongDaChon === '1'; else giongBat = innerWidth >= 900 && !!chonGiong(); veNutGiong(); }
-  function veNutGiong() { const b = $('nut-giong'); if (!b) return; b.hidden = !coGiong; b.setAttribute('aria-pressed', String(giongBat)); b.textContent = giongBat ? t('giongBat') : t('giongTat'); }
-  function docCau(chu) {
-    if (!coGiong || !giongBat) return;
-    const v = chonGiong(); if (!v) { S.giongBoQua++; return; }
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu); u.voice = v; u.lang = v.lang; u.rate = 1; speechSynthesis.speak(u); S.daDoc.push(chu); } catch (e) {}
+  function coTheDoc() { return coGhiAm() || coGiong; }
+  function macDinhGiong() { if (giongDaChon) giongBat = giongDaChon === '1'; else giongBat = innerWidth >= 900 && (coGhiAm() || !!chonGiong()); veNutGiong(); }
+  function veNutGiong() { const b = $('nut-giong'); if (!b) return; b.hidden = !coTheDoc(); b.setAttribute('aria-pressed', String(giongBat)); b.textContent = giongBat ? t('giongBat') : t('giongTat'); }
+  function docMay(chu, xong) {
+    const v = chonGiong(); if (!v) { S.giongBoQua++; xong(); return; }
+    // Có máy không báo «đọc xong» (onend): hẹn giờ theo độ dài câu để hàng đợi không kẹt.
+    let ket = false; const het = () => { if (ket) return; ket = true; clearTimeout(hen); xong(); }, hen = setTimeout(het, Math.min(15000, 1500 + chu.length * 85));
+    try { const u = new SpeechSynthesisUtterance(chu); u.voice = v; u.lang = v.lang; u.rate = 1; u.onend = u.onerror = het; speechSynthesis.speak(u); S.daDoc.push(chu); } catch (e) { het(); }
   }
-  function imGiong() { if (coGiong) try { speechSynthesis.cancel(); } catch (e) {} }
-  if (coGiong) { macDinhGiong(); try { speechSynthesis.addEventListener('voiceschanged', () => { if (!giongDaChon) macDinhGiong(); }); } catch (e) {} }
+  function docTiep() {
+    if (dangDoc || !hangDoc.length) return;
+    const it = hangDoc.shift(), luot = luotDoc, xong = () => { if (luot !== luotDoc) return; dangDoc = null; docTiep(); };
+    dangDoc = it;
+    if (it.tep) {
+      const a = new Audio(it.tep); it.a = a; let ket = false;
+      const het = ok => { if (ket || luot !== luotDoc) return; ket = true; if (ok) xong(); else { S.ghiAmHong++; docMay(it.chu, xong); } };
+      a.onended = () => het(true); a.onerror = () => het(false);
+      try { const pr = a.play(); S.daPhat.push(it.ma); if (pr && pr.catch) pr.catch(() => het(false)); } catch (e) { het(false); }
+      return;
+    }
+    docMay(it.chu, xong);
+  }
+  function docCau(chu, ma) {
+    if (!giongBat || !coTheDoc()) return;
+    hangDoc.push({ chu, ma, tep: tepGhiAm(ma) }); docTiep();
+  }
+  function docPU(x) { if (x && x[lang]) docCau(x[lang], MA_PU[x.tinHieu + '|' + x.vi]); }
+  function imGiong() {
+    luotDoc++; hangDoc = []; if (dangDoc && dangDoc.a) try { dangDoc.a.pause(); } catch (e) {}
+    dangDoc = null; if (coGiong) try { speechSynthesis.cancel(); } catch (e) {}
+  }
+  macDinhGiong(); if (coGiong) { try { speechSynthesis.addEventListener('voiceschanged', () => { if (!giongDaChon) macDinhGiong(); }); } catch (e) {} }
 
   // Khối ba con số: nằm ở màn chuẩn bị (mở thêm) để Hội đồng soi khi hỏi đáp; sang màn tự chấm thì chuyển về đó, giữ nguyên số đã nhập.
   function duaKhoiSo(veTuCham) { const k = $('khoi-so'); if (veTuCham) $('cho-khoi-so').after(k); else $('noi-so-truoc').appendChild(k); }
@@ -711,7 +740,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
   $('nut-tu-tin').addEventListener('click', () => phat('tu-tin'));
   $('nut-luyen-lai').addEventListener('click', luyenLai);
   $('nut-chua-chac').addEventListener('click', () => phat('chua-chac'));
-  $('nut-giong').addEventListener('click', () => { giongBat = !giongBat; giongDaChon = giongBat ? '1' : '0'; try { localStorage.setItem('bizon-pitch-giong', giongDaChon); } catch (e) {} veNutGiong(); if (giongBat && S.phase === 'hoi-dap' && S.cau[S.iCau]) docCau(ten(S.cau[S.iCau])); else imGiong(); });
+  $('nut-giong').addEventListener('click', () => { giongBat = !giongBat; giongDaChon = giongBat ? '1' : '0'; try { localStorage.setItem('bizon-pitch-giong', giongDaChon); } catch (e) {} veNutGiong(); imGiong(); if (giongBat && S.phase === 'hoi-dap' && S.cau[S.iCau]) docCau(ten(S.cau[S.iCau]), S.cau[S.iCau].id); });
   $('nut-lai').addEventListener('click', () => { S.phase = 'chuan-bi'; duaKhoiSo(false); hien('man-chuan-bi'); $('nut-bat-dau').focus(); });
   $('nut-lang').addEventListener('click', () => { lang = lang === 'vi' ? 'en' : 'vi'; try { localStorage.setItem('bizon-lang', lang); } catch (e) {} apNgonNgu(); });
   $('nut-am').addEventListener('click', () => { amBat = !amBat; $('nut-am').setAttribute('aria-pressed', String(amBat)); $('nut-am').textContent = amBat ? t('amBat') : t('amTat'); });
@@ -731,7 +760,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
   // Móc cho test: tua đồng hồ (giây) và đọc trạng thái. Không ảnh hưởng người dùng.
   window.__pitchTest = { tua(g) { tua += g * 1000; veDongHo(); veGioCau(); }, p3: () => (p3 ? p3.trangThai() : { tat: true, hong: p3Hong }), trangThai: () => ({ phase: S.phase, giay: dh.giay(), som: S.som.slice(), ket: S.ket, cau: S.cau.map(c => c.id), iCau: S.iCau, ma: S.ma }),
     gopY: () => (S.gop ? { y: S.gop.y.map(x => x.ma), nhom: S.gop.nhom, luyen: S.luyenDs.map(c => c.id), nhanh: S.luot && S.luot.lumina } : null),
-    phanUng: () => S.pu.map(x => ({ tinHieu: x.tinHieu, ai: x.ai, dongTac: x.dongTac })), giong: () => ({ hoTro: coGiong, bat: giongBat, daDoc: S.daDoc.slice(), boQua: S.giongBoQua }) };
+    phanUng: () => S.pu.map(x => ({ tinHieu: x.tinHieu, ai: x.ai, dongTac: x.dongTac })), giong: () => ({ hoTro: coGiong, ghiAm: coGhiAm(), bat: giongBat, daDoc: S.daDoc.slice(), daPhat: S.daPhat.slice(), ghiAmHong: S.ghiAmHong, boQua: S.giongBoQua, hang: hangDoc.length + (dangDoc ? 1 : 0) }) };
 })();
 </script>
 <!-- Chế độ lớp (đặc tả 012): sổ góp vốn và màn chiếu (PR 1), rubric nghiên cứu và chấm mù (PR 2). -->

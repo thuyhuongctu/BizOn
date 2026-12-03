@@ -1,0 +1,189 @@
+RECORDING SCRIPT – PITCH PRACTICE ROOM (lab/pitch-goi-von.html) · ENGLISH
+BizOn – 03/12/2026
+
+HOW TO RECORD
+- One file per line, named with the code at the start of the line (e.g. P-ceo-1.mp3); m4a, mp3 or wav are all fine.
+- Quiet room, phone about a hand-span from your mouth; leave about 1 second of silence before and after each line.
+- Speak like a board member: clear, medium pace, friendly but serious. If you stumble, re-record the whole line.
+- Ideally each board member has a different voice (Prof. Tu Phan, Victor Lâm, Minh Khang). One voice for all also works.
+- Part B (short reactions) is text-only for now; if you record it, it will be wired in.
+
+============================================================
+PART A – BOARD QUESTIONS (40 lines, currently read by the system voice)
+
+------------------------------------------------------------
+Speaker: Professor Tu Phan – Board chair · strategy (14 lines)
+
+[Problem – Vấn đề]
+
+P-ceo-1   (to the CEO)
+The customer pain in your opening: where, and with whom, did you see it first-hand?
+
+P-ceo-2   (to the CEO)
+If this problem disappeared on its own in the next two years, would your business still have a reason to exist?
+
+P-cmo-1   (to the CMO)
+How many real customers did you talk to before deciding this is a problem? What did they say that surprised you most?
+
+P-cmo-2   (to the CMO)
+Which customer group feels this pain most? Why did you choose them first?
+
+P-cfo-1   (to the CFO)
+How much money or time does this problem cost a customer each month? Where does that number come from?
+
+P-coo-1   (to the COO)
+How do customers cope with this problem today? Where exactly does their workaround fail?
+
+P-sec-1   (to the SEC)
+Is there a regulation, licence or standard that makes this problem harder to solve than it looks?
+
+[Request – Lời đề nghị]
+
+R-ceo-1   (to the CEO)
+If the board signed only half of your ask today, what would you cut first?
+
+R-ceo-2   (to the CEO)
+Why should the board decide today rather than wait for three more months of trials?
+
+R-cmo-1   (to the CMO)
+After funding, what will you do in the first 30 days to win your first 10 paying customers?
+
+R-cfo-1   (to the CFO)
+Which indicator should the board track each month to know the money is being used well?
+
+R-cfo-2   (to the CFO)
+What will the board get back for this funding, and when?
+
+R-coo-1   (to the COO)
+What is the first operational milestone the board could come and inspect in person, and when?
+
+R-sec-1   (to the SEC)
+If the SMART commitment is missed after 6 months, what do you propose the board should do?
+
+------------------------------------------------------------
+Speaker: Victor Lâm – Markets and internationalization (13 lines)
+
+[Answer – Giải pháp]
+
+A-ceo-1   (to the CEO)
+How is your solution different from what the biggest competitor does? How long until a customer notices the difference?
+
+A-cmo-1   (to the CMO)
+Through which channel will customers find you first? Why that channel?
+
+A-cmo-2   (to the CMO)
+If you took this product to a foreign market, what would you have to change first?
+
+A-cfo-1   (to the CFO)
+Which part of the solution is the most expensive to make? Would customers still pay if you cut it?
+
+A-coo-1   (to the COO)
+If orders grew tenfold, which step in your process would break first?
+
+A-coo-2   (to the COO)
+How long will it take to deliver the first product to a customer? Which step takes the longest?
+
+A-sec-1   (to the SEC)
+How easy is this idea to copy? How will you protect it: trademark, know-how or speed?
+
+[Size – Thị trường]
+
+S-ceo-1   (to the CEO)
+Is the story you just told real? What has happened to the person in it since?
+
+S-ceo-2   (to the CEO)
+Why is this team, and not another, the right one to do this?
+
+S-cmo-1   (to the CMO)
+If a customer had only 15 seconds to listen, which story would you tell?
+
+S-cfo-1   (to the CFO)
+Is there a number that backs up the story, or does the story stand alone?
+
+S-coo-1   (to the COO)
+Tell us about a time the team tried something and failed. What did it teach you about operations?
+
+S-sec-1   (to the SEC)
+Does the story use real people's images, names or words? Did you ask their permission?
+
+------------------------------------------------------------
+Speaker: Minh Khang – Finance (13 lines)
+
+[Team – Đội ngũ]
+
+T-ceo-1   (to the CEO)
+What evidence do you have that customers will pay: pre-orders, trial orders, or only compliments?
+
+T-cmo-1   (to the CMO)
+What does it cost to win one new customer? How much contribution margin does one customer bring?
+
+T-cfo-1   (to the CFO)
+What is your monthly break-even in units? If the price fell by 10 %, what would it become?
+
+T-cfo-2   (to the CFO)
+What is the contribution margin per unit? Have you checked it against real supplier prices?
+
+T-coo-1   (to the COO)
+In the cost of one unit, which items are variable and which are fixed? Which are you unsure about?
+
+T-sec-1   (to the SEC)
+What is your margin of safety now? Which risk could wipe it out?
+
+T-sec-2   (to the SEC)
+If one large customer cancelled, would that month's revenue still be above break-even?
+
+[Operations – Vận hành]
+
+O-ceo-1   (to the CEO)
+Exactly how much are you asking for? Why not less, and why not more?
+
+O-cmo-1   (to the CMO)
+What share of the funding goes to marketing? How will you know whether it works?
+
+O-cfo-1   (to the CFO)
+With this funding, how many months can you last if revenue is only half of your forecast?
+
+O-cfo-2   (to the CFO)
+If the board released funds in tranches, how many would you propose, and tied to which milestones?
+
+O-coo-1   (to the COO)
+Of the three things you will spend on, which comes first? If a supplier delivers late, how does the plan change?
+
+O-sec-1   (to the SEC)
+How much of the ask is a contingency reserve? In which situation would you use it?
+
+============================================================
+PART B – SHORT REACTIONS (optional)
+
+R-bat-dau-cau-tu-phan   (Professor Tu Phan)
+I want to understand why you chose this path.
+
+R-bat-dau-cau-victor-lam   (Victor Lâm)
+What will the customer think about this?
+
+R-bat-dau-cau-minh-khang   (Minh Khang)
+Let's talk numbers.
+
+R-lech-so-minh-khang   (Minh Khang)
+Your three numbers don't fit together. One more finance question.
+
+R-con-10-nguoi-hoi   (the current questioner (any board voice))
+Ten seconds left: give me the main point.
+
+R-qua-gio-lumina   (Lumina)
+One minute is up for this question.
+
+R-qua-gio-nguoi-hoi   (the current questioner (any board voice))
+I'll note that and come back to it.
+
+R-tra-loi-som-nguoi-hoi   (the current questioner (any board voice))
+Concise. Thank you.
+
+R-tu-tin-nguoi-hoi   (the current questioner (any board voice))
+Then give me one specific number.
+
+R-chua-chac-nguoi-hoi   (the current questioner (any board voice))
+Admitting what you don't know is good. How will you test it?
+
+------------------------------------------------------------
+When done, send the files (or one zip) in the chat. They will be wired into the pitch room: recorded lines play the real voice; missing ones fall back to the system voice.

@@ -1,0 +1,189 @@
+THU ÂM LỜI THOẠI – PHÒNG LUYỆN PITCH GỌI VỐN (lab/pitch-goi-von.html) · BẢN TIẾNG VIỆT
+BizOn – 03/12/2026
+
+CÁCH THU
+- Mỗi câu một tệp, đặt tên đúng mã ở đầu dòng (ví dụ P-ceo-1.mp3); m4a, mp3 hay wav đều được.
+- Phòng yên tĩnh, điện thoại cách miệng khoảng một gang tay; lặng khoảng 1 giây trước và sau mỗi câu.
+- Giọng hỏi như thành viên Hội đồng: rõ, chậm vừa, thân thiện mà nghiêm túc. Câu nào vấp thì thu lại cả câu.
+- Mỗi người hỏi nên là một giọng khác nhau (thầy Tu Phan, Victor Lâm, Minh Khang). Nếu chỉ một người thu thì vẫn dùng được.
+- Phần B (phản ứng ngắn) hiện đang chỉ hiện chữ; thu thêm thì em gắn tiếng vào.
+
+============================================================
+PHẦN A – CÂU HỎI CỦA HỘI ĐỒNG (40 câu, game đang đọc bằng giọng máy)
+
+------------------------------------------------------------
+Người hỏi: Thầy Tu Phan – Chủ tịch Hội đồng · chiến lược (14 câu)
+
+[Problem – Vấn đề]
+
+P-ceo-1   (hỏi CEO)
+Nỗi đau khách hàng mà đội nêu ở câu mở đầu: các bạn đã tận mắt thấy nó ở đâu, với ai?
+
+P-ceo-2   (hỏi CEO)
+Nếu vấn đề này tự biến mất trong hai năm tới, doanh nghiệp của các bạn còn lý do tồn tại không?
+
+P-cmo-1   (hỏi CMO)
+Các bạn đã hỏi bao nhiêu khách hàng thật trước khi kết luận đây là vấn đề? Họ nói gì khiến các bạn bất ngờ nhất?
+
+P-cmo-2   (hỏi CMO)
+Nhóm khách hàng nào chịu nỗi đau này nặng nhất? Vì sao đội chọn họ trước?
+
+P-cfo-1   (hỏi CFO)
+Vấn đề này làm khách hàng tốn bao nhiêu tiền hoặc thời gian mỗi tháng? Con số đó lấy từ đâu?
+
+P-coo-1   (hỏi COO)
+Hiện nay khách hàng đang tự xoay xở với vấn đề này bằng cách nào? Cách đó dở ở khâu nào?
+
+P-sec-1   (hỏi SEC)
+Có quy định, giấy phép hay tiêu chuẩn nào khiến vấn đề này khó giải hơn người ta tưởng không?
+
+[Request – Lời đề nghị]
+
+R-ceo-1   (hỏi CEO)
+Nếu hôm nay Hội đồng chỉ ký một nửa số vốn các bạn xin, đội sẽ cắt việc gì trước?
+
+R-ceo-2   (hỏi CEO)
+Vì sao Hội đồng nên quyết hôm nay, thay vì đợi đội chạy thử thêm ba tháng?
+
+R-cmo-1   (hỏi CMO)
+Sau khi nhận vốn, 30 ngày đầu đội sẽ làm gì để có 10 khách hàng trả tiền đầu tiên?
+
+R-cfo-1   (hỏi CFO)
+Hội đồng nên theo dõi chỉ số nào mỗi tháng để biết số vốn này đang được dùng đúng?
+
+R-cfo-2   (hỏi CFO)
+Hội đồng sẽ nhận lại gì cho số vốn này, và khi nào?
+
+R-coo-1   (hỏi COO)
+Mốc vận hành đầu tiên mà Hội đồng có thể đến tận nơi kiểm tra là gì, vào lúc nào?
+
+R-sec-1   (hỏi SEC)
+Nếu sau 6 tháng cam kết SMART không đạt, đội đề nghị Hội đồng xử lý thế nào?
+
+------------------------------------------------------------
+Người hỏi: Victor Lâm – Thị trường và quốc tế hóa (13 câu)
+
+[Answer – Giải pháp]
+
+A-ceo-1   (hỏi CEO)
+Giải pháp này khác gì cách đối thủ lớn nhất đang làm? Khách hàng cần bao lâu để nhận ra điểm khác đó?
+
+A-cmo-1   (hỏi CMO)
+Khách hàng sẽ tìm thấy sản phẩm của các bạn qua kênh nào trước tiên? Vì sao là kênh đó?
+
+A-cmo-2   (hỏi CMO)
+Nếu đưa sản phẩm này ra một thị trường nước ngoài, các bạn sẽ phải đổi điều gì đầu tiên?
+
+A-cfo-1   (hỏi CFO)
+Phần nào của giải pháp tốn tiền nhất để làm ra? Bỏ bớt phần đó thì khách hàng có còn trả tiền không?
+
+A-coo-1   (hỏi COO)
+Nếu số đơn hàng tăng gấp mười, khâu nào trong quy trình sẽ vỡ trước?
+
+A-coo-2   (hỏi COO)
+Đội cần bao lâu để giao sản phẩm đầu tiên đến tay khách? Khâu nào tốn thời gian nhất?
+
+A-sec-1   (hỏi SEC)
+Ý tưởng này có dễ bị sao chép không? Đội bảo vệ nó bằng cách nào: nhãn hiệu, bí quyết hay tốc độ?
+
+[Size – Thị trường]
+
+S-ceo-1   (hỏi CEO)
+Câu chuyện đội vừa kể có thật không? Nhân vật trong câu chuyện bây giờ ra sao?
+
+S-ceo-2   (hỏi CEO)
+Vì sao chính đội này, chứ không phải đội khác, là người nên làm việc này?
+
+S-cmo-1   (hỏi CMO)
+Nếu khách hàng chỉ có 15 giây để nghe, các bạn sẽ kể câu chuyện nào?
+
+S-cfo-1   (hỏi CFO)
+Có con số nào làm chứng cho câu chuyện, hay câu chuyện đang đứng một mình?
+
+S-coo-1   (hỏi COO)
+Hãy kể một lần đội làm thử và thất bại. Lần đó dạy đội điều gì về cách vận hành?
+
+S-sec-1   (hỏi SEC)
+Câu chuyện có dùng hình ảnh, tên hay lời kể của người thật không? Đội đã xin phép họ chưa?
+
+------------------------------------------------------------
+Người hỏi: Minh Khang – Tài chính (13 câu)
+
+[Team – Đội ngũ]
+
+T-ceo-1   (hỏi CEO)
+Đến nay có bằng chứng nào cho thấy khách hàng chịu trả tiền: đơn đặt trước, đơn thử, hay chỉ là lời khen?
+
+T-cmo-1   (hỏi CMO)
+Chi phí để có một khách hàng mới là bao nhiêu? Một khách hàng mang lại bao nhiêu biên đóng góp?
+
+T-cfo-1   (hỏi CFO)
+Điểm hòa vốn mỗi tháng là bao nhiêu sản phẩm? Nếu giá bán giảm 10 %, con số đó thành bao nhiêu?
+
+T-cfo-2   (hỏi CFO)
+Biên đóng góp trên mỗi sản phẩm là bao nhiêu? Đội đã kiểm con số này với giá nhà cung cấp thật chưa?
+
+T-coo-1   (hỏi COO)
+Trong chi phí của một sản phẩm, khoản nào là biến phí, khoản nào là định phí? Khoản nào đội chưa chắc?
+
+T-sec-1   (hỏi SEC)
+Biên an toàn hiện là bao nhiêu? Rủi ro nào có thể ăn hết biên an toàn đó?
+
+T-sec-2   (hỏi SEC)
+Nếu một khách hàng lớn hủy đơn, doanh thu tháng đó còn trên điểm hòa vốn không?
+
+[Operations – Vận hành]
+
+O-ceo-1   (hỏi CEO)
+Đội xin chính xác bao nhiêu? Vì sao không ít hơn, cũng không nhiều hơn?
+
+O-cmo-1   (hỏi CMO)
+Bao nhiêu phần trăm số vốn dành cho marketing? Đội sẽ biết khoản đó hiệu quả hay không bằng cách nào?
+
+O-cfo-1   (hỏi CFO)
+Với số vốn này, đội cầm cự được bao nhiêu tháng nếu doanh thu chỉ bằng một nửa dự kiến?
+
+O-cfo-2   (hỏi CFO)
+Nếu Hội đồng chỉ cấp vốn theo từng đợt, đội đề nghị chia mấy đợt, mỗi đợt gắn với mốc nào?
+
+O-coo-1   (hỏi COO)
+Trong ba việc sẽ chi tiền, việc nào phải làm trước? Nếu nhà cung cấp giao chậm thì kế hoạch đổi ra sao?
+
+O-sec-1   (hỏi SEC)
+Khoản dự phòng trong số vốn xin là bao nhiêu? Đội sẽ dùng nó trong tình huống nào?
+
+============================================================
+PHẦN B – PHẢN ỨNG NGẮN (không bắt buộc)
+
+R-bat-dau-cau-tu-phan   (Thầy Tu Phan)
+Tôi muốn hiểu vì sao đội chọn cách này.
+
+R-bat-dau-cau-victor-lam   (Victor Lâm)
+Khách hàng sẽ nghĩ gì về điều này?
+
+R-bat-dau-cau-minh-khang   (Minh Khang)
+Nói chuyện con số nhé.
+
+R-lech-so-minh-khang   (Minh Khang)
+Ba con số chưa khớp nhau. Tôi hỏi thêm một câu tài chính.
+
+R-con-10-nguoi-hoi   (người đang hỏi (một giọng bất kỳ trong Hội đồng))
+Còn 10 giây, đội chốt ý chính đi.
+
+R-qua-gio-lumina   (Lumina)
+Hết một phút cho câu này.
+
+R-qua-gio-nguoi-hoi   (người đang hỏi (một giọng bất kỳ trong Hội đồng))
+Tôi ghi lại để hỏi tiếp sau.
+
+R-tra-loi-som-nguoi-hoi   (người đang hỏi (một giọng bất kỳ trong Hội đồng))
+Gọn gàng. Cảm ơn đội.
+
+R-tu-tin-nguoi-hoi   (người đang hỏi (một giọng bất kỳ trong Hội đồng))
+Vậy cho tôi một con số cụ thể.
+
+R-chua-chac-nguoi-hoi   (người đang hỏi (một giọng bất kỳ trong Hội đồng))
+Nhận chỗ chưa biết là tốt. Đội sẽ kiểm chứng bằng cách nào?
+
+------------------------------------------------------------
+Thu xong, chị gửi các tệp (hoặc một tệp zip) vào cuộc trò chuyện. Em sẽ gắn vào phòng pitch: có tệp thu thì phát giọng thật, chưa có thì vẫn dùng giọng máy.
