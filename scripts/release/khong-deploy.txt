@@ -28,3 +28,6 @@ assets/video/cang-cai-mep-vi.mp4
 assets/video/cang-cai-mep-vi-720p.mp4
 assets/video/cang-cai-mep-vi-v2.mp4
 assets/video/cang-cai-mep-en.mp4
+# Hoạt cảnh «Một vòng pitch mẫu» (03/12/2026): trang dùng bản 720p; bản 1080p chỉ để chị đăng YouTube
+assets/video/hoat-canh-pitch-vi.mp4
+assets/video/hoat-canh-pitch-en.mp4

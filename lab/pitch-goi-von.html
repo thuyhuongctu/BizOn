@@ -71,6 +71,8 @@ header.top .sub{font-size:13px;color:var(--muted);font-weight:700;margin:2px 0 0
 .bao.canh{color:var(--warn)}
 .bao.do{color:var(--burg)}
 .the.canh{box-shadow:0 0 0 3px var(--gold),var(--clay)}
+.hoat-canh summary{cursor:pointer;font-weight:800;font-size:17px;min-height:44px;display:flex;align-items:center}
+.hoat-canh video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#1b2433;margin-top:8px}
 .the.qua{box-shadow:0 0 0 3px var(--burg),var(--clay)}
 .hang-nut{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 #phong-3d{display:block;width:100%;height:280px;border-radius:16px;margin-bottom:12px;background:#EFE6D6}
@@ -152,6 +154,15 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
         <ul id="luat"></ul>
       </div>
     </div>
+    <!-- 03/12/2026: hoạt cảnh «Một vòng pitch mẫu» (scripts/video/dung-hoat-canh-pitch.mjs), bản VI/EN đổi theo ngôn ngữ trang -->
+    <details class="the hoat-canh" id="hoat-canh">
+      <summary data-k="hcTieuDe">🎬 Xem hoạt cảnh mẫu: một vòng pitch (90 giây)</summary>
+      <p class="goi-y" data-k="hcMoTa">Đội 5 vai trình bày theo sáu đoạn, Hội đồng hỏi ba câu bằng giọng thật, Lumina giữ giờ. Xem trước khi vào phòng để biết nhịp của một vòng pitch.</p>
+      <video id="hc-video" data-lang="vi" controls preload="none" playsinline width="1280" height="720" poster="../assets/video/hoat-canh-pitch-vi-poster.webp">
+        <source src="../assets/video/hoat-canh-pitch-vi-720p.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="../assets/video/subs/hoat-canh-pitch-vi.vi.vtt">
+      </video>
+    </details>
     <div class="the">
       <div class="form">
         <div><label for="ten-doi" data-k="tenDoi">Tên đội</label><input type="text" id="ten-doi" maxlength="40" autocomplete="off"></div>
@@ -335,6 +346,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
 <script src="pitch-goi-von-data.js"></script>
 <script src="pitch-goi-von-core.js"></script>
 <script src="../js/tranh-dong-co-dien.js"></script>
+<script src="pitch-sa-ban-3d.js"></script>
 <script src="pitch-goi-von-3d.js"></script>
 <script>
 (function () {
@@ -344,6 +356,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
   const T = {
     vi: {
       tieuDe: 'Phòng luyện pitch gọi vốn', phuDe: 'Hội đồng đầu tư · theo kịch bản «Đại hội Cổ đông & Pitch xin vốn»', amBat: '🔔 Âm thanh', amTat: '🔕 Tắt tiếng',
+      hcTieuDe: '🎬 Xem hoạt cảnh mẫu: một vòng pitch (90 giây)', hcMoTa: 'Đội 5 vai trình bày theo sáu đoạn, Hội đồng hỏi ba câu bằng giọng thật, Lumina giữ giờ. Xem trước khi vào phòng để biết nhịp của một vòng pitch.',
       luatTieuDe: 'Luật của phòng pitch', luminaNhan: 'Lumina dẫn chương trình và giữ giờ · cố vấn chạy theo luật',
       luat: ['Pitch 7 phút, chia cho 5 vai theo thứ tự: CEO 30 giây, CMO 90, CFO 90, COO 60, Thư ký 60, CEO chốt 90.', 'Nội dung theo khung PASTOR: Problem, Answer, Story, Traction, Offer, Response.', 'Mỗi đoạn tự chuyển khi hết giờ. Vai nói xong sớm thì bấm «Xong, chuyển vai»; phần dư dồn cho lời chốt của CEO.', 'Còn 10 giây có tiếng báo. Quá 7 phút là quá giờ. Quá 30 giây so với 7 phút: trừ 5 điểm, chuông reo và phần trình bày dừng.', 'Sau pitch, Hội đồng hỏi 3–5 câu. Mỗi câu có 1 phút để trả lời.'],
       chon3d: 'Phòng Hội đồng 3D (máy yếu nên tắt)', dangNap3d: 'Đang dựng phòng Hội đồng 3D…', phang3d: 'Máy này chưa hiển thị được 3D, trang dùng bản phẳng.', aria3d: ten => 'Phòng Hội đồng 3D: ' + ten + ' đang hỏi.',
@@ -374,6 +387,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     },
     en: {
       tieuDe: 'Funding pitch practice room', phuDe: 'Investment board · based on the «Shareholders\' Congress & Funding Pitch» playbook', amBat: '🔔 Sound on', amTat: '🔕 Muted',
+      hcTieuDe: '🎬 Watch a sample: one pitch round (90 seconds)', hcMoTa: 'The 5-role team pitches through the six segments, the board asks three questions in a real voice, and Lumina keeps time. Watch it before you enter the room to get the rhythm of a round.',
       luatTieuDe: 'Rules of the pitch room', luminaNhan: 'Lumina hosts and keeps time · a rule-based advisor',
       luat: ['A 7-minute pitch shared by 5 roles in this order: CEO 30 s, CMO 90, CFO 90, COO 60, Secretary 60, CEO close 90.', 'Content follows PASTOR: Problem, Answer, Story, Traction, Offer, Response.', 'Each segment moves on when its time runs out. If a role finishes early, press «Done, next role»; the time left goes to the CEO\'s close.', 'A sound plays at 10 seconds left. Past 7 minutes you are over time. 30 seconds over 7 minutes: minus 5 points, the bell rings and the pitch stops.', 'After the pitch, the board asks 3–5 questions. Each answer gets 1 minute.'],
       chon3d: '3D board room (turn off on slow devices)', dangNap3d: 'Building the 3D board room…', phang3d: 'This device cannot show 3D, so the page uses the flat view.', aria3d: ten => '3D board room: ' + ten + ' is asking.',
@@ -437,6 +451,13 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-k]').forEach(el => { const v = T[lang][el.dataset.k]; if (typeof v === 'string') el.textContent = v; });
     $('nut-lang').textContent = lang === 'vi' ? 'EN' : 'VI';
+    { const v0 = $('hc-video'); if (v0 && v0.dataset.lang !== lang) {   // hoạt cảnh mẫu: bản đúng ngôn ngữ trang
+      // thay bằng thẻ video mới (preload none): đổi nguồn mà không tải video trước khi người xem bấm phát
+      try { v0.pause(); } catch (e) {}
+      const v = v0.cloneNode(false); v.dataset.lang = lang;
+      v.poster = '../assets/video/hoat-canh-pitch-' + lang + '-poster.webp';
+      v.innerHTML = '<source src="../assets/video/hoat-canh-pitch-' + lang + '-720p.mp4" type="video/mp4"><track kind="subtitles" srclang="' + lang + '" label="' + (lang === 'vi' ? 'Tiếng Việt' : 'English') + '" src="../assets/video/subs/hoat-canh-pitch-' + lang + '.' + lang + '.vtt">';
+      v0.replaceWith(v); } }
     $('nut-am').textContent = amBat ? t('amBat') : t('amTat');
     $('luat').innerHTML = ''; t('luat').forEach(s => { const li = document.createElement('li'); li.textContent = s; $('luat').appendChild(li); });
     const chon = $('nganh').value; $('nganh').innerHTML = '';
@@ -511,7 +532,8 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     P3.napThree('../js/vendor/three.min.js').then(() => {
       if (S.phase !== 'hoi-dap' || p3) return;
       $('phong-3d').hidden = false; $('hoi-dong').hidden = true;
-      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang, goc: '../' });
+      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang, goc: '../', doan: D.DOAN, saBan: !/[?&]saban=0(&|$)/.test(location.search) });
+      if (p3.trinhChieu) p3.trinhChieu('hoi');   // sa bàn (đặc tả 019): màn chiếu báo phần Hỏi đáp
       $('note-3d').textContent = ''; veCau();
     }).catch(() => { p3Hong = true; p3 = null; phang(true); });
   }
