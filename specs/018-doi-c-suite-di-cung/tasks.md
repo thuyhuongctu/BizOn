@@ -36,14 +36,14 @@
 
 ## Giai đoạn 4 – Câu chuyện 3: Mục «Sa bàn 3D & logistics» (P3) – PR 3
 
-- [ ] T009 [US3] Viết `test/sa-ban-3d.test.js`, kiểm:
+- [X] T009 [US3] Viết `test/sa-ban-3d.test.js`, kiểm:
   - `games.html#sa-ban` có ≥ 8 thẻ, liên kết mở được (không 404);
   - có ghi chú «Cần mã lớp từ 04/01/2027» ở game trả phí;
   - menu «Trò chơi» có mục mới;
   - trang chủ có liên kết, vẫn ≤ 6 / ≤ 12 màn;
   - VI/EN, 360/390 px, chạm ≥ 44 px, tương phản tối.
-- [ ] T010 [US3] Viết mục trong `games.html` (kèm CSS) và ảnh thẻ. Ảnh mới lưu tệp mới, không ghi đè.
-- [ ] T011 [US3] Thêm mục vào `BZ_SITE` nhóm «Trò chơi», nối liên kết vào `hp-tools-link` (`index.html` = `academia3d-v2.html`). Thêm vào tin tức (`js/tin-tuc-data.js`) nếu chị muốn. Nâng `sw.js`.
+- [X] T010 [US3] Viết mục trong `games.html` (kèm CSS) và ảnh thẻ. Ảnh mới lưu tệp mới, không ghi đè.
+- [X] T011 [US3] Thêm mục vào `BZ_SITE` nhóm «Trò chơi», nối liên kết vào `hp-tools-link` (`index.html` = `academia3d-v2.html`). Thêm vào tin tức (`js/tin-tuc-data.js`) nếu chị muốn. Nâng `sw.js`.
 
 ## Giai đoạn 5 – Câu chuyện 4: Xưởng gốm (P4) – PR 4
 

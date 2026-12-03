@@ -21,6 +21,7 @@
       { id:'tro-choi', vi:'Trò chơi', en:'Games', items: [
         { href:'games.html',    vi:'Tất cả trò chơi', en:'All games', dvi:'BizOn Arcade: chọn game theo bài học', den:'BizOn Arcade: pick a game by lesson' },
         { href:'hub-3d.html',   vi:'Bến BizOn 3D',    en:'BizOn Pier 3D', dvi:'Thế giới 3D nối các game, máy hát, văn phòng đội', den:'The 3D world linking games, jukebox and team offices' },
+        { href:'games.html#sa-ban', vi:'Sa bàn 3D & logistics', en:'3D dioramas & logistics', dvi:'Cảng Cái Mép, chuỗi lạnh, cửa khẩu và các phòng 3D', den:'Cái Mép port, cold chain, border gates and 3D rooms' },
         { href:'universe.html', vi:'Vũ trụ BizOn',    en:'BizOn Universe', dvi:'Các thế giới, nhân vật và câu chuyện', den:'The worlds, characters and story' },
         { href:'lop-hoc.html',  vi:'Kịch bản lớp học & Lab', en:'Classroom playbook & Labs', dvi:'Bốn Lab luyện sâu một khái niệm', den:'Four labs to practise one concept deeply' }
       ]},

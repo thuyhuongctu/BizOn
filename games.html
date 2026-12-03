@@ -49,6 +49,28 @@
   #ar-price,#ar-h2h{padding:22px;border-radius:28px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -8px 0 rgba(110,70,30,.08),inset 0 5px 0 #fff,0 20px 28px -22px rgba(110,70,30,.55))}
   #ar-ext{display:contents}
   /* 4 lab: 4 cột trên màn rộng, 2×2 trên máy tính bảng, 1 cột trên điện thoại – không để 1 thẻ lẻ hàng */
+  /* Sa bàn 3D & logistics (đặc tả 018, câu chuyện 3, 03/12/2026): thẻ gọn, 10 thẻ */
+  .sb-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+  .sb-card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;border-radius:26px;background:var(--clay-card);padding:10px;color:var(--clay-ink);text-decoration:none;box-shadow:var(--clay-night-shadow,inset 0 -7px 0 rgba(110,70,30,.08),inset 0 4px 0 rgba(255,255,255,.9),0 18px 26px -20px rgba(110,70,30,.5))}
+  .sb-card:hover{transform:translateY(-2px)} .sb-card:focus-visible{outline:3px solid #FDA127;outline-offset:3px}
+  .sb-card img{display:block;flex:none;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:var(--clay-tray)}
+  .sb-card .sb-b{display:flex;flex-direction:column;gap:7px;flex:1;padding:12px 6px 6px}
+  .sb-card .sb-t{font-family:var(--clay-head);font-weight:800;font-size:19px;line-height:1.2}
+  .sb-card .sb-n{align-self:flex-start;padding:4px 11px;border-radius:999px;background:var(--clay-tray);font-size:13px;font-weight:800;color:var(--clay-ink-2)}
+  .sb-card .sb-p{font-size:14px;line-height:1.5;color:var(--clay-sub);flex:1}
+  .sb-card .sb-a{align-self:flex-start;padding:8px 13px;border-radius:999px;background:var(--clay-tray);font-weight:800;font-size:14px}
+  /* Điện thoại: thẻ ngang (ảnh nhỏ bên trái), cả thẻ là liên kết nên bỏ nút riêng – 10 thẻ còn khoảng 2 màn thay vì 5 */
+  @media (max-width:600px){
+    .sb-grid{gap:10px}
+    .sb-card{flex-direction:row;align-items:flex-start;gap:12px;border-radius:22px;padding:9px}
+    .sb-card img{width:104px;aspect-ratio:1;border-radius:15px}
+    .sb-card .sb-b{padding:2px 2px 2px 0;gap:5px;min-width:0}
+    .sb-card .sb-t{font-size:16px}
+    .sb-card .sb-n{font-size:12px;padding:3px 9px}
+    .sb-card .sb-p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .sb-card .sb-a{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.sb-card:hover{transform:none}}
   .lab-grid{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:1080px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:600px){.lab-grid{grid-template-columns:1fr}}
@@ -85,6 +107,24 @@
     <h2 class="ar-title" id="ar-pathtitle">Đi từ bến sông ra biển lớn</h2>
     <div id="ar-mains"></div>
     <div id="ar-sides"></div>
+  </section>
+
+  <!-- Sa bàn 3D & logistics (đặc tả 018, câu chuyện 3, 03/12/2026): mọi sa bàn và nội dung cảng, chuỗi lạnh ở một chỗ -->
+  <section id="sa-ban" style="margin:64px 0 0" aria-labelledby="sa-ban-h">
+    <div class="ar-tag" data-en="3D dioramas &amp; logistics · ports, cold chain, border gates">Sa bàn 3D &amp; logistics · cảng, chuỗi lạnh, cửa khẩu</div>
+    <h2 class="ar-title" id="sa-ban-h" data-en="Follow the goods from orchard to sea">Theo chân hàng hóa từ vườn ra biển</h2>
+    <ul class="sb-grid">
+      <li><a class="sb-card" href="BizOn%20Game%203D.html"><img src="assets/video/src/cang-cai-mep/man-cang-3d.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Cái Mép – Thị Vải Port">Cảng Cái Mép – Thị Vải</span><span class="sb-n" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span><span class="sb-p" data-en="In Bật Nghiệp 3D, press «🚢 Cái Mép Port» to fly to the deep-water port and tap 5 spots for cards on TEU, FOB/CIF, export documents and demurrage.">Trong Bật Nghiệp 3D, bấm nút «🚢 Cảng Cái Mép» để bay tới cảng nước sâu, chạm 5 điểm đọc thẻ TEU, FOB/CIF, hồ sơ xuất khẩu, phí lưu container.</span><span class="sb-a" data-en="Open Bật Nghiệp 3D →">Mở Bật Nghiệp 3D →</span></span></a></li>
+      <li><a class="sb-card" href="lab/ho-chieu-sau-rieng-3d.html"><img src="assets/hc/sa-ban/kho-lanh-nong-san.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Durian cold-chain dioramas">Sa bàn chuỗi lạnh sầu riêng</span><span class="sb-n" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span><span class="sb-p" data-en="Three clay dioramas in Durian Passport 3D: Cái Mép – Thị Vải port, the farm-produce cold store and the international border gate.">Ba sa bàn đất sét trong Hộ Chiếu Sầu Riêng 3D: cảng Cái Mép – Thị Vải, kho lạnh nông sản, cửa khẩu quốc tế.</span><span class="sb-a" data-en="Open the 3D dioramas →">Mở sa bàn 3D →</span></span></a></li>
+      <li><a class="sb-card" href="huong-dan.html#cang-cai-mep-moi"><img src="assets/video/cang-cai-mep-poster-v2.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Video: The shortest route goes through Singapore">Video: Đường ngắn nhất đi qua Singapore</span><span class="sb-n" data-gia="mien-phi" data-en="✓ Free">✓ Miễn phí</span><span class="sb-p" data-en="A short video on why a deep-water port matters for exports, and which way your team picks when the port jams.">Video ngắn về vì sao cảng nước sâu quan trọng với hàng xuất khẩu, và khi cảng tắc thì đội chọn đường nào.</span><span class="sb-a" data-en="Watch the video →">Xem video →</span></span></a></li>
+      <li><a class="sb-card" href="lab/hanh-trinh-sau-rieng.html"><img src="assets/games/sa-ban/hanh-trinh-sau-rieng.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="The journey of one durian">Hành trình một trái sầu riêng</span><span class="sb-n" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span><span class="sb-p" data-en="Scroll one durian across a 3D diorama: coded orchard, harvest, packhouse, cold chain, reefer truck, border quarantine, market.">Cuộn theo trái sầu riêng trên sa bàn 3D: vườn có mã vùng trồng, thu hoạch, đóng gói, chuỗi lạnh, xe lạnh, kiểm dịch cửa khẩu, thị trường.</span><span class="sb-a" data-en="Open the journey →">Mở hành trình →</span></span></a></li>
+      <li><a class="sb-card" href="lab/day-chuyen-sau-rieng.html"><img src="assets/hc/scene/nha-may-cap-dong.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Durian packing line">Dây chuyền sầu riêng</span><span class="sb-n" data-gia="ma-lop" data-en="🔑 Class code">🔑 Cần mã lớp</span><span class="sb-p" data-en="Build the packhouse line for four orders: set maturity, timing and cold-chain temperature, then run it to see whether the lot passes.">Dựng dây chuyền đóng gói cho bốn đơn hàng: chọn độ chín, thời gian, nhiệt độ chuỗi lạnh, rồi chạy xem lô hàng có đạt.</span><span class="sb-a" data-en="Open the line →">Mở dây chuyền →</span></span></a></li>
+      <li><a class="sb-card" href="Pho%20Thi%20Truong%203D.html"><img src="assets/games/sa-ban/pho-thi-truong-3d.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Market Street 3D">Phố Thị Trường 3D</span><span class="sb-p" data-en="Walk inside the 7 markets of Brand Passport: shopping streets, rival stalls and buyers.">Đi bên trong 7 thị trường của Hộ Chiếu Thương Hiệu: phố mua sắm, quầy đối thủ, người mua.</span><span class="sb-a" data-en="Open Market Street →">Mở Phố Thị Trường →</span></span></a></li>
+      <li><a class="sb-card" href="BizOn%20HQ%20Diorama.html"><img src="assets/games/sa-ban/tru-so-diorama.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Headquarters diorama">Trụ sở diorama</span><span class="sb-p" data-en="The whole Bật Nghiệp headquarters in Cần Thơ as a diorama: departments, warehouse, team table.">Toàn cảnh trụ sở Bật Nghiệp ở Cần Thơ như một sa bàn: các phòng ban, kho hàng, bàn họp đội.</span><span class="sb-a" data-en="Open the headquarters →">Mở trụ sở →</span></span></a></li>
+      <li><a class="sb-card" href="strategy-table-3d.html"><img src="assets/games/sa-ban/ban-hop-3d.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Strategy table 3D (secret)">Bàn họp chiến lược 3D (bí mật)</span><span class="sb-n" data-en="🤫 Secret room">🤫 Phòng bí mật</span><span class="sb-p" data-en="The C-suite team stands behind their chairs around the table. Tap anyone to see their name and role.">Đội C-suite đứng sau ghế của mình quanh bàn họp. Bấm vào ai để xem tên và vai.</span><span class="sb-a" data-en="Enter the room →">Vào phòng →</span></span></a></li>
+      <li><a class="sb-card" href="clay-factory-3d.html"><img src="assets/games/sa-ban/xuong-gom-3d.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Clay workshop 3D (secret)">Xưởng gốm 3D (bí mật)</span><span class="sb-n" data-en="🤫 Secret room">🤫 Phòng bí mật</span><span class="sb-p" data-en="A clay workshop model running right in the browser: conveyor belt, chimney, crates.">Mô hình xưởng đất sét chạy thẳng trong trình duyệt: băng chuyền, ống khói, kiện hàng.</span><span class="sb-a" data-en="Enter the workshop →">Vào xưởng →</span></span></a></li>
+      <li><a class="sb-card" href="phim-dua-trai-ra-bien.html"><img src="assets/games/sa-ban/phim-dua-trai-ra-bien.webp" alt="" loading="lazy" width="640" height="400"><span class="sb-b"><span class="sb-t" data-en="Film «Fruit to the Sea»">Phim «Đưa trái ra biển»</span><span class="sb-n" data-gia="mien-phi" data-en="✓ Free">✓ Miễn phí</span><span class="sb-p" data-en="A claymation series: a small Mekong Delta cooperative ships its first durian to the world, each episode stopping at a real logistics decision.">Loạt phim đất nặn: hợp tác xã nhỏ ở miền Tây đưa lô sầu riêng đầu tiên ra thế giới, mỗi tập dừng ở một ngã rẽ logistics thật.</span><span class="sb-a" data-en="Watch the film →">Xem phim →</span></span></a></li>
+    </ul>
   </section>
 
   <section id="lab" style="margin:64px 0 0">

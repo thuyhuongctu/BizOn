@@ -26,7 +26,7 @@ for (const g of SITE.groups) {
   assert.ok(g.items.length >= 3 && g.items.length <= 6, g.vi + ': 3–6 trang con');
   for (const it of g.items) {
     assert.ok(!seen.has(it.href), it.href + ' chỉ thuộc một nhóm'); seen.add(it.href);
-    assert.ok(fs.existsSync(path.join(ROOT, it.href)), it.href + ' có trên đĩa');
+    assert.ok(fs.existsSync(path.join(ROOT, it.href.split('#')[0])), it.href + ' có trên đĩa');   // mục có neo (games.html#sa-ban, 03/12/2026): kiểm tệp
     for (const k of ['vi', 'en', 'dvi', 'den']) assert.ok(it[k] && it[k].trim(), it.href + ': có ' + k);
   }
 }
