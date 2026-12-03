@@ -9,6 +9,13 @@
 //  - Incoterms 2020: FOB và CIF đều chuyển rủi ro khi hàng đã xếp lên tàu ở cảng đi.
 //  - Rà lại 03/12/2026: tháng 3/2026 cụm cảng có 48 tuyến container quốc tế mỗi tuần, trong đó hơn 20 tuyến tàu mẹ đi thẳng châu Âu
 //    và hai bờ nước Mỹ; luồng sâu −14 m đến −15,5 m, đã đón tàu tới 234.000 DWT (SGGP, đăng lại trên vimc.co ngày 09/3/2026).
+//  - Thẻ «Từ miền Tây ra Cái Mép» (chị chọn đề xuất A, 03/12/2026):
+//    · khoảng 80% hàng hóa ĐBSCL đi đường bộ, chủ yếu tới các cảng TP.HCM và Bà Rịa – Vũng Tàu để xuất khẩu (Bộ GTVT, dẫn trong
+//      Doanh Nhân Sài Gòn 28/3/2022, đăng lại trên vietfood.org.vn);
+//    · khoảng 70% hàng xuất khẩu của vùng phải chuyển về các cảng lớn ở TP.HCM và Cái Mép, chi phí vận tải cao hơn 10–40% tùy tuyến
+//      (VLA, hội thảo logistics ĐBSCL ở Cần Thơ, dẫn trên vasep.com.vn);
+//    · cầu Phước An dài khoảng 4,4 km, 6 làn, nối cao tốc Bến Lức – Long Thành với cụm cảng; đã hợp long hai nhịp chính, dự kiến
+//      xong năm 2027 (Dân trí 09/11/2026); xe từ ĐBSCL tới cảng không phải vòng qua quốc lộ 51 (SGGP, vimc.co 09/3/2026).
 
 const CARDS = [
   { key: 'crane', icon: '🏗️', t: ['Cầu cảng nước sâu', 'Deep-water berth'],
@@ -31,6 +38,10 @@ const CARDS = [
     b: ['Tàu phải chờ cầu; container nằm bãi quá thời gian miễn phí thì bị tính phí lưu container và lưu bãi, theo biểu phí các hãng tàu thường khoảng 75–300 USD mỗi container mỗi ngày. Hàng giao trễ, khách mất lòng tin. Trong Bật Nghiệp, ở vụ 5 hàng của đội kẹt ở cảng và đội chọn một trong ba cách: trả phí ưu tiên để giao đủ, chờ hoặc đổi cảng (giá thành tăng 25%, giao 85% đơn), hay xin khách lùi ngày giao.',
         'Ships wait for a berth; containers left in the yard beyond the free time incur demurrage and detention, which carrier tariffs typically set at about USD 75–300 per container per day. Deliveries run late and customers lose trust. In Bật Nghiệp, your cargo gets stuck at the port in round 5 and the team picks one of three ways out: pay a priority fee to deliver in full, wait or switch ports (unit cost +25%, 85% of orders delivered), or ask the customer for a later delivery date.'],
     q: ['Câu hỏi cho CEO: nếu vụ 5 cảng tắc, đội chấp nhận tốn thêm chi phí, giao thiếu hàng hay mất một chút uy tín?', 'Question for the CEO: if the port jams in round 5, would the team rather pay more, deliver less or lose a little trust?'] },
+  { key: 'mekong', icon: '🛶', t: ['Từ miền Tây ra Cái Mép', 'From the Mekong Delta to Cái Mép'],
+    b: ['Đồng bằng sông Cửu Long làm ra phần lớn gạo, thủy sản và trái cây xuất khẩu, nhưng chưa có cảng cho tàu mẹ. Khoảng 70% hàng xuất khẩu của vùng phải chuyển về các cảng lớn ở TP.HCM và Cái Mép, nên chi phí vận tải cao hơn 10–40% tùy tuyến. Khoảng 80% hàng đi đường bộ, qua những đoạn hay kẹt như quốc lộ 51. Sà lan trên sông rẻ hơn nhưng chậm và ít chuyến. Cầu Phước An (dài khoảng 4,4 km, dự kiến xong năm 2027) sẽ nối cao tốc Bến Lức – Long Thành thẳng vào cụm cảng, để xe từ miền Tây khỏi vòng qua quốc lộ 51.',
+        'The Mekong Delta grows most of Viet Nam\'s exported rice, seafood and fruit, yet it has no port for mother vessels. About 70% of the region\'s exports must travel to the big ports in Ho Chi Minh City and Cái Mép, which raises transport costs by 10–40% depending on the route. About 80% of the cargo goes by road, through bottlenecks such as National Road 51. River barges are cheaper but slower and less frequent. The Phước An bridge (about 4.4 km long, due in 2027) will link the Bến Lức – Long Thành expressway straight to the port cluster, so trucks from the Delta no longer detour via National Road 51.'],
+    q: ['Câu hỏi cho COO: nếu đội ở Cần Thơ, đi sà lan rẻ mà chậm hay xe tải nhanh mà dễ kẹt thì hợp với đơn hàng vụ này hơn? CFO tính thử phần chênh lệch.', 'Question for the COO: if our team is based in Cần Thơ, does a cheap but slow barge or a fast but jam-prone truck suit this round\'s order better? Ask the CFO to price the difference.'] },
 ];
 // 23/11/2026 (chị chọn A): ảnh sa bàn «Cảng Cái Mép – Thị Vải» chị tạo (dùng chung với Hộ Chiếu Sầu Riêng) đặt thành
 // tấm sa bàn lớn trong khu cảng và làm ảnh đầu mọi thẻ kiến thức. Khối đất sét giữ nguyên để chạm từng phần.
@@ -40,6 +51,7 @@ const SA_BAN_CARD = { icon: '🗺️', t: ['Sa bàn Cảng Cái Mép – Thị V
       'A miniature deep-water port: a mother vessel at the berth, gantry cranes lifting containers between ship and quay, stacked container yards, and trucks moving cargo in and out through the customs gate. Export cargo follows the same steps in reverse: through the gate, into the yard, onto the ship and out to sea.'],
   q: ['Chạm từng phần của khu cảng đất sét (cần cẩu, tàu, bãi, hải quan, biển «Cảng tắc?») để đọc thẻ kiến thức.', 'Tap each part of the clay port (crane, ship, yard, customs, the «Port jam?» sign) to read its knowledge card.'] };
 const SRC = ['Nguồn: SGGP (2023), Cảng vụ Hàng hải Vũng Tàu (2024), Vietnamnet, VIMC/SGGP (3/2026); biểu phí lưu container của hãng tàu (2025); Incoterms 2020.', 'Sources: SGGP (2023), Vũng Tàu Maritime Administration (2024), Vietnamnet, VIMC/SGGP (3/2026); carrier demurrage & detention tariffs (2025); Incoterms 2020.'];
+const SRC_MEKONG = ['Nguồn: Bộ GTVT (dẫn trong Doanh Nhân Sài Gòn, 3/2022); VLA (hội thảo logistics ĐBSCL ở Cần Thơ, dẫn trên VASEP); Dân trí (11/2026); VIMC/SGGP (3/2026).', 'Sources: Ministry of Transport (quoted by Doanh Nhân Sài Gòn, 3/2022); VLA (Mekong Delta logistics workshop in Cần Thơ, via VASEP); Dân trí (11/2026); VIMC/SGGP (3/2026).'];
 // 03/12/2026 (phương án B ngày 22/11/2026, chị cho làm phần còn trong kế hoạch cũ): mọi thẻ có nút xem video «Cảng Cái Mép».
 // Bấm mới tải: ảnh đầu thẻ đổi thành video. VI: bản giọng tác giả (-v2); EN: bản tiếng Anh. Phụ đề bật sẵn đúng ngôn ngữ.
 const VID = {
@@ -96,6 +108,12 @@ export function buildPort(ctx) {
   const jam = G('cm_jam', port, -0.3, 0, -5.3, 0.3);
   Cy(jam, 'cm_jam_post', 0.04, 0.04, 1.1, mat(0x6e4428, 0.9), 0, 0, 0, 6);
   panel(jam, 'cm_jam_face', 1.1, 0.55, TX.sign('⏳ CẢNG TẮC?', '#e2b04a', '#2c3552', 'PORT JAM?'), 0, 1.2, 0.05);
+  // Sà lan chở container từ miền Tây vào, đậu ở mặt nước phía nam bến (đầu kia của tàu mẹ)
+  const barge = G('cm_barge', port, 3.15, -0.5, 5.15);
+  B(barge, 'cm_barge_hull', 1.15, 0.26, 1.7, mat(0x5a6b4a, 0.85), 0, 0, 0, 0.08);
+  B(barge, 'cm_barge_deck', 1.0, 0.05, 1.5, mat(0x3d4a34, 0.9), 0, 0.26, 0, 0.02);
+  for (const [z, c] of [[-0.42, 0xc8643a], [0.42, 0x2f8a8c]]) B(barge, 'cm_barge_box', 0.7, 0.32, 0.72, mat(c, 0.85), 0, 0.31, z, 0.03);
+  B(barge, 'cm_barge_cabin', 0.5, 0.36, 0.3, mat(0xf3eee4, 0.9), 0, 0.31, 0.95, 0.04);
   // Bàn sa bàn: khung gỗ đất sét, mặt là ảnh sa bàn, nghiêng như bàn sa bàn thật, đặt giữa bến (giữa cần cẩu và bãi
   // container) để màn hình hẹp của điện thoại cũng thấy khi bấm nút «🚢 Cảng Cái Mép»; quay về phía máy quay của nút ấy
   const saban = G('cm_saban', port, 0.1, 0, -0.1, Math.atan2(0.5, 0.8)); saban.scale.setScalar(1.1);
@@ -115,8 +133,8 @@ export function buildPort(ctx) {
   const hits = {};
   const addHit = (key, parent, r, x, y, z) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), hitMat); s.position.set(x, y, z); s.userData.cmKey = key; s.name = 'cm_hit_' + key; parent.add(s); hits[key] = s; };
   addHit('crane', crane, 1.0, 1.0, 2.6, 0); addHit('ship', ship, 1.3, 0, 1.0, 1.2); addHit('yard', yard, 1.2, 0, 0.6, 0);
-  addHit('customs', customs, 1.0, 0.2, 0.6, 0.2); addHit('jam', jam, 0.7, 0, 1.15, 0.1);
-  for (const [k, g] of [['crane', crane], ['ship', ship], ['yard', yard], ['customs', customs], ['jam', jam], ['jam', name]]) g.userData.cmKey ??= k;
+  addHit('customs', customs, 1.0, 0.2, 0.6, 0.2); addHit('jam', jam, 0.7, 0, 1.15, 0.1); addHit('mekong', barge, 0.9, 0, 0.4, 0.1);
+  for (const [k, g] of [['crane', crane], ['ship', ship], ['yard', yard], ['customs', customs], ['jam', jam], ['jam', name], ['mekong', barge]]) g.userData.cmKey ??= k;
 
   // Thẻ kiến thức (DOM), ẩn khi ở phòng riêng, đấu trường hay màn đăng nhập
   if (!document.getElementById('cmStyle')) {
@@ -146,7 +164,7 @@ export function buildPort(ctx) {
     card.innerHTML = `<img class="cm-img" src="${SA_BAN}" alt="${esc(L(SA_BAN_CARD.t))}" width="1376" height="768"><button type="button" class="cm-x" aria-label="${esc(T('Đóng', 'Close'))}">✕</button><h4>${c.icon} ${esc(L(c.t))}</h4><p>${esc(L(c.b))}</p>`
       + `<button type="button" class="cm-vid">${esc(T('▶ Xem video «Cảng Cái Mép» (' + VID.vi.s + ' giây)', '▶ Watch the video «Cái Mép Port» (' + VID.en.s + ' s)'))}</button>`
       + (go ? `<button type="button" class="cm-go">${esc(T('🚢 Ra quyết định: xử lý hàng kẹt ở Cái Mép', '🚢 Make the decision: cargo stuck at Cái Mép'))}</button>` : '')
-      + `<p class="cm-q">${esc(L(c.q))}</p><small>${esc(L(SRC))}</small>`;
+      + `<p class="cm-q">${esc(L(c.q))}</p><small>${esc(L(key === 'mekong' ? SRC_MEKONG : SRC))}</small>`;
     card.querySelector('.cm-x').onclick = close;
     card.querySelector('.cm-vid').onclick = xemVideo;
     const b = card.querySelector('.cm-go');

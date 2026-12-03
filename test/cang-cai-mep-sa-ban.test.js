@@ -46,7 +46,7 @@ assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 963, 'sw.j
       const dau = await p.evaluate(async () => { const K = window.__caiMep, out = [];
         for (const k of K.keys) { K.open(k); const i = document.querySelector('#cmCard img.cm-img'); if (i && !i.complete) await new Promise(r => { i.onload = i.onerror = r; }); out.push(!!i && i.naturalWidth > 0); }
         K.close(); return out; });
-      assert.deepEqual(dau, [true, true, true, true, true], tag + ': năm thẻ kiến thức có ảnh đầu');
+      assert.ok(dau.length >= 5 && dau.every(Boolean), tag + ': mọi thẻ kiến thức có ảnh đầu (' + dau.length + ' thẻ)');
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 1, tag + ': không tràn ngang');
       assert.deepEqual(errs, [], tag + ': không lỗi JS');
       await ctx.close();
