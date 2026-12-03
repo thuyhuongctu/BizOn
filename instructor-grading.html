@@ -223,8 +223,9 @@ tr[hidden]{display:none}
   function pct(x) { return (x * 100).toFixed(1) + '%'; }
   function shortHash(h) { return String(h || '').replace(/^fnv1a:/, '') || '—'; }
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+    // đủ 5 ký tự: giá trị còn nằm trong thuộc tính data-*="…" (rà an ninh 03/12/2026, SEC-004)
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
 

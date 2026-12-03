@@ -12,6 +12,7 @@ on:
         description: 'Migration cần áp (chọn trong danh sách)'
         type: choice
         options:
+          - 20261203000000_an_ninh_ma_lop.sql
           - 20261202010000_bat_khoa_som.sql
           - 20261202000000_giay_phep_demo.sql
           - 20261201000000_giay_phep.sql

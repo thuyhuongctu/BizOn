@@ -66,6 +66,11 @@ const MIEN_PHI = ['index.html', 'games.html', 'ben-phu-sa.html', 'ben-phu-sa-v2.
 for (const f of MIEN_PHI) assert.ok(!R(f).includes('cong-giay-phep.js'), f + ': trang miễn phí không nạp cổng');
 assert.ok(R('.github/workflows/supabase-migrate.yml').includes('- 20261202000000_giay_phep_demo.sql'), 'migration DEMO-2026 có trong danh sách áp');
 assert.match(R('supabase/migrations/20261202000000_giay_phep_demo.sql'), /if v_code = 'DEMO-2026' then/);
+// Rà an ninh 03/12/2026 (SEC-001, SEC-002): DEMO-2026 chỉ mở Màn hình lớp học mẫu; trần toàn hệ thống chỉ chặn mã sai
+{ const an = R('supabase/migrations/20261203000000_an_ninh_ma_lop.sql');
+  assert.match(an, /if v_code = 'DEMO-2026' then\s+return jsonb_build_object\('hop_le', true, 'ly_do', null, 'games', to_jsonb\(array\['lop-hoc'\]\)/, 'DEMO-2026 chỉ mở lop-hoc');
+  assert.ok(an.indexOf('>= 2000') > an.indexOf('if not found then'), 'trần 2 000 lần chỉ xét sau khi tra không thấy mã');
+  assert.ok(R('.github/workflows/supabase-migrate.yml').includes('- 20261203000000_an_ninh_ma_lop.sql'), 'migration an ninh mã lớp có trong danh sách áp'); }
 assert.ok(R('sw.js').includes("'./js/cong-giay-phep.js'"), 'sw.js lưu sẵn cổng');
 assert.ok(+(R('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 1027, 'sw.js tăng phiên bản');
 
@@ -75,7 +80,7 @@ const MA = {
   'LOP-OK': { hop_le: true, games: core.GAMES, het_han: '2027-07-31' },
   'LOP-HCTH': { hop_le: true, games: ['hcth'], het_han: '2027-07-31' },
   'LOP-HET': { hop_le: false, ly_do: 'het_han', het_han: '2027-01-20' },
-  'DEMO-2026': { hop_le: true, games: core.GAMES, het_han: null }
+  'DEMO-2026': { hop_le: true, games: ['lop-hoc'], het_han: null }   // như máy chủ từ 03/12/2026 (SEC-001)
 };
 async function mo(b, url, { mang = 'ok', w = 1280, lang = 'vi', luu = null, cho = true } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: 860 } });
@@ -149,6 +154,11 @@ async function nhap(pg, ma) {
     await nhap(pg, 'lop-ok'); s = await trangThai(pg); ok(!s.phu && JSON.parse(s.quyen || '{}').ma === 'LOP-OK', 'nhập mã đúng (chữ thường): cổng đóng, lưu quyền'); await ctx.close(); }
   { const { ctx, pg, errs: e } = await mo(b, 'lab/ho-chieu-sau-rieng-3d.html?cong_ngay=2027-02-01', { lang: 'en' }); errs.push(...e);
     ok(/Class code needed/.test((await trangThai(pg)).chu), 'EN: «Class code needed»'); await ctx.close(); }
+  // f2. Mã mẫu DEMO-2026 (in công khai) không mở game có phí, chỉ mở Màn hình lớp học mẫu (rà an ninh 03/12/2026, SEC-001)
+  { const { ctx, pg, errs: e } = await mo(b, 'game.html?cong_ngay=2027-02-01&lop=DEMO-2026'); errs.push(...e); const s = await trangThai(pg);
+    ok(s.phu && /không mở Bật Nghiệp/.test(s.loi), 'DEMO-2026 không mở Bật Nghiệp'); await ctx.close(); }
+  { const { ctx, pg, errs: e } = await mo(b, 'man-hinh-lop-hoc.html?cong_ngay=2027-02-01&lop=DEMO-2026'); errs.push(...e);
+    ok(!(await trangThai(pg)).phu, 'DEMO-2026 vẫn mở Màn hình lớp học mẫu'); await ctx.close(); }
   // g. Mã đã lưu bởi cổng đăng nhập game (khóa *-class) được dùng
   { const { ctx, pg, errs: e } = await mo(b, 'brand-passport.html?cong_ngay=2027-02-01', { luu: { 'bp-class': 'LOP-HCTH' } }); errs.push(...e);
     ok(!(await trangThai(pg)).phu, 'mã lớp đã lưu (bp-class) mở được Hộ Chiếu Thương Hiệu'); await ctx.close(); }

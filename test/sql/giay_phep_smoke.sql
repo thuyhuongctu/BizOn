@@ -99,9 +99,10 @@ select pg_temp.gp_eq((select public.bizon_kiem_quyen('GP-TEST-R1')->>'hop_le'), 
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('KHONG-CO-LOP-NAY')->>'ly_do'), 'khong_co', 'mã lạ: khong_co');
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('sai định dạng!')->>'ly_do'), 'khong_co', 'mã sai định dạng: khong_co');
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('GP-TEST-TRUOC')->>'hop_le'), 'true', 'lớp chuyển tiếp còn hạn hợp lệ');
--- lớp mẫu DEMO-2026 (chỉ có trong trình duyệt) luôn hợp lệ, mọi game, không hạn (20261202000000_giay_phep_demo.sql)
+-- lớp mẫu DEMO-2026 (chỉ có trong trình duyệt) luôn hợp lệ nhưng chỉ mở Màn hình lớp học mẫu, không hạn
+-- (rà an ninh 03/12/2026, SEC-001: trước đó mở đủ 7 nhóm game có phí – 20261203000000_an_ninh_ma_lop.sql)
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('demo-2026')->>'hop_le'), 'true', 'DEMO-2026 luôn hợp lệ');
-select pg_temp.gp_eq((select jsonb_array_length(public.bizon_kiem_quyen('DEMO-2026')->'games')::text), '7', 'DEMO-2026 mở đủ 7 nhóm game');
+select pg_temp.gp_eq((select (public.bizon_kiem_quyen('DEMO-2026')->'games')::text), '["lop-hoc"]', 'DEMO-2026 chỉ mở Màn hình lớp học mẫu');
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('DEMO-2026')->>'het_han'), null, 'DEMO-2026 không có hạn');
 reset role;
 -- mã dùng thử dài hơn 6 tháng bị ràng buộc chặn
@@ -116,6 +117,15 @@ select set_config('request.headers', '{"x-forwarded-for":"gp-test-5.6.7.8"}', fa
 select pg_temp.gp_eq((select public.bizon_kiem_quyen('GP-TEST-A1')->>'hop_le'), 'true', 'địa chỉ khác vẫn kiểm được');
 select set_config('request.headers', '', false);
 reset role;
+-- 3b. Trần toàn hệ thống (2 000 lần sai / 10 phút) chỉ chặn mã sai: ai cố tình spam mã sai không chặn được mã thật của lớp (SEC-002)
+insert into public.bizon_kiem_quyen_lan (ip) select 'gp-test-spam-' || g from generate_series(1, 2000) g;
+set role anon;
+select set_config('request.headers', '{"x-forwarded-for":"gp-test-9.9.9.9"}', false);
+select pg_temp.gp_eq((select public.bizon_kiem_quyen('GP-TEST-A1')->>'hop_le'), 'true', 'đủ trần toàn hệ thống: mã thật vẫn hợp lệ');
+select pg_temp.gp_eq((select public.bizon_kiem_quyen('KHONG-CO-LOP-NAY')->>'ly_do'), 'qua_nhieu_lan', 'đủ trần toàn hệ thống: mã sai bị tạm chặn');
+select set_config('request.headers', '', false);
+reset role;
+delete from public.bizon_kiem_quyen_lan where ip like 'gp-test-spam-%';
 
 -- 4. Quản trị: danh sách, tạo mã dùng thử (tự 6 tháng), gắn lớp, đổi ngày bật; người thường bị chặn
 set role authenticated;
