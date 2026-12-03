@@ -3,7 +3,7 @@
 //  - Ba con số lệch → Minh Khang (tài chính, theo dữ liệu đặc tả 010) cau mày và hỏi câu vặn tài chính; số câu giữ nguyên.
 //  - Hết giờ trả lời → Lumina gõ chuông, người hỏi ghi chép; có dòng nói rõ phản ứng không dựa trên nội dung.
 //  - Giảm chuyển động: không chạy hoạt ảnh. Giọng đọc bật/tắt được; máy không có giọng thì im lặng, không lỗi.
-//  - 03/12/2026: bản tiếng Việt phát giọng thu thật (D.GHI_AM, assets/audio/pitch/vi/<mã>.mp3); các ca giọng máy chạy ở bản tiếng Anh.
+//  - 03/12/2026: phát giọng thu thật VI/EN (D.GHI_AM, assets/audio/pitch/<lang>/<mã>.mp3); các ca giọng máy chạy với ?ghiam=0.
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const BASE = process.env.BIZON_URL || 'http://127.0.0.1:8899';
@@ -43,6 +43,7 @@ assert.equal(C.cauVan([{ ma: 'von', ok: false }], D.CAU_VAN).p, 'O');
 const vSw = +R('sw.js').match(/bizon-v(\d+)/)[1];
 assert.ok(vSw >= 1012, 'sw.js phải ≥ bizon-v1012, đang ' + vSw);
 
+const L_MAY = true;   // các ca giọng máy: tắt giọng thu bằng ?ghiam=0 (03/12/2026 đã có bản thu VI và EN)
 const LECH = { 'so-vonXin': 100, 'so-bep': 600, 'so-lnMucTieu': 10, 'so-gia': 150, 'so-bienPhi': 90, 'so-dinhPhi': 24, 'so-sanLuong': 800, 'so-dauTu': 50, 'so-thangHoaVon': 4 };
 const GIONG = () => {
   window.__noi = [];
@@ -128,9 +129,9 @@ const GIONG = () => {
   {
     const { ctx, p } = await moi({ viewport: { width: 1280, height: 860 } }, 'en');
     await ctx.addInitScript(GIONG);
-    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU4&3d=0');
+    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU4&3d=0' + (L_MAY ? '&ghiam=0' : ''));
     let g = await p.evaluate(() => __pitchTest.giong());
-    check(g.hoTro && g.bat && !g.ghiAm, 'EN, màn rộng có giọng máy: đọc câu hỏi bật sẵn (chưa có bản thu EN)');
+    check(g.hoTro && g.bat && !g.ghiAm, 'EN, giọng máy (?ghiam=0), màn rộng: đọc câu hỏi bật sẵn');
     await vaoHoiDap(p);
     const cau = await p.textContent('#cau');
     await p.waitForFunction(c => window.__noi.includes(c), cau, { timeout: 12000 }).catch(() => {});   // giọng giả không báo onend: chờ hẹn giờ của hàng đợi
@@ -146,14 +147,14 @@ const GIONG = () => {
   {
     const { ctx, p } = await moi(null, 'en');
     await ctx.addInitScript(GIONG);
-    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU5&3d=0');
+    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU5&3d=0' + (L_MAY ? '&ghiam=0' : ''));
     check(!(await p.evaluate(() => __pitchTest.giong())).bat, 'điện thoại: giọng tắt sẵn');
     await ctx.close();
   }
   {
     const { ctx, p } = await moi({ viewport: { width: 1280, height: 860 } }, 'en');
     await ctx.addInitScript(() => { Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: undefined }); window.SpeechSynthesisUtterance = undefined; });
-    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU6&3d=0');
+    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU6&3d=0' + (L_MAY ? '&ghiam=0' : ''));
     await vaoHoiDap(p);
     check(await p.isHidden('#nut-giong') && !(await p.evaluate(() => __pitchTest.giong())).hoTro, 'EN, máy không có giọng: ẩn nút, không lỗi');
     await ctx.close();
@@ -171,7 +172,7 @@ const GIONG = () => {
     const { ctx, p } = await moi({ viewport: { width: 1280, height: 860 } });
     await ctx.addInitScript(() => { localStorage.setItem('bizon-pitch-giong', '1'); Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [], speak: () => { throw new Error('khong duoc goi'); }, cancel: () => {}, addEventListener: () => {} } }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; });
     await ctx.addInitScript(() => { try { localStorage.setItem('bizon-lang', 'en'); } catch (e) {} });
-    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU7&3d=0');
+    await p.goto(BASE + '/lab/pitch-goi-von.html?ma=PU7&3d=0' + (L_MAY ? '&ghiam=0' : ''));
     await vaoHoiDap(p);
     const g = await p.evaluate(() => __pitchTest.giong());
     check(g.bat && g.boQua >= 1 && g.daDoc.length === 0, 'EN, bật giọng nhưng máy không có giọng EN: im lặng, không lỗi');
