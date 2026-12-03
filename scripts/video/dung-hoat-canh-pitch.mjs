@@ -58,8 +58,9 @@ const noi = (t, ma, ai, loai, chu, chuKhac) => {   // phát một bản thu tạ
 };
 let t = 0;
 // 1. Chữ tựa, máy quay hạ từ trên cao xuống phòng
-may.push({ a: 0, p: [0, 27, 50], l: [0, 0.5, 3], chuyen: 0.01, troi: 0 });   // toàn cảnh sa bàn từ trên cao
-may.push({ a: 0.4, p: [0, 9.5, 25], l: [0, 2.6, -1], chuyen: 5.0, troi: 0 });
+may.push({ a: 0, p: [0, 24, 44], l: [0, 1.5, 2], chuyen: 0.01, troi: 0 });   // toàn cảnh sa bàn từ trên cao
+may.push({ a: 0.3, p: [5, 21, 41], l: [0, 1.5, 2], chuyen: 2.6, troi: 0 });   // lướt nhẹ quanh sa bàn
+may.push({ a: 3.0, p: [0, 9.5, 25], l: [0, 2.6, -1], chuyen: 2.6, troi: 0 });   // hạ xuống phòng
 const tua = { a: 0.5, b: 5.4 }; t = 5.6;
 // 2. Đội trình bày: sáu đoạn của phòng pitch
 chuyen.push({ a: t, b: t + 2.2, chu: esc(C.doi) + '<small>' + esc(C.doiNho) + '</small>' }); camRong(t, 1.0); t += 2.0;

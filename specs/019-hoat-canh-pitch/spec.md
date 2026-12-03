@@ -39,6 +39,24 @@ COO, Thư ký, CEO chốt), Hội đồng hỏi ba câu (thầy Tu Phan, Victor 
 **Khách** mở Kho âm nhạc, thấy mục «Hoạt cảnh 3D «Một vòng pitch mẫu»» cạnh MV «The Symphony of Decisions», xem bản tiếng Việt
 (phụ đề VI/EN), có liên kết bản tiếng Anh và vào phòng luyện pitch.
 
+### Câu chuyện 3 – Phòng Hội đồng thành sa bàn đất sét (P2)
+
+Chị nói thêm (03/12/2026): «Ý tôi bạn tạo sa bàn 3D cho phòng pitching hoặc dựng cảnh 3D». **Sinh viên** vào phần hỏi đáp của
+phòng luyện pitch thấy phòng Hội đồng là một sa bàn đất sét: đế ba lớp, sàn gỗ, cửa sổ nhìn ra sông Hậu, bục Hội đồng, thảm đỏ
+cho đội, màn chiếu báo phần đang làm, giàn đèn rọi người đang trả lời, hai khán đài khán giả đất sét, cây xanh, đồng hồ, chuông
+của Lumina. Hoạt cảnh dựng trong chính sa bàn này, mở bằng toàn cảnh từ trên cao.
+
+Hiện trạng trước khi đổi (đo 03/12/2026): phòng 3D chỉ có một mặt phẳng sàn, một mặt phẳng tường, biển tên, bàn và ba ghế khối.
+
+**Cách thử độc lập**: mở `lab/pitch-goi-von.html?3d=1`, vào hỏi đáp; thêm `&saban=0` để so với phòng phẳng cũ.
+
+**Kịch bản nghiệm thu**:
+1. **Cho** trình duyệt có WebGL, **khi** vào hỏi đáp, **thì** phòng 3D là sa bàn, màn chiếu ghi «Hỏi đáp với Hội đồng», đèn rọi
+   vị trí của vai đang trả lời; bản EN đổi chữ màn chiếu và bảng tên sa bàn.
+2. **Cho** điện thoại (màn cảm ứng), **thì** không bật bóng đổ; 360 px không tràn ngang, không lỗi JS.
+3. **Cho** `?saban=0`, **thì** phòng phẳng cũ chạy như trước.
+4. **Cho** hoạt cảnh, **thì** màn chiếu đổi theo sáu phần trình bày, sang «Hỏi đáp» ở phần hỏi, khán giả vỗ tay ở cảnh kết.
+
 ## Yêu cầu
 
 - **FR-001**: Video dựng tất định từ Phòng Hội đồng 3D thật (cùng mã với phòng pitch), khổ 1920×1080, 30 khung/giây, kèm bản 720p.
@@ -46,6 +64,7 @@ COO, Thư ký, CEO chốt), Hội đồng hỏi ba câu (thầy Tu Phan, Victor 
 - **FR-003**: Phụ đề WebVTT VI và EN theo cùng mốc cho mỗi bản.
 - **FR-004**: Bản 1080p không đưa lên trang (`khong-deploy.txt`); trang dùng bản 720p.
 - **FR-005**: Không ghi đè ảnh, video gốc; `index.html` không đổi.
+- **FR-006**: Sa bàn chỉ dùng hình khối Three.js lõi (không tải mô hình, không tải ảnh, không gọi mạng), không đổi toạ độ có sẵn của phòng (bàn z = 0, đội z = 4,6, Lumina x = −9,6); có lối tắt `?saban=0`.
 
 ## Tiêu chí thành công
 

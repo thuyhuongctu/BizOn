@@ -3,7 +3,7 @@
  *
  * 03/12/2026 (đặc tả 019, câu chuyện 2): thay sàn và tường phẳng bằng một sa bàn đất sét kiểu MV «The Symphony of Decisions».
  *   Đế sa bàn ba lớp, sàn gỗ, tường sau có hai cửa sổ nhìn ra sông Hậu, hai tường bên cắt vát (nhìn thấy bên trong như mô hình),
- *   bục Hội đồng, thảm sân khấu cho đội, màn chiếu đổi theo phần trình bày, giàn đèn rọi người đang nói, hai khán đài khán giả
+ *   bục Hội đồng, thảm sân khấu cho đội, màn chiếu đổi theo phần trình bày, nón đèn rọi người đang nói, hai khán đài khán giả
  *   đất sét, cây xanh, đồng hồ, chuông của Lumina và bảng tên sa bàn ở mép trước.
  * Không đổi toạ độ có sẵn của phòng: bàn Hội đồng z = 0, ghế z = −2,1, đội z = 4,6 (x −6…6), Lumina x = −9,6.
  * Chỉ dùng hình khối của Three.js lõi (không tải mô hình, không tải ảnh): nhẹ, chạy được ở bản không mạng.
@@ -199,14 +199,12 @@
     veManHinh();
 
     // ── Giàn đèn trên sân khấu và nón sáng rọi người nói ──
-    const ZD = 4.3, YD = 12.6;
-    tru(0.16, 0.16, W - 1.6, 0x4A4A55, 0, YD, ZD, null, 10).rotation.z = Math.PI / 2;   // giàn treo, gác lên hai tường bên (không cột chắn tầm nhìn)
+    const ZD = 4.0, YD = 10.4;   // không vẽ giàn đèn: nhìn từ trên cao nó che biển Hội đồng; chỉ còn nón sáng
     const non = [];
     XD.forEach((x) => {
-      const lon = tru(0.32, 0.45, 0.8, 0x2C2C34, x, YD - 0.55, ZD); lon.rotation.x = 0.35;
       const g = new THREE.ConeGeometry(1.5, YD - 1, 28, 1, true); g.translate(0, -(YD - 1) / 2, 0);
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xFFE9B0, transparent: true, opacity: 0, depthWrite: false, side: THREE.FrontSide, blending: THREE.AdditiveBlending }));
-      m.position.set(x, YD - 0.9, ZD); m.rotation.x = 0.17; nhom.add(m);
+      m.position.set(x, YD, ZD); m.rotation.x = 0.16; nhom.add(m);
       const quang = new THREE.Mesh(new THREE.CircleGeometry(1.5, 36), new THREE.MeshBasicMaterial({ color: 0xFFE9B0, transparent: true, opacity: 0, depthWrite: false }));
       quang.rotation.x = -Math.PI / 2; quang.position.set(x, 0.08, 2.6); nhom.add(quang);
       non.push({ m, quang, muc: 0, dich: 0 });
@@ -218,7 +216,7 @@
     const DA = [0xE2B48C, 0xC99A6E, 0xF0C9A0, 0xB98560];
     let ai = 0;
     [-1, 1].forEach(ben => {
-      const kd = new THREE.Group(); kd.position.set(ben * 12.6, 0, 7.6); kd.rotation.y = ben * 1.05;   // khán đài trái quay sang +x, phải sang −x, hơi chếch về sân khấu nhom.add(kd);
+      const kd = new THREE.Group(); kd.position.set(ben * 12.6, 0, 7.6); kd.rotation.y = ben * 1.05; nhom.add(kd);   // khán đài trái quay sang +x, phải sang −x, hơi chếch về sân khấu
       [0, 1].forEach(tang => {
         hop(6.2, 0.5 + tang * 0.9, 1.5, tang ? MAU.goDam : MAU.go, 0, (0.5 + tang * 0.9) / 2, tang * 1.5 - 0.4, kd);
         for (let k = 0; k < 4; k++) {
