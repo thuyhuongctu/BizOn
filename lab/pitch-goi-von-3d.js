@@ -15,6 +15,8 @@
  * luotVai(vai): vai được Hội đồng hỏi (câu hỏi có trường vai; ceo_mo, ceo_chot → CEO) bước lên trong vòng sáng, bốn người còn lại mờ đi;
  * vai cũ đi về hàng. Phòng 3D chỉ hiện ở phần hỏi đáp nên «người đang nói» là người trả lời câu đang hỏi.
  * 03/12/2026 (hoạt cảnh pitch, scripts/video/dung-hoat-canh-pitch.mjs): opts.mayQuay(t, cam) điều khiển máy quay thay cho đung đưa mặc định.
+ * 03/12/2026 (đặc tả 019, sa bàn): có lab/pitch-sa-ban-3d.js thì dựng sa bàn đất sét thay sàn, tường phẳng (opts.saBan === false: bỏ).
+ *   opts.doan (D.DOAN) cho màn chiếu; opts.bong: bật bóng đổ. API thêm: trinhChieu(i | 'hoi' | null), voTay().
  * Dùng: PitchPhong3D.mount(canvas, { hoiDong, lumina, lang, doi, goc, mayQuay }) → { hoi(id), luotVai(vai), phanUng(ds), ngonNgu(l), trangThai(), dispose() } */
 (function (root) {
   'use strict';
@@ -60,6 +62,13 @@
     const cam = new THREE.PerspectiveCamera(34, 1, 0.5, 120);
     scene.add(new THREE.HemisphereLight(0xFFF7EA, 0xB9A98F, 1.25));
     const nang = new THREE.DirectionalLight(0xFFFFFF, 0.9); nang.position.set(4, 12, 10); scene.add(nang);
+    const SB = root.PitchSaBan3D, coSaBan = !!SB && opts.saBan !== false;
+    const bong = coSaBan && (opts.bong != null ? !!opts.bong : !matchMedia('(pointer: coarse)').matches);
+    if (bong) {
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      nang.castShadow = true; nang.shadow.mapSize.set(2048, 2048); nang.shadow.bias = -0.0006; nang.shadow.normalBias = 0.02;
+      const sc = nang.shadow.camera; sc.left = -20; sc.right = 20; sc.top = 18; sc.bottom = -16; sc.near = 1; sc.far = 50; sc.updateProjectionMatrix();
+    }
 
     // Sàn, tường, biển «Hội đồng đầu tư»
     const san = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshLambertMaterial({ color: 0xD9C7A8 }));
@@ -78,6 +87,8 @@
     }
     const bien = new THREE.Mesh(new THREE.PlaneGeometry(12, 1.9), new THREE.MeshBasicMaterial({ map: veBien(lang) }));
     bien.position.set(0, 8.4, -5.9); scene.add(bien);
+    let saBan = null;
+    if (coSaBan) { try { saBan = SB.dung(THREE, scene, { lang, doan: opts.doan, tinh, bong }); san.visible = false; tuong.visible = false; } catch (e) { saBan = null; } }
 
     // Bàn dài và ghế
     const go = new THREE.MeshLambertMaterial({ color: 0x7B5B3E });
@@ -151,6 +162,7 @@
         if (on) d.t.diToi(d.x, LEN, () => { d.t.quay(Math.PI); veLai(); });
         else d.t.diToi(d.x, HANG, () => { d.t.quay(Math.PI); veLai(); });
       });
+      if (saBan) saBan.den(THU_TU.indexOf(luot));
       veLai();
     }
     const DAI = 1600;   // ms một động tác
@@ -194,6 +206,7 @@
     function ngonNgu(l) {
       lang = l === 'en' ? 'en' : 'vi';
       bien.material.map = veBien(lang); bien.material.needsUpdate = true;
+      if (saBan) saBan.ngonNgu(lang);
       thanhVien.forEach(t => t.ten.userData.ve(t.id === hoiId));
       veLai();
     }
@@ -222,6 +235,7 @@
       apDongTac(performance.now());
       const bay = performance.now(), dt = (bay - (ve.truoc || bay)) / 1000; ve.truoc = bay;
       let dong = false; doi.forEach(d => { if (d.t.capNhat(dt, cam)) dong = true; });
+      if (saBan && saBan.capNhat((bay - t0) / 1000)) dong = true;
       const choTranh = doi.some(d => !d.t.sanSang && !d.t.hong) && bay - t0 < 15000;   // giảm chuyển động: vẽ tiếp đến khi tờ sprite về
       renderer.render(scene, cam); khung++;
       if (!tinh || dong || choTranh) tiep();
@@ -232,8 +246,10 @@
 
     return {
       hoi, luotVai, phanUng, ngonNgu,
+      trinhChieu(x) { if (saBan) { saBan.chieu(x); veLai(); } },
+      voTay() { if (saBan) { saBan.voTay(); veLai(); } },
       trangThai: () => ({ hoi: hoiId, sanSang: tong > 0 && daTai >= tong, khung, nhanVat: thanhVien.length, tinh, phanUng: dangPU.map(x => ({ ai: x.m.id, dongTac: x.dongTac })),
-        luot, doi: doi.map(d => Object.assign(d.t.thongSo(), { vai: d.vai, vong: d.vg.visible })), cam: { x: cam.position.x, y: cam.position.y, z: cam.position.z } }),
+        luot, doi: doi.map(d => Object.assign(d.t.thongSo(), { vai: d.vai, vong: d.vg.visible })), saBan: saBan ? saBan.thongSo() : null, cam: { x: cam.position.x, y: cam.position.y, z: cam.position.z } }),
       dispose() {
         chay = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); doi.forEach(d => d.t.huy());
         document.removeEventListener('visibilitychange', visib);

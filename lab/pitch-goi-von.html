@@ -346,6 +346,7 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
 <script src="pitch-goi-von-data.js"></script>
 <script src="pitch-goi-von-core.js"></script>
 <script src="../js/tranh-dong-co-dien.js"></script>
+<script src="pitch-sa-ban-3d.js"></script>
 <script src="pitch-goi-von-3d.js"></script>
 <script>
 (function () {
@@ -529,7 +530,8 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
     P3.napThree('../js/vendor/three.min.js').then(() => {
       if (S.phase !== 'hoi-dap' || p3) return;
       $('phong-3d').hidden = false; $('hoi-dong').hidden = true;
-      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang, goc: '../' });
+      p3 = P3.mount($('phong-3d'), { hoiDong: D.HOI_DONG, lumina: '../assets/character/advisors/lumina-vest-cut.webp', lang, goc: '../', doan: D.DOAN, saBan: !/[?&]saban=0(&|$)/.test(location.search) });
+      if (p3.trinhChieu) p3.trinhChieu('hoi');   // sa bàn (đặc tả 019): màn chiếu báo phần Hỏi đáp
       $('note-3d').textContent = ''; veCau();
     }).catch(() => { p3Hong = true; p3 = null; phang(true); });
   }

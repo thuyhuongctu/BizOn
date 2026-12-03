@@ -58,19 +58,19 @@ const noi = (t, ma, ai, loai, chu, chuKhac) => {   // phát một bản thu tạ
 };
 let t = 0;
 // 1. Chữ tựa, máy quay hạ từ trên cao xuống phòng
-may.push({ a: 0, p: [0, 16, 40], l: [0, 3, -1], chuyen: 0.01, troi: 0 });
+may.push({ a: 0, p: [0, 27, 50], l: [0, 0.5, 3], chuyen: 0.01, troi: 0 });   // toàn cảnh sa bàn từ trên cao
 may.push({ a: 0.4, p: [0, 9.5, 25], l: [0, 2.6, -1], chuyen: 5.0, troi: 0 });
 const tua = { a: 0.5, b: 5.4 }; t = 5.6;
 // 2. Đội trình bày: sáu đoạn của phòng pitch
 chuyen.push({ a: t, b: t + 2.2, chu: esc(C.doi) + '<small>' + esc(C.doiNho) + '</small>' }); camRong(t, 1.0); t += 2.0;
-for (const d of D.DOAN) {
-  su.push({ t, loai: 'luot', vai: d.vai }); camDoi(t, d.vai);
+D.DOAN.forEach((d, iD) => {
+  su.push({ t, loai: 'luot', vai: d.vai }); su.push({ t, loai: 'chieu', i: iD }); camDoi(t, d.vai);
   phude.push({ a: t + 0.5, b: t + 3.9, ai: VAI(d.vai), loai: 'doi', chu: esc(d[L]) + ' <em>· ' + d.giay + C.giay + '</em>', khac: { ai: VAI(d.vai, KHAC), chu: d[KHAC] + ' · ' + d.giay + CHU[KHAC].giay } });
   t += 4.1;
-}
+});
 su.push({ t, loai: 'luot', vai: null }); t += 0.4;
 // 3. Hỏi đáp: ba câu, giọng thu thật
-chuyen.push({ a: t, b: t + 2.4, chu: esc(C.hoi) + '<small>' + esc(C.hoiNho) + '</small>' }); camRong(t, 1.2); t += 2.4;
+chuyen.push({ a: t, b: t + 2.4, chu: esc(C.hoi) + '<small>' + esc(C.hoiNho) + '</small>' }); su.push({ t, loai: 'chieu', i: 'hoi' }); camRong(t, 1.2); t += 2.4;
 const CAC = [{ hoi: 'tu-phan', id: 'P-ceo-1' }, { hoi: 'victor-lam', id: 'A-cmo-1' }, { hoi: 'minh-khang', id: 'T-cfo-1' }];
 CAC.forEach((x, i) => {
   const c = CAU(x.id), ng = HD(x.hoi), mo = PU('bat-dau-cau', x.hoi);
@@ -99,7 +99,7 @@ CAC.forEach((x, i) => {
 });
 // 4. Kết: cả đội đứng hàng, Hội đồng gật đầu, máy quay lùi ra, pháo giấy
 su.push({ t, loai: 'luot', vai: null }); su.push({ t, loai: 'hoi', id: null });
-su.push({ t: t + 0.3, loai: 'pu', ds: D.HOI_DONG.map(h => ({ ai: h.id, dongTac: 'gat' })) });
+su.push({ t: t + 0.3, loai: 'pu', ds: D.HOI_DONG.map(h => ({ ai: h.id, dongTac: 'gat' })) }); su.push({ t: t + 0.9, loai: 'votay' });
 may.push({ a: t, p: [0, 12.5, 31], l: [0, 1.6, -1], chuyen: 2.6, troi: 0.05 });
 const ket = { a: t + 0.8, b: t + 7.6 }, phao = t + 1.0; t += 8.0;
 const TONG = +t.toFixed(2);

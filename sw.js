@@ -58,6 +58,7 @@ const SHELL = [
   './lab/pitch-goi-von.html',
   './lab/pitch-goi-von-data.js',
   './lab/pitch-goi-von-core.js',
+  './lab/pitch-sa-ban-3d.js',
   './lab/pitch-goi-von-3d.js',
   './js/tranh-dong-co-dien.js',
   './js/three-d-stage.js',

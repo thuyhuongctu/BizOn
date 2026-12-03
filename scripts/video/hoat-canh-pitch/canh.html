@@ -60,6 +60,7 @@
 <script src="../../../js/vendor/three.min.js"></script>
 <script src="../../../js/tranh-dong-co-dien.js"></script>
 <script src="../../../lab/pitch-goi-von-data.js"></script>
+<script src="../../../lab/pitch-sa-ban-3d.js"></script>
 <script src="../../../lab/pitch-goi-von-3d.js"></script>
 </head>
 <body>
@@ -120,6 +121,8 @@
       if (s.loai === 'luot') p3.luotVai(s.vai);
       else if (s.loai === 'hoi') p3.hoi(s.id);
       else if (s.loai === 'pu') p3.phanUng(s.ds);
+      else if (s.loai === 'chieu') p3.trinhChieu(s.i);
+      else if (s.loai === 'votay') p3.voTay();
     }
   }
 
@@ -128,7 +131,7 @@
     $('tua-huy').textContent = kb.chu.huy; $('tua-lon').innerHTML = kb.chu.tua; $('tua-pill').textContent = kb.chu.pill;
     $('ket-lon').textContent = kb.chu.ket; $('ket-duong').innerHTML = kb.chu.duong;
     const hd = D.HOI_DONG.map(h => Object.assign({}, h, { anh: h.anh.replace(/^\.\.\//, GOC) }));
-    p3 = window.PitchPhong3D.mount($('c3'), { hoiDong: hd, lumina: GOC + 'assets/character/advisors/lumina-vest-cut.webp', lang: LANG, goc: GOC, mayQuay });
+    p3 = window.PitchPhong3D.mount($('c3'), { hoiDong: hd, lumina: GOC + 'assets/character/advisors/lumina-vest-cut.webp', lang: LANG, goc: GOC, mayQuay, doan: D.DOAN, bong: true });
     // chờ ảnh Hội đồng và tờ sprite của đội; khởi động: cho từng người bước lên/lùi về để nạp đủ tờ đi trước/đi sau
     const cho = async (f, ms) => { const t0 = Date.now(); while (!f() && Date.now() - t0 < ms) { DH.dat(DH.ms + 33); DH.buoc(); await new Promise(r => setTimeout(r, 15)); } };
     await cho(() => { const s = p3.trangThai(); return s.sanSang && s.doi.length === 5 && s.doi.every(d => d.sprite); }, 30000);
