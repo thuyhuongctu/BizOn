@@ -18,9 +18,10 @@ assert.ok(tour.includes("var phone = innerWidth < 640;") && tour.includes("botto
 assert.ok(tour.includes("document.body.classList.add('bp-tour-on')") && tour.includes("document.body.classList.remove('bp-tour-on')") && tour.includes('body.bp-tour-on #bz-dock-btn, body.bp-tour-on #bz-lang-hint { display: none !important; }'));
 assert.ok(tour.includes("block: innerWidth < 640 ? 'start' : 'center'"));
 for (const f of ['ben-phu-sa.html', 'ben-phu-sa-3d.html', 'ben-phu-sa-v8.html', 'Ben Phu Sa Game v4 Nhom.dc.html', 'js/bps3d.js', 'js/bps-hub-nhom.js', 'js/bps3d-v3.js']) {
-  const s = read(f); assert.ok(s.includes('phu-sa/huong-new-v3.webp') && !s.includes('phu-sa/huong-new-v2.webp'), f + ' chưa dùng ảnh Hương v3');
+  // 03/12/2026: ảnh Hương v4 (viền tóc mịn, không răng cưa) thay v3; v2, v3 giữ nguyên trong kho
+  const s = read(f); assert.ok(s.includes('phu-sa/huong-new-v4.webp') && !s.includes('phu-sa/huong-new-v3.webp') && !s.includes('phu-sa/huong-new-v2.webp'), f + ' chưa dùng ảnh Hương v4');
 }
-assert.ok(fs.existsSync(path.join(ROOT, 'assets/character/phu-sa/huong-new-v3.webp')) && fs.existsSync(path.join(ROOT, 'assets/character/phu-sa/huong-new-v2.webp')), 'ảnh v2 phải giữ nguyên, v3 là tệp mới');
+assert.ok(['v2', 'v3', 'v4'].every(v => fs.existsSync(path.join(ROOT, 'assets/character/phu-sa/huong-new-' + v + '.webp'))), 'ảnh v2, v3 phải giữ nguyên, v4 là tệp mới');
 assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 688, 'sw.js phải từ bizon-v688 trở lên');
 
 // --- 2 · trình duyệt ---
@@ -64,7 +65,7 @@ assert.ok(+(/CACHE = 'bizon-v(\d+)'/.exec(read('sw.js')) || [])[1] >= 688, 'sw.j
     const lab = new Int32Array(N), st = new Int32Array(N); let n = 0, maxs = 0;
     for (let s = 0; s < N; s++) { if (!m[s] || lab[s]) continue; n++; let sp = 0, sz = 0; st[sp++] = s; lab[s] = n; while (sp) { const q = st[--sp]; sz++; const px = q % W; for (const d of [px > 0 ? -1 : 0, px < W - 1 ? 1 : 0, -W, W]) { const r = q + d; if (d && r >= 0 && r < N && m[r] && !lab[r]) { lab[r] = n; st[sp++] = r; } } } maxs = Math.max(maxs, sz); }
     return { n, maxs };
-  }, BASE + '/assets/character/phu-sa/huong-new-v3.webp');
+  }, BASE + '/assets/character/phu-sa/huong-new-v4.webp');
   assert.equal(img.n, 1, 'ảnh Hương v3 phải là một mảng duy nhất, đang ' + img.n);
   assert.equal(errors.length, 0, 'lỗi JS: ' + errors.join(' | '));
   await browser.close();

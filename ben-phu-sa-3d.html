@@ -162,6 +162,7 @@ body:has(#ft-play:not(.hidden)) .vutru-goc{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./js/vendor/OrbitControls.js"}}</script>
 <script type="module" src="js/game3d-globe.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-chrome.css">
 <link rel="stylesheet" href="css/clay-tool-skin.css">
 <script src="js/capture-guard.js"></script>
 <style>
@@ -460,7 +461,7 @@ body:has(#ft-play:not(.hidden)) .vutru-goc{display:none!important}
       { img: 'assets/character/team/gia-han-cut.webp', name: 'Gia Hân', role: 'Thư ký', roleEn: 'Secretary' },
     ] },
     { name: 'Đội Phù Sa', nameEn: 'Phù Sa Team', icon: '🌾', members: [
-      { img: 'assets/character/phu-sa/huong-new-v3.webp', name: 'Hương', role: 'Nhà sáng lập', roleEn: 'Founder' },
+      { img: 'assets/character/phu-sa/huong-new-v4.webp', name: 'Hương', role: 'Nhà sáng lập', roleEn: 'Founder' },
       { img: 'assets/character/phu-sa/tu-new.png', name: 'Thầy Tú', role: 'Người đồng hành', roleEn: 'Co-founder' },
     ] },
   ];
@@ -1289,14 +1290,17 @@ body:has(#ft-play:not(.hidden)) .vutru-goc{display:none!important}
 })();
 </script>
 <script src="js/site-dock.js" defer></script>
-<script src="js/site-footer.js" defer></script>
-<script src="js/site-nav.js" defer></script>
+<!-- 03/12/2026 (chị báo chân trang khác các game khác): dùng menu + chân trang đất sét như ben-phu-sa.html, hub-3d.html, thay site-nav.js / site-footer.js -->
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-bridge.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
 <p class="text-center text-[10px] font-semibold max-w-2xl mx-auto px-5 pt-2" style="color:rgba(100,116,125,.85)"><span>✉️ Liên hệ · Contact:</span> <a href="mailto:bricoleur@bizonland.com" style="color:inherit;text-decoration:underline">bricoleur@bizonland.com</a></p>
 <p class="text-center text-[10px] font-semibold max-w-2xl mx-auto px-5 pt-2 pb-6" style="color:rgba(100,116,125,.75)">🎓 Trang web chỉ phục vụ mục đích giáo dục và nghiên cứu, không đại diện, không liên kết và không nhận tài trợ từ bất kỳ tổ chức chính trị nào. · This website serves educational and research purposes only and is not affiliated with any political organization.</p>
 <!-- Lối nhỏ về Vũ trụ (ngôn ngữ đất sét) — không phải thanh nav thể chế -->
 <a class="vutru-goc" href="universe.html" aria-label="Về Vũ trụ BizOn">
   <span class="vg-o" aria-hidden="true"></span><span>Vũ trụ</span>
 </a>
+<script src="js/bizon-clay-footer.js" defer></script>
 
 <script>
 (function () {

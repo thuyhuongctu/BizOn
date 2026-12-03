@@ -56,14 +56,26 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 <three-d-stage name="ghe-hang-bong-ben-phu-sa" background="transparent" autorotate></three-d-stage>
 <div id="cutout" style="position:fixed;inset:0;z-index:3;pointer-events:none">
   <img src="assets/doi-phu-sa-mat-ghe.png" alt="Thầy Tu Phan và Hương trên ghe" style="position:absolute;right:4vw;bottom:15vh;width:min(30vw,460px,calc(36vh * 1264 / 848));height:auto;filter:drop-shadow(0 14px 14px rgba(40,30,10,.3)) saturate(.95)">
-  <img src="assets/doi-5-nguoi.png" alt="Đội 5 người trên ghe" style="position:absolute;left:1vw;bottom:2vh;width:min(64vw,1000px,calc(64vh * 1376 / 768));height:auto;filter:drop-shadow(0 18px 18px rgba(40,30,10,.35))">
+  <img src="assets/doi-5-nguoi-v2.png" alt="Đội 5 người trên ghe" style="position:absolute;left:1vw;bottom:2vh;width:min(64vw,1000px,calc(64vh * 1376 / 768));height:auto;filter:drop-shadow(0 18px 18px rgba(40,30,10,.35))">
 </div>
 <div id="glow"></div>
-<div style="position:fixed;left:16px;top:16px;display:flex;gap:6px;z-index:5;font:700 13px/1 system-ui,sans-serif;white-space:nowrap">
+<div style="position:fixed;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 32px);z-index:5;font:700 13px/1 system-ui,sans-serif;white-space:nowrap">
+  <!-- 03/12/2026 (chị: mở bằng iPad thì không có nút trở lại): lối về Bến Phù Sa 3D; ẩn khi trang nằm trong khung (iframe) của ben-phu-sa-v8.html -->
+  <a id="ve-lai" href="../ben-phu-sa-3d.html" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border-radius:99px;background:#fff;color:#033337;text-decoration:none;box-shadow:0 4px 12px rgba(3,51,55,.18);font:inherit">← Về Bến Phù Sa</a>
   <button type="button" id="mode-img" style="padding:9px 14px;border:0;border-radius:99px;cursor:pointer;background:#fda127;color:#033337;font:inherit">Nhân vật ảnh gốc</button>
   <button type="button" id="mode-3d" style="padding:9px 14px;border:0;border-radius:99px;cursor:pointer;background:rgba(3,51,55,.78);color:#fff;font:inherit">Mô hình 3D</button>
   <button type="button" id="song" style="padding:9px 14px;border:0;border-radius:99px;cursor:pointer;background:rgba(3,51,55,.78);color:#fff;font:inherit">Tiếng chim: tắt</button>
 </div>
+<script>
+(function () {
+  var ve = document.getElementById('ve-lai'); if (!ve) return;
+  var trongKhung = false; try { trongKhung = window.self !== window.top; } catch (e) { trongKhung = true; }
+  if (trongKhung) { ve.hidden = true; ve.style.display = 'none'; return; }
+  ve.addEventListener('click', function (e) {   // đến từ một trang BizOn thì quay đúng trang ấy; mở thẳng thì về Bến Phù Sa 3D
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (x) {}
+  });
+})();
+</script>
 <script src="three-d-stage.js"></script>
 <script type="module">
 import { buildBoat } from './model-boat.js';
@@ -147,7 +159,7 @@ const huong = buildHuong(THREE, M), tu = buildTu(THREE, M);
 huong.scale.setScalar(1.3); tu.scale.setScalar(1.3);
 model.add(huong, tu);
 const hero = [model.children[0], huong, tu];
-const tex = new THREE.TextureLoader().load('assets/doi-5-nguoi.png');
+const tex = new THREE.TextureLoader().load('assets/doi-5-nguoi-v2.png');
 tex.anisotropy = 8; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
 tex.colorSpace = THREE.SRGBColorSpace;
 const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.02, toneMapped: false, depthWrite: false }));

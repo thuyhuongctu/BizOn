@@ -119,7 +119,7 @@ export function mount(el, init) {
   const fit = n => { const im = n.sp.material.map && n.sp.material.map.image; if (!im || !im.width) return; n.sp.scale.set(n.h * im.width / im.height, n.h, 1); };
   // Đội Demo Rồng Xanh (5 bạn) trên ghe mui neo gần bến nhà – như bps3d-v3.js
   const team5 = new THREE.Group(); team5.position.set(HOME[0] - 10, 0.1, HOME[1] - 6.8); scene.add(team5);
-  const sTeam = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('assets/character/phu-sa/doi-5-nguoi.png'), transparent: true, alphaTest: 0.4 })); sTeam.center.set(0.5, 0); sTeam.scale.set(8.6, 4.8, 1); team5.add(sTeam);
+  const sTeam = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex('assets/character/phu-sa/doi-5-nguoi-v2.png'), transparent: true, alphaTest: 0.4 })); sTeam.center.set(0.5, 0); sTeam.scale.set(8.6, 4.8, 1); team5.add(sTeam);
   const t5s = M(new THREE.CircleGeometry(3.4, 28), new THREE.MeshBasicMaterial({ color: 0x033337, transparent: true, opacity: 0.2 }), 0, 0.02, 0.4, team5); t5s.rotation.x = -Math.PI / 2; t5s.castShadow = false; t5s.scale.set(1, 0.4, 1);
 
   function mkLabel(n) { const b = document.createElement('div');

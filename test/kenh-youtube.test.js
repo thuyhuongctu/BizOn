@@ -17,7 +17,7 @@ assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 952, 'sw.js ≥ v95
 (async () => {
   const b = await chromium.launch();
   try {
-    for (const [url, lang, w, sel] of [['/index.html', 'vi', 360, '#clay-footer a.cf-yt'], ['/index.html', 'en', 1280, '#clay-footer a.cf-yt'], ['/am-nhac.html', 'vi', 390, '#clay-footer a.cf-yt'], ['/ben-phu-sa-3d.html', 'vi', 390, '#bz-footer a[href="' + YT + '"]']]) {
+    for (const [url, lang, w, sel] of [['/index.html', 'vi', 360, '#clay-footer a.cf-yt'], ['/index.html', 'en', 1280, '#clay-footer a.cf-yt'], ['/am-nhac.html', 'vi', 390, '#clay-footer a.cf-yt'], ['/ben-phu-sa-3d.html', 'vi', 390, '#clay-footer a.cf-yt']]) {
       const ctx = await b.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block' });
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
       await p.addInitScript(l => { try { localStorage.setItem('bizon-lang', l); localStorage.setItem('bizon-tour-seen', '1'); } catch (e) {} }, lang);
