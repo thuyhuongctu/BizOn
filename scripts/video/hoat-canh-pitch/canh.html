@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hoạt cảnh «Một vòng pitch mẫu»</title>
+<!-- Trang dựng hình cho scripts/video/dung-hoat-canh-pitch.mjs (03/12/2026): Phòng Hội đồng 3D thật của phòng luyện pitch
+     (lab/pitch-goi-von-3d.js, đội C-suite bằng tranh động) khổ 1920×1080, theo phong cách MV «The Symphony of Decisions»
+     (chữ tựa lớn, máy quay lướt cảnh, pháo giấy ở cảnh kết). Đồng hồ ảo: performance.now và requestAnimationFrame do script
+     điều khiển qua window.veKhung(t), nên mỗi khung hình là tất định. Lời đội trình bày là tên sáu đoạn của phòng pitch (DOAN),
+     không thêm nội dung kinh doanh bịa; câu hỏi và phản ứng của Hội đồng là giọng thu thật của tác giả. -->
+<link rel="stylesheet" href="../../../css/bizon-clay-fonts.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #EFE6D6; }
+  body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #033337; }
+  canvas#c3 { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+  canvas#phao { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .lop { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  /* chữ tựa kiểu MV: chữ trắng viền nâu, dải tên màu xanh đậm */
+  .tua-nen { position: absolute; left: 0; right: 0; top: 0; height: 560px; background: linear-gradient(180deg, rgba(3,51,55,.82) 0%, rgba(3,51,55,.6) 55%, rgba(3,51,55,0) 100%); }
+  .tua { position: absolute; left: 0; right: 0; top: 120px; text-align: center; }
+  .tua .lon { font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: 132px; line-height: 1.02; color: #fff;
+    letter-spacing: 1px; text-shadow: 0 6px 0 #8a5a2b, 0 10px 0 rgba(90,55,20,.55), 0 18px 40px rgba(0,0,0,.35); }
+  .tua .lon .vang { color: #FFD27A; }
+  .pill { display: inline-block; margin-top: 30px; padding: 16px 44px; border-radius: 999px; background: #1f6f6c; color: #fff; font-weight: 800; font-size: 46px;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 14px 30px rgba(0,0,0,.25); }
+  .huy { position: absolute; left: 46px; top: 40px; padding: 12px 26px; border-radius: 999px; background: #C62828; color: #fff; font-weight: 800; font-size: 34px;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.2); }
+  /* thẻ chuyển đoạn */
+  .chuyen { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); white-space: nowrap; padding: 18px 46px; border-radius: 999px;
+    background: rgba(3,51,55,.92); color: #fff; font-weight: 800; font-size: 50px; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+  .chuyen small { font-weight: 600; font-size: 38px; opacity: .85; margin-left: 14px; }
+  /* phụ đề người nói (dưới) */
+  .phude { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); width: 1500px; text-align: center; }
+  .phude .ai { display: inline-block; padding: 10px 28px; border-radius: 999px; font-weight: 800; font-size: 36px; color: #fff; background: #8C2F39;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); margin-bottom: 14px; }
+  .phude .ai.doi { background: #1f6f6c; } .phude .ai.lum { background: #b8860b; }
+  .phude .chu { background: rgba(255,250,240,.96); border-radius: 30px; padding: 22px 40px; font-weight: 700; font-size: 44px; line-height: 1.3; color: #1F2A44;
+    box-shadow: inset 0 -6px 0 rgba(110,70,30,.10), 0 18px 44px rgba(0,0,0,.22); }
+  .phude .chu em { font-style: normal; color: #8a6d3b; font-weight: 600; font-size: 36px; }
+  /* thẻ kết */
+  .ket-nen { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,51,55,.85) 0%, rgba(3,51,55,.6) 38%, rgba(3,51,55,0) 62%); }
+  .ket { position: absolute; left: 0; right: 0; top: 120px; text-align: center; }
+  .ket .lon { font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: 120px; color: #fff;
+    text-shadow: 0 6px 0 #8a5a2b, 0 10px 0 rgba(90,55,20,.55), 0 18px 40px rgba(0,0,0,.35); }
+  .ket .duong { display: inline-block; margin-top: 34px; padding: 18px 46px; border-radius: 30px; background: rgba(255,250,240,.96); font-weight: 800; font-size: 46px; color: #1F2A44;
+    box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+  .ket .duong b { color: #C62828; }
+  .moc { position: absolute; right: 26px; bottom: 18px; font-size: 24px; font-weight: 700; color: rgba(3,51,55,.75); }
+</style>
+<script>
+  // Đồng hồ ảo: trang không tự chạy theo giờ thật; script gọi window.veKhung(t) cho từng khung.
+  (function () {
+    let VT = 0, cbs = [];
+    performance.now = () => VT;
+    window.requestAnimationFrame = f => { cbs.push(f); return cbs.length; };
+    window.cancelAnimationFrame = () => {};
+    window.__dongHo = { dat(ms) { VT = ms; }, buoc() { const c = cbs; cbs = []; c.forEach(f => { try { f(VT); } catch (e) { console.error(e); } }); }, get ms() { return VT; } };
+  })();
+</script>
+<script src="../../../js/vendor/three.min.js"></script>
+<script src="../../../js/tranh-dong-co-dien.js"></script>
+<script src="../../../lab/pitch-goi-von-data.js"></script>
+<script src="../../../lab/pitch-goi-von-3d.js"></script>
+</head>
+<body>
+<canvas id="c3" width="1920" height="1080"></canvas>
+<div class="lop" id="l-tua"><div class="tua-nen"></div><div class="huy" id="tua-huy"></div><div class="tua"><div class="lon" id="tua-lon"></div><div class="pill" id="tua-pill"></div></div></div>
+<div class="lop" id="l-chuyen"><div class="chuyen" id="chuyen"></div></div>
+<div class="lop" id="l-phude"><div class="phude"><div class="ai" id="pd-ai"></div><div class="chu" id="pd-chu"></div></div></div>
+<canvas id="phao" width="1920" height="1080"></canvas>
+<div class="lop" id="l-ket"><div class="ket-nen"></div><div class="ket"><div class="lon" id="ket-lon"></div><div class="duong" id="ket-duong"></div></div></div>
+<div class="moc">© Bizonland</div>
+<script>
+(function () {
+  const D = window.PitchData, DH = window.__dongHo, GOC = '../../../';
+  const q = new URLSearchParams(location.search), LANG = q.get('lang') === 'en' ? 'en' : 'vi';
+  document.documentElement.lang = LANG;
+  let KB = null, T0 = 0, iSu = 0, tHien = 0, p3 = null;
+  const ease = k => k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
+  const lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  // Máy quay theo danh sách cảnh: mỗi cảnh { a, p, l, chuyen } – lướt từ vị trí cảnh trước tới p trong `chuyen` giây, rồi trôi nhẹ.
+  function viTri(t) {
+    const ds = KB.may; let i = 0; while (i + 1 < ds.length && ds[i + 1].a <= t) i++;
+    const s = ds[i], truoc = i > 0 ? cuoi(i - 1) : { p: s.p, l: s.l };
+    const k = ease((t - s.a) / (s.chuyen || 1.4)), troi = Math.min(Math.max(t - s.a, 0), 12) * (s.troi || 0.18);
+    const p = lerp(truoc.p, s.p, k), l = lerp(truoc.l, s.l, k);
+    return { p: [p[0], p[1], p[2] - troi], l };
+  }
+  function cuoi(i) { const s = KB.may[i], n = KB.may[i + 1]; const dt = n ? n.a - s.a : 0; return { p: [s.p[0], s.p[1], s.p[2] - Math.min(dt, 12) * (s.troi || 0.18)], l: s.l }; }
+  function mayQuay(_t, cam) { if (!KB) return; const v = viTri(tHien); cam.position.set(v.p[0], v.p[1], v.p[2]); cam.lookAt(v.l[0], v.l[1], v.l[2]); }
+
+  // ---------- pháo giấy (tất định theo t) ----------
+  const ph = document.getElementById('phao'), pg = ph.getContext('2d');
+  const MAU = ['#FDA127', '#C62828', '#1f6f6c', '#FFD27A', '#3f78c0', '#8a5aa0', '#7bbf6a'];
+  const HAT = Array.from({ length: 180 }, (_, i) => { const r = n => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); };
+    return { x: r(1) * 1920, tre: r(2) * 1.6, v: 220 + r(3) * 260, lac: 40 + r(4) * 80, f: 1 + r(5) * 2.5, w: 12 + r(6) * 12, h: 6 + r(7) * 8, mau: MAU[i % MAU.length], q: r(8) * 6 }; });
+  function vePhao(t) {
+    pg.clearRect(0, 0, 1920, 1080); if (!KB || t < KB.phao) return;
+    const s = t - KB.phao;
+    HAT.forEach(h => { const u = s - h.tre; if (u < 0) return; const y = -30 + u * h.v; if (y > 1110) return;
+      pg.save(); pg.translate(h.x + Math.sin(u * h.f) * h.lac, y); pg.rotate(h.q + u * h.f * 2); pg.fillStyle = h.mau; pg.fillRect(-h.w / 2, -h.h / 2, h.w, h.h); pg.restore(); });
+  }
+
+  // ---------- lớp chữ ----------
+  const $ = id => document.getElementById(id);
+  function mo(el, t, a, b, vao = 0.45, ra = 0.45) { const k = t < a || t > b ? 0 : Math.min(1, (t - a) / vao, (b - t) / ra); el.style.opacity = k.toFixed(3); return k; }
+  function veChu(t) {
+    const tu = KB.tua; mo($('l-tua'), t, tu.a, tu.b);
+    const k = KB.ket; const kk = mo($('l-ket'), t, k.a, k.b, 0.6, 0.5); $('l-ket').style.transform = 'translateY(' + ((1 - kk) * 30).toFixed(1) + 'px)';
+    const c = KB.chuyen.find(x => t >= x.a && t <= x.b); if (c) { $('chuyen').innerHTML = c.chu; mo($('l-chuyen'), t, c.a, c.b, 0.35, 0.35); } else $('l-chuyen').style.opacity = 0;
+    const p = KB.phude.find(x => t >= x.a && t <= x.b);
+    if (p) { const ai = $('pd-ai'); ai.textContent = p.ai; ai.className = 'ai ' + (p.loai || ''); $('pd-chu').innerHTML = p.chu; mo($('l-phude'), t, p.a, p.b, 0.25, 0.25); }
+    else $('l-phude').style.opacity = 0;
+  }
+
+  // ---------- sự kiện của phòng 3D ----------
+  function apSu(t) {
+    while (iSu < KB.su.length && KB.su[iSu].t <= t) {
+      const s = KB.su[iSu++];
+      if (s.loai === 'luot') p3.luotVai(s.vai);
+      else if (s.loai === 'hoi') p3.hoi(s.id);
+      else if (s.loai === 'pu') p3.phanUng(s.ds);
+    }
+  }
+
+  window.datKichBan = async function (kb) {
+    KB = kb;
+    $('tua-huy').textContent = kb.chu.huy; $('tua-lon').innerHTML = kb.chu.tua; $('tua-pill').textContent = kb.chu.pill;
+    $('ket-lon').textContent = kb.chu.ket; $('ket-duong').innerHTML = kb.chu.duong;
+    const hd = D.HOI_DONG.map(h => Object.assign({}, h, { anh: h.anh.replace(/^\.\.\//, GOC) }));
+    p3 = window.PitchPhong3D.mount($('c3'), { hoiDong: hd, lumina: GOC + 'assets/character/advisors/lumina-vest-cut.webp', lang: LANG, goc: GOC, mayQuay });
+    // chờ ảnh Hội đồng và tờ sprite của đội; khởi động: cho từng người bước lên/lùi về để nạp đủ tờ đi trước/đi sau
+    const cho = async (f, ms) => { const t0 = Date.now(); while (!f() && Date.now() - t0 < ms) { DH.dat(DH.ms + 33); DH.buoc(); await new Promise(r => setTimeout(r, 15)); } };
+    await cho(() => { const s = p3.trangThai(); return s.sanSang && s.doi.length === 5 && s.doi.every(d => d.sprite); }, 30000);
+    for (const v of ['cmo', 'cfo', 'ceo', 'coo', 'sec']) { p3.luotVai(v); await cho(() => false, 400); }
+    p3.luotVai(null); await cho(() => !p3.trangThai().doi.some(d => d.dangDi), 8000); await cho(() => false, 600);
+    p3.hoi(null); T0 = DH.ms + 33;
+    const s = p3.trangThai(); return { sanSang: s.sanSang, doi: s.doi.map(d => ({ vai: d.vai, sprite: d.sprite, x: d.x, z: d.z })) };
+  };
+  window.veKhung = function (t) {
+    tHien = t; apSu(t); DH.dat(T0 + t * 1000); DH.buoc(); veChu(t); vePhao(t);
+  };
+})();
+</script>
+</body>
+</html>

@@ -14,7 +14,8 @@
  * đồng, bằng tranh động của Bến BizOn (js/tranh-dong-co-dien.js, nạp trước tệp này; không có thì cảnh vẫn chạy, không có đội).
  * luotVai(vai): vai được Hội đồng hỏi (câu hỏi có trường vai; ceo_mo, ceo_chot → CEO) bước lên trong vòng sáng, bốn người còn lại mờ đi;
  * vai cũ đi về hàng. Phòng 3D chỉ hiện ở phần hỏi đáp nên «người đang nói» là người trả lời câu đang hỏi.
- * Dùng: PitchPhong3D.mount(canvas, { hoiDong, lumina, lang, doi, goc }) → { hoi(id), luotVai(vai), phanUng(ds), ngonNgu(l), trangThai(), dispose() } */
+ * 03/12/2026 (hoạt cảnh pitch, scripts/video/dung-hoat-canh-pitch.mjs): opts.mayQuay(t, cam) điều khiển máy quay thay cho đung đưa mặc định.
+ * Dùng: PitchPhong3D.mount(canvas, { hoiDong, lumina, lang, doi, goc, mayQuay }) → { hoi(id), luotVai(vai), phanUng(ds), ngonNgu(l), trangThai(), dispose() } */
 (function (root) {
   'use strict';
 
@@ -215,7 +216,7 @@
       coKhung();
       if (!tinh) {
         const t = (performance.now() - t0) / 1000;
-        cam.position.x = Math.sin(t * 0.25) * 1.2; cam.lookAt(0, 3.2, -1);
+        if (opts.mayQuay) opts.mayQuay(t, cam); else { cam.position.x = Math.sin(t * 0.25) * 1.2; cam.lookAt(0, 3.2, -1); }
         thanhVien.forEach(m => { const on = m.id === hoiId, s = on ? 1.08 + Math.sin(t * 2.2) * 0.015 : 1; const r = m.sp.scale.x / m.sp.scale.y; m.sp.scale.set(m.goc * s * r, m.goc * s, 1); });
       } else thanhVien.forEach(m => { const on = m.id === hoiId, s = on ? 1.08 : 1; const r = m.sp.scale.x / m.sp.scale.y; m.sp.scale.set(m.goc * s * r, m.goc * s, 1); });
       apDongTac(performance.now());
