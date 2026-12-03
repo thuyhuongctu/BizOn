@@ -50,8 +50,8 @@ mở bằng **mã lớp gắn với một giấy phép còn hạn**.
   ngày hết hạn thì tự lấy 6 tháng); gắn một mã lớp vào giấy phép khác; đổi ngày bật khóa.
 - **Sinh viên vào game:** gửi đường dẫn có mã lớp, ví dụ `https://bizonland.com/BizOn%20Game%203D.html?lop=KT330H-HK2`;
   sinh viên vào thẳng, không phải gõ. Mở không có mã thì gặp màn «Cần mã lớp» (gõ mã một lần; máy nhớ 10 ngày, kể cả khi mất mạng).
-  Mã lớp mẫu `DEMO-2026` luôn mở được. Trước ngày bật khóa, game chỉ hiện một dòng báo «Từ 02/12/2026 cần mã lớp», không chặn.
-- Trên máy chủ: migration `20261201000000_giay_phep.sql` và `20261202000000_giay_phep_demo.sql`, áp bằng workflow «Supabase – áp migration lên production» (gõ APPLY).
+  Mã lớp mẫu `DEMO-2026` chỉ mở Màn hình lớp học mẫu, không mở game có phí (từ 03/12/2026; muốn dùng thử game thì xin mã dùng thử). Trước ngày bật khóa, game chỉ hiện một dòng báo «Từ 02/12/2026 cần mã lớp», không chặn.
+- Trên máy chủ: migration `20261201000000_giay_phep.sql`, `20261202000000_giay_phep_demo.sql`, `20261202010000_bat_khoa_som.sql` và `20261203000000_an_ninh_ma_lop.sql`, áp bằng workflow «Supabase – áp migration lên production» (gõ APPLY).
 
 ## 3. Ba đối thủ ảo – hành vi chính xác
 

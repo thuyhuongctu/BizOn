@@ -249,7 +249,8 @@
   // Bài tình huống trước – sau (R2): một dòng cho mỗi câu trả lời; khoá ẩn danh = FNV-1a(email) và băm journey_id (khớp CSV trang Hành trình).
   function caseTaskCsv(code, rows) {
     const D = window.BizOnCaseTaskData, fnv = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
-    const cell = v => { const s = String(v == null ? '' : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    // ô chữ bắt đầu bằng = + - @ (sinh viên gõ) thêm dấu ' để Excel không chạy như công thức; số âm giữ nguyên (rà an ninh 03/12/2026, SEC-005)
+    const cell = v => { let s = String(v == null ? '' : v); if (/^[\t\r\n ]*[=+\-@]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const head = ['class', 'student_key', 'team', 'phase', 'form', 'item', 'mech', 'choice', 'expected', 'aligned', 'logic', 'why', 'duration_s', 'explain_condition', 'journey_hash', 'submitted_at', 'answers_version'];
     const lines = [head.join(',')];
     for (const r of rows || []) {
