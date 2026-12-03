@@ -7,11 +7,13 @@
 //  - Hơn 20 tuyến tàu mẹ đi thẳng sang châu Âu, bờ Đông và bờ Tây Hoa Kỳ: 22 tuyến đầu tháng 10/2024 (Cảng vụ Hàng hải Vũng Tàu, Vietnamnet).
 //  - Phí lưu container/lưu bãi khoảng 75–300 USD/container/ngày sau thời gian miễn phí (biểu phí hãng tàu 2025, nhà giao nhận).
 //  - Incoterms 2020: FOB và CIF đều chuyển rủi ro khi hàng đã xếp lên tàu ở cảng đi.
+//  - Rà lại 03/12/2026: tháng 3/2026 cụm cảng có 48 tuyến container quốc tế mỗi tuần, trong đó hơn 20 tuyến tàu mẹ đi thẳng châu Âu
+//    và hai bờ nước Mỹ; luồng sâu −14 m đến −15,5 m, đã đón tàu tới 234.000 DWT (SGGP, đăng lại trên vimc.co ngày 09/3/2026).
 
 const CARDS = [
   { key: 'crane', icon: '🏗️', t: ['Cầu cảng nước sâu', 'Deep-water berth'],
-    b: ['Cái Mép – Thị Vải là cụm cảng nước sâu ở cửa sông Thị Vải, phía đông nam TP. Hồ Chí Minh. Tàu mẹ cỡ lớn cập thẳng; cụm cảng có hơn 20 tuyến đi thẳng sang châu Âu và hai bờ nước Mỹ. Hàng không phải chuyển tải qua một cảng trung chuyển khác, nên bớt một chặng: ít ngày hơn, ít phí hơn, ít rủi ro hư hỏng hơn.',
-        'Cái Mép – Thị Vải is a deep-water port cluster at the mouth of the Thị Vải river, south-east of Ho Chi Minh City. Large mother vessels call directly, and the cluster runs more than 20 direct services to Europe and both US coasts. Cargo skips a transhipment hub, so there is one leg less: fewer days, lower fees and less risk of damage.'],
+    b: ['Cái Mép – Thị Vải là cụm cảng nước sâu ở cửa sông Thị Vải, phía đông nam TP. Hồ Chí Minh. Tàu mẹ cỡ lớn cập thẳng: đầu năm 2026 cụm cảng có 48 tuyến container quốc tế mỗi tuần, trong đó hơn 20 tuyến tàu mẹ đi thẳng sang châu Âu và hai bờ nước Mỹ. Hàng không phải chuyển tải qua một cảng trung chuyển khác, nên bớt một chặng: ít ngày hơn, ít phí hơn, ít rủi ro hư hỏng hơn.',
+        'Cái Mép – Thị Vải is a deep-water port cluster at the mouth of the Thị Vải river, south-east of Ho Chi Minh City. Large mother vessels call directly: in early 2026 the cluster had 48 international container services a week, more than 20 of them direct mother-vessel services to Europe and both US coasts. Cargo skips a transhipment hub, so there is one leg less: fewer days, lower fees and less risk of damage.'],
     q: ['Câu hỏi cho COO: nếu bán hàng sang châu Âu, đi thẳng từ Cái Mép hay chuyển tải sẽ hợp với đơn hàng của đội hơn?', 'Question for the COO: for an order to Europe, would a direct call from Cái Mép or a transhipment route suit our team better?'] },
   { key: 'ship', icon: '🚢', t: ['Tàu container và TEU', 'Container ships and TEU'],
     b: ['Tháng 3/2023, cụm cảng Cái Mép đón một tàu 24.188 TEU – tàu container nước ngoài lớn nhất từng cập cảng Việt Nam tính tới lúc đó. 1 TEU là một container 20 feet; container 40 feet (FEU) bằng 2 TEU. Tàu càng lớn thì chi phí chở mỗi container càng thấp (lợi thế quy mô), nhưng chỉ cảng nước sâu mới đón được.',
@@ -37,7 +39,13 @@ const SA_BAN_CARD = { icon: '🗺️', t: ['Sa bàn Cảng Cái Mép – Thị V
   b: ['Sa bàn thu nhỏ một cụm cảng nước sâu: tàu mẹ cập cầu cảng, cần cẩu giàn bốc container từ tàu lên bờ, bãi container xếp tầng, xe đầu kéo chở hàng ra vào qua cổng hải quan. Hàng xuất khẩu đi theo đúng thứ tự ấy, chỉ ngược chiều: từ cổng vào bãi, lên tàu, rồi ra biển.',
       'A miniature deep-water port: a mother vessel at the berth, gantry cranes lifting containers between ship and quay, stacked container yards, and trucks moving cargo in and out through the customs gate. Export cargo follows the same steps in reverse: through the gate, into the yard, onto the ship and out to sea.'],
   q: ['Chạm từng phần của khu cảng đất sét (cần cẩu, tàu, bãi, hải quan, biển «Cảng tắc?») để đọc thẻ kiến thức.', 'Tap each part of the clay port (crane, ship, yard, customs, the «Port jam?» sign) to read its knowledge card.'] };
-const SRC = ['Nguồn: SGGP (2023), Cảng vụ Hàng hải Vũng Tàu (2024), Vietnamnet; biểu phí lưu container của hãng tàu (2025); Incoterms 2020.', 'Sources: SGGP (2023), Vũng Tàu Maritime Administration (2024), Vietnamnet; carrier demurrage & detention tariffs (2025); Incoterms 2020.'];
+const SRC = ['Nguồn: SGGP (2023), Cảng vụ Hàng hải Vũng Tàu (2024), Vietnamnet, VIMC/SGGP (3/2026); biểu phí lưu container của hãng tàu (2025); Incoterms 2020.', 'Sources: SGGP (2023), Vũng Tàu Maritime Administration (2024), Vietnamnet, VIMC/SGGP (3/2026); carrier demurrage & detention tariffs (2025); Incoterms 2020.'];
+// 03/12/2026 (phương án B ngày 22/11/2026, chị cho làm phần còn trong kế hoạch cũ): mọi thẻ có nút xem video «Cảng Cái Mép».
+// Bấm mới tải: ảnh đầu thẻ đổi thành video. VI: bản giọng tác giả (-v2); EN: bản tiếng Anh. Phụ đề bật sẵn đúng ngôn ngữ.
+const VID = {
+  vi: { src: 'assets/video/cang-cai-mep-vi-v2-720p.mp4', sub: 'assets/video/subs/cang-cai-mep-vi-v2.vi.vtt', poster: 'assets/video/cang-cai-mep-poster-v2.webp', lang: 'vi', nhan: 'Tiếng Việt', s: 91 },
+  en: { src: 'assets/video/cang-cai-mep-en-720p.mp4', sub: 'assets/video/subs/cang-cai-mep-en.en.vtt', poster: 'assets/video/cang-cai-mep-en-poster.webp', lang: 'en', nhan: 'English', s: 86 },
+};
 
 export function buildPort(ctx) {
   const { THREE, scene, hq, camera, canvas, T } = ctx;
@@ -117,6 +125,8 @@ export function buildPort(ctx) {
       + '#cmCard[hidden]{display:none}#cmCard h4{margin:0 48px 6px 0;font-size:16px;color:#1f6f8a}#cmCard p{margin:0 0 8px}#cmCard .cm-q{background:#eef6f6;border-radius:12px;padding:6px 9px}#cmCard small{display:block;color:#6b5b47;font-size:12px}'
       + '#cmCard .cm-go{display:block;width:100%;min-height:44px;margin:4px 0 8px;border:0;border-radius:14px;background:#1f6f8a;color:#fff;font:inherit;font-weight:800;cursor:pointer}'
       + '#cmCard .cm-img{display:block;width:calc(100% + 28px);margin:-12px -14px 10px;height:118px;object-fit:cover;border-radius:15px 15px 0 0;background:#e6d6bf}'
+      + '#cmCard video.cm-img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#1b2433}'
+      + '#cmCard .cm-vid{display:block;width:100%;min-height:44px;margin:0 0 8px;border:2px solid #1f6f8a;border-radius:14px;background:#fff;color:#1f6f8a;font:inherit;font-weight:800;cursor:pointer}'
       + '#cmCard .cm-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#efe3cf;color:#2c3552;font-size:18px;cursor:pointer}'
       + 'body.room #cmCard,body.arena #cmCard,body.login3d #cmCard,body.evt #cmCard{display:none!important}';
     document.head.appendChild(st);
@@ -131,17 +141,30 @@ export function buildPort(ctx) {
   const portOpen = () => { const P = portApi(); try { return !!(P && P.now && P.now()); } catch (e) { return false; } };
   function open(key) {
     const c = key === 'saban' ? SA_BAN_CARD : CARDS.find(x => x.key === key); if (!c) return false;
-    card.dataset.k = key;
+    dungVideo(); card.dataset.k = key;
     const go = key === 'customs' && portOpen();
     card.innerHTML = `<img class="cm-img" src="${SA_BAN}" alt="${esc(L(SA_BAN_CARD.t))}" width="1376" height="768"><button type="button" class="cm-x" aria-label="${esc(T('Đóng', 'Close'))}">✕</button><h4>${c.icon} ${esc(L(c.t))}</h4><p>${esc(L(c.b))}</p>`
+      + `<button type="button" class="cm-vid">${esc(T('▶ Xem video «Cảng Cái Mép» (' + VID.vi.s + ' giây)', '▶ Watch the video «Cái Mép Port» (' + VID.en.s + ' s)'))}</button>`
       + (go ? `<button type="button" class="cm-go">${esc(T('🚢 Ra quyết định: xử lý hàng kẹt ở Cái Mép', '🚢 Make the decision: cargo stuck at Cái Mép'))}</button>` : '')
       + `<p class="cm-q">${esc(L(c.q))}</p><small>${esc(L(SRC))}</small>`;
     card.querySelector('.cm-x').onclick = close;
+    card.querySelector('.cm-vid').onclick = xemVideo;
     const b = card.querySelector('.cm-go');
     if (b) b.onclick = () => { close(); if (typeof window.__openTab === 'function') window.__openTab('decisions'); setTimeout(() => { const P = portApi(); if (P && P.focus) P.focus(); }, 450); };
     card.hidden = false; return true;
   }
-  function close() { card.hidden = true; delete card.dataset.k; }
+  function xemVideo() {
+    const v = VID[T('vi', 'en')] || VID.vi, img = card.querySelector('img.cm-img'), nut = card.querySelector('.cm-vid');
+    const el = document.createElement('video');
+    el.className = 'cm-img'; el.controls = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); el.poster = v.poster; el.src = v.src;
+    el.setAttribute('aria-label', T('Video «Cảng Cái Mép»', 'Video «Cái Mép Port»'));
+    const tr = document.createElement('track'); tr.kind = 'subtitles'; tr.srclang = v.lang; tr.label = v.nhan; tr.src = v.sub; tr.default = true; el.appendChild(tr);
+    if (img) img.replaceWith(el); else card.prepend(el);
+    if (nut) nut.remove();
+    try { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+  }
+  function dungVideo() { const v = card.querySelector('video'); if (v) try { v.pause(); } catch (e) {} }
+  function close() { dungVideo(); card.hidden = true; delete card.dataset.k; }
   const relang = () => { if (!card.hidden && card.dataset.k) open(card.dataset.k); };
 
   // Chạm: chỉ khi vật gần nhất dưới ngón tay thuộc khu cảng

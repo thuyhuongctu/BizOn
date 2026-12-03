@@ -4,7 +4,7 @@
 
 **Ngày tạo**: 2026-11-16
 
-**Trạng thái**: Đã làm xong. Câu chuyện 1 (khu Cảng Cái Mép – Thị Vải trong Bật Nghiệp 3D) gộp #1127; câu chuyện 2 (quyết định ở cảng vụ 5) gộp #1142; phần giới thiệu trên trang hướng dẫn gộp #1128. Còn chờ: video giới thiệu cảng (đang làm). Cập nhật 21/11/2026.
+**Trạng thái**: Đã làm xong. Câu chuyện 1 (khu Cảng Cái Mép – Thị Vải trong Bật Nghiệp 3D) gộp #1127; câu chuyện 2 (quyết định ở cảng vụ 5) gộp #1142, luật tính từ 20/11/2026; phần giới thiệu trên trang hướng dẫn gộp #1128. Làm thêm sau đặc tả: bàn sa bàn trong khu cảng (#1198, chị chọn phương án A ngày 22/11/2026); video giới thiệu VI/EN (#1186), bản tiếng Việt giọng tác giả (#1299); video gắn vào thẻ kiến thức trong game và số liệu cảng cập nhật 2026 (phương án B, 03/12/2026). Cập nhật 03/12/2026.
 
 **Đầu vào**: Ngày 16/11/2026 chị nhắn «Hộ chiếu thương hiệu và thử đề xuất làm cảng cái Mép trong game bật nghiệp».
 Em đề xuất hai bước. Chị trả lời cùng ngày: «Cảng cái mép là cả 2 bước».
