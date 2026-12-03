@@ -165,7 +165,10 @@
   };
   const KET_CHUNG = { vi: 'Cảm ơn đội đã pitch. Hãy xem lại bảng tổng kết cùng giảng viên.', en: 'Thank you for your pitch. Go through the summary with your instructor.' };
 
-  const DATA = { GOP_Y, KET_CHUNG, PHIEN_BAN, DOAN, LUAT, VAI, PASTOR, HOI_DONG, CAU_HOI, TIEU_CHI, NGANH, TINH_CACH, DONG_TAC, PHAN_UNG, GIAY_TRA_LOI_SOM, CAU_VAN, GHI_CHU_PHAN_UNG };
+  /** Giọng thu thật (03/12/2026, tác giả thu theo kịch bản «thu-am-phong-pitch-vi.txt»): mã câu có tệp ../assets/audio/pitch/<lang>/<mã>.mp3.
+   *  Câu hỏi dùng id; phản ứng dùng 'R-' + tinHieu + '-' + ai gốc trong bảng (nguoi-hoi, lumina, minh-khang hay id người hỏi). Câu chưa có tệp thì đọc bằng giọng trình duyệt. */
+  const GHI_AM = { vi: ["P-ceo-1", "P-ceo-2", "P-cmo-1", "P-cmo-2", "P-cfo-1", "P-coo-1", "P-sec-1", "A-ceo-1", "A-cmo-1", "R-bat-dau-cau-victor-lam", "A-cmo-2", "A-cfo-1", "A-coo-1", "A-coo-2", "A-sec-1", "S-ceo-1", "S-sec-1", "S-ceo-2", "S-cmo-1", "S-cfo-1", "S-coo-1", "T-ceo-1", "T-cmo-1", "T-cfo-1", "T-cfo-2", "T-coo-1", "T-sec-1", "T-sec-2", "O-ceo-1", "O-cmo-1", "O-cfo-1", "O-cfo-2", "O-coo-1", "O-sec-1", "R-ceo-1", "R-ceo-2", "R-cmo-1", "R-cfo-1", "R-cfo-2", "R-coo-1", "R-sec-1", "R-bat-dau-cau-tu-phan", "R-bat-dau-cau-minh-khang", "R-lech-so-minh-khang", "R-con-10-nguoi-hoi", "R-qua-gio-lumina", "R-qua-gio-nguoi-hoi", "R-tra-loi-som-nguoi-hoi", "R-tu-tin-nguoi-hoi", "R-chua-chac-nguoi-hoi"], en: [] };
+  const DATA = { GHI_AM, GOP_Y, KET_CHUNG, PHIEN_BAN, DOAN, LUAT, VAI, PASTOR, HOI_DONG, CAU_HOI, TIEU_CHI, NGANH, TINH_CACH, DONG_TAC, PHAN_UNG, GIAY_TRA_LOI_SOM, CAU_VAN, GHI_CHU_PHAN_UNG };
   if (typeof module === 'object' && module.exports) module.exports = DATA;
   else root.PitchData = DATA;
 })(typeof self !== 'undefined' ? self : this);
