@@ -199,3 +199,11 @@ Dò liên kết trên `index.html`, `games.html`, `giai-phap.html`, `huong-dan.h
 - Phòng Hội đồng 3D chỉ hiện ở phần **Hội đồng hỏi** (phần trình bày chạy đồng hồ trên trang 2D). Vì vậy «người đang nói»
   trong Câu chuyện 1 là **vai được Hội đồng hỏi** ở câu hiện tại: vai đó bước lên vòng sáng, các vai khác đứng tối hơn ở hàng sau.
 - Bảng tên của Hội đồng nâng lên trên đầu các thành viên để đội đứng phía trước không che.
+
+### Ghi chú khi làm PR 2 (03/12/2026)
+
+- Ghế CEO trong mô hình quay lưng vào bàn (xoay ngược 180°): đã sửa cho quay mặt vào bàn như bốn ghế kia. Thảm nới từ 3,0 × 2,1
+  lên 3,9 × 3,1 để năm người đứng sau ghế vẫn trên thảm.
+- Đứng yên bằng khung đầu của tờ đi trông như đang bước dở; `js/tranh-dong-co-dien.js` nay tự chọn khung có hai bàn chân khép nhất
+  (đo ở 12 % dưới cùng của hình) làm dáng đứng. Áp cho cả phòng pitch.
+- `js/three-d-stage.js` có thêm móc `moiKhung(fn)` (gọi mỗi khung hình) để cập nhật tranh động; Xưởng gốm (PR 4) dùng lại.

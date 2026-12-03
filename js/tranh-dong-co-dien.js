@@ -6,7 +6,7 @@
  *   • Tấm tranh dựng đứng, luôn quay mặt về máy quay. Hướng nhân vật (huong, rad; 0 = nhìn về +z) so với hướng về máy quay
  *     quyết định tờ: quay lưng → «di-sau», nghiêng → «di-ngang» (đi sang trái thì lật gương), nhìn về máy quay → «di-truoc».
  *   • Đang đi: 24 khung/giây nhân theo tốc độ / 1,15 (kẹp 0,6–1,7), tốc độ chuẩn 1,15 đơn vị/giây × hệ số cảnh.
- *   • Đứng: nhinMay(true) thì thở bằng tờ «dung» (phát qua lại); không thì giữ khung đầu của tờ theo hướng (đứng quay lưng…).
+ *   • Đứng: nhinMay(true) thì thở bằng tờ «dung» (phát qua lại); không thì giữ khung chân khép nhất của tờ theo hướng (đứng quay lưng…).
  *   • Ảnh gốc tĩnh (assets/character/solid/<vai>.webp) hiện trước; tờ sprite tải xong thì thay; tải hỏng thì giữ ảnh tĩnh.
  *   • Giảm chuyển động: khung đầu, không thở, diToi() đặt thẳng tới đích.
  * Dùng: <script src="js/tranh-dong-co-dien.js"></script>, rồi BizOnTranhDong.tao(THREE, 'cfo', { heSo: 3.6, goc: '../' })   (goc: đường dẫn tới gốc trang web) →
@@ -37,8 +37,30 @@
     },
     nhip: function (toc, tocChuan) { return Math.max(0.6, Math.min(1.7, toc / (tocChuan || TOC_DI))); },
     khungCua: function (j, k) { var K = j.khung; if (!j.quaLai || K < 3) return ((k % K) + K) % K; var m = k % (2 * K - 2); return m < K ? m : 2 * K - 2 - m; },
-    caoCanh: function (id, heSo) { return (CAO_TRANH[id] || 1.15) * 1.05 * (heSo || 1); }
+    caoCanh: function (id, heSo) { return (CAO_TRANH[id] || 1.15) * 1.05 * (heSo || 1); },
+    /* Dáng đứng trên tờ đi: khung có hai bàn chân khép nhất (doRong[k] = bề ngang vùng chân của khung k, px). Khung đầu của
+       tờ đi thường đang sải bước, đứng yên bằng khung ấy trông như đi dở (Bàn họp 3D, 03/12/2026). */
+    khungChanKhep: function (doRong) {
+      var k = 0; for (var i = 1; i < (doRong || []).length; i++) if (doRong[i] < doRong[k]) k = i; return k;
+    }
   };
+
+  // Đo bề ngang vùng chân (12 % dưới cùng của phần có hình) ở mỗi khung của một tờ sprite. Lỗi (ảnh chưa giải mã…) thì trả [].
+  function doChan(img, j) {
+    try {
+      var cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+      var c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(img, 0, 0);
+      var out = [], W = j.rong, H = j.cao;
+      for (var k = 0; k < j.khung; k++) {
+        var d = c.getImageData((k % j.cot) * W, Math.floor(k / j.cot) * H, W, H).data, day = -1;
+        for (var y = H - 1; y >= 0 && day < 0; y--) for (var x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 100) { day = y; break; }
+        var tr = W, ph = -1, tren = Math.max(0, day - Math.round(H * 0.12));
+        for (var y2 = tren; y2 <= day; y2++) for (var x2 = 0; x2 < W; x2 += 2) if (d[(y2 * W + x2) * 4 + 3] > 100) { if (x2 < tr) tr = x2; if (x2 > ph) ph = x2; }
+        out.push(day < 0 ? W : ph - tr);
+      }
+      return out;
+    } catch (e) { return []; }
+  }
 
   function tao(THREE, id, opts) {
     opts = opts || {};
@@ -47,7 +69,7 @@
     var g = new THREE.Group(); g.name = 'tranh-dong-' + id;
     var vl = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false, depthWrite: true });
     var tam = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), vl); tam.visible = false; tam.renderOrder = 2; g.add(tam);
-    var bong = new THREE.Mesh(new THREE.CircleGeometry(0.26 * heSo, 20), new THREE.MeshBasicMaterial({ color: 0x2a2010, transparent: true, opacity: 0.22, depthWrite: false }));
+    var bong = new THREE.Mesh(new THREE.CircleGeometry(0.2 * heSo, 20), new THREE.MeshBasicMaterial({ color: 0x2a2010, transparent: true, opacity: 0.22, depthWrite: false }));
     bong.rotation.x = -Math.PI / 2; bong.position.y = 0.02 * heSo; bong.scale.y = 0.6; g.add(bong);
     var nap = new THREE.TextureLoader(), to = {}, dangNap = {}, tinh = null, coSprite = false, hong = false;
     var huong = 0, dich = null, xongCb = null, nhin = false, toHien = 'di-sau', lat = 1, dem = 0, khung = 0, dangDi = false, toc = 0;
@@ -64,7 +86,10 @@
       if (typeof fetch !== 'function') return (dangNap[t] = Promise.reject(new Error('khong co fetch')));
       dangNap[t] = fetch(core.tep(id, t, goc) + '.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
         .then(function (j) { return new Promise(function (ok, loi) {
-          nap.load(core.tep(id, t, goc) + '.webp', function (tx) { tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = THREE.RepeatWrapping; to[t] = { t: tx, j: j }; ok(); }, undefined, loi);
+          nap.load(core.tep(id, t, goc) + '.webp', function (tx) {
+            tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = THREE.RepeatWrapping;
+            to[t] = { t: tx, j: j, dung: t.indexOf('di-') === 0 ? core.khungChanKhep(doChan(tx.image, j)) : 0 }; ok();
+          }, undefined, loi);
         }); });
       return dangNap[t];
     }
@@ -91,7 +116,7 @@
       diToi: function (x, z, xong) {
         xongCb = xong || null;
         if (giam) { g.position.set(x, 0, z); dich = null; dangDi = false; if (xongCb) { var c = xongCb; xongCb = null; c(); } return api; }
-        dich = { x: x, z: z }; return api;
+        dich = { x: x, z: z }; dangDi = true; return api;   // đang đi ngay từ lúc nhận lệnh, không đợi khung hình kế
       },
       sang: function (on) { vl.color.setHex(on ? 0xFFFFFF : 0x8E8A84); vl.needsUpdate = true; return api; },
       /* dt: giây; camera: máy quay three.js. Trả true khi còn chuyển động (cần vẽ tiếp). */
@@ -116,12 +141,12 @@
           if (toHien !== 'dung') dem = 0; else if (!giam) dem += dt * to.dung.j.fps;
           t = 'dung'; l = 1; if (giam) dem = 0;
         } else {
-          var t3 = coSan(t); if (t3 !== t) l = 1; t = t3 || toHien; dem = 0;   // đứng: khung đầu của tờ theo hướng (vd đứng quay lưng)
+          var t3 = coSan(t); if (t3 !== t) l = 1; t = t3 || toHien; dem = (to[t] && to[t].dung) || 0;   // đứng: khung chân khép của tờ theo hướng (vd đứng quay lưng)
         }
         ve(t, l, Math.floor(dem));
         return dangDi || (nhin && !giam);
       },
-      thongSo: function () { return { id: id, to: toHien, lat: lat, khung: khung, dangDi: dangDi, sprite: coSprite, hong: hong, x: g.position.x, z: g.position.z, mau: vl.color.getHex(), cao: cao }; },
+      thongSo: function () { return { id: id, to: toHien, lat: lat, khung: khung, dangDi: dangDi, sprite: coSprite, hong: hong, x: g.position.x, z: g.position.z, mau: vl.color.getHex(), cao: cao, anh: vl.map ? (vl.map === tinh ? 'tinh' : 'sprite') : null, hien: tam.visible, bong: !!bong.parent }; },
       huy: function () { Object.keys(to).forEach(function (k) { to[k].t.dispose(); }); if (tinh) tinh.dispose(); vl.dispose(); tam.geometry.dispose(); bong.geometry.dispose(); bong.material.dispose(); }
     };
     return api;

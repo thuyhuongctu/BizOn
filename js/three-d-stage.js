@@ -27,6 +27,7 @@
     el._lastX = 0;
     el._lastY = 0;
     el._idle = 0;
+    el._moiKhung = [];   // hàm gọi mỗi khung hình: fn(dt, camera) – đặc tả 018 (nhân vật tranh động đứng trong cảnh)
     var readyResolve;
     el.ready = new Promise(function (res) { readyResolve = res; });
     el._readyResolve = readyResolve;
@@ -136,12 +137,13 @@
         el._theta += dt * 0.24;
         el._updateCamera();
       }
+      for (var i = 0; i < el._moiKhung.length; i++) { try { el._moiKhung[i](dt, camera); } catch (err) {} }
       renderer.render(scene, camera);
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
 
-    this._readyResolve({ THREE: THREE });
+    this._readyResolve({ THREE: THREE, camera: camera, canvas: canvas, scene: scene });
   };
 
   ThreeDStage.prototype._updateCamera = function () {
@@ -153,6 +155,9 @@
     );
     this._camera.lookAt(this._target);
   };
+
+  // Gọi fn(dt, camera) trước mỗi lần vẽ (ví dụ cập nhật tranh động js/tranh-dong-co-dien.js). Lỗi trong fn không dừng vòng vẽ.
+  ThreeDStage.prototype.moiKhung = function (fn) { if (typeof fn === 'function') this._moiKhung.push(fn); return this; };
 
   // Thay vật thể đang hiển thị và tự canh camera vừa khung theo bounding box.
   ThreeDStage.prototype.setObject = function (obj) {

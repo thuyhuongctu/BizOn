@@ -20,7 +20,13 @@
   #cap b{display:block;font-size:14px;font-weight:800}
   #cap span{display:block;font-size:11px;color:rgba(3,51,55,.6);margin-top:2px;line-height:1.4}
   #back{position:fixed;left:16px;bottom:16px;z-index:5;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px -6px rgba(0,102,135,.25)}
+  #nhan{position:fixed;z-index:4;transform:translate(-50%,-100%);pointer-events:none;background:rgba(255,255,255,.94);border-radius:14px;padding:6px 12px;text-align:center;box-shadow:0 8px 20px -6px rgba(0,102,135,.3);white-space:nowrap}
+  #nhan b{display:block;font-size:14px;font-weight:800}
+  #nhan span{display:block;font-size:12px;color:rgba(3,51,55,.7)}
+  #nhan[hidden]{display:none}
   html[data-theme="dark"] body{background:#1b1712}
+  html[data-theme="dark"] #nhan{background:rgba(14,42,51,.94);color:#d6ecf0}
+  html[data-theme="dark"] #nhan span{color:rgba(214,236,240,.75)}
   html[data-theme="dark"] #cap,html[data-theme="dark"] #back{background:rgba(14,42,51,.88);color:#d6ecf0}
   html[data-theme="dark"] #cap span{color:rgba(214,236,240,.6)}
 </style>
@@ -31,9 +37,11 @@
 <three-d-stage name="bizon-strategy-table" background="#f3eee6" autorotate></three-d-stage>
 <div id="cap"><b>🪑 Bàn Họp Chiến Lược 3D</b><span>Trứng phục sinh nhỏ, ngoài lề hành trình chính – kéo để xoay, lăn chuột/chụm 2 ngón để phóng to.</span></div>
 <a id="back" href="hub-3d.html">← Về Bến BizOn</a>
+<div id="nhan" role="status" hidden><b></b><span></span></div>
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/three-d-stage.js"></script>
+<script src="js/tranh-dong-co-dien.js"></script>
 <script>
 (function () {
   'use strict';
@@ -84,7 +92,7 @@
     }
 
     // ---- Thảm sàn (làm bệ để in 3D được)
-    add('rug', slab(3.0, 2.1, 0.5, 0.03, 0.012), M.cream, 0, 0, 0);
+    add('rug', slab(3.9, 3.1, 0.6, 0.03, 0.012), M.cream, 0, 0, 0);   // 03/12/2026: rộng hơn để năm vai đứng sau ghế vẫn trên thảm
     var F = 0.03;
 
     // ---- Bàn họp
@@ -143,7 +151,7 @@
 
     // ---- Chỗ ngồi: máy tính bảng + tách trà, một bộ mỗi ghế
     var seats = [
-      { name: 'CEO', x: -TL / 2 - 0.32, z: 0, ry: Math.PI / 2 },
+      { name: 'CEO', x: -TL / 2 - 0.32, z: 0, ry: -Math.PI / 2 },   // lưng ghế (+z cục bộ) quay ra ngoài như bốn ghế kia; trước 03/12/2026 ghế CEO quay lưng vào bàn
       { name: 'CFO', x: -0.45, z: TW / 2 + 0.3, ry: 0 },
       { name: 'CMO', x: 0.45, z: TW / 2 + 0.3, ry: 0 },
       { name: 'COO', x: -0.45, z: -TW / 2 - 0.3, ry: Math.PI },
@@ -199,6 +207,49 @@
     [[0, 0.36, 0, 0.13], [0.08, 0.3, 0.05, 0.09], [-0.07, 0.31, -0.05, 0.1], [0.02, 0.46, -0.02, 0.09]].forEach(function (leaf, i) {
       add('plant_leaf_' + i, new THREE.SphereGeometry(leaf[3], 28, 18), M.teal, leaf[0], leaf[1], leaf[2], plant);
     });
+
+    // ---- Đội C-suite đứng sau ghế của mình (đặc tả 018, câu chuyện 2): tranh động js/tranh-dong-co-dien.js,
+    //      nhìn vào bàn; bấm vào một người thì người đó quay ra nhìn máy quay và hiện tên, vai (VI/EN).
+    var TD = window.BizOnTranhDong, doi = {}, chon = null, nhan = document.getElementById('nhan');
+    var VAI_TEN = { CEO: ['Giám đốc điều hành', 'Chief Executive Officer'], CFO: ['Giám đốc tài chính', 'Chief Financial Officer'],
+      CMO: ['Giám đốc marketing', 'Chief Marketing Officer'], COO: ['Giám đốc vận hành', 'Chief Operating Officer'], SEC: ['Thư ký', 'Secretary'] };
+    var en = function () { try { return (localStorage.getItem('bizon-lang') || document.documentElement.lang || 'vi').slice(0, 2) === 'en'; } catch (e) { return false; } };
+    if (TD) seats.forEach(function (s) {
+      var id = s.name.toLowerCase(), a = TD.tao(THREE, id, { heSo: 1.35 }), sau = 0.52;   // cao CEO ≈ 1,7 so với bàn 0,75
+      a.dat(s.x + sau * Math.sin(s.ry), s.z + sau * Math.cos(s.ry), s.ry + Math.PI);   // sau lưng ghế, mặt hướng vào bàn
+      a.root.position.y = F; a.root.name = 'doi_' + s.name; a.huongBan = s.ry + Math.PI;
+      g.add(a.root); doi[s.name] = a;
+    });
+    function boChon() { if (!chon) return; doi[chon].quay(doi[chon].huongBan).nhinMay(false); chon = null; nhan.hidden = true; }
+    function chonVai(v) {
+      if (chon === v) return boChon();
+      boChon(); chon = v; doi[v].nhinMay(true);
+      var t = TD.TEN[v.toLowerCase()], e = en();
+      nhan.querySelector('b').textContent = e ? t.en : t.vi;
+      nhan.querySelector('span').textContent = e ? VAI_TEN[v][1] : VAI_TEN[v][0];
+      nhan.hidden = false;
+    }
+    var tia = new THREE.Raycaster(), p2 = new THREE.Vector2(), xuong = null;
+    ctx.canvas.addEventListener('pointerdown', function (e) { xuong = { x: e.clientX, y: e.clientY }; });
+    ctx.canvas.addEventListener('pointerup', function (e) {
+      if (!xuong || Math.hypot(e.clientX - xuong.x, e.clientY - xuong.y) > 6) return;   // kéo để xoay thì không tính là bấm
+      var r = ctx.canvas.getBoundingClientRect();
+      p2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+      tia.setFromCamera(p2, ctx.camera);
+      var tam = Object.keys(doi).map(function (v) { return doi[v].root.children[0]; }).filter(function (m) { return m.visible; });
+      var hit = tia.intersectObjects(tam, false)[0];
+      if (hit) chonVai(hit.object.parent.name.replace('doi_', '')); else boChon();
+    });
+    var tamNhan = new THREE.Vector3();
+    stage.moiKhung(function (dt, cam) {
+      Object.keys(doi).forEach(function (v) { doi[v].capNhat(dt, cam); });
+      if (chon) {   // nhãn nổi trên đầu người được chọn
+        var a = doi[chon], r = ctx.canvas.getBoundingClientRect();
+        a.root.getWorldPosition(tamNhan); tamNhan.y += a.cao + 0.08; tamNhan.project(cam);
+        nhan.style.left = ((tamNhan.x + 1) / 2 * r.width + r.left) + 'px'; nhan.style.top = ((1 - tamNhan.y) / 2 * r.height + r.top) + 'px';
+      }
+    });
+    window.__banHop = { doi: doi, chonVai: chonVai, boChon: boChon, get chon() { return chon; } };
 
     stage.setObject(g);
   });
