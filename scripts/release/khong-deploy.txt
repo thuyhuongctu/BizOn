@@ -22,3 +22,9 @@ assets/video/bp-huong-dan-chi-tiet-vi-v4.mp4
 assets/video/bp-huong-dan-chi-tiet-en-v4.mp4
 assets/video/bp-huong-dan-choi-vi-v3.mp4
 assets/video/bp-huong-dan-choi-en-v3.mp4
+# Video Cảng Cái Mép (03/12/2026): trang Hướng dẫn dùng bản tiếng Việt giọng tác giả cang-cai-mep-vi-v2-720p; bản giọng máy cũ
+# và các bản 1080p không trang nào tải.
+assets/video/cang-cai-mep-vi.mp4
+assets/video/cang-cai-mep-vi-720p.mp4
+assets/video/cang-cai-mep-vi-v2.mp4
+assets/video/cang-cai-mep-en.mp4

@@ -4,7 +4,9 @@
  * nhạc nền không lời «Mekong Compass» (assets/audio/mekong-compass.mp3) tự hạ khi có lời; hình là 13 cảnh trong
  * scripts/video/cang-cai-mep/canh.html (ảnh chụp màn hình thật của Bật Nghiệp 3D + hình vẽ bằng mã), vẽ tất định từng khung.
  *
- * Dùng:  NODE_PATH=… node scripts/video/dung-cang-cai-mep.mjs --lang vi|en --out <thư mục> [--thu] [--nhap]
+ * Dùng:  NODE_PATH=… node scripts/video/dung-cang-cai-mep.mjs --lang vi|en --out <thư mục> [--thu] [--nhap] [--giong <thư mục con>] [--phien v2]
+ *   --giong  đọc giọng từ assets/video/src/cang-cai-mep/<thư mục con>/ thay cho <lang>/ (vd vi-giong-chi: giọng tác giả thu 03/12/2026)
+ *   --phien  thêm hậu tố vào tên tệp kết quả (vd cang-cai-mep-vi-v2.mp4), để không ghi đè bản cũ
  *   --thu   chỉ chụp 1 ảnh giữa mỗi cảnh (xem bố cục), không dựng video
  *   --nhap  chưa có giọng đọc: căn giờ theo số âm tiết (5 âm tiết/giây), chỉ có nhạc nền; tên tệp thêm «-nhap»
  * Kết quả: cang-cai-mep-<lang>.mp4, -720p.mp4, -poster.jpg/.webp, phụ đề <tên>.vi.vtt và <tên>.en.vtt (cùng mốc câu).
@@ -22,7 +24,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const LANG = arg('--lang') || 'vi', OUT = resolve(arg('--out') || join(ROOT, 'out-video')), THU = process.argv.includes('--thu'), NHAP = process.argv.includes('--nhap');
 const FPS = 30, LEAD = 0.35, GAP = 0.3, TAIL = 0.35;     // giây: trước câu đầu, giữa các câu, sau chữ cuối (rồi cắt đen)
-const SO = 13, NAME = `cang-cai-mep-${LANG}` + (NHAP ? '-nhap' : '');
+const SO = 13, PHIEN = arg('--phien'), NAME = `cang-cai-mep-${LANG}` + (PHIEN ? '-' + PHIEN : '') + (NHAP ? '-nhap' : '');
 mkdirSync(OUT, { recursive: true });
 const tmp = join(OUT, NAME + '-tam'); rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
 const ff = (...a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }); if (r.status !== 0) throw new Error('ffmpeg lỗi: ' + a.join(' ').slice(0, 200)); };
@@ -38,7 +40,7 @@ const LOI = {
 if (LOI.vi.length !== SO || LOI.en.length !== SO) throw new Error(`Cần đủ ${SO} câu VI và EN trong tài liệu kịch bản`);
 
 // ---------- giọng: cắt khoảng lặng đầu/cuối, xếp theo mốc ----------
-const SRC = join(ROOT, 'assets/video/src/cang-cai-mep', LANG);
+const SRC = join(ROOT, 'assets/video/src/cang-cai-mep', arg('--giong') || LANG);
 const moc = []; let t = LEAD;
 for (let i = 1; i <= SO; i++) {
   const w = join(tmp, `g${i}.wav`), src = join(SRC, String(i).padStart(2, '0') + '.mp3');

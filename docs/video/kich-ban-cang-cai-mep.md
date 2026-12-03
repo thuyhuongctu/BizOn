@@ -105,3 +105,13 @@ Chị yêu cầu làm giọng đọc tiếng Việt và tiếng Anh, thêm bản
   hẳn («Thần Bá năm 2023», «tháng 15») nên không dùng.
 - Muốn bản VI chuẩn dấu hơn: chị thu 13 câu, đặt vào `assets/video/src/cang-cai-mep/vi/01…13.mp3` rồi chạy lại
   `node scripts/video/dung-cang-cai-mep.mjs --lang vi`.
+
+## 6. Giọng tác giả (03/12/2026)
+
+- Chị thu 13 câu tiếng Việt bằng điện thoại (mp3, 44,1 kHz, mono), lưu ở `assets/video/src/cang-cai-mep/vi-giong-chi/01…13.mp3`.
+  Giọng máy cũ giữ nguyên ở `vi/`.
+- Nghe kiểm bằng Whisper (small): đủ 13 câu, đúng thứ tự, đúng lời. Chỗ lệch trong bản nghe («cảm nông», «cặp cản») là lỗi nhận
+  dạng của Whisper với tiếng Việt, không phải đọc sai. Nền rất sạch (sàn nhiễu khoảng −70 đến −95 dB), không vỡ tiếng.
+- Dựng: `node scripts/video/dung-cang-cai-mep.mjs --lang vi --giong vi-giong-chi --phien v2`. Video dài 91 giây (giọng máy:
+  73 giây, đã tăng tốc ×1,2). Tệp mới `assets/video/cang-cai-mep-vi-v2*.mp4`, phụ đề `subs/cang-cai-mep-vi-v2.*.vtt`;
+  `huong-dan.html` phát bản 720p mới. Bản cũ ở lại trong kho, ghi trong `scripts/release/khong-deploy.txt`.
