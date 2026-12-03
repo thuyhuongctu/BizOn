@@ -34,6 +34,7 @@
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/three-d-stage.js"></script>
+<script src="js/tranh-dong-co-dien.js"></script>
 <script>
 (function () {
   'use strict';
@@ -157,6 +158,47 @@
     // Thùng đất sét thô
     add('clay_bin', new THREE.CylinderGeometry(0.06, 0.05, 0.08, 36), M.teal, -0.12, FLOOR + 0.04, 0.23);
     var lump = add('clay_lump', new THREE.SphereGeometry(0.055, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2), M.orange, -0.12, FLOOR + 0.078, 0.23); lump.scale.y = 0.6;
+
+    // ---- Đội C-suite (đặc tả 018, câu chuyện 4): COO Bảo Ngọc (vận hành, sản xuất) đi một vòng cố định dọc mép trước xưởng,
+    //      dừng ở từng máy; bốn vai còn lại đứng thành hàng cạnh xưởng, nhìn về băng chuyền. Tranh động js/tranh-dong-co-dien.js.
+    //      Mô hình là đồ chơi thu nhỏ: hệ số cảnh 0,175 (CEO cao ≈ 0,22 so với băng chuyền cao 0,16), tốc độ đi 1,15 × 0,175.
+    var TD = window.BizOnTranhDong, tmp = new THREE.Vector3(), HE_SO = 0.175, doi = {}, vong = 0, buoc = 0, cho = 0, dangCho = false;
+    var Z_DUONG = 0.3;   // mép trước tấm nền (mép kem ở 0,32): không đi xuyên băng chuyền, thùng đất hay cổng đóng gói
+    var VONG = [   // điểm dừng: x, z, giây dừng, hướng nhìn khi dừng (0 = +z)
+      { x: -0.24, z: Z_DUONG, dung: 1.6, huong: -Math.PI / 2, ten: 'cua' },        // cửa xưởng
+      { x: 0.0, z: Z_DUONG, dung: 1.6, huong: -2.2, ten: 'dat' },                  // thùng đất sét
+      { x: 0.16, z: Z_DUONG, dung: 1.6, huong: Math.PI, ten: 'dong-goi' },         // cổng đóng gói
+      { x: 0.44, z: Z_DUONG, dung: 1.6, huong: Math.PI, ten: 'cuoi-bang' }         // cuối băng chuyền, chồng thùng
+    ];
+    if (TD) {
+      ['ceo', 'cfo', 'cmo', 'sec'].forEach(function (id, i) {   // hàng xem cạnh xưởng, cùng khoảng cách tới mép trước
+        var a = TD.tao(THREE, id, { heSo: HE_SO }), x = -0.54 + i * 0.07, z = Z_DUONG;
+        a.dat(x, z, Math.atan2(0.12 - x, 0 - z)); a.root.position.y = FLOOR; a.huongXem = Math.atan2(0.12 - x, 0 - z); g.add(a.root); doi[id] = a;
+      });
+      var coo = TD.tao(THREE, 'coo', { heSo: HE_SO });
+      coo.dat(VONG[0].x, VONG[0].z, VONG[0].huong); coo.root.position.y = FLOOR; g.add(coo.root); doi.coo = coo;
+      var giam = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      function toiDiem() {
+        var d = VONG[buoc];
+        coo.quay(d.huong); dangCho = true; cho = d.dung;
+      }
+      if (!giam) dangCho = true, cho = VONG[0].dung;   // giảm chuyển động: COO đứng yên ở cửa xưởng
+      stage.moiKhung(function (dt, cam) {
+        if (!giam && dangCho) {
+          cho -= dt;
+          if (cho <= 0) {
+            dangCho = false; buoc = (buoc + 1) % VONG.length; if (buoc === 0) vong++;
+            var d = VONG[buoc]; coo.diToi(d.x, d.z, toiDiem);
+          }
+        }
+        ['ceo', 'cfo', 'cmo', 'sec'].forEach(function (k) {   // đứng thở bằng tờ «dung» (vẽ nhìn trước) khi máy quay ở trước mặt; không thì đứng quay về xưởng
+          var a = doi[k], w = a.root.getWorldPosition(tmp);
+          a.nhinMay(TD.core.chonTo(a.huongXem, Math.atan2(cam.position.x - w.x, cam.position.z - w.z)).to === 'di-truoc');
+        });
+        Object.keys(doi).forEach(function (k) { doi[k].capNhat(dt, cam); });
+      });
+      window.__xuongGom = { doi: doi, VONG: VONG, HE_SO: HE_SO, get vong() { return vong; }, get buoc() { return buoc; }, get dangCho() { return dangCho; } };
+    }
 
     stage.setObject(g);
   });

@@ -47,11 +47,12 @@
 
 ## Giai đoạn 5 – Câu chuyện 4: Xưởng gốm (P4) – PR 4
 
-- [ ] T012 [US4] Viết `test/xuong-gom-doi.test.js`, kiểm:
+- [X] T012 [US4] Viết `test/xuong-gom-doi.test.js`, kiểm:
   - COO đi hết vòng trong ≤ 40 giây, không trượt (nhịp khung khớp tốc độ);
   - 4 vai đứng ở cửa;
   - «giảm chuyển động» đứng yên.
-- [ ] T013 [US4] Sửa `clay-factory-3d.html`. Nâng `sw.js`.
+- [X] T013 [US4] Sửa `clay-factory-3d.html`. Nâng `sw.js`.
+  - Ghi chú 03/12/2026: mô hình là đồ chơi thu nhỏ nên hệ số cảnh 0,175 (tốc độ 1,15 × 0,175 ≈ 0,20/giây). COO đi qua lại dọc mép trước tấm nền (z = 0,3), dừng 1,6 giây ở 4 điểm: cửa xưởng, thùng đất sét, cổng đóng gói, cuối băng chuyền; một vòng ≈ 14 giây. Bốn vai đứng thành hàng trước cửa xưởng, quay về băng chuyền; tờ «dung» chỉ vẽ mặt trước nên bốn vai chỉ thở khi máy quay ở trước mặt, các góc khác đứng khung chân khép theo hướng. Giảm chuyển động: COO đứng yên ở cửa (khung chân khép, không phải khung số 0).
 
 ## Giai đoạn cuối – Hoàn thiện
 
