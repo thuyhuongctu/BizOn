@@ -233,9 +233,23 @@
 
   /* Dải số có nguồn và khối «Nghiên cứu & đội ngũ» bản ngắn (đặc tả 017, PR 3) */
   .hp-stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-  .hp-stats a{text-decoration:none;display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:18px 20px;border-radius:24px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-shadow-sm)}
-  .hp-stats b{font-family:var(--clay-head);font-size:clamp(24px,2.4vw,30px);font-weight:800;line-height:1.1;color:var(--clay-teal)}
+  /* Thẻ số (03/12/2026): class riêng để luật chung «liên kết trong li có gạch chân» không gạch cả thẻ; cả thẻ là vùng bấm, mũi tên báo bấm được */
+  .hp-stats .hp-stat{position:relative;text-decoration:none;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:18px 48px 18px 20px;border-radius:24px;background:var(--clay-card);color:var(--clay-ink);box-shadow:var(--clay-shadow-sm);transition:transform .15s ease,box-shadow .15s ease}
+  .hp-stats .hp-stat::after{content:'→';position:absolute;top:16px;right:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--clay-tray);color:var(--clay-teal);font-size:14px;font-weight:800;line-height:1}
+  .hp-stats .hp-stat:hover{transform:translateY(-2px)}
+  .hp-stats .hp-stat:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .hp-stats .hp-stat:focus-visible{outline:3px solid #FDA127;outline-offset:3px}
+  .hp-stats b{font-family:var(--clay-head);font-size:clamp(24px,2.4vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:var(--clay-teal);text-wrap:balance}
   .hp-stats span{font-size:14px;line-height:1.45;color:var(--clay-sub)}
+  /* Điện thoại: lưới 2 × 2 gọn thay cho 4 thẻ chồng dọc; bỏ mũi tên cho đủ chỗ chữ */
+  @media (max-width:600px){
+    .hp-stats{grid-template-columns:1fr 1fr;gap:10px}
+    .hp-stats .hp-stat{padding:14px 14px 15px;border-radius:20px;gap:5px}
+    .hp-stats .hp-stat::after{content:none}
+    .hp-stats b{font-size:22px}
+    .hp-stats span{font-size:13px;line-height:1.4}
+  }
+  @media (prefers-reduced-motion:reduce){.hp-stats .hp-stat{transition:none}.hp-stats .hp-stat:hover{transform:none}}
   .hp-more-bc{margin-top:18px}
   .hp-more-bc-in{display:grid;gap:16px;margin-top:12px}
   .hp-more-bc-in>div[style*="margin-top:72px"]{margin-top:8px !important}
@@ -488,10 +502,10 @@
     </div>
     <!-- Dải số có nguồn (đặc tả 017, PR 3; chị chọn 02/12/2026): mỗi con số dẫn tới nguồn của nó -->
     <ul class="hp-stats" aria-label="BizOn qua các con số" data-en-aria="BizOn in numbers">
-      <li><a href="bang-chung.html#quy-mo"><b>n = 40</b><span data-en="students in the retrospective BizArena evidence">sinh viên trong bằng chứng hồi cứu BizArena</span></a></li>
-      <li><a href="bang-chung.html#lop-quoc-te-umk"><b>160</b><span data-en="students, 32 teams · international class with UM Kendari, 11/2026">sinh viên, 32 đội · lớp quốc tế cùng UM Kendari, 11/2026</span></a></li>
-      <li><a href="bang-chung.html#nguon-du-lieu"><b>15</b><span data-en="knowledge questions in the pre–post survey">câu kiến thức trong khảo sát trước–sau</span></a></li>
-      <li><a href="hanh-trinh.html"><b data-en="3 levels · 4 games">3 bậc · 4 game</b><span data-en="one continuous learning journey">một hành trình học liền mạch</span></a></li>
+      <li><a class="hp-stat" href="bang-chung.html#quy-mo"><b>n = 40</b><span data-en="students in the retrospective BizArena evidence">sinh viên trong bằng chứng hồi cứu BizArena</span></a></li>
+      <li><a class="hp-stat" href="bang-chung.html#lop-quoc-te-umk"><b>160</b><span data-en="students, 32 teams · international class with UM Kendari, 11/2026">sinh viên, 32 đội · lớp quốc tế cùng UM Kendari, 11/2026</span></a></li>
+      <li><a class="hp-stat" href="bang-chung.html#nguon-du-lieu"><b>15</b><span data-en="knowledge questions in the pre–post survey">câu kiến thức trong khảo sát trước–sau</span></a></li>
+      <li><a class="hp-stat" href="hanh-trinh.html"><b data-en="3 levels · 4 games">3 bậc · 4 game</b><span data-en="one continuous learning journey">một hành trình học liền mạch</span></a></li>
     </ul>
     <details class="hp-more-ver hp-more-bc"><summary data-en="More: three commitments and the path from research to learning design">Xem thêm: ba cam kết và lộ trình từ nghiên cứu đến thiết kế học tập</summary>
       <div class="hp-more-bc-in">
