@@ -2,7 +2,8 @@
  * - ảnh Hương ở bản gọn / bản đầy đủ / 3D: huong-new-v4.webp (gấp 3 cỡ v3, viền alpha mịn nhiều mức, không bậc thang);
  * - MV «Golden Silt Journey» (bp3d-boat/ghe-hang-bong.html) và NPC ghe đội 5 người: doi-5-nguoi-v2.png – hết nền trắng xám sót
  *   dưới mái chòi cạnh máy ghe và mảng nền nâu bên phải trái thơm trên cây cột; ảnh gốc giữ nguyên;
- * - ben-phu-sa-3d.html dùng menu + chân trang đất sét (#clay-nav, #clay-footer) như các trang game khác, không còn site-nav/site-footer. */
+ * - ben-phu-sa-3d.html dùng menu + chân trang đất sét (#clay-nav, #clay-footer) như các trang game khác, không còn site-nav/site-footer;
+ * - MV mở toàn màn hình (iPad) có nút «← Về Bến Phù Sa» ≥ 44 px; nằm trong khung của ben-phu-sa-v8.html thì ẩn. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const ROOT = path.join(__dirname, '..'), R = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), co = f => fs.existsSync(path.join(ROOT, f));
@@ -48,6 +49,18 @@ const { chromium } = require('playwright');
     ok(d.nav && d.foot && !d.bz && d.sw <= 0, w + ' px: menu + chân trang đất sét, không còn chân trang cũ, không tràn ngang');
     ok(!errs.length, w + ' px: không lỗi JS' + (errs.length ? ': ' + errs[0] : '')); await q.close();
   }
+  // MV: nút trở lại khi mở toàn màn hình (iPad ngang và dọc), ẩn khi nằm trong khung
+  for (const [w, h] of [[1180, 820], [820, 1180], [390, 844]]) {
+    const q = await b.newPage({ viewport: { width: w, height: h } }); await q.route(/\.(mp3|mp4)(\?|$)/, r => r.abort());
+    await q.goto(BASE + '/bp3d-boat/ghe-hang-bong.html', { waitUntil: 'domcontentloaded', timeout: 60000 }); await q.waitForTimeout(400);
+    const v = await q.evaluate(() => { const a = document.getElementById('ve-lai'), r = a && a.getBoundingClientRect(); return a && { h: r.height, x: r.left, y: r.top, r: r.right, href: a.getAttribute('href'), hien: getComputedStyle(a).display !== 'none', sw: document.documentElement.scrollWidth - innerWidth }; });
+    ok(v && v.hien && v.h >= 44 && v.href === '../ben-phu-sa-3d.html' && v.y < 80 && v.r <= w && v.sw <= 0, w + '×' + h + ': MV có nút «← Về Bến Phù Sa» ở góc trên, cao ≥ 44 px, không tràn ngang');
+    await q.close();
+  }
+  { const q = await b.newPage({ viewport: { width: 1180, height: 820 } }); await q.route(/\.(mp3|mp4|glb)(\?|$)/, r => r.abort());
+    await q.setContent(`<iframe src="${BASE}/bp3d-boat/ghe-hang-bong.html" width="900" height="500"></iframe>`); await q.waitForTimeout(2500);
+    const f = q.frames().find(x => /ghe-hang-bong/.test(x.url())); const an = f && await f.evaluate(() => { const a = document.getElementById('ve-lai'); return !!a && getComputedStyle(a).display === 'none'; });
+    ok(an, 'MV nằm trong khung: ẩn nút trở lại'); await q.close(); }
   await b.close();
   if (fails) { console.error('tach-nen-ben-phu-sa: ' + fails + ' lỗi'); process.exit(1); }
   console.log('tach-nen-ben-phu-sa: đạt');
