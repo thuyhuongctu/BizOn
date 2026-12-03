@@ -207,3 +207,13 @@ Dò liên kết trên `index.html`, `games.html`, `giai-phap.html`, `huong-dan.h
 - Đứng yên bằng khung đầu của tờ đi trông như đang bước dở; `js/tranh-dong-co-dien.js` nay tự chọn khung có hai bàn chân khép nhất
   (đo ở 12 % dưới cùng của hình) làm dáng đứng. Áp cho cả phòng pitch.
 - `js/three-d-stage.js` có thêm móc `moiKhung(fn)` (gọi mỗi khung hình) để cập nhật tranh động; Xưởng gốm (PR 4) dùng lại.
+
+### Ghi chú khi làm PR 3 (03/12/2026)
+
+- Khóa mã lớp đã bật từ 02/12/2026, nên thẻ ghi «🔑 Cần mã lớp» (không kèm ngày) cho đúng 4 trang có cổng: Bật Nghiệp 3D,
+  Hộ Chiếu Sầu Riêng 3D, Hành trình một trái sầu riêng, Dây chuyền sầu riêng. Video và phim ghi «✓ Miễn phí»; hai phòng bí mật
+  ghi «🤫 Phòng bí mật»; Phố Thị Trường và Trụ sở diorama không gắn nhãn giá (trang không có cổng, chưa nằm trong Gói Khám phá).
+- Ảnh thẻ: chụp màn hình thật của từng cảnh (tệp mới `assets/games/sa-ban/*.webp`); cảng, sa bàn chuỗi lạnh, video và dây chuyền
+  dùng ảnh có sẵn.
+- Trang chủ: liên kết mới đặt chung dòng với «Công cụ bổ trợ» (ngăn bằng «·») để vẫn ≤ 6 màn ở 1 440 px.
+- Điện thoại: thẻ ngang gọn (ảnh nhỏ bên trái, bỏ nút riêng), 10 thẻ khoảng 2 màn thay vì 5.
