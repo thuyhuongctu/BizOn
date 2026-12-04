@@ -66,10 +66,11 @@ assert.ok(Object.values(goi).every(g => g.toc.includes(0) && g.toc.includes(1.15
       const { ctx, p, errs } = await moi({ h: 520 });
       await p.goto(BASE + '/hub-3d.html?nen=1', { waitUntil: 'load' });
       await p.waitForFunction(() => window.__bzNen && window.__bzNen.khung > 10, null, { timeout: 60000 });
-      const a = await p.evaluate(() => window.__bzNen.nguoi()); await p.waitForTimeout(3000);
+      const a = await p.evaluate(() => window.__bzNen.nguoi()), k0 = await p.evaluate(() => window.__bzNen.khung);
+      await p.waitForFunction(k => window.__bzNen.khung >= k + 90, k0, { timeout: 90000 });   // đếm khung (máy thử chạy nhiều test cùng lúc thì vẽ chậm)
       const c = await p.evaluate(() => window.__bzNen.nguoi());
       assert.equal(a.length, 5, 'nền: 5 vai');
-      assert.ok(c.filter((n, i) => Math.hypot(n.x - a[i].x, n.z - a[i].z) > 0.3).length >= 3, 'nền: ít nhất 3 vai đổi chỗ sau 3 giây');
+      assert.ok(c.filter((n, i) => Math.hypot(n.x - a[i].x, n.z - a[i].z) > 0.3).length >= 3, 'nền: ít nhất 3 vai đổi chỗ sau 90 khung');
       const ui = await p.evaluate(() => [...document.querySelectorAll('#bb-stage > *')].filter(e => e.id !== 'bb-canvas' && getComputedStyle(e).display !== 'none').map(e => e.id));
       assert.deepEqual(ui, [], 'nền: trong cảnh chỉ còn canvas (không nút, không bảng)');
       assert.ok(await p.evaluate(() => getComputedStyle(document.getElementById('bb-stage')).position === 'fixed'), 'nền: cảnh phủ toàn khung');
