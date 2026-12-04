@@ -70,7 +70,8 @@ const { chromium } = require('playwright');
     await p.click('.cn-gbtn[data-g="nghien-cuu"]'); await p.waitForTimeout(120);
     let s = await st(); ok(s[2] === 'true:true' && s.filter(x => x === 'true:true').length === 1, tag + ': bấm «Nghiên cứu» mở đúng một bảng ' + s);
     const drop = await p.evaluate(() => [...document.querySelectorAll('#cn-drop-nghien-cuu a')].map(a => { const r = a.getBoundingClientRect(); return { h: r.height, r: r.right, href: a.getAttribute('href'), cur: a.getAttribute('aria-current'), d: a.querySelector('span') && a.querySelector('span').textContent.trim() }; }));
-    ok(drop.length === 4 && drop.every(a => a.h >= 44 && a.r <= w && a.d), tag + ': bảng có 4 trang con, mỗi mục ≥ 44 px có mô tả, nằm trong màn hình');
+    const NC = SITE.groups.find(g => g.id === 'nghien-cuu').items.length;   // 5 từ 04/12/2026 (thêm «Khí hậu và đầu tư»)
+    ok(drop.length === NC && drop.every(a => a.h >= 44 && a.r <= w && a.d), tag + ': bảng có ' + NC + ' trang con, mỗi mục ≥ 44 px có mô tả, nằm trong màn hình');
     ok(page !== 'bang-chung.html' || drop.find(a => a.href === 'bang-chung.html').cur === 'page', tag + ': «Bằng chứng lớp học» có aria-current');
     await p.click('.cn-gbtn[data-g="gioi-thieu"]'); await p.waitForTimeout(120);
     s = await st(); ok(s[4] === 'true:true' && s.filter(x => x === 'true:true').length === 1, tag + ': mở nhóm khác thì bảng trước đóng ' + s);

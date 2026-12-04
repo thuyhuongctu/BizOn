@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'khi-hau-dau-tu', ngay:'2026-12-04', loai:'nghien-cuu', href:'khi-hau-dau-tu.html',
+      vi:{ t:'Khí hậu và nơi tập đoàn đa quốc gia đầu tư',
+           s:'Trang giải thích nghiên cứu Oh, Rivera và Oetzel (2026): 400 tập đoàn lập nhiều công ty con 100% vốn hơn ở nước chống chịu khí hậu tốt. Có biểu đồ hệ số, bốn giả thuyết, câu tự kiểm và liên kết sang Go Global.' },
+      en:{ t:'Climate resilience and where multinationals invest',
+           s:'An explainer of Oh, Rivera and Oetzel (2026): 400 multinationals set up more wholly owned subsidiaries in countries more resilient to climate change. With a coefficient chart, four hypotheses, a self-check and a link to Go Global.' } },
     { id:'bat-khoa-ma-lop', ngay:'2026-12-02', loai:'lop-hoc', href:'dieu-khoan.html#goi-kham-pha',
       vi:{ t:'Từ 02/12/2026, các game ngoài Gói Khám phá cần mã lớp',
            s:'Bật Nghiệp, Hộ Chiếu Thương Hiệu, Hộ Chiếu Sầu Riêng, Hành trình 3 bậc, các Lab còn lại và Phòng luyện pitch cần mã lớp của giảng viên có giấy phép. Lớp đã có mã trước ngày này dùng tiếp đến hết 30/6/2027; Gói Khám phá vẫn miễn phí.' },

@@ -18,6 +18,9 @@ assert.ok(read('sitemap.xml').includes('https://bizonland.com/khi-hau-dau-tu.htm
 assert.ok(/href="khi-hau-dau-tu\.html"/.test(read('global.html')), 'global.html (thẻ ND-GAIN) liên kết sang trang');
 assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 1086, 'sw.js ≥ bizon-v1086');
 assert.ok(read('sw.js').includes("'./khi-hau-dau-tu.html'"), 'sw.js lưu trang để xem ngoại tuyến');
+assert.ok(/href:'khi-hau-dau-tu\.html'[^}]*vi:'Khí hậu và đầu tư'/.test(read('js/bizon-clay-nav.js')), 'menu Nghiên cứu (và Sơ đồ trang) có trang');
+assert.ok(/id:'khi-hau-dau-tu'[^}]*loai:'nghien-cuu'[^}]*href:'khi-hau-dau-tu\.html'/.test(read('js/tin-tuc-data.js')), 'Tin tức có tin về trang');
+assert.ok(+(read('sw.js').match(/bizon-v(\d+)/) || [])[1] >= 1087, 'sw.js ≥ bizon-v1087');
 /* Số liệu gốc (Bảng 2, mô hình 2–5; phần Mẫu; phần Kiểm định) */
 for (const s of ['0,0576', '0,0232', 'p = 0,013', '0,0453', '0,0379', '−0,0270', '0,33', '1,3', '0,08',
   '400', '136', '155', '2003–2017', '85.456', '10.1057/s41267-026-00912-4', 'CC BY 4.0'])

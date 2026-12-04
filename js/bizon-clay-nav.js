@@ -35,6 +35,7 @@
         { href:'truong-hoc-thuat.html',    vi:'Nền tảng học thuật', en:'Academic foundation', dvi:'Lý thuyết, chuẩn đầu ra, giới hạn', den:'Theory, learning outcomes, limits' },
         { href:'bang-chung.html',          vi:'Bằng chứng lớp học', en:'Classroom evidence', dvi:'Kết quả đo trước–sau ở lớp thật', den:'Pre–post results from real classes' },
         { href:'thiet-ke-nghien-cuu.html', vi:'Thiết kế nghiên cứu', en:'Research design', dvi:'Cách BizOn được đánh giá', den:'How BizOn is evaluated' },
+        { href:'khi-hau-dau-tu.html',      vi:'Khí hậu và đầu tư', en:'Climate and investment', dvi:'Giải thích một nghiên cứu JIBS 2026', den:'A 2026 JIBS study explained' },
         { href:'dinh-huong.html',          vi:'Định hướng tác động vùng', en:'Regional impact statement', dvi:'Đồng bằng sông Cửu Long và hội nhập', den:'The Mekong Delta and global integration' }
       ]},
       { id:'tai-nguyen', vi:'Tài nguyên', en:'Resources', items: [
