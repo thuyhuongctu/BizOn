@@ -13,12 +13,19 @@ import DAT from './trang-chu-3d-dat.js';
 const CAN_THO = [10.03, 105.78];
 const THI_TRUONG = [[1.35, 103.82], [35.68, 139.69], [37.57, 126.98], [52.52, 13.4], [40.71, -74.0], [25.2, 55.27], [-1.29, 36.82]];   // 7 nước trung tâm của Go Global
 const MAU_CONT = ['#E8762D', '#0E6A6F', '#FDA127', '#85CED1', '#D9534F'];
+/* PR 2: bốn nơi bấm được trên cảnh, mỗi nơi một nhãn liên kết thật (VI/EN) */
+const NOI = [
+  { id: 'vuon', url: 'lab/ho-chieu-sau-rieng.html', vi: 'Vườn sầu riêng', en: 'Durian orchard', aVi: 'Vườn sầu riêng: mở game Hộ Chiếu Sầu Riêng', aEn: 'Durian orchard: open the Durian Passport game' },
+  { id: 'ben', url: 'ben-phu-sa.html', vi: 'Bến Phù Sa', en: 'Phù Sa Wharf', aVi: 'Bến Phù Sa: mở game Bến Phù Sa, miễn phí', aEn: 'Phù Sa Wharf: open the free Bến Phù Sa game' },
+  { id: 'cang', url: 'BizOn%20Game%203D.html', vi: 'Cảng Cái Mép', en: 'Cái Mép Port', aVi: 'Cảng Cái Mép: mở Bật Nghiệp 3D', aEn: 'Cái Mép Port: open Bật Nghiệp 3D' },
+  { id: 'cau', url: 'global.html', vi: 'Go Global', en: 'Go Global', aVi: 'Go Global: mở game 7 thị trường', aEn: 'Go Global: open the 7-market game' }
+];
 
 export function khoiDong(stage) {
   if (!stage || stage.__bz3d) return stage && stage.__bz3d;
   const sunEl = stage.querySelector('.hp-sun'), baseEl = stage.querySelector('.hp-base');
   if (!sunEl || !baseEl) return null;
-  const tt = window.__bzTrangChu3d = { khung: 0, dung: false, mau: {} };
+  const tt = window.__bzTrangChu3d = { khung: 0, dung: false, mau: {}, chon: null };
   const coChuot = matchMedia('(hover:hover) and (pointer:fine)').matches;
   let canh = null, thay = true, an = document.hidden, px = 0;
 
@@ -76,13 +83,18 @@ export function khoiDong(stage) {
     sp.forEach((p, i) => { const t = song.getTangentAt(i / 140), n = new THREE.Vector3(-t.y, t.x, 0).multiplyScalar(S * (.45 + .3 * i / 140)); pos.push(p.x + n.x, p.y + n.y, 1.2, p.x - n.x, p.y - n.y, 1.2); if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setIndex(idx); sg.computeVertexNormals();
     ban.add(new THREE.Mesh(sg, clay(M.song, .35)));
-    [[-5.6, 2.6], [-4.8, 3.6], [-3.6, 3.2], [-6, 1.2], [-2.6, 4.2], [-5.2, -2.4], [-4.1, -3.2], [5.4, -2.6], [4.4, -3.6]].forEach(([x, y], i) => {
+    const vuon = new THREE.Group(); ban.add(vuon);
+    [[-5.4, -1.4], [-4.5, -2.6], [-3.3, -3.5], [-6.1, -0.2], [-2.2, -4.4], [-5.6, 2.6], [-3.6, 3.4], [1.4, 4.6], [-1.2, 4.4]].forEach(([x, y], i) => {
       const g = new THREE.Group(), th = new THREE.Mesh(new THREE.CylinderGeometry(.06 * S, .08 * S, .35 * S), clay('#8A5A3B'));
       th.rotation.x = Math.PI / 2; th.position.z = .17 * S;
       const tn = new THREE.Mesh(new THREE.SphereGeometry(.3 * S, 10, 8), clay('#4E9A5B')); tn.position.z = .5 * S;
-      g.add(th, tn); g.position.set(x * S, y * S, 1); g.scale.setScalar(.8 + (i % 3) * .2); ban.add(g);
+      g.add(th, tn); g.position.set(x * S, y * S, 1); g.scale.setScalar(.8 + (i % 3) * .2); (i < 5 ? vuon : ban).add(g);
     });
-    const cang = new THREE.Group(); cang.position.set(4.2 * S, 3.6 * S, 1); ban.add(cang);
+    const benG = new THREE.Group(); benG.position.set(-2.9 * S, -0.3 * S, 1); ban.add(benG);
+    const san = new THREE.Mesh(new THREE.BoxGeometry(.9 * S, 1.1 * S, .14 * S), clay('#B07A4E')); san.position.z = .2 * S; benG.add(san);
+    [[-.38, -.48], [.38, -.48], [-.38, .48], [.38, .48]].forEach(([x, y]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.05 * S, .05 * S, .4 * S), clay('#7A5236')); c.rotation.x = Math.PI / 2; c.position.set(x * S, y * S, .12 * S); benG.add(c); });
+    const ma = new THREE.Mesh(new THREE.BoxGeometry(.5 * S, .5 * S, .06 * S), clay(M.cam)); ma.position.set(0, -.1 * S, .55 * S); ma.rotation.x = Math.PI / 2; benG.add(ma);   // bảng tên bến
+    const cang = new THREE.Group(); cang.position.set(5.1 * S, 0.9 * S, 1); ban.add(cang);
     const ke = new THREE.Mesh(new THREE.BoxGeometry(2.4 * S, 1.2 * S, .25 * S), clay('#D7E3E3')); ke.position.z = .12 * S; cang.add(ke);
     for (let i = 0; i < 10; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.5 * S, .24 * S, .24 * S), clay(MAU_CONT[i % 5])); c.position.set((-.8 + (i % 4) * .52) * S, (-.25 + Math.floor(i / 4) % 2 * .3) * S, (.37 + (i > 7 ? .25 : 0)) * S); cang.add(c); }
     const cot = new THREE.Mesh(new THREE.BoxGeometry(.12 * S, .12 * S, 1.6 * S), clay('#E8762D')); cot.position.set(1 * S, .4 * S, .9 * S); cang.add(cot);
@@ -98,18 +110,59 @@ export function khoiDong(stage) {
     const lap = new THREE.Points(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 50 }, () => new THREE.Vector3())), new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false }));
     ban.add(lap); const ls = Array.from({ length: 50 }, (_, i) => [i / 50, ((i * 37) % 50) / 50 - .5]);
 
+    const neo = (cha, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); cha.add(o); return o; };
+    const neoCau = new THREE.Object3D(); neoCau.position.set(sun.x, -(sun.y - R * 1.02), 0); scene.add(neoCau);
+    const noi = {
+      vuon: { g: vuon, neo: neo(vuon, -4.4 * S, -2.6 * S, 1.2 * S), z0: 0 },
+      ben: { g: benG, neo: neo(benG, 0, 0, 1.3 * S), z0: benG.position.z },
+      cang: { g: cang, neo: neo(cang, .4 * S, .4 * S, 2.3 * S), z0: cang.position.z },
+      cau: { g: cau, neo: neoCau }
+    };
+    let chon = null;
+    const tia = new THREE.Raycaster(), ndc = new THREE.Vector2(), tam = new THREE.Vector3();
+    function nhinTai(x, y) {   // x, y theo điểm ảnh của sân khấu
+      ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); tia.setFromCamera(ndc, cam);
+      let gan = null, kc = Infinity;
+      for (const id in noi) {   // kiểm trúng theo chỗ gốc (chưa nhô lên), để con trỏ không trượt khỏi nơi vừa nhô
+        const n = noi[id], z = n.g.position.z, sc = n.g.scale.x;
+        if (id === 'cau') n.g.scale.setScalar(1); else n.g.position.z = n.z0;
+        n.g.updateMatrixWorld(true);
+        const h = tia.intersectObject(n.g, true)[0]; if (h && h.distance < kc) { kc = h.distance; gan = id; }
+        if (id === 'cau') n.g.scale.setScalar(sc); else n.g.position.z = z;
+        n.g.updateMatrixWorld(true);
+      }
+      return gan;
+    }
+    const viTri = id => { noi[id].neo.getWorldPosition(tam); return { x: tam.x, y: -tam.y }; };
+    const hop3 = new THREE.Box3();
+    function diemThu(id, mo) {   // tìm một điểm trên mô hình không bị ảnh hay nhãn che (để test rê chuột); mo(x, y) → phần tử ở đó
+      hop3.setFromObject(noi[id].g); const c = [];
+      for (const x of [hop3.min.x, hop3.max.x]) for (const y of [hop3.min.y, hop3.max.y]) for (const z of [hop3.min.z, hop3.max.z]) c.push(new THREE.Vector3(x, y, z));
+      const xs = c.map(v => v.x), ys = c.map(v => -v.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) {
+        const x = x0 + (x1 - x0) * i / 12, y = y0 + (y1 - y0) * j / 12, e = mo(x, y);
+        if (e && e.tagName !== 'IMG' && !(e.closest && e.closest('a')) && nhinTai(x, y) === id) return { x, y };
+      }
+      return null;
+    }
+
     function ve(t, dt) {
+      for (const id in noi) {
+        const n = noi[id], len = chon === id ? 1 : 0;
+        if (id === 'cau') { const s = cau.scale.x + ((1 + len * .04) - cau.scale.x) * .15; cau.scale.setScalar(s); }
+        else n.g.position.z += ((n.z0 + len * .35 * S) - n.g.position.z) * .15;
+      }
       cau.rotation.y += dt * .12;
       tuyen.forEach(o => { o.t = (o.t + dt * .3) % 1; o.hang.position.copy(o.cu.getPointAt(o.t)); });
       ghe.forEach(o => { o.t = (o.t + dt * .03) % 1; const p = song.getPointAt(o.t), g = song.getTangentAt(o.t); o.b.position.set(p.x, p.y, 1.5 + Math.sin(t * 3 + o.t * 30) * .6); o.b.rotation.z = Math.atan2(g.y, g.x); });
-      tau.position.set((5.4 + Math.sin(t * .35) * .5) * S, -.6 * S, 1);
+      tau.position.set((4.2 + Math.sin(t * .35) * .5) * S, -3.6 * S, 1);
       tay.rotation.z = Math.sin(t * .6) * .5;
       const a = lap.geometry.attributes.position; ls.forEach((l, i) => { l[0] = (l[0] + dt * .05) % 1; const p = song.getPointAt(l[0]); a.setXYZ(i, p.x + l[1] * S * .6, p.y + l[1] * S * .3, 2); }); a.needsUpdate = true;
       ban.rotation.z += ((px * .12) - ban.rotation.z) * .04;
       renderer.render(scene, cam);
     }
     return {
-      cv, ve,
+      cv, ve, nhinTai, viTri, diemThu, chon: id => { chon = id; },
       huy() { renderer.setAnimationLoop(null); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); renderer.dispose(); cv.remove(); }
     };
   }
@@ -118,7 +171,7 @@ export function khoiDong(stage) {
   function vong() {
     const now = performance.now(), dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
     if (!canh || !thay || an) return;
-    canh.ve(now / 1000, dt); tt.khung++;
+    canh.ve(now / 1000, dt); viTriNhan(); tt.khung++;
     if (tt.khung === 1) stage.classList.add('co-3d');
   }
   let raf = 0;
@@ -127,10 +180,43 @@ export function khoiDong(stage) {
   function dungLaiCanh() {
     const cu = canh; canh = null; if (cu) cu.huy();
     if (!window.matchMedia('(min-width:1024px)').matches) { stage.classList.remove('co-3d'); return; }
-    canh = dung(); if (!canh) stage.classList.remove('co-3d');
+    canh = dung(); if (!canh) stage.classList.remove('co-3d'); else canh.chon(tt.chon || null);
   }
 
   canh = dung(); if (!canh) return null;
+
+  /* PR 2: nhãn liên kết thật cho bốn nơi; rê chuột hoặc Tab tới thì nơi đó nhô lên và nhãn sáng lên; bấm vào mô hình thì mở game */
+  const lop = document.createElement('nav'); lop.className = 'hp-3d-nhan';
+  lop.setAttribute('aria-label', 'Vào game từ sa bàn'); lop.setAttribute('data-en-aria', 'Enter a game from the diorama');
+  const nhan = {};
+  NOI.forEach(n => {
+    const a = document.createElement('a'); a.href = n.url; a.dataset.noi = n.id; a.textContent = n.vi;
+    a.setAttribute('data-en', n.en); a.setAttribute('aria-label', n.aVi); a.setAttribute('data-en-aria', n.aEn);
+    a.addEventListener('focus', () => datChon(n.id, false)); a.addEventListener('blur', () => datChon(null, false));
+    lop.appendChild(a); nhan[n.id] = a;
+  });
+  stage.appendChild(lop); if (window.clayRefreshLang) window.clayRefreshLang();
+  let chonId = null;
+  function datChon(id, chuot) {
+    chonId = id; tt.chon = id; if (canh) canh.chon(id);
+    for (const k in nhan) nhan[k].classList.toggle('sang', k === id);
+    stage.style.cursor = id && chuot ? 'pointer' : '';
+  }
+  tt.diem = id => { const r = stage.getBoundingClientRect(), d = canh.diemThu(id, (x, y) => document.elementFromPoint(r.left + x, r.top + y)); return d && { x: r.left + d.x, y: r.top + d.y }; };
+  function viTriNhan() { if (!canh) return; for (const k in nhan) { const v = canh.viTri(k); nhan[k].style.transform = 'translate(' + Math.round(v.x) + 'px,' + Math.round(v.y) + 'px) translate(-50%,-100%)'; } }
+  if (coChuot) {
+    stage.addEventListener('pointermove', e => {
+      if (!canh) return;
+      if (e.target.tagName === 'IMG') return datChon(null, true);
+      if (e.target.closest && e.target.closest('.hp-3d-nhan')) return datChon(e.target.dataset.noi || null, false);
+      const r = stage.getBoundingClientRect(); datChon(canh.nhinTai(e.clientX - r.left, e.clientY - r.top), true);
+    });
+    stage.addEventListener('pointerleave', () => datChon(null, true));
+    stage.addEventListener('click', e => {
+      if (!chonId || e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('a'))) return;
+      const n = NOI.find(x => x.id === chonId); if (n) location.href = n.url;
+    });
+  }
   if (coChuot) addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; }, { passive: true });
   new IntersectionObserver(es => { thay = es[0].isIntersecting; tt.dung = !thay; }, { rootMargin: '80px' }).observe(stage);
   document.addEventListener('visibilitychange', () => { an = document.hidden; tt.dung = an; last = performance.now(); });

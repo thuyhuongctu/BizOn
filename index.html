@@ -96,6 +96,11 @@
   .hp-stage.co-3d canvas.hp-3d{opacity:1}
   .hp-stage .hp-sun,.hp-stage .hp-base{transition:opacity .6s ease}
   .hp-stage.co-3d .hp-sun,.hp-stage.co-3d .hp-base{opacity:0}
+  /* Đặc tả 021, PR 2: nhãn liên kết trên cảnh 3D (vườn, bến, cảng, địa cầu); rê chuột hoặc Tab tới thì sáng lên */
+  .hp-3d-nhan{position:absolute;inset:0;pointer-events:none}
+  .clay .hp-3d-nhan a{position:absolute;left:0;top:0;z-index:4;pointer-events:auto;padding:6px 12px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(15,46,48,.6);transition:background .2s,color .2s}
+  .clay .hp-3d-nhan a.sang,.clay .hp-3d-nhan a:hover{background:var(--clay-orange);color:var(--clay-on-orange)}
+  .clay .hp-3d-nhan a:focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px}
   /* Đặc tả 021, PR 4: dải «Bến BizOn 3D» dưới hero. Ảnh chờ luôn có; máy tính đủ điều kiện thì nhúng hub-3d.html?nen=1 (đội C-suite tự dạo) */
   .hp-ben{padding:0 20px;margin:28px 0 44px}
   .hp-ben-khung{position:relative;max-width:1240px;margin:0 auto;border-radius:32px;overflow:hidden;aspect-ratio:1440/520;background:var(--clay-tray);box-shadow:var(--clay-night-shadow,0 26px 36px -24px rgba(15,46,48,.45))}
@@ -371,7 +376,7 @@
           <span class="hp-pill" style="background:#FBD9E0;color:#7A2338" data-en="Preliminary classroom evidence">Bằng chứng lớp học ban đầu</span>
         </div>
       </div>
-      <div class="hp-stage" aria-hidden="true">
+      <div class="hp-stage">
         <div class="hp-sun"></div>
         <div class="hp-base"></div>
         <img src="assets/character/huong-ao-dai-sen-v2.webp" alt="" draggable="false" style="left:30%;bottom:22%;height:62%;filter:drop-shadow(0 18px 14px rgba(110,70,30,.35));animation:bzFloat 6s ease-in-out infinite">
