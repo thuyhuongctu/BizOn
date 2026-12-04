@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- Đặc tả 021 – bản demo ba hướng 3D cho hero trang chủ (chỉ để chị chọn; thư mục specs/ không được đưa lên web).
+     Mở: specs/021-trang-chu-dong-3d/demo/index.html?huong=a | b | c -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 3D trang chủ</title>
+<link rel="stylesheet" href="../../../css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="../../../css/bizon-clay.css">
+<style>
+  body{margin:0;background:var(--clay-bg);color:var(--clay-ink);font-family:var(--clay-body,system-ui)}
+  .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;max-width:1280px;margin:0 auto;padding:56px 40px;min-height:620px}
+  .kick{display:inline-flex;gap:8px;padding:8px 14px;border-radius:999px;background:var(--clay-card);font-size:13px;font-weight:800;box-shadow:0 10px 20px -14px rgba(15,46,48,.4)}
+  h1{font-family:var(--clay-head);font-size:clamp(38px,4.6vw,60px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 0}
+  h1 em{font-style:normal;color:var(--clay-teal)}
+  .lead{max-width:30em;margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--clay-sub)}
+  .doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .doors span{padding:12px 16px;border-radius:18px;background:var(--clay-card);font-weight:800;font-size:15px;box-shadow:inset 0 -5px 0 rgba(15,46,48,.06),0 14px 22px -16px rgba(15,46,48,.5)}
+  .stage{position:relative;height:540px;border-radius:36px;overflow:hidden;background:radial-gradient(120% 90% at 60% 30%,var(--clay-card),var(--clay-tray))}
+  .stage canvas{display:block;width:100%;height:100%}
+  .nhan{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-120%);padding:5px 10px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(15,46,48,.55)}
+  .nhan.cam{background:var(--clay-orange);color:#fff}
+  .tag{position:absolute;right:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:var(--clay-ink);color:var(--clay-bg);font-size:12px;font-weight:800}
+</style>
+<script type="importmap">{ "imports": { "three": "../../../js/vendor/three.module.min.js" } }</script>
+</head>
+<body class="clay">
+<section class="hero">
+  <div>
+    <span class="kick">★ Thiết kế tại Đồng bằng sông Cửu Long · Vươn ra thế giới</span>
+    <h1>Học kinh doanh qua mô phỏng <em>từ Việt Nam ra thế giới.</em></h1>
+    <p class="lead">Sinh viên điều hành doanh nghiệp từ vườn trái cây miền Tây đến cảng biển và thị trường quốc tế.</p>
+    <div class="doors"><span>🎓 Tôi là sinh viên</span><span>🧑‍🏫 Tôi là giảng viên</span><span>🧭 Tôi tự học</span></div>
+  </div>
+  <div class="stage" id="stage"><span class="tag" id="tag"></span></div>
+</section>
+<script type="module">
+import * as THREE from 'three';
+const huong = (new URLSearchParams(location.search).get('huong') || 'a').toLowerCase();
+const stage = document.getElementById('stage');
+const cs = getComputedStyle(document.documentElement);
+const C = n => new THREE.Color(cs.getPropertyValue(n).trim() || '#888');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc9c9, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(5, 9, 6); scene.add(sun);
+const labels = [];
+function nhan(text, obj, y = 0, cam2) { const el = document.createElement('span'); el.className = 'nhan' + (cam2 ? ' cam' : ''); el.textContent = text; stage.appendChild(el); labels.push({ el, obj, y }); return el; }
+const clay = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, side: THREE.DoubleSide });
+let pointer = { x: 0, y: 0 };
+stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); pointer.x = (e.clientX - r.left) / r.width * 2 - 1; pointer.y = (e.clientY - r.top) / r.height * 2 - 1; });
+let tick = () => {};
+
+/* ---------- Hướng A: Sông ra biển (sa bàn đồng bằng) ---------- */
+function huongA() {
+  document.getElementById('tag').textContent = 'A · Sông ra biển';
+  cam.position.set(0, 12, 15.5); cam.lookAt(0, 0, 0);
+  const land = new THREE.Mesh(new THREE.BoxGeometry(14, .8, 9, 1, 1, 1), clay('#BFE3B4')); land.position.y = -.4; scene.add(land);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(14.2, 1.2, 9.2), clay('#C9A27A')); base.position.y = -1.3; scene.add(base);
+  const sea = new THREE.Mesh(new THREE.BoxGeometry(4, .6, 9), clay(C('--clay-teal'), .4)); sea.position.set(5.1, -.25, 0); scene.add(sea);
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-6.5, .02, -3), new THREE.Vector3(-3.5, .02, -.5), new THREE.Vector3(-1, .02, -2.2), new THREE.Vector3(1.5, .02, .6), new THREE.Vector3(3.2, .02, 1.6), new THREE.Vector3(6, .02, 1.2)]);
+  const pts = curve.getSpacedPoints(120), pos = [], idx = [];
+  pts.forEach((p, i) => { const t = curve.getTangentAt(i / 120), n = new THREE.Vector3(-t.z, 0, t.x).multiplyScalar(.55 + .25 * i / 120); pos.push(p.x + n.x, .05, p.z + n.z, p.x - n.x, .05, p.z - n.z); if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+  scene.add(new THREE.Mesh(rg, clay(C('--clay-c1'), .35)));
+  const shimmer = new THREE.Points(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 60 }, () => new THREE.Vector3())), new THREE.PointsMaterial({ color: 0xffffff, size: .12 }));
+  scene.add(shimmer); const sh = Array.from({ length: 60 }, () => [Math.random(), (Math.random() - .5) * .8]);
+  for (let i = 0; i < 26; i++) { const x = -6.3 + Math.random() * 3.6, z = -4 + Math.random() * 3; if (Math.abs(x + 3.5) < .8 && Math.abs(z + .5) < .8) continue; const tr = new THREE.Group(); const thân = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .35), clay('#8A5A3B')); thân.position.y = .17; const tán = new THREE.Mesh(new THREE.SphereGeometry(.28, 10, 8), clay(i % 3 ? '#4E9A5B' : '#6DB26B')); tán.position.y = .5; tr.add(thân, tán); tr.position.set(x, 0, z); tr.scale.setScalar(.8 + Math.random() * .5); scene.add(tr); }
+  const nha = new THREE.Group(); [[-1.6, 2], [-.6, 2.6], [.2, -3.3]].forEach(([x, z], i) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.7, .45, .55), clay(['#FFFFFF', '#F7D9A8', '#FFE7C7'][i])); b.position.set(x, .22, z); const r = new THREE.Mesh(new THREE.ConeGeometry(.55, .4, 4), clay(C('--clay-orange'))); r.position.set(x, .65, z); r.rotation.y = Math.PI / 4; nha.add(b, r); }); scene.add(nha);
+  const cang = new THREE.Group(); const quay = new THREE.Mesh(new THREE.BoxGeometry(1.6, .3, 3.4), clay('#D7E3E3')); quay.position.set(2.6, .15, 2.4); cang.add(quay);
+  const mau = ['#E8762D', '#0E6A6F', '#FDA127', '#85CED1', '#D9534F'];
+  for (let i = 0; i < 12; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.5, .26, .24), clay(mau[i % 5])); c.position.set(2.2 + (i % 2) * .55, .43 + Math.floor(i / 6) * .27, 1.3 + Math.floor(i / 2) % 3 * .3 + (i > 5 ? .1 : 0)); cang.add(c); }
+  for (let k = 0; k < 2; k++) { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.6, .12), clay('#E8762D')); m.position.y = .8; const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, .1, .1), clay('#E8762D')); arm.position.set(.4, 1.55, 0); g.add(m, arm); g.position.set(3.1, .3, 2.7 + k * .9); cang.add(g); }
+  scene.add(cang);
+  const ship = new THREE.Group(); const hull = new THREE.Mesh(new THREE.BoxGeometry(2.2, .4, .6), clay('#0F2E30')); hull.position.y = .25; ship.add(hull); for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.3, .22, .24), clay(mau[i % 5])); c.position.set(-.7 + i * .28, .56, 0); ship.add(c); } ship.position.set(5.3, 0, 2.9); scene.add(ship);
+  const boats = Array.from({ length: 4 }, (_, i) => { const b = new THREE.Group(); const h = new THREE.Mesh(new THREE.BoxGeometry(.5, .14, .2), clay('#8A5A3B')); const cargo = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), clay('#9BC53D')); cargo.position.y = .12; const cargo2 = cargo.clone(); cargo2.position.set(.12, .12, 0); b.add(h, cargo, cargo2); scene.add(b); return { b, t: i / 4 }; });
+  nhan('Vườn sầu riêng', { position: new THREE.Vector3(-5, .6, -2.5) }, 0);
+  nhan('Bến Phù Sa', { position: new THREE.Vector3(-3.5, .4, -.5) }, 0, true);
+  nhan('Cảng Cái Mép', { position: new THREE.Vector3(2.6, 1.6, 2.2) }, 0);
+  nhan('Ra thế giới →', { position: new THREE.Vector3(5.4, 1, 2.9) }, 0, true);
+  tick = (t, dt) => {
+    boats.forEach(o => { o.t = (o.t + dt * .035) % 1; const p = curve.getPointAt(o.t), tg = curve.getTangentAt(o.t); o.b.position.set(p.x, .1 + Math.sin(t * 3 + o.t * 20) * .02, p.z); o.b.rotation.y = Math.atan2(-tg.z, tg.x); });
+    const a = shimmer.geometry.attributes.position; sh.forEach((s, i) => { s[0] = (s[0] + dt * .06) % 1; const p = curve.getPointAt(s[0]); a.setXYZ(i, p.x + s[1] * .4, .06, p.z + s[1] * .3); }); a.needsUpdate = true;
+    ship.position.x = 5.3 + Math.sin(t * .4) * .2; ship.rotation.z = Math.sin(t * 1.3) * .02;
+    cam.position.x += ((pointer.x * 1.6) - cam.position.x) * .04; cam.position.y += ((12 - pointer.y * 1.2) - cam.position.y) * .04; cam.lookAt(0, 0, 0);
+  };
+}
+
+/* ---------- Hướng B: Địa cầu giao thương ---------- */
+async function huongB() {
+  document.getElementById('tag').textContent = 'B · Địa cầu giao thương';
+  cam.position.set(0, 0, 11.5); cam.lookAt(0, 0, 0);
+  const R = 3, g = new THREE.Group(); scene.add(g);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(R * .985, 48, 32), clay(C('--clay-card'), .95)));
+  /* điểm đất liền: vẽ bản đồ thế giới lên canvas 2D rồi lấy mẫu điểm ảnh */
+  const topo = await (await fetch('../../../js/vendor/countries-110m.json')).json();
+  await Promise.all(['../../../js/vendor/d3.min.js', '../../../js/vendor/topojson-client.min.js'].map(src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = ok; document.head.appendChild(s); })));
+  const W = 720, H = 360, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  const proj = d3.geoEquirectangular().scale(W / (2 * Math.PI)).translate([W / 2, H / 2]);
+  ctx.fillStyle = '#000'; ctx.beginPath(); d3.geoPath(proj, ctx)(topojson.feature(topo, topo.objects.countries)); ctx.fill();
+  const img = ctx.getImageData(0, 0, W, H).data, pts = [];
+  const v3 = (lat, lon, r = R) => { const p = (90 - lat) * Math.PI / 180, l = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-r * Math.sin(p) * Math.cos(l), r * Math.cos(p), r * Math.sin(p) * Math.sin(l)); };
+  for (let lat = -58; lat < 80; lat += 1.6) { const step = 1.6 / Math.max(.25, Math.cos(lat * Math.PI / 180)); for (let lon = -180; lon < 180; lon += step) { const [x, y] = proj([lon, lat]); if (img[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 0) pts.push(v3(lat, lon, R * 1.002)); } }
+  g.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts), new THREE.PointsMaterial({ color: C('--clay-teal'), size: .045 })));
+  const ct = [10.03, 105.78];
+  const hubs = [['Singapore', 1.35, 103.82], ['Tokyo', 35.68, 139.69], ['Seoul', 37.57, 126.98], ['Berlin', 52.52, 13.4], ['New York', 40.71, -74.0], ['Dubai', 25.2, 55.27], ['Nairobi', -1.29, 36.82]];
+  const home = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 10), clay(C('--clay-orange'), .4)); home.position.copy(v3(...ct, R * 1.01)); g.add(home);
+  nhan('Cần Thơ', home, 0, true);
+  const arcs = hubs.map(([n, la, lo], i) => {
+    const a = v3(...ct, R), b = v3(la, lo, R), mid = a.clone().add(b).multiplyScalar(.5); mid.setLength(R + a.distanceTo(b) * .35);
+    const cu = new THREE.QuadraticBezierCurve3(a, mid, b);
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cu.getPoints(60)), new THREE.LineBasicMaterial({ color: C('--clay-orange'), transparent: true, opacity: .55 })));
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 8), clay(C('--clay-teal'), .4)); dot.position.copy(v3(la, lo, R * 1.01)); g.add(dot); nhan(n, dot);
+    const pk = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: C('--clay-orange') })); g.add(pk);
+    return { cu, pk, t: i / hubs.length };
+  });
+  g.rotation.y = Math.PI - .35; g.rotation.x = .2;
+  let kéo = null; stage.addEventListener('pointerdown', e => kéo = [e.clientX, e.clientY, g.rotation.y, g.rotation.x]); addEventListener('pointerup', () => kéo = null);
+  addEventListener('pointermove', e => { if (kéo) { g.rotation.y = kéo[2] + (e.clientX - kéo[0]) * .006; g.rotation.x = Math.max(-.6, Math.min(.8, kéo[3] + (e.clientY - kéo[1]) * .004)); } });
+  tick = (t, dt) => { if (!kéo) g.rotation.y += dt * .08; arcs.forEach(o => { o.t = (o.t + dt * .25) % 1; o.pk.position.copy(o.cu.getPointAt(o.t)); }); };
+}
+
+/* ---------- Hướng C: Đảo đội ngũ (C-suite + cổng game) ---------- */
+async function huongC() {
+  document.getElementById('tag').textContent = 'C · Đảo đội ngũ';
+  cam.position.set(0, 6.4, 13.5); cam.lookAt(0, .6, 0);
+  const đảo = new THREE.Group(); scene.add(đảo);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.2, .6, 48), clay('#BFE3B4')); top.position.y = -.3;
+  const đất = new THREE.Mesh(new THREE.ConeGeometry(4.2, 2.6, 48), clay('#C9A27A')); đất.rotation.x = Math.PI; đất.position.y = -1.9;
+  const sông = new THREE.Mesh(new THREE.TorusGeometry(4.45, .14, 8, 64), clay(C('--clay-c1'), .3)); sông.rotation.x = Math.PI / 2; sông.position.y = .01;
+  đảo.add(top, đất, sông);
+  const games = [['Bến Phù Sa', '#85CED1', -2.6, -1.2], ['Bật Nghiệp', '#FDA127', -.9, -2.4], ['Hộ Chiếu Thương Hiệu', '#E8762D', 1.1, -2.4], ['Hộ Chiếu Sầu Riêng', '#9BC53D', 2.7, -1.1]];
+  const nhàs = games.map(([n, c, x, z]) => { const b = new THREE.Group(); const thân = new THREE.Mesh(new THREE.BoxGeometry(1, .8, .9), clay('#FFFFFF')); thân.position.y = .4; const mái = new THREE.Mesh(new THREE.ConeGeometry(.82, .55, 4), clay(c)); mái.position.y = 1.07; mái.rotation.y = Math.PI / 4; const cửa = new THREE.Mesh(new THREE.BoxGeometry(.3, .45, .02), clay('#0F2E30')); cửa.position.set(0, .23, .46); b.add(thân, mái, cửa); b.position.set(x, 0, z); b.rotation.y = -x * .12; đảo.add(b); nhan(n, b, 1.6); return b; });
+  const ROLES = ['ceo', 'cfo', 'cmo', 'coo', 'sec'], CAO = { ceo: 1.2, cfo: 1.12, cmo: 1.2, coo: 1.12, sec: 1.1 };
+  const loader = new THREE.TextureLoader(), người = [];
+  await Promise.all(ROLES.map(async (r, i) => {
+    const đi = i === 4, ten = r + (đi ? '-di-ngang-v2' : '-dung-v2'), base = '../../../assets/character/tranh-dong/' + ten;
+    const meta = await (await fetch(base + '.json')).json(), tex = await loader.loadAsync(base + '.webp');
+    tex.colorSpace = THREE.SRGBColorSpace; tex.repeat.set(1 / meta.cot, 1 / meta.hang);
+    const h = CAO[r] * 1.05, w = h * meta.rong / meta.cao;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .05 }));
+    m.position.set(-2 + i * 1, h / 2, 1.2); đảo.add(m);
+    const bóng = new THREE.Mesh(new THREE.CircleGeometry(.3, 20), new THREE.MeshBasicMaterial({ color: 0x0f2e30, transparent: true, opacity: .16 })); bóng.rotation.x = -Math.PI / 2; bóng.position.set(m.position.x, .02, 1.2); đảo.add(bóng);
+    người.push({ m, meta, tex, bóng, đi, x0: m.position.x });
+  }));
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  tick = (t, dt) => {
+    đảo.position.y = Math.sin(t * .9) * .08; đảo.rotation.y = Math.sin(t * .15) * .18 + pointer.x * .25;
+    người.forEach(p => {
+      const f = Math.floor(t * p.meta.fps) % p.meta.khung, k = p.meta.quaLai ? (Math.floor(t * p.meta.fps) % (2 * p.meta.khung - 2)) : f, ff = k < p.meta.khung ? k : 2 * p.meta.khung - 2 - k;
+      p.tex.offset.set((ff % p.meta.cot) / p.meta.cot, 1 - (Math.floor(ff / p.meta.cot) + 1) / p.meta.hang);
+      if (p.đi) { const s = Math.sin(t * .35); p.m.position.x = 1.6 + s * 1.8; p.m.scale.x = Math.cos(t * .35) > 0 ? 1 : -1; p.bóng.position.x = p.m.position.x; }
+      p.m.quaternion.copy(cam.quaternion); p.m.quaternion.premultiply(đảo.quaternion.clone().invert());
+      if (p.đi) p.m.scale.x = Math.cos(t * .35) > 0 ? 1 : -1;
+    });
+    v2.set(pointer.x, -pointer.y); ray.setFromCamera(v2, cam);
+    nhàs.forEach(b => { const hit = ray.intersectObject(b, true).length > 0; b.position.y += ((hit ? .35 : 0) + Math.sin(t * 2 + b.position.x) * .03 - b.position.y) * .12; });
+  };
+}
+
+function fit() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+addEventListener('resize', fit); fit();
+await ({ a: huongA, b: huongB, c: huongC }[huong] || huongA)();
+const v = new THREE.Vector3(); let last = performance.now();
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; tick(now / 1000, dt);
+  renderer.render(scene, cam);
+  const r = stage.getBoundingClientRect();
+  labels.forEach(l => { l.obj.getWorldPosition ? l.obj.getWorldPosition(v) : v.copy(l.obj.position); v.y += l.y; v.project(cam); l.el.style.left = ((v.x + 1) / 2 * r.width) + 'px'; l.el.style.top = ((1 - v.y) / 2 * r.height) + 'px'; l.el.style.opacity = v.z < 1 ? 1 : 0; });
+  if (huong === 'b') labels.forEach(l => { const w = new THREE.Vector3(); l.obj.getWorldPosition(w); l.el.style.opacity = w.z > -.3 ? 1 : 0; });
+  window.__daVe = (window.__daVe || 0) + 1;
+});
+</script>
+</body>
+</html>
