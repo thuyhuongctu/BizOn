@@ -38,9 +38,9 @@
 
 ## Giai đoạn 3 – Câu chuyện 3: Bản tối Aqua (P2) – PR 2
 
-- [ ] T011 [US3] Thêm ca `colorScheme: 'dark'` cho bốn tổ hợp vào test và thấy hỏng
-- [ ] T012 [US3] Thêm khối Aqua tối vào `css/bizon-clay.css`, đổi ánh nâu sang ánh xanh ở các luật tối riêng; sinh lại chrome
-- [ ] T013 Nâng `CACHE`; chạy `html-validate`; axe-core 0 lỗi tương phản ở bốn tổ hợp
+- [X] T011 [US3] Thêm ca `colorScheme: 'dark'` cho bốn tổ hợp vào test và thấy hỏng
+- [X] T012 [US3] Thêm khối Aqua tối vào `css/bizon-clay.css`, đổi ánh nâu sang ánh xanh ở các luật tối riêng; sinh lại chrome
+- [X] T013 Nâng `CACHE`; chạy `html-validate`; axe-core 0 lỗi tương phản ở bốn tổ hợp
 
 ## Giai đoạn 4 – Câu chuyện 4: Màu viết cứng ở 10 trang chính (P3) – PR 3
 

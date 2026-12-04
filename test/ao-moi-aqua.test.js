@@ -21,6 +21,9 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const css = read('css/bizon-clay.css'), chrome = read('css/bizon-clay-chrome.css'), boot = read('js/bizon-boot.js');
 const nav = read('js/bizon-clay-nav.js'), foot = read('js/bizon-clay-footer.js'), sw = read('sw.js');
 const SEL = 'html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-lang="vi"]):not([data-giu-mau])';
+const tối = css.match(/\/\* === Aqua Splash 2027 – bản tối \(bắt đầu\)[\s\S]*?\/\* === Aqua Splash 2027 – bản tối \(hết\) === \*\//);
+check(!!tối && tối[0].includes('html:not([data-bang-mau="dat-set"])[data-theme="dark"]:not([data-default-lang="vi"]):not([data-giu-mau]){') && !/--clay-(orange|gold|accent|c2|c3|c4):/.test(tối[0]), 'có khối Aqua tối, giữ cam/nghệ/chữ cam/--clay-c2..c4 của bản đêm');
+check(!/data-theme="dark"\] #clay-nav \.cn-pmau,:root\[data-theme="dark"\] #clay-footer \.cf-mau\{display:none\}/.test(css), 'không còn ẩn bộ chọn ở chế độ tối');
 const m = css.match(/\/\* === Aqua Splash 2027 \(bắt đầu\)[\s\S]*?\/\* === Aqua Splash 2027 \(hết\) === \*\//);
 check(!!m, 'bizon-clay.css có khối Aqua có mốc bắt đầu/hết');
 const blk = m ? m[0] : '';
@@ -42,7 +45,7 @@ for (const f of KHONG_BOOT) {
 }
 check(/<html[^>]*data-giu-mau/.test(read('ben-phu-sa-3d.html')), 'ben-phu-sa-3d.html ghi data-giu-mau (cảnh 3D giữ màu)');
 const ver = +((sw.match(/bizon-v(\d+)/) || [])[1] || 0);
-check(ver >= 1080, 'sw.js CACHE ≥ bizon-v1080 (được v' + ver + ')');
+check(ver >= 1082, 'sw.js CACHE ≥ bizon-v1082 (được v' + ver + ')');
 
 /* ---------- Chạy thật ---------- */
 const PAGES = ['index.html', 'games.html', 'giai-phap.html', 'tin-tuc.html', 'hoi-dap.html'];
@@ -156,14 +159,34 @@ async function doTuongPhan(pg) {
       await ctx.close();
     }
 
-    /* 4b. Chế độ tối: chưa có Aqua tối (PR 2) nên ẩn bộ chọn */
+    /* 4b. Bản tối (PR 2): Aqua tối mặc định, Đất sét tối = «đất sét đêm» cũ, bộ chọn hiện ở cả chế độ tối, tương phản đạt */
+    for (const f of PAGES) for (const [bang, nen, ten] of [[null, 'rgb(11, 28, 30)', 'Aqua tối'], ['dat-set', 'rgb(30, 25, 21)', 'Đất sét tối']]) {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', colorScheme: 'dark' });
+      const pg = await ctx.newPage(); const errors = []; pg.on('pageerror', e => errors.push(e.message));
+      await pg.addInitScript(v => { try { localStorage.clear(); localStorage.setItem('bizon-lang', 'vi'); localStorage.setItem('bizon-theme', 'dark'); if (v) localStorage.setItem('bizon-bang-mau', v); } catch (e) {} }, bang);
+      await pg.goto(BASE + '/' + f, { waitUntil: 'load' }); await pg.waitForTimeout(400);
+      const r = await pg.evaluate(() => { const e = document.querySelector('#clay-footer .cf-mau');
+        return { bg: getComputedStyle(document.body).backgroundColor, hien: !!e && getComputedStyle(e).display !== 'none',
+          cam: getComputedStyle(document.documentElement).getPropertyValue('--clay-orange').trim().toUpperCase() }; });
+      check(r.bg === nen, f + ': ' + ten + ' – nền ' + r.bg);
+      check(r.hien, f + ': ' + ten + ' – bộ chọn giao diện hiện ở chân trang');
+      check(r.cam === '#F08A45', f + ': ' + ten + ' – giữ cam nhấn bản tối ' + r.cam);
+      const bad = await doTuongPhan(pg);
+      check(bad.length === 0, f + ': ' + ten + ' – tương phản chữ đạt' + (bad.length ? ' (' + bad.length + ' chỗ: ' + bad.slice(0, 4).join(' | ') + ')' : ''));
+      check(errors.length === 0, f + ': ' + ten + ' – không lỗi JS' + (errors.length ? ' – ' + errors[0] : ''));
+      await ctx.close();
+    }
+    /* 4c. Đổi Aqua ↔ Đất sét ngay trong chế độ tối thì nền đổi theo */
     {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', colorScheme: 'dark' });
       const pg = await ctx.newPage();
       await pg.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('bizon-lang', 'vi'); localStorage.setItem('bizon-theme', 'dark'); } catch (e) {} });
       await pg.goto(BASE + '/index.html', { waitUntil: 'load' }); await pg.waitForTimeout(300);
-      const an = await pg.evaluate(() => { const e = document.querySelector('#clay-footer .cf-mau'); return !e || getComputedStyle(e).display === 'none'; });
-      check(an, 'chế độ tối: ẩn bộ chọn giao diện cho tới khi có Aqua tối');
+      await pg.click('#clay-footer .cf-mau [data-bang="dat-set"]'); await pg.waitForTimeout(200);
+      const r1 = await pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      await pg.click('#clay-footer .cf-mau [data-bang="aqua"]'); await pg.waitForTimeout(200);
+      const r2 = await pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      check(r1 === 'rgb(30, 25, 21)' && r2 === 'rgb(11, 28, 30)', 'chế độ tối: bấm Đất sét rồi Aqua ở chân trang, nền đổi theo (' + r1 + ' → ' + r2 + ')');
       await ctx.close();
     }
 

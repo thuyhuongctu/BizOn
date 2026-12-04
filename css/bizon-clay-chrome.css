@@ -47,7 +47,7 @@
    nên KHÔNG khai lại --clay-orange/--clay-gold/--clay-accent/--clay-c2..c4; giữ khối đất sét, chỉ đổi ánh bóng nâu
    sang ánh xanh. Giao diện cũ là lựa chọn «Đất sét»: <html data-bang-mau="dat-set"> (js/bizon-boot.js gắn trước khi
    vẽ) thì khối này tắt, trang về đúng :root ở trên. Game (data-default-lang="vi") và cảnh 3D ghi <html data-giu-mau>
-   giữ màu riêng. Bản tối: PR 2.
+   giữ màu riêng. Bản tối Aqua: khối «bản tối» ngay sau luật «đất sét đêm».
    Độ ưu tiên (0,4,1) thắng :root (0,1,0), không phải ép bằng cờ ưu tiên. --clay-teal-2 #237C81 (không phải #3C9DA2 của JMH):
    chữ trắng trên nền ấy cần ≥ 4,5 (đo 4,92). scripts/build-clay-chrome.mjs chép khối này. */
 html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-lang="vi"]):not([data-giu-mau]){
@@ -150,8 +150,6 @@ main[tabindex="-1"]:focus{outline:none}
 #clay-nav .cn-pmau .cn-mau{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:0 16px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--clay-tray-shadow)}
 #clay-nav .cn-pmau .cn-mau[aria-pressed="true"]{background:var(--clay-ink);color:var(--clay-card);box-shadow:none}
 #clay-nav .cn-pmau .cn-mau:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
-/* Chế độ tối hiện chỉ có «đất sét đêm» (Aqua tối đến ở PR 2 của đặc tả 020): ẩn bộ chọn để khỏi có nút bấm mà không đổi gì */
-:root[data-theme="dark"] #clay-nav .cn-pmau,:root[data-theme="dark"] #clay-footer .cf-mau{display:none}
 #clay-nav .cn-papp{flex-basis:100%;margin:4px 2px 0;font-size:13px;font-weight:700;color:var(--clay-sub)}
 #clay-nav .cn-ptheme,#clay-nav .cn-preload{display:none}
 /* 02/12/2026 (đặc tả 017): ≤ 1 099 px thanh không đủ chỗ cho 5 nhóm cùng cụm nút bên phải, nên dùng nút ☰ như điện thoại */

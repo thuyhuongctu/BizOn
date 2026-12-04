@@ -52,7 +52,7 @@
    nên KHÔNG khai lại --clay-orange/--clay-gold/--clay-accent/--clay-c2..c4; giữ khối đất sét, chỉ đổi ánh bóng nâu
    sang ánh xanh. Giao diện cũ là lựa chọn «Đất sét»: <html data-bang-mau="dat-set"> (js/bizon-boot.js gắn trước khi
    vẽ) thì khối này tắt, trang về đúng :root ở trên. Game (data-default-lang="vi") và cảnh 3D ghi <html data-giu-mau>
-   giữ màu riêng. Bản tối: PR 2.
+   giữ màu riêng. Bản tối Aqua: khối «bản tối» ngay sau luật «đất sét đêm».
    Độ ưu tiên (0,4,1) thắng :root (0,1,0), không phải ép bằng cờ ưu tiên. --clay-teal-2 #237C81 (không phải #3C9DA2 của JMH):
    chữ trắng trên nền ấy cần ≥ 4,5 (đo 4,92). scripts/build-clay-chrome.mjs chép khối này. */
 html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-lang="vi"]):not([data-giu-mau]){
@@ -206,8 +206,6 @@ main[tabindex="-1"]:focus{outline:none}
 #clay-nav .cn-pmau .cn-mau{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:0 16px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--clay-tray-shadow)}
 #clay-nav .cn-pmau .cn-mau[aria-pressed="true"]{background:var(--clay-ink);color:var(--clay-card);box-shadow:none}
 #clay-nav .cn-pmau .cn-mau:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
-/* Chế độ tối hiện chỉ có «đất sét đêm» (Aqua tối đến ở PR 2 của đặc tả 020): ẩn bộ chọn để khỏi có nút bấm mà không đổi gì */
-:root[data-theme="dark"] #clay-nav .cn-pmau,:root[data-theme="dark"] #clay-footer .cf-mau{display:none}
 #clay-nav .cn-papp{flex-basis:100%;margin:4px 2px 0;font-size:13px;font-weight:700;color:var(--clay-sub)}
 #clay-nav .cn-ptheme,#clay-nav .cn-preload{display:none}
 /* 02/12/2026 (đặc tả 017): ≤ 1 099 px thanh không đủ chỗ cho 5 nhóm cùng cụm nút bên phải, nên dùng nút ☰ như điện thoại */
@@ -377,6 +375,25 @@ html.clay-lang-wait body,html.clay-lang-wait body *,html.clay-lang-wait body ::b
   --clay-night-shadow:inset 0 -6px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,236,210,.10), 0 0 0 1px rgba(255,230,200,.08), 0 18px 28px -20px rgba(0,0,0,.8);
   background:var(--clay-bg);
 }
+/* === Aqua Splash 2027 – bản tối (bắt đầu) – đặc tả 020, PR 2, 04/12/2026 ===
+   Giao diện Aqua (mặc định) ở chế độ tối: nền xanh đêm #0B1C1E, thẻ #10272A, mực #E4F2F2, xanh nhấn #85CED1,
+   cùng bộ với bản tối của jemappellehuong.com. Chọn «Đất sét» thì khối này tắt và trang về «đất sét đêm» ở trên.
+   Giữ cam, nghệ, chữ cam, --clay-c2..c4 của bản đêm (chị chọn giữ cam nhấn); bóng đổi ánh kem sang ánh xanh.
+   Độ ưu tiên (0,4,1) thắng luật đêm (0,3,0). Tương phản đo: chữ #E4F2F2 13,6 và #93B3B4 6,95 trên thẻ #10272A;
+   chữ trắng trên --clay-teal-2 #1A5E62 7,44; chữ #062A30 trên nút #85CED1 8,5. */
+html:not([data-bang-mau="dat-set"])[data-theme="dark"]:not([data-default-lang="vi"]):not([data-giu-mau]){
+  --clay-bg:#0B1C1E;--clay-card:#10272A;--clay-tray:#081517;--clay-cream-deep:#143235;
+  --clay-ink:#E4F2F2;--clay-ink-2:#CFE5E5;--clay-sub:#93B3B4;
+  --clay-teal:#85CED1;--clay-teal-2:#1A5E62;
+  --clay-c1:#164448;--clay-c5:#143235;--clay-mint-soft:#183C3E;
+  --clay-foot:#06171A;--clay-foot-fg:#A9DEE0;--clay-foot-link:#FFD58A;
+  --clay-on-teal:#062A30;
+  --clay-shadow:inset 0 -9px 0 rgba(0,0,0,.30), inset 0 2px 0 rgba(200,240,240,.08), 0 0 0 1px rgba(190,235,235,.08), 0 26px 36px -24px rgba(0,0,0,.8);
+  --clay-shadow-sm:inset 0 -6px 0 rgba(0,0,0,.26), inset 0 1px 0 rgba(200,240,240,.07), 0 0 0 1px rgba(190,235,235,.07), 0 14px 22px -18px rgba(0,0,0,.8);
+  --clay-tray-shadow:inset 0 3px 6px rgba(0,0,0,.5);
+  --clay-night-shadow:inset 0 -6px 0 rgba(0,0,0,.26), inset 0 1px 0 rgba(200,240,240,.08), 0 0 0 1px rgba(190,235,235,.08), 0 18px 28px -20px rgba(0,0,0,.8);
+}
+/* === Aqua Splash 2027 – bản tối (hết) === */
 :root[data-theme="dark"]:not([data-default-lang="vi"]) .clay a:hover{color:var(--clay-ink)}
 :root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-eyebrow{color:#F5C98A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 1px rgba(255,230,200,.08)}
 :root[data-theme="dark"]:not([data-default-lang="vi"]) .clay-field{box-shadow:inset 3px 4px 8px rgba(0,0,0,.45),inset -2px -2px 4px rgba(255,236,210,.05),0 0 0 1px rgba(255,230,200,.08)}
