@@ -1,4 +1,4 @@
-# Đặc tả tính năng: Sa bàn 3D «Sông ra biển» cho hero trang chủ bizonland.com
+# Đặc tả tính năng: Địa cầu giao thương và sa bàn «Sông ra biển» 3D cho hero trang chủ bizonland.com, giữ ba nhân vật
 
 **Nhánh**: `claude/trang-chu-dong-3d`
 
@@ -14,6 +14,12 @@
   - B «Địa cầu giao thương»: quả cầu hạt, giống jemappellehuong.com;
   - C «Đảo đội ngũ»: đảo nổi có 5 vai C-suite và 4 ngôi nhà game.
 - Ngày 04/12/2026, chị chọn **A**, **chỉ trên máy tính**, và **bấm vào chi tiết thì mở game** (xem mục «Làm rõ»).
+- Cùng ngày, sau khi xem ảnh, chị nhắn: «Tôi thấy a và b ổn. Cần giữ lumina, tuphan và tèo soi như ban đầu và thêm chi tiết động».
+- Em làm bản ghép thử trên trang chủ thật, ảnh ở `demo/ket-hop.png`, mã ở `demo/ket-hop.js`:
+  - Lumina, thầy Tu Phan, Tèo Soi, tem «Vietnam» và cuốn hộ chiếu giữ nguyên ảnh và chỗ đứng như hiện nay;
+  - **B**: địa cầu giao thương thay chỗ mặt trời trống đồng phía sau hai người, cùng tâm, cùng cỡ;
+  - **A**: sa bàn sông ra biển thay bệ tròn dưới chân, có ghe chạy theo sông, cảng, cẩu, tàu.
+- Đây là hướng làm từ đây.
 
 ## Hiện trạng (đo ngày 04/12/2026, main ở `8c0fe3ca`)
 
@@ -52,67 +58,75 @@
 
 ## Câu chuyện người dùng
 
-### Câu chuyện 1: Khách thấy câu chuyện BizOn trong một cảnh 3D (P1)
+### Câu chuyện 1: Sân khấu hero sống động mà vẫn giữ ba nhân vật (P1)
 
-Một khách (sinh viên, giảng viên, lãnh đạo khoa) mở trang chủ trên máy tính. Bên phải cột chữ, thay cho sân khấu ảnh tĩnh, là một sa bàn đất sét. Trên đó có:
-- vườn sầu riêng;
-- Bến Phù Sa;
-- ghe chở trái theo sông;
-- Cảng Cái Mép với cần cẩu và container;
-- tàu chở hàng ra biển.
+Một khách (sinh viên, giảng viên, lãnh đạo khoa) mở trang chủ trên máy tính và thấy sân khấu hero quen thuộc: Lumina, thầy Tu Phan, Tèo Soi. Có hai thay đổi:
+- Phía sau hai người, mặt trời trống đồng thành **địa cầu giao thương** quay chậm. Các tuyến cam chạy từ Cần Thơ tới 7 thị trường Go Global (Singapore, Tokyo, Seoul, Berlin, New York, Dubai, Nairobi), có chấm hàng chạy dọc tuyến.
+- Dưới chân, bệ tròn thành **sa bàn sông ra biển**: vườn, sông có ghe chở trái, cảng có container và cẩu, tàu ra biển. Sa bàn nghiêng nhẹ theo con trỏ.
 
-Máy quay nghiêng nhẹ theo con trỏ. Cảnh kể đúng hành trình của ba bậc game «từ vườn ra cảng ra thế giới» mà không cần đọc chữ.
+Cảnh kể đúng câu «từ Việt Nam ra thế giới» của tiêu đề.
 
 **Vì sao P1**: đây là điều chị yêu cầu, và tự nó đã là một phần dùng được.
 
-**Cách thử độc lập**: mở `index.html` ở 1 440 px, chờ trang tải xong, thấy canvas sa bàn có ghe đang chạy. Ở 390 px không có canvas và không tải three.js.
+**Cách thử độc lập**: mở `index.html` ở 1 440 px, chờ trang tải xong. Ba nhân vật vẫn ở chỗ cũ, địa cầu quay, ghe chạy. Ở 390 px không có canvas, không tải three.js.
 
 **Kịch bản nghiệm thu**:
-1. **Cho** máy tính 1 440 px có WebGL, **khi** trang tải xong và trình duyệt rảnh, **thì** sa bàn hiện dần (mờ sang rõ). Sân khấu ảnh cũ ẩn đi. Ghe chạy dọc sông.
-2. **Cho** màn < 1 024 px, hoặc Tiết kiệm dữ liệu, mạng 2G/3G, không có WebGL, **khi** mở trang, **thì** không tải three.js, sân khấu ảnh cũ vẫn như hiện nay.
-3. **Cho** `prefers-reduced-motion: reduce`, **khi** mở trang trên máy tính, **thì** không tải sa bàn, sân khấu ảnh cũ đứng yên như hiện nay.
-4. **Cho** sa bàn đang chạy, **khi** cuộn qua khỏi hero hoặc chuyển tab, **thì** ngừng vẽ; quay lại thì vẽ tiếp.
-5. **Cho** giao diện Aqua, Đất sét, sáng hay tối, **khi** đổi giao diện hoặc chế độ, **thì** màu sa bàn đổi theo mà không cần tải lại trang.
-6. **Cho** lượt tải đầu, **thì** LCP và CLS ở 1 440 px không kém hơn bản trước quá 5 % (đo bằng Playwright), và không có tác vụ dài quá 300 ms lúc dựng cảnh.
+1. **Cho** máy tính 1 440 px có WebGL, **khi** trang tải xong và trình duyệt rảnh, **thì**:
+   - địa cầu và sa bàn hiện dần;
+   - mặt trời trống đồng và bệ tròn cũ ẩn đi;
+   - ảnh ba nhân vật, tem và hộ chiếu không đổi chỗ, không đổi cỡ, vẫn nằm trên cảnh 3D.
+2. **Cho** màn < 1 024 px, hoặc Tiết kiệm dữ liệu, mạng 2G/3G, không có WebGL, **khi** mở trang, **thì** không tải three.js và sân khấu giữ nguyên như hiện nay.
+3. **Cho** `prefers-reduced-motion: reduce`, **khi** mở trang trên máy tính, **thì** không tải cảnh 3D, sân khấu đứng yên như hiện nay.
+4. **Cho** cảnh đang chạy, **khi** cuộn qua khỏi hero hoặc chuyển tab, **thì** ngừng vẽ; quay lại thì vẽ tiếp.
+5. **Cho** giao diện Aqua, Đất sét, sáng hay tối, **khi** đổi giao diện hoặc chế độ, **thì** màu cảnh đổi theo mà không cần tải lại trang.
+6. **Cho** lượt tải đầu, **thì**:
+   - LCP và CLS ở 1 440 px không kém bản trước quá 5 % (đo bằng Playwright);
+   - không có tác vụ dài quá 300 ms lúc dựng cảnh;
+   - không làm xê dịch bố cục (CLS từ cảnh = 0).
 
 ---
 
 ### Câu chuyện 2: Bấm vào chi tiết để vào game (P2)
 
-Khách thấy nhãn trên sa bàn và bấm vào một nơi:
+Khách bấm vào một nơi trên cảnh. Nhãn nhỏ hiện khi rê chuột; nhãn là liên kết thật, dùng được bằng bàn phím và trình đọc màn hình. Các nút chữ hiện có ở hero không đổi.
 
-| Nơi trên sa bàn | Mở trang |
+| Nơi trên cảnh | Mở trang |
 |---|---|
-| Vườn sầu riêng | `lab/ho-chieu-sau-rieng.html` |
-| Bến Phù Sa | `ben-phu-sa.html` (miễn phí) |
-| Cảng Cái Mép | `BizOn Game 3D.html` (Bật Nghiệp 3D có Cảng Cái Mép) |
-| Tàu «Ra thế giới» | `global.html` (Go Global) |
-
-Nhãn là liên kết thật, dùng được bằng bàn phím và trình đọc màn hình. Các nút chữ hiện có ở hero không đổi.
+| Vườn trên sa bàn | `lab/ho-chieu-sau-rieng.html` |
+| Bến sông trên sa bàn | `ben-phu-sa.html` (miễn phí) |
+| Cảng Cái Mép trên sa bàn | `BizOn Game 3D.html` (Bật Nghiệp 3D có Cảng Cái Mép) |
+| Địa cầu | `global.html` (Go Global, 7 thị trường) |
 
 **Vì sao P2**: biến cảnh đẹp thành lối vào. Phụ thuộc câu chuyện 1.
 
-**Cách thử độc lập**: Tab qua bốn nhãn, Enter mở đúng trang. Bấm chuột vào mô hình (không cần trúng nhãn) cũng mở đúng trang.
+**Cách thử độc lập**: Tab qua 4 nhãn, Enter mở đúng trang. Bấm chuột vào cảng hay địa cầu cũng mở đúng trang.
 
 **Kịch bản nghiệm thu**:
-1. **Cho** sa bàn hiện, **khi** rê chuột vào cảng, **thì** cảng nhô lên nhẹ, con trỏ thành bàn tay, nhãn sáng lên.
+1. **Cho** cảnh hiện, **khi** rê chuột vào cảng, **thì** cảng nhô lên nhẹ, con trỏ thành bàn tay, nhãn «Cảng Cái Mép» hiện.
 2. **Cho** bàn phím, **khi** Tab tới nhãn «Bến Phù Sa» và Enter, **thì** mở `ben-phu-sa.html`.
-3. **Cho** tiếng Anh, **thì** nhãn đọc «Durian orchard», «Phù Sa Wharf», «Cái Mép Port», «To the world».
+3. **Cho** tiếng Anh, **thì** nhãn đọc «Durian orchard», «Phù Sa Wharf», «Cái Mép Port», «Go Global: 7 markets».
+4. **Cho** con trỏ đứng trên ảnh nhân vật, **thì** không mở gì; nhân vật không chặn việc bấm vào cảnh ở chỗ trống.
 
 ---
 
-### Câu chuyện 3: Chi tiết sống động theo giờ và theo người (P3)
+### Câu chuyện 3: Nhân vật và cảnh có thêm chi tiết động (P3)
 
-Trên sa bàn có thêm:
-- chị Hương và thầy Tú đứng đón ở Bến Phù Sa (tranh động `huong-phusa-dung-v2`, `tu-dung-v3` có sẵn), thay cho hai người dẫn ở sân khấu ảnh cũ;
-- cẩu ở cảng nâng hạ container;
-- ở chế độ tối: đèn cảng, đèn ghe và đom đóm trên vườn.
+Thêm các chi tiết sau:
+- **Theo chuột:** ba nhân vật, tem và hộ chiếu dịch rất nhẹ theo con trỏ, mỗi lớp một độ sâu. Địa cầu ở xa nên dịch ít, nhân vật ở gần nên dịch nhiều hơn, tạo cảm giác chiều sâu. Màn cảm ứng không có hiệu ứng này.
+- **Nhân vật:**
+  - Lumina và thầy Tu Phan đung đưa rất nhẹ, theo quy tắc «cố vấn không nhún nhảy» của skill nhân vật;
+  - Tèo Soi giữ tờ tranh động đang có, thêm cái vỗ cánh nhẹ khi rê chuột vào Tèo.
+- **Cảnh:**
+  - cẩu cảng nâng hạ container;
+  - tàu rời cảng ra biển rồi quay lại;
+  - ở chế độ tối có đèn cảng, đèn ghe và các thành phố trên địa cầu sáng lên.
 
-**Vì sao P3**: làm cảnh sống hơn, giữ hai người dẫn của trang hiện nay. Không bắt buộc cho P1, P2.
+**Vì sao P3**: làm sân khấu «đột phá» hơn nhưng vẫn giữ nhân vật. Không bắt buộc cho P1, P2.
 
 **Kịch bản nghiệm thu**:
-1. **Cho** sa bàn hiện, **thì** hai người dẫn đứng ở bến, có bóng dưới chân, chiều cao theo `CAO_TRANH` của `js/ben-bizon.js` (thầy Tú 1,18; chị Hương dùng mức mặc định 1,15), không lơ lửng.
-2. **Cho** chế độ tối, **thì** cảng và ghe có đèn ấm, nền đêm theo `--clay-bg` của bản tối.
+1. **Cho** máy tính có chuột, **khi** rê từ trái sang phải, **thì** nhân vật dịch ≤ 12 px, địa cầu ≤ 4 px, không tràn khỏi khung.
+2. **Cho** chế độ tối, **thì** cảng, ghe và các thành phố trên địa cầu có đèn ấm.
+3. **Cho** giảm chuyển động, **thì** không có hiệu ứng theo chuột, không có đung đưa (như hiện nay).
 
 ## Yêu cầu
 
@@ -120,7 +134,7 @@ Trên sa bàn có thêm:
 - **FR-002** three.js (r184 có sẵn) và mã cảnh chỉ tải sau `load` cộng `requestIdleCallback` (chờ tối đa 2,5 s). Không chặn LCP.
 - **FR-003** Mật độ điểm ảnh ≤ 2. Ngừng vẽ khi khuất màn hình hoặc tab ẩn.
 - **FR-004** Màu lấy từ biến CSS `--clay-*`. Đổi theo `data-theme`, `data-bang-mau` và `prefers-color-scheme` không cần tải lại.
-- **FR-005** Sân khấu ảnh cũ giữ nguyên trong HTML làm phương án dự phòng. Chỉ ẩn khi sa bàn đã vẽ khung đầu.
+- **FR-005** Ảnh trên sân khấu (Lumina, thầy Tu Phan, Tèo Soi, tem, hộ chiếu) giữ nguyên chỗ, cỡ và thứ tự, nằm trên canvas. Chỉ `.hp-sun` và `.hp-base` ẩn, và chỉ khi cảnh đã vẽ khung đầu. Màn hẹp, giảm chuyển động hay lỗi WebGL thì sân khấu y như hiện nay.
 - **FR-006** Nhãn là `<a>` thật, song ngữ qua `data-en`, có `aria-label` mô tả. Canvas có `aria-hidden="true"`.
 - **FR-007** `index.html` và `academia3d-v2.html` trùng byte. Không tràn ngang ở 360–390 px. `html-validate` 0 lỗi. Nâng `CACHE` trong `sw.js`.
 - **FR-008** Không đổi tên, xóa hay ghi đè ảnh, video, mô hình nào. Mô hình dựng bằng hình khối three.js, không thêm tệp `.glb`.
@@ -130,6 +144,7 @@ Trên sa bàn có thêm:
 - **SC-001** Ở 1 440 px, sa bàn hiện trong ≤ 3 s sau `load` trên máy thử. Ở 390 px không có yêu cầu mạng nào tới `three.*.js`.
 - **SC-002** LCP và CLS không kém bản trước quá 5 %. Không có tác vụ dài > 300 ms lúc dựng.
 - **SC-003** Bốn nhãn mở đúng trang bằng chuột và bàn phím, cả VI lẫn EN.
+- **SC-005** Ảnh ba nhân vật có cùng vị trí và kích thước (± 1 px) trước và sau khi cảnh 3D bật.
 - **SC-004** Bốn tổ hợp Aqua/Đất sét × sáng/tối: nhãn đạt tương phản ≥ 4,5:1.
 
 ## Làm rõ
@@ -141,12 +156,14 @@ Chị trả lời ngày 04/12/2026:
 | 1 | Hướng 3D cho hero | **A Sông ra biển** | Câu chuyện 1–3 dựa trên sa bàn đồng bằng. |
 | 2 | Hiển thị trên điện thoại | **Chỉ máy tính** | FR-001: màn < 1 024 px giữ sân khấu ảnh cũ, không tải three.js. |
 | 3 | Bấm vào chi tiết | **Có, mở game** | Câu chuyện 2, FR-006. |
+| 4 | Sau khi xem ảnh: «a và b ổn, giữ Lumina, Tu Phan, Tèo Soi như ban đầu, thêm chi tiết động» | **Ghép A + B, giữ ba nhân vật** | B thay mặt trời trống đồng, A thay bệ tròn; ảnh nhân vật giữ nguyên (FR-005); câu chuyện 3 thêm chi tiết động cho nhân vật. |
 
 ## Giả định
 
 - Cảnh dựng bằng hình khối three.js, phong cách đất sét bo tròn như demo, không thêm mô hình tải về. Mã cảnh ước khoảng 15–20 KB.
 - «Cảng Cái Mép» dẫn tới Bật Nghiệp 3D vì khu cảng nằm trong game này (thẻ «Từ miền Tây ra Cái Mép», #1304). Các game ngoài Gói Khám phá vẫn cần mã lớp như hiện nay.
-- Sa bàn không thay dải sông `.hp-river` ở dưới hero; dải này giữ nguyên.
+- Cảnh 3D không thay dải sông `.hp-river` ở dưới hero; dải này giữ nguyên.
+- Địa cầu giữ tông vàng nghệ của mặt trời trống đồng cũ, chấm đất liền màu nghệ đậm, tuyến màu xanh mòng két, hàng chạy màu cam.
 
 ## Ngoài phạm vi
 

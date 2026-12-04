@@ -1,20 +1,23 @@
-# Kế hoạch: Sa bàn 3D «Sông ra biển» cho hero trang chủ
+# Kế hoạch: Địa cầu giao thương + sa bàn «Sông ra biển» 3D cho hero trang chủ, giữ ba nhân vật
 
 **Đặc tả**: [spec.md](spec.md) · **Nhánh**: `claude/trang-chu-dong-3d` · **Ngày**: 04/12/2026
 
 ## Tóm tắt kỹ thuật
 
-- Một mô-đun mới `js/trang-chu-3d.js` (ES module) dựng sa bàn bằng three.js r184 có sẵn: hình khối, ánh sáng, đường sông, ghe, cảng, tàu, nhãn.
+- Một mô-đun mới `js/trang-chu-3d.js` (ES module) dùng three.js r184 có sẵn, dựng một canvas nằm **sau** ảnh nhân vật trong `.hp-stage`:
+  - máy quay trực giao theo điểm ảnh, nên địa cầu khớp đúng chỗ `.hp-sun` và sa bàn khớp đúng chỗ `.hp-base`;
+  - ảnh nhân vật giữ nguyên.
   - Mô-đun xuất `khoiDong(stage, opts)` và trả về `{ dung(), tiep(), doiMau() }`.
-  - Bản demo `demo/index.html?huong=a` là bản phác. Khi làm thật, mã được tách gọn, sửa và có test.
+  - Bản ghép thử `demo/ket-hop.js` (chạy trên trang chủ thật, ảnh `demo/ket-hop.png`) là bản phác. Khi làm thật, mã được tách gọn, sửa và có test.
 - Trong `index.html` (và chép sang `academia3d-v2.html`):
-  - thêm `<div class="hp-3d" hidden>` bên trong `.hp-stage`, chứa canvas và lớp nhãn `<a>`;
+  - canvas chèn làm con đầu của `.hp-stage` (nằm dưới ảnh); PR 2 thêm lớp nhãn `<a>`;
   - thêm `importmap` trỏ `three` tới `js/vendor/three.module.min.js`;
   - thêm một đoạn nạp lười khoảng 25 dòng. Đoạn này kiểm FR-001, rồi sau `load` và `requestIdleCallback` mới gọi `import('./js/trang-chu-3d.js')`.
 - Khi cảnh vẽ xong khung đầu:
   - `.hp-stage` nhận lớp `co-3d`;
-  - ảnh cũ mờ dần đi, canvas mờ dần hiện lên (0,6 s);
-  - khi giảm chuyển động thì không tải sa bàn, ảnh cũ giữ nguyên.
+  - `.hp-sun` và `.hp-base` mờ dần đi, canvas mờ dần hiện lên (0,6 s);
+  - ảnh nhân vật không đổi;
+  - khi giảm chuyển động thì không tải cảnh, sân khấu giữ nguyên.
 
 ## Kiểm theo hiến chương
 
