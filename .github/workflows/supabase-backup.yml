@@ -6,9 +6,9 @@ name: Supabase – sao lưu định kỳ (mã hóa)
 # Cần 2 repository secret: SUPABASE_DB_PASSWORD (chỉ mật khẩu cơ sở dữ liệu; hoặc SUPABASE_DB_URL là cả chuỗi
 # Session pooler) và BACKUP_PASSPHRASE (≥ 16 ký tự).
 # Cách thêm secret, tải và khôi phục: docs/sao-luu-supabase.md. Chạy tay: Actions → workflow này → Run workflow.
+# 04/12/2026: Actions của kho riêng tư này bị chặn vì thanh toán. Lịch sao lưu hằng ngày chuyển sang kho công khai
+# thuyhuongctu/BizOn-Sao-Luu (Actions miễn phí, cùng script, cùng mã hóa). Ở đây chỉ còn chạy tay để khỏi chạy trùng.
 on:
-  schedule:
-    - cron: '17 19 * * *'
   workflow_dispatch:
 
 permissions:

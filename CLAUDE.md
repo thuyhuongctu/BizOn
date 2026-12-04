@@ -42,7 +42,8 @@ Trang tĩnh bizonland.com: trò chơi mô phỏng học kinh doanh quốc tế (
 ## Supabase
 - Dự án production: ref `ceytblfelodpnudomccn` (Tokyo).
 - **Không thay đổi cơ sở dữ liệu thật khi chưa hỏi chị.** Migration mới đặt trong `supabase/migrations/`, kiểm thử trên Postgres cục bộ; chị tự áp bằng workflow «Supabase – áp migration lên production» (chạy tay, phải gõ APPLY).
-- Sao lưu tự động mỗi ngày: `.github/workflows/supabase-backup.yml`, hướng dẫn khôi phục ở `docs/sao-luu-supabase.md`.
+- Sao lưu tự động mỗi ngày chạy ở kho công khai `thuyhuongctu/BizOn-Sao-Luu` (từ 04/12/2026, vì Actions kho riêng tư bị chặn); `.github/workflows/supabase-backup.yml` ở đây chỉ còn chạy tay. Hướng dẫn khôi phục: `docs/sao-luu-supabase.md`.
+- Actions kho riêng tư bị chặn thì triển khai trang bằng `bash scripts/release/trien-khai-tay.sh` sau mỗi lần gộp, và chạy test trên máy trước khi gộp (xem `docs/BRANCH-POLICY.md`).
 
 ## Các kho khác của chị
 - Local-Specialty-Brand-Lab: cùng quy tắc tác giả, có dòng `Co-authored-by` của thầy Tu Phan khi gộp.

@@ -8,7 +8,9 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 const wf = read('.github/workflows/supabase-backup.yml'), sh = read('scripts/supabase-backup.sh'), doc = read('docs/sao-luu-supabase.md');
-assert.match(wf, /schedule:\s*\n\s*- cron: '17 19 \* \* \*'/, 'chạy mỗi ngày 02:17 giờ Việt Nam');
+// 04/12/2026: lịch hằng ngày chuyển sang kho công khai BizOn-Sao-Luu (Actions kho riêng tư bị chặn vì thanh toán); ở đây chỉ chạy tay
+assert.ok(!/^\s*schedule:/m.test(wf) && wf.includes('BizOn-Sao-Luu'), 'kho BizOn không còn lịch sao lưu, ghi rõ lịch ở kho BizOn-Sao-Luu');
+assert.ok(doc.includes('BizOn-Sao-Luu'), 'hướng dẫn chỉ tới kho sao lưu công khai');
 assert.ok(wf.includes('workflow_dispatch:'), 'chạy tay được');
 assert.ok(wf.includes('SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}') && wf.includes('SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}') && wf.includes('BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}'), 'secret qua biến môi trường');
 assert.ok(wf.includes('SUPABASE_PROJECT_REF: ceytblfelodpnudomccn') && wf.includes('SUPABASE_POOLER_HOST: aws-0-ap-northeast-1.pooler.supabase.com'), 'dự án + pooler Tokyo');

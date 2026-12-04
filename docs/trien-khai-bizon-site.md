@@ -35,6 +35,19 @@ Ngày: 30/11/2026. Đặc tả 013, câu chuyện 5, **cách 2** (Hương chọn
 
 Trong lúc chuyển tên miền (bước 5), trang có thể không vào được vài phút. Nên làm ngoài giờ học.
 
+## Khi GitHub Actions bị chặn (từ 04/12/2026)
+
+Actions của kho riêng tư `BizOn` bị chặn vì thanh toán, nên workflow deploy không chạy. Triển khai bằng tay, miễn phí:
+
+```bash
+bash scripts/release/trien-khai-tay.sh --thu   # dựng gói từ origin/main, in kích thước, không đẩy
+bash scripts/release/trien-khai-tay.sh         # dựng và đẩy sang BizOn-site; GitHub Pages dựng trong vài phút
+```
+
+Script làm đúng các bước của job «build» trong `deploy-pages.yml` (tạo `sw-manifest.json`, bỏ tệp trong
+`scripts/release/khong-deploy.txt`, chỉ giữ tệp của trang) trên bản sạch của `origin/main`, rồi gọi
+`day-sang-kho-cong-khai.sh`. Máy chạy cần quyền đẩy lên kho `BizOn-site`.
+
 ## Giới hạn
 
 - GitHub Pages giới hạn trang 1 GB; bản trang hiện gần 1 GB. Video mới nên đưa vào `scripts/release/khong-deploy.txt`
