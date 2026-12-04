@@ -379,11 +379,12 @@ html.clay-lang-wait body,html.clay-lang-wait body *,html.clay-lang-wait body ::b
    Giao diện Aqua (mặc định) ở chế độ tối: nền xanh đêm #0B1C1E, thẻ #10272A, mực #E4F2F2, xanh nhấn #85CED1,
    cùng bộ với bản tối của jemappellehuong.com. Chọn «Đất sét» thì khối này tắt và trang về «đất sét đêm» ở trên.
    Giữ cam, nghệ, chữ cam, --clay-c2..c4 của bản đêm (chị chọn giữ cam nhấn); bóng đổi ánh kem sang ánh xanh.
-   Độ ưu tiên (0,4,1) thắng luật đêm (0,3,0). Tương phản đo: chữ #E4F2F2 13,6 và #93B3B4 6,95 trên thẻ #10272A;
+   Độ ưu tiên (0,4,1) thắng luật đêm (0,3,0). Tương phản đo: chữ #E4F2F2 13,6 và chữ phụ #9DBDBE 7,77 trên thẻ #10272A
+   (không dùng #93B3B4 của JMH: trên ô #1A4950 của trang Học thuật chỉ 4,42, #9DBDBE được 4,95);
    chữ trắng trên --clay-teal-2 #1A5E62 7,44; chữ #062A30 trên nút #85CED1 8,5. */
 html:not([data-bang-mau="dat-set"])[data-theme="dark"]:not([data-default-lang="vi"]):not([data-giu-mau]){
   --clay-bg:#0B1C1E;--clay-card:#10272A;--clay-tray:#081517;--clay-cream-deep:#143235;
-  --clay-ink:#E4F2F2;--clay-ink-2:#CFE5E5;--clay-sub:#93B3B4;
+  --clay-ink:#E4F2F2;--clay-ink-2:#CFE5E5;--clay-sub:#9DBDBE;
   --clay-teal:#85CED1;--clay-teal-2:#1A5E62;
   --clay-c1:#164448;--clay-c5:#143235;--clay-mint-soft:#183C3E;
   --clay-foot:#06171A;--clay-foot-fg:#A9DEE0;--clay-foot-link:#FFD58A;
