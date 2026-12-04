@@ -150,6 +150,8 @@ const SHELL = [
   './js/ben-bizon-may-hat.js',
   './js/ben-bizon-nen.js',
   './js/tranh-dong-2d.js',
+  './js/trang-chu-3d.js',
+  './js/trang-chu-3d-dat.js',
   './huong-dan.html',
   './bang-chung.html',
   './dinh-huong.html',

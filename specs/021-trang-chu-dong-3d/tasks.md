@@ -13,7 +13,7 @@
 
 ## Giai đoạn 1 – Câu chuyện 1: Địa cầu và sa bàn ở hero máy tính, giữ ba nhân vật (P1) – PR 1
 
-- [ ] T001 [US1] Viết `test/trang-chu-3d.test.js` và thấy hỏng:
+- [X] T001 [US1] Viết `test/trang-chu-3d.test.js` và thấy hỏng:
   - 1 440 px có canvas và cảnh vẽ khung;
   - ảnh ba nhân vật cùng chỗ, cùng cỡ (± 1 px) trước và sau;
   - `.hp-sun` và `.hp-base` ẩn khi có cảnh, hiện lại khi không có;
@@ -22,7 +22,7 @@
   - đổi giao diện thì đổi màu;
   - không lỗi JS, không tràn ngang;
   - LCP và CLS không kém quá 5 %.
-- [ ] T002 [US1] `js/trang-chu-3d.js`, tách từ `demo/ket-hop.js`:
+- [X] T002 [US1] `js/trang-chu-3d.js`, tách từ `demo/ket-hop.js`:
   - máy quay trực giao theo điểm ảnh của `.hp-stage`;
   - địa cầu ở chỗ `.hp-sun`;
   - sa bàn (sông, vườn, cảng, tàu, ghe) ở chỗ `.hp-base`;
@@ -31,8 +31,8 @@
   - mật độ điểm ảnh ≤ 2;
   - `IntersectionObserver` và `visibilitychange` để ngừng vẽ;
   - màu lấy từ biến CSS, `MutationObserver` theo `data-theme` và `data-bang-mau`.
-- [ ] T003 [US1] `index.html`: importmap, đoạn nạp lười theo FR-001 và FR-002, CSS cho canvas nằm sau ảnh và mờ chuyển; chép sang `academia3d-v2.html`.
-- [ ] T004 Nâng `CACHE`, thêm mô-đun vào danh sách lưu của `sw.js`. Chạy `html-validate` và các test sẵn có của trang chủ. Chụp ảnh trước/sau cho chị.
+- [X] T003 [US1] `index.html`: importmap, đoạn nạp lười theo FR-001 và FR-002, CSS cho canvas nằm sau ảnh và mờ chuyển; chép sang `academia3d-v2.html`.
+- [X] T004 Nâng `CACHE`, thêm mô-đun vào danh sách lưu của `sw.js`. Chạy `html-validate` và các test sẵn có của trang chủ. Chụp ảnh trước/sau cho chị.
 
 ## Giai đoạn 2 – Câu chuyện 2: Bấm vào chi tiết để vào game (P2) – PR 2
 
