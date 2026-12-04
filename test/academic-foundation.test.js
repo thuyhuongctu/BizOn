@@ -111,7 +111,8 @@ check(details === 5 && open === 1, '5 model card dạng <details> (4 engine + h�
     // bản tối: biến chữ-trên-nền-nhạt đổi, không lỗi
     await pg.evaluate(() => window.clayApplyTheme('dark')); await pg.waitForTimeout(100);
     const r17 = await pg.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, peek: getComputedStyle(document.querySelector('.af-model .peek.c')).color }));
-    check(r17.bg === 'rgb(30, 25, 21)' && r17.peek === 'rgb(255, 179, 138)', 'bản tối: nền #1E1915, chữ nhấn đổi sang sắc sáng (được ' + r17.peek + ')');
+    // 04/12/2026 (đặc tả 020, PR 2): bản tối mặc định là Aqua tối #0B1C1E; chọn Đất sét thì về «đất sét đêm» #1E1915
+    check(r17.bg === 'rgb(11, 28, 30)' && r17.peek === 'rgb(255, 179, 138)', 'bản tối: nền Aqua tối #0B1C1E, chữ nhấn đổi sang sắc sáng (được ' + r17.bg + ', ' + r17.peek + ')');
     check(errors.length === 0, 'không lỗi JS trên desktop' + (errors.length ? ': ' + errors.join(' | ') : ''));
     await ctx.close();
 
