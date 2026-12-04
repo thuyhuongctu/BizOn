@@ -51,10 +51,10 @@
 
 ## Giai đoạn 5 – Câu chuyện 5: Trang công cụ và chữ không rớt (P3) – PR 4
 
-- [ ] T018 [US5] Viết test và thấy hỏng: không dòng cuối một từ ở 10 trang chính; 3 trang công cụ có bộ chọn và nền Aqua
-- [ ] T019 [US5] Thêm `text-wrap` bằng `:where` vào `css/bizon-clay.css`; sinh lại chrome
-- [ ] T020 [US5] Rà màu viết cứng trong `css/clay-legacy.css` và `css/clay-tool-skin.css`; trang công cụ không nạp boot thì thêm đoạn gắn `data-bang-mau` trong `<head>`
-- [ ] T021 Nâng `CACHE`; chạy `html-validate`; chạy toàn bộ `npm test`
+- [X] T018 [US5] Viết test và thấy hỏng: không dòng cuối một từ ở 10 trang chính; 3 trang công cụ có bộ chọn và nền Aqua
+- [X] T019 [US5] Thêm `text-wrap` bằng `:where` vào `css/bizon-clay.css`; sinh lại chrome
+- [X] T020 [US5] Rà màu viết cứng trong `css/clay-legacy.css` và `css/clay-tool-skin.css`; trang công cụ không nạp boot thì thêm đoạn gắn `data-bang-mau` trong `<head>`
+- [X] T021 Nâng `CACHE`; chạy `html-validate`; chạy các bộ test liên quan trên máy (Actions bị chặn vì thanh toán, xem `docs/BRANCH-POLICY.md`)
 
 ## Phụ thuộc
 

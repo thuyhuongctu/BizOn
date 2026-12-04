@@ -83,6 +83,10 @@ html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-l
 .clay a.clay-btn,.clay a.clay-btn:hover{color:var(--clay-on-teal)}
 .clay a.clay-btn-orange,.clay a.clay-btn-orange:hover{color:var(--clay-on-orange)}
 .clay h1,.clay h2,.clay h3,.clay h4{font-family:var(--clay-head);font-weight:800;letter-spacing:-.02em;line-height:1.14;margin:0}
+/* Đặc tả 020, PR 4: tiêu đề chia dòng cân, đoạn văn không để một từ rớt xuống dòng cuối. :where giữ độ ưu tiên bằng 0,
+   luật riêng của từng trang vẫn thắng. Trình duyệt chưa hỗ trợ text-wrap thì bỏ qua, chữ vẫn ngắt như cũ. */
+.clay :where(h1,h2,h3,h4,figcaption,.clay-eyebrow){text-wrap:balance}
+.clay :where(p,li,dd,blockquote){text-wrap:pretty}
 .clay p{margin:0}
 .clay img{max-width:100%}
 .clay :focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px}
