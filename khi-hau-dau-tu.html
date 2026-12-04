@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bizonland.com/khi-hau-dau-tu.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/khi-hau-dau-tu.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/khi-hau-dau-tu.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/khi-hau-dau-tu.html">
+<meta property="og:url" content="https://bizonland.com/khi-hau-dau-tu.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Climate resilience and where multinationals invest · BizOn">Khí hậu và nơi tập đoàn đa quốc gia đầu tư · BizOn</title>
+<meta name="description" data-en-content="An interactive explainer of Oh, Rivera &amp; Oetzel (2026, Journal of International Business Studies): multinationals set up more wholly owned subsidiaries in countries that are more resilient to climate change." content="Giải thích tương tác bài Oh, Rivera &amp; Oetzel (2026, Journal of International Business Studies): tập đoàn đa quốc gia lập nhiều công ty con 100% vốn hơn ở những nước chống chịu khí hậu tốt.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  /* Trang giải thích bài Oh, Rivera & Oetzel (2026). Mọi con số lấy từ bản truy cập mở (CC BY 4.0) của bài: phần Mẫu,
+     Bảng 2 (mô hình 2–5) và phần Kiểm định giả thuyết. Hình hướng tác động ở mục 3 là sơ đồ, không vẽ theo tỉ lệ. */
+  .kh-sec{padding:30px;border-radius:32px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(15,46,48,.06),inset 0 5px 0 rgba(255,255,255,.6),0 26px 36px -24px rgba(15,46,48,.35));margin-bottom:24px}
+  @media (max-width:520px){.kh-sec{padding:22px 18px;border-radius:26px}}
+  .clay .kh-h2{margin:0 0 16px;font-size:var(--clay-fs-h2);line-height:1.24;display:flex;align-items:center;gap:12px}
+  .kh-h2 .num{flex:0 0 40px;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:18px;line-height:1;background:var(--clay-c1);color:var(--clay-ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.1)}
+  .kh-sec p{margin:0 0 12px;font-size:16px;line-height:1.7;color:var(--clay-ink-2)}
+  .kh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:18px 0 6px}
+  .kh-stat{padding:18px;border-radius:22px;background:var(--clay-tray);text-align:center}
+  .kh-stat b{display:block;font-family:var(--clay-head);font-size:28px;line-height:1.1;color:var(--clay-ink)}
+  .kh-stat span{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--clay-sub)}
+  .kh-note{padding:14px 16px;border-radius:18px;background:var(--clay-tray);font-size:14px!important;line-height:1.6!important}
+  /* Biểu đồ hệ số: thanh từ 0 đến β, vạch là khoảng tin cậy 95 % (β ± 1,96 × sai số chuẩn) */
+  .kh-chart{margin-top:14px}
+  .kh-bar{display:grid;grid-template-columns:15em minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:8px 0}
+  @media (max-width:640px){.kh-bar{grid-template-columns:minmax(0,1fr) 4.8em;gap:4px 10px}.kh-bar>.lb{grid-column:1/-1}}
+  .kh-bar .lb{font-size:14px;line-height:1.4;font-weight:700;color:var(--clay-ink)}
+  .kh-bar .val{font-size:14px;font-weight:800;text-align:right;color:var(--clay-ink);font-variant-numeric:tabular-nums}
+  .kh-track{position:relative;height:26px;border-radius:10px;background:var(--clay-tray)}
+  .kh-track .zero{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--clay-sub);opacity:.6}
+  .kh-track .fill{position:absolute;top:5px;bottom:5px;border-radius:6px;background:var(--clay-teal)}
+  .kh-bar.cc .fill{background:var(--clay-orange)}
+  .kh-bar.cc .lb{color:var(--clay-ink)}
+  .kh-track .ci{position:absolute;top:12px;height:2px;background:var(--clay-ink)}
+  .kh-track .ci::before,.kh-track .ci::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--clay-ink)}
+  .kh-track .ci::before{left:0}.kh-track .ci::after{right:0}
+  .kh-axis{display:grid;grid-template-columns:15em minmax(0,1fr) 5.5em;gap:12px;color:var(--clay-sub)}
+  .kh-axis span{font-size:12px}
+  .kh-axis div:nth-child(2){position:relative;height:1.4em}
+  .kh-axis div:nth-child(2) span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  @media (max-width:640px){.kh-axis{grid-template-columns:minmax(0,1fr) 4.8em;gap:4px 10px}.kh-axis div:first-child{display:none}}
+  /* Thẻ giả thuyết */
+  .kh-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+  .kh-tab{min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+  .kh-tab[aria-selected="true"]{background:var(--clay-teal);color:var(--clay-on-teal,#fff)}
+  .kh-tab:focus-visible,.kh-q button:focus-visible{outline:3px solid var(--clay-orange);outline-offset:2px}
+  .kh-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:start}
+  .kh-panel[hidden]{display:none}
+  @media (max-width:760px){.kh-panel{grid-template-columns:minmax(0,1fr)}}
+  .clay .kh-panel h3{margin:0 0 10px;font-size:19px;line-height:1.35}
+  .kh-coef{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .kh-coef span{padding:6px 12px;border-radius:999px;background:var(--clay-tray);font-size:13.5px;font-weight:800;color:var(--clay-ink);font-variant-numeric:tabular-nums}
+  .kh-fig{margin:0;padding:14px;border-radius:20px;background:var(--clay-tray)}
+  .kh-fig svg{display:block;width:100%;height:auto}
+  .kh-fig .ax{stroke:var(--clay-sub);stroke-width:2;fill:none}
+  .kh-fig .l1{stroke:var(--clay-teal);stroke-width:5;fill:none;stroke-linecap:round}
+  .kh-fig .l2{stroke:var(--clay-orange);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:10 7}
+  .kh-fig figcaption{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--clay-sub)}
+  .kh-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--clay-ink)}
+  .kh-key i{display:inline-block;width:22px;height:0;margin-right:6px;vertical-align:middle;border-top:4px solid var(--clay-teal)}
+  .kh-key i.d{border-top:4px dashed var(--clay-orange)}
+  /* Câu hỏi tự kiểm */
+  .kh-q{padding:18px;border-radius:22px;background:var(--clay-tray);margin-bottom:14px}
+  .clay .kh-q h3{margin:0 0 12px;font-size:17px;line-height:1.45}
+  .kh-q .opts{display:grid;gap:8px}
+  .kh-q button{min-height:44px;padding:10px 14px;border:2px solid transparent;border-radius:16px;background:var(--clay-card);color:var(--clay-ink);font:inherit;font-size:15px;line-height:1.45;text-align:left;cursor:pointer}
+  .kh-q button.chon-dung{border-color:var(--clay-teal)}
+  .kh-q button.chon-sai{border-color:var(--clay-orange)}
+  .kh-fb{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--clay-card);font-size:14.5px;line-height:1.6;color:var(--clay-ink-2)}
+  .kh-fb[hidden]{display:none}
+  .kh-fb.dung .fb-s,.kh-fb.sai .fb-d{display:none}
+  .kh-fb b{color:var(--clay-ink)}
+  .kh-lim{margin:0;padding-left:1.2em}
+  .kh-lim li{margin-bottom:10px;font-size:15.5px;line-height:1.65;color:var(--clay-ink-2)}
+  .kh-cite{font-size:14px!important;overflow-wrap:anywhere}
+  .kh-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .kh-cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px}
+  .kh-cta a.chinh{background:var(--clay-orange);color:var(--clay-on-orange,#fff)}
+  .kh-cta a.phu{background:var(--clay-tray);color:var(--clay-ink)}
+  @media (prefers-reduced-motion:no-preference){.kh-track .fill{transition:width .5s cubic-bezier(.16,1,.3,1),left .5s cubic-bezier(.16,1,.3,1)}}
+  @media print{#clay-nav,#clay-footer,.np{display:none!important}body{background:#fff}.kh-sec{box-shadow:none;border:1px solid #ddd}.kh-panel[hidden]{display:grid!important}}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Khí hậu và nơi tập đoàn đa quốc gia đầu tư · BizOn">
+<meta property="og:description" content="Giải thích tương tác bài Oh, Rivera &amp; Oetzel (2026) trên Journal of International Business Studies.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="clay">
+
+<main class="clay-main" style="max-width:1080px">
+  <section class="clay-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="htext">
+        <span class="clay-eyebrow" data-en="Research explained · Journal of International Business Studies, 2026">Giải thích nghiên cứu · Journal of International Business Studies, 2026</span>
+        <h1 data-en="Do multinationals invest more where countries cope better with climate change?">Tập đoàn đa quốc gia có đầu tư nhiều hơn ở nước chống chịu khí hậu tốt?</h1>
+        <p class="lead" style="max-width:40em" data-en="Oh, Rivera and Oetzel (2026) followed the foreign subsidiaries of the world's largest companies for 15 years. Their answer: yes, and the pattern depends on what each firm brings with it. This page walks through the study with its own numbers.">Oh, Rivera và Oetzel (2026) theo dõi công ty con ở nước ngoài của những tập đoàn lớn nhất thế giới trong 15 năm. Câu trả lời của nhóm: có, và mức độ tùy vào năng lực mỗi doanh nghiệp mang theo. Trang này đi qua nghiên cứu bằng chính số liệu của bài.</p>
+      </div>
+      <div class="art" style="width:min(22vw,200px);aspect-ratio:439/1046"><img src="assets/character/anh-tu-ao-dai-explain-cut.webp" alt="" width="439" height="1046" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s1">
+    <h2 class="kh-h2" id="kh-s1"><span class="num" aria-hidden="true">1</span><span data-en="The question and the data">Câu hỏi và dữ liệu</span></h2>
+    <p data-en="Climate change disrupts infrastructure, supply chains, labour and public services. The authors ask whether a host country's climate resilience has become a reason for multinationals to commit capital there, alongside the classic reasons: market size, costs, resources and institutions.">Biến đổi khí hậu làm gián đoạn hạ tầng, chuỗi cung ứng, lao động và dịch vụ công. Nhóm tác giả hỏi: khả năng chống chịu khí hậu của nước sở tại có trở thành một lý do để tập đoàn đa quốc gia đặt vốn ở đó không, bên cạnh các lý do quen thuộc như quy mô thị trường, chi phí, tài nguyên và thể chế?</p>
+    <div class="kh-stats">
+      <div class="kh-stat"><b>400</b><span data-en="Fortune Global 500 multinationals">tập đoàn Fortune Global 500</span></div>
+      <div class="kh-stat"><b>136</b><span data-en="host countries in the estimation sample">nước sở tại trong mẫu ước lượng</span></div>
+      <div class="kh-stat"><b>2003–2017</b><span data-en="15 years of subsidiary data">15 năm số liệu công ty con</span></div>
+      <div class="kh-stat"><b data-en="85,456">85.456</b><span data-en="firm–country–year observations">quan sát doanh nghiệp – nước – năm</span></div>
+    </div>
+    <p data-en="What is measured. The outcome is the number of wholly owned subsidiaries a firm has in a host country, hand-collected from annual reports. A wholly owned subsidiary is a long-term, high-commitment bet on a location. Climate resilience is the ND-GAIN Country Index (University of Notre Dame), which nets a country's readiness to adapt against its vulnerability.">Đo cái gì. Biến kết quả là số công ty con 100% vốn của một doanh nghiệp tại một nước, nhóm tác giả tự thu thập từ báo cáo thường niên. Lập công ty con 100% vốn là cam kết dài hạn, tốn nhiều nguồn lực, nên phản ánh rõ việc chọn địa điểm. Khả năng chống chịu khí hậu đo bằng chỉ số ND-GAIN (Đại học Notre Dame): mức sẵn sàng thích ứng trừ đi mức dễ tổn thương.</p>
+    <p class="kh-note" data-en="A note on the country count: the abstract says firms invested across 155 countries; the Sample section says the final estimation sample covers 136 countries. This page uses 136, the number behind the regression results.">Ghi chú về số nước: phần tóm tắt của bài ghi 155 nước có doanh nghiệp đầu tư; phần Mẫu ghi mẫu ước lượng cuối cùng gồm 136 nước. Trang này dùng 136, là con số đứng sau kết quả hồi quy.</p>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s2">
+    <h2 class="kh-h2" id="kh-s2"><span class="num" aria-hidden="true">2</span><span data-en="Main result: resilience sits next to the classic reasons">Kết quả chính: chống chịu khí hậu đứng cạnh các lý do quen thuộc</span></h2>
+    <p data-en="Climate resilience has a positive, significant association with the number of subsidiaries (β = 0.0576, standard error 0.0232, p = 0.013). Moving from a country one standard deviation below the mean to one standard deviation above it goes with about 0.33 more subsidiaries per firm, over 3% of the standard deviation of the outcome.">Khả năng chống chịu khí hậu có quan hệ thuận, có ý nghĩa thống kê với số công ty con (β = 0,0576, sai số chuẩn 0,0232, p = 0,013). Đi từ một nước thấp hơn trung bình một độ lệch chuẩn sang một nước cao hơn trung bình một độ lệch chuẩn thì mỗi doanh nghiệp có thêm khoảng 0,33 công ty con, hơn 3% độ lệch chuẩn của biến kết quả.</p>
+    <p data-en="Because the country variables are standardised, their coefficients can be compared. The chart shows model 2 of Table 2: the bar is the coefficient, the whisker is the 95% confidence interval.">Vì các biến cấp quốc gia đã được chuẩn hóa, có thể so độ lớn hệ số của chúng. Biểu đồ dưới lấy mô hình 2 của Bảng 2: thanh là hệ số, vạch là khoảng tin cậy 95%.</p>
+    <div class="kh-chart" id="kh-bars" role="img" aria-labelledby="kh-bars-cap">
+      <div class="kh-bar cc" data-b="0.0576" data-se="0.0232"><span class="lb" data-en="Climate resilience (ND-GAIN)">Khả năng chống chịu khí hậu (ND-GAIN)</span><div class="kh-track"><span class="zero"></span><span class="fill"></span><span class="ci"></span></div><span class="val" data-en="0.0576">0,0576</span></div>
+      <div class="kh-bar" data-b="0.1074" data-se="0.0195"><span class="lb" data-en="Market-seeking conditions">Điều kiện FDI tìm thị trường</span><div class="kh-track"><span class="zero"></span><span class="fill"></span><span class="ci"></span></div><span class="val" data-en="0.1074">0,1074</span></div>
+      <div class="kh-bar" data-b="0.0521" data-se="0.0151"><span class="lb" data-en="Efficiency-seeking conditions">Điều kiện FDI tìm hiệu quả</span><div class="kh-track"><span class="zero"></span><span class="fill"></span><span class="ci"></span></div><span class="val" data-en="0.0521">0,0521</span></div>
+      <div class="kh-bar" data-b="0.1552" data-se="0.0257"><span class="lb" data-en="Resource-seeking conditions">Điều kiện FDI tìm tài nguyên</span><div class="kh-track"><span class="zero"></span><span class="fill"></span><span class="ci"></span></div><span class="val" data-en="0.1552">0,1552</span></div>
+      <div class="kh-bar" data-b="-0.0728" data-se="0.0062"><span class="lb" data-en="Strategic asset-seeking conditions">Điều kiện FDI tìm tài sản chiến lược</span><div class="kh-track"><span class="zero"></span><span class="fill"></span><span class="ci"></span></div><span class="val" data-en="−0.0728">−0,0728</span></div>
+      <div class="kh-axis" aria-hidden="true"><div></div><div><span data-v="-0.1" data-en="−0.10">−0,10</span><span data-v="0">0</span><span data-v="0.1" data-en="0.10">0,10</span><span data-v="0.2" data-en="0.20">0,20</span></div><div></div></div>
+    </div>
+    <p id="kh-bars-cap" class="kh-note" style="margin-top:12px" data-en="Reading the chart: climate resilience is about as strong as efficiency-seeking conditions (0.0521) and weaker than market-seeking (0.1074) and resource-seeking (0.1552) conditions. It is one location advantage among several, not a replacement for them. Source: Oh, Rivera &amp; Oetzel (2026), Table 2, model 2; negative binomial regression, second stage of a Heckman selection model.">Đọc biểu đồ: chống chịu khí hậu mạnh ngang điều kiện tìm hiệu quả (0,0521), yếu hơn điều kiện tìm thị trường (0,1074) và tìm tài nguyên (0,1552). Đây là một lợi thế địa điểm bên cạnh các lợi thế khác, không thay thế chúng. Nguồn: Oh, Rivera &amp; Oetzel (2026), Bảng 2, mô hình 2; hồi quy nhị thức âm, bước hai của mô hình chọn mẫu Heckman.</p>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s3">
+    <h2 class="kh-h2" id="kh-s3"><span class="num" aria-hidden="true">3</span><span data-en="Who gains most from a resilient country? Four hypotheses">Doanh nghiệp nào hưởng lợi nhiều nhất? Bốn giả thuyết</span></h2>
+    <p data-en="Choose a hypothesis. Each panel gives the coefficient from Table 2 and the size of the effect reported by the authors. The small figure only shows the direction of the lines; it is a sketch, not drawn to scale.">Chọn một giả thuyết. Mỗi bảng có hệ số trong Bảng 2 và độ lớn tác động nhóm tác giả báo cáo. Hình nhỏ chỉ cho thấy hướng của các đường; đây là sơ đồ, không vẽ theo tỉ lệ.</p>
+    <div class="kh-tabs" role="tablist" aria-label="Giả thuyết" data-en-aria="Hypotheses">
+      <button class="kh-tab" type="button" role="tab" id="kh-tab-h1" aria-controls="kh-panel-h1" aria-selected="true" data-en="H1 Resilience">H1 Chống chịu</button>
+      <button class="kh-tab" type="button" role="tab" id="kh-tab-h2" aria-controls="kh-panel-h2" aria-selected="false" tabindex="-1" data-en="H2 ESG">H2 ESG</button>
+      <button class="kh-tab" type="button" role="tab" id="kh-tab-h3" aria-controls="kh-panel-h3" aria-selected="false" tabindex="-1" data-en="H3 Experience">H3 Kinh nghiệm</button>
+      <button class="kh-tab" type="button" role="tab" id="kh-tab-h4" aria-controls="kh-panel-h4" aria-selected="false" tabindex="-1" data-en="H4 Financial slack">H4 Tiền dư</button>
+    </div>
+
+    <div class="kh-panel" id="kh-panel-h1" role="tabpanel" aria-labelledby="kh-tab-h1" tabindex="0">
+      <div>
+        <h3 data-en="More resilient host country, more subsidiaries">Nước càng chống chịu tốt, càng nhiều công ty con</h3>
+        <div class="kh-coef"><span data-en="β = 0.0576">β = 0,0576</span><span data-en="s.e. 0.0232">sai số 0,0232</span><span data-en="p = 0.013">p = 0,013</span></div>
+        <p data-en="Supported. A firm in a country one standard deviation above the mean on resilience has about 0.33 more subsidiaries than in a country one standard deviation below.">Được ủng hộ. Ở nước cao hơn trung bình một độ lệch chuẩn về chống chịu, doanh nghiệp có khoảng 0,33 công ty con nhiều hơn so với ở nước thấp hơn trung bình một độ lệch chuẩn.</p>
+        <p data-en="Why: preparedness systems, adaptive infrastructure and recovery capacity lower the cost of keeping operations running when shocks hit.">Vì sao: hệ thống phòng ngừa, hạ tầng thích ứng và năng lực phục hồi làm giảm chi phí giữ cho hoạt động không gián đoạn khi có cú sốc.</p>
+      </div>
+      <figure class="kh-fig">
+        <svg viewBox="0 0 220 140" aria-hidden="true"><path class="ax" d="M20 10V120H210"/><path class="l1" d="M30 105L200 40"/></svg>
+        <div class="kh-key"><span><i></i><span data-en="All firms">Mọi doanh nghiệp</span></span></div>
+        <figcaption data-en="Horizontal: host-country resilience. Vertical: expected subsidiaries.">Trục ngang: mức chống chịu của nước sở tại. Trục dọc: số công ty con dự kiến.</figcaption>
+      </figure>
+    </div>
+
+    <div class="kh-panel" id="kh-panel-h2" role="tabpanel" aria-labelledby="kh-tab-h2" tabindex="0" hidden>
+      <div>
+        <h3 data-en="ESG capabilities strengthen the link">Năng lực ESG làm quan hệ mạnh lên</h3>
+        <div class="kh-coef"><span data-en="interaction β = 0.0453">tương tác β = 0,0453</span><span data-en="s.e. 0.0108">sai số 0,0108</span><span data-en="p &lt; 0.001">p &lt; 0,001</span></div>
+        <p data-en="Supported. When a country moves from the 20th percentile of resilience (e.g. Bangladesh, Kenya, Nigeria, Pakistan) to the 80th (e.g. Chile, Greece, Italy, the UAE), expected subsidiaries rise by about 0.2 more for firms with high ESG capabilities than for firms with low ESG capabilities.">Được ủng hộ. Khi một nước đi từ phân vị 20 về chống chịu (ví dụ Bangladesh, Kenya, Nigeria, Pakistan) lên phân vị 80 (ví dụ Chile, Hy Lạp, Ý, UAE), số công ty con dự kiến tăng thêm khoảng 0,2 ở doanh nghiệp ESG cao so với doanh nghiệp ESG thấp.</p>
+        <p data-en="Why: firms that already manage environmental risks and work with stakeholders can plug into a country's public preparedness systems more easily. The two complement each other.">Vì sao: doanh nghiệp đã quen quản trị rủi ro môi trường và làm việc với các bên liên quan dễ tận dụng hệ thống phòng ngừa công của nước sở tại hơn. Hai thứ bổ sung cho nhau.</p>
+      </div>
+      <figure class="kh-fig">
+        <svg viewBox="0 0 220 140" aria-hidden="true"><path class="ax" d="M20 10V120H210"/><path class="l1" d="M30 100L200 30"/><path class="l2" d="M30 104L200 62"/></svg>
+        <div class="kh-key"><span><i></i><span data-en="High ESG">ESG cao</span></span><span><i class="d"></i><span data-en="Low ESG">ESG thấp</span></span></div>
+        <figcaption data-en="The high-ESG line is steeper.">Đường ESG cao dốc hơn.</figcaption>
+      </figure>
+    </div>
+
+    <div class="kh-panel" id="kh-panel-h3" role="tabpanel" aria-labelledby="kh-tab-h3" tabindex="0" hidden>
+      <div>
+        <h3 data-en="Experience in resilient countries strengthens it most">Kinh nghiệm ở nước chống chịu tốt làm quan hệ mạnh lên nhiều nhất</h3>
+        <div class="kh-coef"><span data-en="interaction β = 0.0379">tương tác β = 0,0379</span><span data-en="s.e. 0.0027">sai số 0,0027</span><span data-en="p &lt; 0.001">p &lt; 0,001</span></div>
+        <p data-en="Supported. From the 20th to the 80th percentile of resilience, expected subsidiaries rise by about 1.3 more for firms with much experience in resilient countries than for firms with little. This is the largest of the three differences.">Được ủng hộ. Từ phân vị 20 lên phân vị 80 về chống chịu, số công ty con dự kiến tăng thêm khoảng 1,3 ở doanh nghiệp nhiều kinh nghiệm ở nước chống chịu tốt so với doanh nghiệp ít kinh nghiệm. Đây là mức chênh lớn nhất trong ba yếu tố.</p>
+        <p data-en="Why: firms that have operated in resilient countries know how to read and use a country's preparedness. Experience is measured as the number of subsidiaries the firm had in above-average resilient countries the year before.">Vì sao: doanh nghiệp từng hoạt động ở nước chống chịu tốt biết cách đọc và tận dụng năng lực phòng ngừa của nước sở tại. Kinh nghiệm được đo bằng số công ty con của doanh nghiệp ở các nước chống chịu trên trung bình vào năm trước.</p>
+      </div>
+      <figure class="kh-fig">
+        <svg viewBox="0 0 220 140" aria-hidden="true"><path class="ax" d="M20 10V120H210"/><path class="l1" d="M30 108L200 18"/><path class="l2" d="M30 100L200 80"/></svg>
+        <div class="kh-key"><span><i></i><span data-en="Much experience">Nhiều kinh nghiệm</span></span><span><i class="d"></i><span data-en="Little experience">Ít kinh nghiệm</span></span></div>
+        <figcaption data-en="The gap between the lines widens sharply.">Khoảng cách giữa hai đường mở rộng rõ rệt.</figcaption>
+      </figure>
+    </div>
+
+    <div class="kh-panel" id="kh-panel-h4" role="tabpanel" aria-labelledby="kh-tab-h4" tabindex="0" hidden>
+      <div>
+        <h3 data-en="Financial slack weakens the link">Tiền dư làm quan hệ yếu đi</h3>
+        <div class="kh-coef"><span data-en="interaction β = −0.0270">tương tác β = −0,0270</span><span data-en="s.e. 0.0100">sai số 0,0100</span><span data-en="p = 0.007">p = 0,007</span></div>
+        <p data-en="Supported. Financial slack (current assets over current liabilities) partly substitutes for a resilient country. In low-resilience countries, firms with more slack have about 0.1 more subsidiaries than firms with less; in high-resilience countries, firms with less slack have about 0.08 more.">Được ủng hộ. Tiền dư (tài sản ngắn hạn chia nợ ngắn hạn) thay thế một phần cho nước chống chịu tốt. Ở nước chống chịu kém, doanh nghiệp nhiều tiền dư có khoảng 0,1 công ty con nhiều hơn doanh nghiệp ít tiền dư; ở nước chống chịu tốt, doanh nghiệp ít tiền dư lại có khoảng 0,08 công ty con nhiều hơn.</p>
+        <p data-en="Why: cash can absorb climate shocks inside the firm, but it is used up once spent. Both groups still invest more in resilient countries; the line is just flatter for firms with much slack.">Vì sao: tiền mặt giúp doanh nghiệp tự hấp thụ cú sốc khí hậu, nhưng tiêu là hết. Cả hai nhóm vẫn đầu tư nhiều hơn ở nước chống chịu tốt; chỉ là đường của doanh nghiệp nhiều tiền dư thoải hơn.</p>
+      </div>
+      <figure class="kh-fig">
+        <svg viewBox="0 0 220 140" aria-hidden="true"><path class="ax" d="M20 10V120H210"/><path class="l1" d="M30 100L200 40"/><path class="l2" d="M30 88L200 50"/></svg>
+        <div class="kh-key"><span><i></i><span data-en="Little slack">Ít tiền dư</span></span><span><i class="d"></i><span data-en="Much slack">Nhiều tiền dư</span></span></div>
+        <figcaption data-en="The lines cross: slack helps most where resilience is low.">Hai đường cắt nhau: tiền dư có ích nhất ở nơi chống chịu kém.</figcaption>
+      </figure>
+    </div>
+    <p class="kh-note" style="margin-top:16px" data-en="The three interactions stay significant when entered together (Table 2, model 6). Robustness checks include placebo randomisation tests, an alternative ESG measure (KLD) and splitting ND-GAIN into readiness and vulnerability; readiness matters more than exposure.">Ba tương tác vẫn có ý nghĩa khi đưa cùng lúc vào mô hình (Bảng 2, mô hình 6). Các kiểm định độ vững gồm kiểm định ngẫu nhiên giả, thước đo ESG khác (KLD) và tách ND-GAIN thành mức sẵn sàng và mức dễ tổn thương; mức sẵn sàng quan trọng hơn mức phơi nhiễm.</p>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s4">
+    <h2 class="kh-h2" id="kh-s4"><span class="num" aria-hidden="true">4</span><span data-en="Check yourself">Tự kiểm tra</span></h2>
+    <div class="kh-q">
+      <h3 data-en="1. Two countries are alike in market, costs and institutions, but country A has a higher ND-GAIN score. What did the multinationals in the sample tend to do?">1. Hai nước giống nhau về thị trường, chi phí và thể chế, nhưng nước A có điểm ND-GAIN cao hơn. Các tập đoàn trong mẫu có xu hướng làm gì?</h3>
+      <div class="opts">
+        <button type="button" data-dung="1" data-en="Set up more wholly owned subsidiaries in country A">Lập nhiều công ty con 100% vốn hơn ở nước A</button>
+        <button type="button" data-dung="0" data-en="Prefer country B, because adapting there is cheaper">Chọn nước B, vì thích ứng ở đó rẻ hơn</button>
+        <button type="button" data-dung="0" data-en="No difference: only market and costs matter">Không khác nhau: chỉ thị trường và chi phí mới quan trọng</button>
+      </div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; Holding the classic FDI conditions constant, resilience still adds about 0.33 subsidiaries from −1 SD to +1 SD (H1)."><b>Đúng.</b> Khi đã giữ nguyên các điều kiện FDI quen thuộc, chống chịu khí hậu vẫn cộng thêm khoảng 0,33 công ty con khi đi từ −1 lên +1 độ lệch chuẩn (H1).</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; The study controls for market, efficiency, resource and asset conditions, and resilience still matters (H1)."><b>Chưa đúng.</b> Nghiên cứu đã kiểm soát điều kiện thị trường, hiệu quả, tài nguyên và tài sản; chống chịu khí hậu vẫn có tác động (H1).</span></div>
+    </div>
+    <div class="kh-q">
+      <h3 data-en="2. Which firm gains the most extra subsidiaries when a country moves from low to high resilience?">2. Doanh nghiệp nào có thêm nhiều công ty con nhất khi một nước đi từ chống chịu kém lên chống chịu tốt?</h3>
+      <div class="opts">
+        <button type="button" data-dung="0" data-en="The firm with the most cash in reserve">Doanh nghiệp có nhiều tiền dư nhất</button>
+        <button type="button" data-dung="1" data-en="The firm with experience in resilient countries">Doanh nghiệp có kinh nghiệm ở nước chống chịu tốt</button>
+        <button type="button" data-dung="0" data-en="All firms gain exactly the same">Mọi doanh nghiệp được như nhau</button>
+      </div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; About 1.3 more subsidiaries for high- versus low-experience firms (H3), against about 0.2 for high versus low ESG (H2)."><b>Đúng.</b> Khoảng 1,3 công ty con chênh giữa doanh nghiệp nhiều và ít kinh nghiệm (H3), so với khoảng 0,2 giữa ESG cao và thấp (H2).</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; Slack weakens the link (H4), and the gains differ by firm. Experience gives the biggest gap, about 1.3 subsidiaries (H3)."><b>Chưa đúng.</b> Tiền dư làm quan hệ yếu đi (H4), và mức lợi khác nhau giữa các doanh nghiệp. Kinh nghiệm tạo mức chênh lớn nhất, khoảng 1,3 công ty con (H3).</span></div>
+    </div>
+    <div class="kh-q">
+      <h3 data-en="3. A province in the Mekong Delta raises its climate preparedness. Does this study prove it will attract more foreign investment?">3. Một tỉnh ở Đồng bằng sông Cửu Long nâng năng lực phòng ngừa khí hậu. Nghiên cứu này có chứng minh tỉnh sẽ thu hút thêm vốn nước ngoài không?</h3>
+      <div class="opts">
+        <button type="button" data-dung="0" data-en="Yes, the effect is proven">Có, tác động đã được chứng minh</button>
+        <button type="button" data-dung="1" data-en="No: it is a country-level association among very large multinationals">Chưa: đây là quan hệ ở cấp quốc gia, trong mẫu tập đoàn rất lớn</button>
+      </div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; The study measures countries, not provinces, observes association rather than running an experiment, and covers Fortune Global 500 firms. It supports the idea as a hypothesis worth testing locally."><b>Đúng.</b> Nghiên cứu đo cấp quốc gia chứ không phải cấp tỉnh, quan sát mối quan hệ chứ không làm thí nghiệm, và mẫu là tập đoàn Fortune Global 500. Kết quả ủng hộ ý này như một giả thuyết đáng kiểm tra ở địa phương.</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; The authors themselves list sub-national variation and firm decision processes as untested. The results show an association, not a causal effect."><b>Chưa đúng.</b> Chính nhóm tác giả ghi rằng khác biệt giữa các vùng trong một nước và quá trình ra quyết định trong doanh nghiệp chưa được kiểm tra. Kết quả cho thấy mối quan hệ, không phải quan hệ nhân quả.</span></div>
+    </div>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s5">
+    <h2 class="kh-h2" id="kh-s5"><span class="num" aria-hidden="true">5</span><span data-en="Limits, in the authors' words and ours">Giới hạn, theo nhóm tác giả và theo BizOn</span></h2>
+    <ul class="kh-lim">
+      <li data-en="The sample is the world's largest multinationals. Small and medium firms, like the one students run in BizOn, may behave differently.">Mẫu là những tập đoàn lớn nhất thế giới. Doanh nghiệp nhỏ và vừa, như doanh nghiệp sinh viên điều hành trong BizOn, có thể hành xử khác.</li>
+      <li data-en="Resilience is measured per country. Coastal and inland areas, or cities and rural districts, can differ sharply; the study does not look below the national level.">Khả năng chống chịu đo theo từng quốc gia. Vùng ven biển và nội địa, thành thị và nông thôn có thể chênh nhau nhiều; nghiên cứu không xét dưới cấp quốc gia.</li>
+      <li data-en="ND-GAIN is a proxy and may overlap with infrastructure quality, political stability and institutional effectiveness.">ND-GAIN là thước đo gián tiếp và có thể trùng một phần với chất lượng hạ tầng, ổn định chính trị và hiệu lực thể chế.</li>
+      <li data-en="The design is observational. Lagged variables and a selection model reduce, but do not remove, alternative explanations; the results are associations, not a causal effect.">Thiết kế là quan sát. Biến trễ và mô hình chọn mẫu giảm bớt, nhưng không loại hết, các cách giải thích khác; kết quả là mối quan hệ, không phải quan hệ nhân quả.</li>
+      <li data-en="The study ends in 2017. Later shocks (the pandemic, new disclosure rules, shifting climate policy) are outside the data.">Số liệu dừng ở năm 2017. Các cú sốc sau đó (đại dịch, quy định công bố thông tin mới, chính sách khí hậu thay đổi) nằm ngoài dữ liệu.</li>
+    </ul>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s6">
+    <h2 class="kh-h2" id="kh-s6"><span class="num" aria-hidden="true">6</span><span data-en="Try it in BizOn">Thử trong BizOn</span></h2>
+    <p data-en="In Go Global, each market card shows the ND-GAIN profile of its hub country. In normal play the index is for reference only. With the teacher link, a climate scenario adds a quarterly climate-risk cost that grows with the hub country's vulnerability and shrinks with ESG; its magnitudes are illustrative, only the direction follows this study.">Trong Go Global, mỗi thẻ thị trường có hồ sơ ND-GAIN của nước trung tâm. Ở chế độ chơi thường, chỉ số chỉ để tham khảo. Với link của giảng viên, kịch bản khí hậu thêm chi phí rủi ro khí hậu mỗi quý, tăng theo mức dễ tổn thương của nước trung tâm và giảm theo điểm ESG; độ lớn là minh họa, chỉ hướng tác động theo nghiên cứu này.</p>
+    <p data-en="Discussion prompt: your team has little cash but strong ESG. Which market would this study point you to, and what would make you doubt it?">Câu hỏi thảo luận: đội bạn ít tiền dư nhưng điểm ESG cao. Nghiên cứu này gợi ý chọn thị trường nào, và điều gì khiến bạn nghi ngờ gợi ý đó?</p>
+    <div class="kh-cta">
+      <a class="chinh" href="global.html" data-en="Open Go Global">Mở Go Global</a>
+      <a class="phu" href="global.html?khihau=1" data-en="Teacher link: climate scenario">Link giảng viên: kịch bản khí hậu</a>
+    </div>
+  </section>
+
+  <section class="kh-sec" aria-labelledby="kh-s7">
+    <h2 class="kh-h2" id="kh-s7"><span class="num" aria-hidden="true">7</span><span data-en="Source">Nguồn</span></h2>
+    <p class="kh-cite">Oh, C. H., Rivera, J., &amp; Oetzel, J. (2026). Adapting to the new abnormal: Multinational corporations’ foreign subsidiary investment and country resilience to climate change. <i>Journal of International Business Studies</i>. <a href="https://doi.org/10.1057/s41267-026-00912-4" rel="noopener">https://doi.org/10.1057/s41267-026-00912-4</a></p>
+    <p class="kh-cite" data-en="The article is open access under a Creative Commons Attribution 4.0 licence (CC BY 4.0). BizOn summarised it and redrew the chart from Table 2 (model 2); the hypothesis sketches are our own simplification, not the authors' figures. Read on 4 December 2026.">Bài báo truy cập mở theo giấy phép Creative Commons Ghi công 4.0 (CC BY 4.0). BizOn tóm tắt và vẽ lại biểu đồ từ Bảng 2 (mô hình 2); các sơ đồ giả thuyết là phần đơn giản hóa của BizOn, không phải hình của nhóm tác giả. Đọc ngày 04/12/2026.</p>
+    <p class="kh-cite" data-en="ND-GAIN: Notre Dame Global Adaptation Initiative Country Index, University of Notre Dame.">ND-GAIN: Notre Dame Global Adaptation Initiative Country Index, Đại học Notre Dame.</p>
+  </section>
+</main>
+
+<script>
+/* Biểu đồ hệ số và thẻ giả thuyết. Chữ có sẵn trong HTML (data-en), script chỉ đặt vị trí thanh và ẩn/hiện bảng. */
+(function(){
+  var LO = -0.10, HI = 0.22;
+  function pct(v){ return (Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO) * 100; }
+  document.querySelectorAll('#kh-bars .kh-bar').forEach(function(r){
+    var b = +r.getAttribute('data-b'), se = +r.getAttribute('data-se'), z = pct(0);
+    var f = r.querySelector('.fill'), ci = r.querySelector('.ci');
+    r.querySelector('.zero').style.left = z + '%';
+    f.style.left = Math.min(z, pct(b)) + '%'; f.style.width = Math.abs(pct(b) - z) + '%';
+    var a = pct(b - 1.96 * se), c = pct(b + 1.96 * se);
+    ci.style.left = a + '%'; ci.style.width = (c - a) + '%';
+  });
+  document.querySelectorAll('.kh-axis [data-v]').forEach(function(t){ var v = pct(+t.getAttribute('data-v')); t.style.left = v + '%'; if(v <= 0) t.style.transform = 'none'; });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.kh-tab'));
+  function chon(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ chon(t, false); });
+    t.addEventListener('keydown', function(e){
+      var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length :
+              e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      if(j < 0) return; e.preventDefault(); chon(tabs[j], true);
+    });
+  });
+  document.querySelectorAll('.kh-q').forEach(function(q){
+    var fb = q.querySelector('.kh-fb'), bs = q.querySelectorAll('button');
+    bs.forEach(function(b){
+      b.addEventListener('click', function(){
+        var dung = b.getAttribute('data-dung') === '1';
+        bs.forEach(function(x){ x.classList.remove('chon-dung', 'chon-sai'); });
+        b.classList.add(dung ? 'chon-dung' : 'chon-sai');
+        fb.classList.toggle('dung', dung); fb.classList.toggle('sai', !dung); fb.hidden = false;
+      });
+    });
+  });
+})();
+</script>
+<script src="js/backend-config.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>
