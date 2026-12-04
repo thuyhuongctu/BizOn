@@ -1,5 +1,7 @@
 # Sao lưu cơ sở dữ liệu Supabase của BizOn
 
+> **Từ 04/12/2026:** lịch sao lưu hằng ngày chạy ở kho công khai **`thuyhuongctu/BizOn-Sao-Luu`** (GitHub Actions của kho riêng tư `BizOn` bị chặn vì thanh toán; kho công khai chạy Actions miễn phí). Hai secret dưới đây đặt ở **kho BizOn-Sao-Luu**, tải bản sao lưu ở mục Actions của kho đó. Workflow trong kho `BizOn` chỉ còn chạy tay.
+
 Gói miễn phí của Supabase không tự sao lưu. Workflow `.github/workflows/supabase-backup.yml` thay việc đó:
 
 - **Lịch:** mỗi ngày 02:17 giờ Việt Nam. Chạy tay được bất cứ lúc nào: GitHub → **Actions** → «Supabase – sao lưu định kỳ (mã hóa)» → **Run workflow**.

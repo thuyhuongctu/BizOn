@@ -113,3 +113,10 @@ nên chỉ còn bốn workflow tự chạy: `tests.yml`, `deploy-pages.yml`, `su
 33 workflow còn lại (Android, AIBIS, Hộ Chiếu, Gravity, FDI, Staging CI…) chỉ chạy khi bấm «Run workflow»; các test của chúng
 vẫn nằm trong `tests.yml`. «BizOn Supabase Staging CI» thôi chạy theo lịch hằng đêm (đã hỏng mỗi ngày từ ít nhất 24/11).
 Giữ quy tắc này bằng `test/workflow-phu-chay-tay.test.js`.
+
+**Cập nhật 04/12/2026 – Actions kho riêng tư vẫn bị chặn, chưa có kinh phí:**
+- **Triển khai trang:** chạy tay `bash scripts/release/trien-khai-tay.sh` (dựng gói như job build của `deploy-pages.yml`
+  rồi đẩy sang kho công khai `BizOn-site`, GitHub Pages ở đó miễn phí). Mỗi lần gộp vào `main`, Claude chạy script này.
+- **Sao lưu Supabase:** lịch hằng ngày chạy ở kho công khai `thuyhuongctu/BizOn-Sao-Luu` (secret đặt ở kho đó);
+  `supabase-backup.yml` ở đây chỉ còn chạy tay, nên chỉ còn ba workflow tự chạy.
+- **Test:** chạy trên máy trước khi gộp (`node scripts/run-tests.mjs …`), ghi kết quả vào mô tả PR, vì CI không chạy.
