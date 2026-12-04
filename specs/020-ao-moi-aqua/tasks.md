@@ -44,10 +44,10 @@
 
 ## Giai đoạn 4 – Câu chuyện 4: Màu viết cứng ở 10 trang chính (P3) – PR 3
 
-- [ ] T014 [US4] Viết test quét màu nền và thấy hỏng: Aqua thì không còn bảng màu Đất sét; Đất sét thì khớp mốc T002
-- [ ] T015 [US4] Đổi màu viết cứng trong 10 trang chính sang biến; thêm biến mới cho màu nhận diện có chủ ý (dải sông, thẻ hồng…); ghi danh sách ngoại lệ có lý do
-- [ ] T016 [US4] Giữ `index.html` trùng byte `academia3d-v2.html`
-- [ ] T017 Nâng `CACHE`; chạy `html-validate` trên 11 tệp; ảnh trước/sau cho chị
+- [X] T014 [US4] Viết test quét màu nền và thấy hỏng: Aqua thì không còn bảng màu Đất sét; Đất sét thì khớp mốc T002
+- [X] T015 [US4] Đổi màu viết cứng trong 10 trang chính sang biến; thêm biến mới cho màu nhận diện có chủ ý (dải sông, thẻ hồng…); ghi danh sách ngoại lệ có lý do
+- [X] T016 [US4] Giữ `index.html` trùng byte `academia3d-v2.html`
+- [X] T017 Nâng `CACHE`; chạy `html-validate` trên 11 tệp; ảnh trước/sau cho chị
 
 ## Giai đoạn 5 – Câu chuyện 5: Trang công cụ và chữ không rớt (P3) – PR 4
 
