@@ -16,6 +16,7 @@ import { makeCharacters } from '../bizon-characters.js';
 import { lamDayCanh } from './ben-bizon-canh.js';
 import { taoDangDi } from './ben-bizon-dang-di.js';
 import { taoTranhDong, BO_TRANH, diDuoc as coTranhDi } from './ben-bizon-tranh-dong.js';
+import { taoNguoiDao } from './ben-bizon-nen.js';
 import { taoNhiemVu } from './ben-bizon-nhiem-vu.js';
 import { CAU_HOI, CHU_CAU_HOI } from './ben-bizon-cau-hoi.js';
 import { taoAmThanh } from './ben-bizon-am-thanh.js';
@@ -651,3 +652,40 @@ window.__benBizon = {
   datGoc, datNhip, goTo: id => dc && dc.goTo(id), amThanh: () => am.trangThai(), toanCanh: () => ({ bat: toanCanh, muc: tcMuc, cam: camera ? [camera.position.x, camera.position.y, camera.position.z] : null }), datToanCanh, mayHat: () => mayHat.trangThai(), __audio: () => mayHat.__audio(),
   laBo, dat: (x, z, yaw) => dc && dc.dat(x, z, yaw),
 };
+
+// ---------------------------------------------------------------- chế độ nền (?nen=1)
+// Đặc tả 021, PR 4 (04/12/2026): trang chủ nhúng hub-3d.html?nen=1 trong một dải dưới hero. Không chọn vai, không điều khiển,
+// không âm thanh; máy quay lướt chậm dọc sân bến, năm vai đội tự đi dạo (ben-bizon-nen.js), Lumina và thầy Tu Phan đứng ở sân bến.
+// Trang cha gửi postMessage({ bzNen: 'dung' | 'tiep' }) khi dải khuất hoặc hiện lại; tab ẩn cũng ngừng vẽ.
+const NEN = /[?&]nen=1(&|$)/.test(location.search);
+let rafNen = 0, dao = null, tamDungNen = false, tNen = 0;
+function veNen(ms) {
+  rafNen = requestAnimationFrame(veNen);
+  const t = ms / 1000, dt = Math.min(0.05, Math.max(0, t - (tNen || t))); tNen = t; dongHo += dt;
+  const lech = giam ? 0 : Math.sin(dongHo * 0.05) * 4;
+  camera.position.set(lech, 3.9, -11.8); camera.lookAt(lech * 0.5 + 3.2, 0.9, -2.5);   // nhìn lệch sang +x (bên trái màn hình) để sân bến nằm bên phải, chừa chỗ cho khung chữ
+  dao.capNhat(giam ? 0 : dt, camera.position.x, camera.position.z);
+  tranhCoVan.forEach(tv => { if (tv) tv.capNhat(dt, 0, 0, camera.position.x, camera.position.z); });
+  for (let i = 0; i < dong.length; i++) dong[i](dongHo);
+  sun.target.position.set(0, 0, -4); sun.position.set(-10, 15, 0);
+  renderer.render(scene, camera);
+  window.__bzNen.khung++;
+}
+function chayNen(bat) {
+  if (bat && !tamDungNen && !document.hidden && !rafNen) { tNen = 0; rafNen = requestAnimationFrame(veNen); }
+  if (!bat && rafNen) { cancelAnimationFrame(rafNen); rafNen = 0; }
+}
+if (NEN) {
+  window.__bzNen = { khung: 0, nguoi: () => dao ? dao.nguoi.map(n => ({ id: n.id, x: n.x, z: n.z, dangDi: n.dangDi, quang: n.quang })) : [] };
+  document.documentElement.classList.add('bb-play', 'bb-nen');
+  if (!khoiTao()) { $('bb-fallback').hidden = false; document.documentElement.classList.remove('bb-play'); window.__bzNen.loi = 'webgl'; }
+  else {
+    coGiu();
+    const diem = NOI.filter(p => !p.thoai).map(p => ({ x: p.x, z: p.z })).filter(d => diDuoc(d.x, d.z) && Math.abs(d.x) <= 8 && d.z <= 1).concat([{ x: -4, z: -7 }, { x: 4, z: -7 }, { x: 0, z: -3 }, { x: -6, z: -2.5 }, { x: 6, z: -1.5 }, { x: 0, z: 0.4 }]);
+    dao = taoNguoiDao({ tao: id => { const tv = taoTranh(id); scene.add(tv.root); return tv; }, diDuoc, diem, toc: TOC_DI });
+    window.addEventListener('resize', coGiu);
+    window.addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.bzNen) return; tamDungNen = e.data.bzNen === 'dung'; chayNen(!tamDungNen); });
+    document.addEventListener('visibilitychange', () => chayNen(!document.hidden));
+    chayNen(true);
+  }
+}

@@ -185,6 +185,7 @@ Chị trả lời ngày 04/12/2026:
 | 1 | Hướng 3D cho hero | **A Sông ra biển** | Câu chuyện 1–3 dựa trên sa bàn đồng bằng. |
 | 2 | Hiển thị trên điện thoại | **Chỉ máy tính** | FR-001: màn < 1 024 px giữ sân khấu ảnh cũ, không tải three.js. |
 | 3 | Bấm vào chi tiết | **Có, mở game** | Câu chuyện 2, FR-006. |
+| 6 | Dải Bến BizOn làm trang chủ dài thêm khoảng nửa màn (6,55 / 12,4 màn, vượt giới hạn 6 / 12 của đặc tả 017) | **Nâng giới hạn** | `test/trang-chu-8-khoi.test.js`: 6,6 màn (1 440 px), 12,6 màn (390 px VI), 13 màn (390 px EN). |
 | 5 | Đặt «Bến BizOn 3D chìm», nhân vật đi lại | **Dải riêng dưới hero; đội C-suite tự dạo** | Câu chuyện 4, FR-009, FR-010. |
 | 4 | Sau khi xem ảnh: «a và b ổn, giữ Lumina, Tu Phan, Tèo Soi như ban đầu, thêm chi tiết động» | **Ghép A + B, giữ ba nhân vật** | B thay mặt trời trống đồng, A thay bệ tròn; ảnh nhân vật giữ nguyên (FR-005); câu chuyện 3 thêm chi tiết động cho nhân vật. |
 

@@ -41,6 +41,9 @@
   #bb-stage:focus { outline:none; }
   html.bb-play #bb-stage { display:block; position:fixed; inset:0; z-index:9000; width:100%; height:100%; background:#f7e3bf; overflow:hidden; touch-action:none; }
   html.bb-play #bz-dock-btn, html.bb-play #bz-dock, html.bb-play #bz-lang-hint { display:none !important; }
+  /* Đặc tả 021, PR 4: chế độ nền (?nen=1) cho dải «Bến BizOn 3D» trên trang chủ – chỉ còn cảnh, không nút, không bảng */
+  html.bb-nen #bb-stage { z-index:2147483000; cursor:default; }
+  html.bb-nen #bb-stage > :not(#bb-canvas) { display:none !important; }
   #bb-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   #bb-labels, #bb-tag { position:absolute; left:0; top:0; pointer-events:none; }
   #bb-labels { z-index:1; }

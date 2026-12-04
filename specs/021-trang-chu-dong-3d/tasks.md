@@ -59,23 +59,23 @@
 
 ## Giai đoạn 4 – Câu chuyện 4: Dải «Bến BizOn 3D» chìm, đội C-suite tự dạo (P2) – PR 4
 
-- [ ] T011 [US4] Thêm test và thấy hỏng:
+- [X] T011 [US4] Thêm test và thấy hỏng:
   - `hub-3d.html?nen=1` không có bảng chọn vai, nút điều khiển hay âm thanh;
   - có 5 vai đang đi (vị trí đổi theo thời gian, tốc độ ≈ 1,15 đơn vị/giây) và Lumina, thầy Tu Phan đứng yên;
   - trang chủ 1 440 px: iframe tải lười khi cuộn tới, nút «Vào Bến BizOn 3D» mở `hub-3d.html`;
   - 390 px hoặc giảm chuyển động: không có iframe, chỉ ảnh tĩnh;
   - chế độ chơi thường của `hub-3d.html` không đổi (các test `ben-bizon-*` vẫn xanh).
-- [ ] T012 [US4] `js/ben-bizon.js` cùng một mô-đun nhỏ mới `js/ben-bizon-nen.js`:
+- [X] T012 [US4] `js/ben-bizon.js` cùng một mô-đun nhỏ mới `js/ben-bizon-nen.js`:
   - chế độ `?nen=1`: bỏ giao diện, máy quay tự lướt;
   - năm vai đi theo chặng giữa các điểm, đôi lúc dừng trò chuyện;
   - ngừng vẽ khi tab ẩn hoặc khi trang cha báo khuất.
-- [ ] T013 [US4] Trang chủ:
+- [X] T013 [US4] Trang chủ:
   - dải `.hp-ben` dưới hero, giữ sẵn chiều cao;
   - ảnh chờ `assets/covers/ben-bizon-nen-v1.webp` (tệp mới, chụp từ cảnh);
   - iframe tải lười bằng `IntersectionObserver`, chỉ khi đạt điều kiện FR-001;
   - nút «Vào Bến BizOn 3D», song ngữ;
   - chép sang `academia3d-v2.html`.
-- [ ] T014 Nâng `CACHE`; `html-validate`; chụp ảnh dải và các khung nhân vật đang đi cho chị xem; chạy các test `ben-bizon` và test trang chủ.
+- [X] T014 Nâng `CACHE`; `html-validate`; chụp ảnh dải và các khung nhân vật đang đi cho chị xem; chạy các test `ben-bizon` và test trang chủ.
 
 ## Phụ thuộc
 
