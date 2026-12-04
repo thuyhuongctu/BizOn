@@ -71,6 +71,8 @@
             + '<button type="button" data-lang="vi" aria-pressed="true">Tiếng Việt</button>'
             + '<button type="button" data-lang="en" aria-pressed="false">English</button>'
           + '</div>'
+          /* Đặc tả 020: chọn giao diện Aqua / Đất sét. Ở màn máy tính nút ☰ ẩn, nên chân trang là lối vào chung mọi bề rộng */
+          + (window.clayPaletteHtml ? window.clayPaletteHtml('cf-mau') : '')
         + '</div>'
         + '<nav class="cf-cols" aria-label="Liên kết chân trang" data-en-aria="Footer links">' + cols + '</nav>'
       + '</div>'
@@ -91,6 +93,7 @@
     + '</div>';
 
   document.body.appendChild(f);
+  if (window.claySyncPalette) window.claySyncPalette();
 
   var mq = window.matchMedia ? window.matchMedia('(max-width:560px)') : null, colsEl = f.querySelectorAll('.cf-col');
   function fitCols(){ var phone = !!(mq && mq.matches); [].forEach.call(colsEl, function(d){ d.open = !phone; var sm = d.querySelector('summary'); if (phone) sm.removeAttribute('tabindex'); else sm.setAttribute('tabindex', '-1'); }); }

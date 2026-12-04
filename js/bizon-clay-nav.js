@@ -81,6 +81,31 @@
   var PANEL_RELOAD = { vi:'⟳ Làm mới trang', en:'⟳ Reload page' };
   var PANEL_THEME = { vi:'🌙 Sáng / tối', en:'🌙 Light / dark' }, PANEL_APP = { vi:'Tải app BizOn', en:'Get the BizOn app' };
   var hasTheme = typeof window.clayToggleTheme === 'function';
+  /* Đặc tả 020: bộ chọn bảng màu «Giao diện: Aqua / Đất sét». js/bizon-boot.js lo việc gắn data-bang-mau trước khi vẽ;
+     trang công cụ cũ không nạp boot thì dựng tạm cùng API ở đây (có thể chớp màu một nhịp trên trang ấy, PR 4 sẽ xử lý). */
+  if (typeof window.clayApplyPalette !== 'function') (function(){
+    var K = 'bizon-bang-mau', phien = null, r = document.documentElement;
+    function g(){ try{ return localStorage.getItem(K); }catch(e){ return undefined; } }   /* undefined = bị chặn */
+    function cur(){ var b = g(); if (b === undefined) b = phien; return b === 'dat-set' ? 'dat-set' : 'aqua'; }
+    function ve(b){ if (b === 'dat-set') r.setAttribute('data-bang-mau', 'dat-set'); else r.removeAttribute('data-bang-mau');
+      try{ window.dispatchEvent(new CustomEvent('bizon:palettechange', { detail:{ palette:b } })); }catch(e){} }
+    window.clayCurrentPalette = cur;
+    window.clayApplyPalette = function(b){ b = b === 'dat-set' ? 'dat-set' : 'aqua'; phien = b; try{ localStorage.setItem(K, b); }catch(e){} ve(b); };
+    if (cur() === 'dat-set') r.setAttribute('data-bang-mau', 'dat-set');
+    window.addEventListener('storage', function(e){ if (e.key === K || e.key === null) ve(cur()); });
+  })();
+  var MAU_NHAN = { vi:'Giao diện', en:'Theme' }, MAU_AQUA = { vi:'Aqua', en:'Aqua' }, MAU_DATSET = { vi:'Đất sét', en:'Clay' };
+  /* Game (data-default-lang="vi") và cảnh 3D (data-giu-mau) giữ màu riêng: không hiện bộ chọn ở đó */
+  var giuMau = document.documentElement.getAttribute('data-default-lang') === 'vi' || document.documentElement.hasAttribute('data-giu-mau');
+  function mauHtml(lop){
+    if (giuMau) return '';
+    return '<div class="'+lop+'" role="group" aria-label="'+esc(MAU_NHAN.vi)+'" data-en-aria="'+esc(MAU_NHAN.en)+'">'
+      + '<span class="cn-mau-nhan" data-en="'+esc(MAU_NHAN.en)+'">'+esc(MAU_NHAN.vi)+'</span>'
+      + '<button type="button" class="cn-mau" data-bang="aqua" aria-pressed="false" data-en="'+esc(MAU_AQUA.en)+'">'+esc(MAU_AQUA.vi)+'</button>'
+      + '<button type="button" class="cn-mau" data-bang="dat-set" aria-pressed="false" data-en="'+esc(MAU_DATSET.en)+'">'+esc(MAU_DATSET.vi)+'</button>'
+      + '</div>';
+  }
+  window.clayPaletteHtml = mauHtml;
   var DL_OPTIONS = [
     { href:'https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon', ext:true,
       vi:'🤖 Android – Google Play', en:'🤖 Android – Google Play' },
@@ -160,6 +185,7 @@
       + '<div class="cn-pextra">'
         + '<button type="button" class="cn-preload" hidden data-en="'+esc(PANEL_RELOAD.en)+'">'+esc(PANEL_RELOAD.vi)+'</button>'
         + (hasTheme ? '<button type="button" class="cn-ptheme" data-en="'+esc(PANEL_THEME.en)+'">'+esc(PANEL_THEME.vi)+'</button>' : '')
+        + mauHtml('cn-pmau')
         + '<p class="cn-papp" data-en="'+esc(PANEL_APP.en)+'">'+esc(PANEL_APP.vi)+'</p>' + dlMenuHtml()
       + '</div>'
     + '</div>';
@@ -275,6 +301,20 @@
     window.addEventListener('bizon:themechange', syncTheme);
     syncTheme();
   }
+
+  /* Bộ chọn bảng màu (bảng menu và chân trang dùng chung cách nối): bấm thì đổi và lưu; aria-pressed theo bảng đang dùng,
+     kể cả khi tab khác đổi (bizon-boot.js phát bizon:palettechange khi nhận sự kiện storage). */
+  function syncMau(){
+    var b = window.clayCurrentPalette ? window.clayCurrentPalette() : 'aqua';
+    [].forEach.call(document.querySelectorAll('.cn-mau[data-bang]'), function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-bang') === b)); });
+  }
+  window.claySyncPalette = syncMau;
+  document.addEventListener('click', function(e){
+    var x = e.target.closest && e.target.closest('.cn-mau[data-bang]');
+    if (x && window.clayApplyPalette) window.clayApplyPalette(x.getAttribute('data-bang'));   /* bizon:palettechange gọi syncMau */
+  });
+  window.addEventListener('bizon:palettechange', syncMau);
+  syncMau();
 
   /* Dịch nhãn nav vừa bơm theo ngôn ngữ hiện tại (không lưu: khách chưa chọn thì giữ mặc định) */
   var cur = window.clayCurrentLang ? window.clayCurrentLang() : 'vi';

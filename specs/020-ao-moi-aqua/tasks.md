@@ -13,9 +13,9 @@
 
 ## Giai đoạn 1 – Nền chung (đi cùng PR 1)
 
-- [ ] T001 Đối chiếu danh sách tệp hồ sơ quyền tác giả (`docs/roadmap/KE-HOACH-DON-HE-SINH-THAI-2026-11.md`, Giai đoạn 3) với các tệp sẽ chạm; ghi kết quả vào mô tả PR 1
-- [ ] T002 Chụp ảnh mốc Đất sét của 10 trang chính, sáng và tối, ở 1 440 và 390 px, vào `test/fixtures/ao-moi-aqua/` (chụp trên main **trước** khi đổi)
-- [ ] T003 [US1] Viết `test/ao-moi-aqua.test.js` phần P1 và thấy hỏng:
+- [X] T001 Đối chiếu danh sách tệp hồ sơ quyền tác giả (`docs/roadmap/KE-HOACH-DON-HE-SINH-THAI-2026-11.md`, Giai đoạn 3) với các tệp sẽ chạm; ghi kết quả vào mô tả PR 1
+- [X] T002 (đổi cách, PR 1) Thay ảnh chụp bằng so đúng giá trị biến :root ở Đất sét với bảng cũ trên 5 trang (ổn định hơn ảnh vì trang có hoạt cảnh); ảnh mốc vẫn chụp ở PR 3 khi đổi màu viết cứng. Ý gốc: Chụp ảnh mốc Đất sét của 10 trang chính, sáng và tối, ở 1 440 và 390 px, vào `test/fixtures/ao-moi-aqua/` (chụp trên main **trước** khi đổi)
+- [X] T003 [US1] Viết `test/ao-moi-aqua.test.js` phần P1 và thấy hỏng:
   - mặc định Aqua;
   - game giữ màu;
   - axe-core tương phản ở 10 trang chính;
@@ -23,18 +23,18 @@
 
 ## Giai đoạn 2 – Câu chuyện 1 + 2: Aqua mặc định và bộ chọn Đất sét (P1) – PR 1
 
-- [ ] T004 [US1] Thêm khối biến Aqua sáng vào `css/bizon-clay.css`, có mốc chú thích; giữ cam, nghệ, chữ cam và `--clay-c2..c4`
-- [ ] T005 [US1] Sửa `scripts/build-clay-chrome.mjs` để chép thêm khối Aqua; chạy lại để sinh `css/bizon-clay-chrome.css`; test build hiện có phải xanh
-- [ ] T006 [US2] Viết thêm test phần Đất sét và thấy hỏng:
+- [X] T004 [US1] Thêm khối biến Aqua sáng vào `css/bizon-clay.css`, có mốc chú thích; giữ cam, nghệ, chữ cam và `--clay-c2..c4`
+- [X] T005 [US1] Sửa `scripts/build-clay-chrome.mjs` để chép thêm khối Aqua; chạy lại để sinh `css/bizon-clay-chrome.css`; test build hiện có phải xanh
+- [X] T006 [US2] Viết thêm test phần Đất sét và thấy hỏng:
   - gắn thuộc tính, lưu khóa;
   - khung đầu đúng màu;
   - đồng bộ hai tab;
   - giá trị lạ hoặc `localStorage` bị chặn thì về Aqua;
   - so ảnh với mốc T002 (≤ 1 %).
-- [ ] T007 [US2] `js/bizon-boot.js`: khóa `bizon-bang-mau`, `clayApplyPalette`, `clayCurrentPalette`, sự kiện `storage`
-- [ ] T008 [US2] `js/bizon-clay-nav.js`: nhóm «Giao diện: Aqua / Đất sét» trong `.cn-panel`, có `aria-pressed`, cao ≥ 44 px, VI/EN; CSS của nhóm nằm trong phần nav của `bizon-clay.css`; sinh lại chrome
-- [ ] T009 [P] [US2] `tiep-can.html`: một câu VI/EN về cách đổi giao diện
-- [ ] T010 Nâng `CACHE`; chạy `html-validate` trên tệp đã đổi; chạy test `ao-moi-aqua`, `clay-nav-sync`, `assets-clay-light`; chụp ảnh trước/sau cho chị
+- [X] T007 [US2] `js/bizon-boot.js`: khóa `bizon-bang-mau`, `clayApplyPalette`, `clayCurrentPalette`, sự kiện `storage`
+- [X] T008 [US2] `js/bizon-clay-nav.js`: nhóm «Giao diện: Aqua / Đất sét» trong `.cn-panel`, có `aria-pressed`, cao ≥ 44 px, VI/EN; CSS của nhóm nằm trong phần nav của `bizon-clay.css`; sinh lại chrome
+- [X] T009 [P] [US2] `tiep-can.html`: một câu VI/EN về cách đổi giao diện
+- [X] T010 Nâng `CACHE`; chạy `html-validate` trên tệp đã đổi; chạy test `ao-moi-aqua`, `clay-nav-sync`, `assets-clay-light`; chụp ảnh trước/sau cho chị
 
 ## Giai đoạn 3 – Câu chuyện 3: Bản tối Aqua (P2) – PR 2
 

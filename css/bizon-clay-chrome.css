@@ -1,5 +1,5 @@
 /* TỰ SINH từ css/bizon-clay.css bởi scripts/build-clay-chrome.mjs – đừng sửa tay.
-   Chỉ gồm biến màu + #clay-nav + #clay-footer cho trang công cụ cũ. */
+   Chỉ gồm biến màu (đất sét + Aqua) + #clay-nav + #clay-footer cho trang công cụ cũ. */
 :root{
   /* 02/12/2026: một thang chữ chung cho tiêu đề mục (h2) và đoạn dẫn ngay dưới tiêu đề ở mọi trang (trước đây h2 lệch 28–52 px, đoạn dẫn 13–17 px) */
   --clay-fs-h2:clamp(28px,3.4vw,40px);--clay-fs-lead:16px;
@@ -41,6 +41,26 @@
   /* Chữ trên nền teal / cam (bản tối đổi sang chữ sẫm vì nền sáng lên) */
   --clay-on-teal:#fff; --clay-on-orange:#1E1915; /* chữ tối trên cam: 5,86:1 (chữ trắng chỉ 2,97:1) */
 }
+/* === Aqua Splash 2027 (bắt đầu) – đặc tả 020, 04/12/2026 ===================
+   Áo mặc định mới: màu của năm 2027 PANTONE 14-4812 Aqua Splash (#85CED1 là giá trị gần đúng; mã chính thức chỉ có
+   trong Pantone Connect), cùng bộ đã chạy ở jemappellehuong.com. Chị chọn (04/12/2026): giữ cam nhận diện làm nhấn,
+   nên KHÔNG khai lại --clay-orange/--clay-gold/--clay-accent/--clay-c2..c4; giữ khối đất sét, chỉ đổi ánh bóng nâu
+   sang ánh xanh. Giao diện cũ là lựa chọn «Đất sét»: <html data-bang-mau="dat-set"> (js/bizon-boot.js gắn trước khi
+   vẽ) thì khối này tắt, trang về đúng :root ở trên. Game (data-default-lang="vi") và cảnh 3D ghi <html data-giu-mau>
+   giữ màu riêng. Bản tối: PR 2.
+   Độ ưu tiên (0,4,1) thắng :root (0,1,0), không phải ép bằng cờ ưu tiên. --clay-teal-2 #237C81 (không phải #3C9DA2 của JMH):
+   chữ trắng trên nền ấy cần ≥ 4,5 (đo 4,92). scripts/build-clay-chrome.mjs chép khối này. */
+html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-lang="vi"]):not([data-giu-mau]){
+  --clay-bg:#F2F9F9;--clay-card:#FFFFFF;--clay-tray:#E2F2F2;--clay-cream-deep:#E2F2F2;
+  --clay-ink:#0F2E30;--clay-ink-2:#1F4E51;--clay-sub:#4A6668;
+  --clay-teal:#0E6A6F;--clay-teal-2:#237C81;
+  --clay-c1:#85CED1;--clay-c5:#E2F2F2;--clay-mint-soft:#E2F2F2;
+  --clay-foot:#0F2E30;--clay-foot-fg:#A9DEE0;--clay-foot-link:#FFD58A;
+  --clay-shadow:inset 0 -9px 0 rgba(15,46,48,.06), inset 0 5px 0 #fff, 0 26px 36px -24px rgba(15,46,48,.35);
+  --clay-shadow-sm:inset 0 -6px 0 rgba(15,46,48,.05), 0 14px 22px -18px rgba(15,46,48,.35);
+  --clay-tray-shadow:inset 0 3px 6px rgba(15,46,48,.12);
+}
+/* === Aqua Splash 2027 (hết) === */
 
 /* ============================================================================
    Thanh điều hướng đất sét (bơm bởi js/bizon-clay-nav.js)
@@ -124,6 +144,14 @@ main[tabindex="-1"]:focus{outline:none}
 #clay-nav .cn-plinks a[aria-current="page"]{background:var(--clay-ink);color:var(--clay-card)}
 #clay-nav .cn-pextra{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:2px dashed var(--clay-tray)}
 #clay-nav .cn-ptheme,#clay-nav .cn-preload,#clay-nav .cn-pextra a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 14px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+/* Đặc tả 020: nhóm «Giao diện: Aqua / Đất sét» trong bảng ☰, dưới nút Sáng / tối */
+#clay-nav .cn-pmau{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0}
+#clay-nav .cn-pmau .cn-mau-nhan{font-size:13px;font-weight:700;color:var(--clay-sub);margin-right:4px}
+#clay-nav .cn-pmau .cn-mau{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:0 16px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--clay-tray-shadow)}
+#clay-nav .cn-pmau .cn-mau[aria-pressed="true"]{background:var(--clay-ink);color:var(--clay-card);box-shadow:none}
+#clay-nav .cn-pmau .cn-mau:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+/* Chế độ tối hiện chỉ có «đất sét đêm» (Aqua tối đến ở PR 2 của đặc tả 020): ẩn bộ chọn để khỏi có nút bấm mà không đổi gì */
+:root[data-theme="dark"] #clay-nav .cn-pmau,:root[data-theme="dark"] #clay-footer .cf-mau{display:none}
 #clay-nav .cn-papp{flex-basis:100%;margin:4px 2px 0;font-size:13px;font-weight:700;color:var(--clay-sub)}
 #clay-nav .cn-ptheme,#clay-nav .cn-preload{display:none}
 /* 02/12/2026 (đặc tả 017): ≤ 1 099 px thanh không đủ chỗ cho 5 nhóm cùng cụm nút bên phải, nên dùng nút ☰ như điện thoại */
@@ -196,6 +224,12 @@ main[tabindex="-1"]:focus{outline:none}
 #clay-footer .cf-lang button{min-height:44px;padding:0 14px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-foot-fg);font:inherit;font-weight:800;cursor:pointer}
 #clay-footer .cf-lang button[aria-pressed="true"]{background:#0B4A4F;color:var(--clay-foot-link)}
 #clay-footer .cf-lang button:focus-visible,#clay-footer a:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
+/* Đặc tả 020: chọn giao diện Aqua / Đất sét ở chân trang (cùng dáng với nhóm ngôn ngữ) */
+#clay-footer .cf-mau{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px;padding:4px;border-radius:var(--clay-r-pill);background:rgba(0,0,0,.18);width:max-content;max-width:100%}
+#clay-footer .cf-mau .cn-mau-nhan{padding:0 10px 0 12px;font-weight:700;color:var(--clay-foot-fg)}
+#clay-footer .cf-mau button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:var(--clay-r-pill);background:none;color:var(--clay-foot-fg);font:inherit;font-weight:800;cursor:pointer}
+#clay-footer .cf-mau button[aria-pressed="true"]{background:#0B4A4F;color:var(--clay-foot-link)}
+#clay-footer .cf-mau button:focus-visible{outline:3px solid var(--clay-gold);outline-offset:2px}
 #clay-footer .cf-legal-links{font-weight:700}
 @media (min-width:821px) and (max-width:1099px){ #clay-footer .cf-top{grid-template-columns:1fr} #clay-footer .cf-cols{grid-template-columns:repeat(3,minmax(0,1fr))} }
 #clay-footer .cf-cols h4{margin:0 0 8px;font-family:var(--clay-head);font-size:13px;font-weight:800;color:#CFE7E7;letter-spacing:.02em}

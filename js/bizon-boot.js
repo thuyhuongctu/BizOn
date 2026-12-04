@@ -36,6 +36,23 @@
     if(mq.addEventListener) mq.addEventListener('change', onSys); else if(mq.addListener) mq.addListener(onSys);
   }
 
+  /* ---------- Bảng màu: Aqua Splash 2027 (mặc định) / Đất sét (đặc tả 020) ----------
+     Độc lập với sáng/tối. localStorage['bizon-bang-mau'] = 'dat-set' thì gắn <html data-bang-mau="dat-set"> ngay đây,
+     trước khi vẽ, để css/bizon-clay.css tắt khối biến Aqua mà không chớp màu. Thiếu khóa, giá trị lạ hay
+     localStorage bị chặn đều là Aqua. Đổi ở tab khác thì tab này đổi theo (sự kiện storage). */
+  var BKEY = 'bizon-bang-mau', bangPhien = null;
+  function docBang(){ try{ return localStorage.getItem(BKEY); }catch(e){ return undefined; } }   /* undefined = bị chặn */
+  function bang(){ var b = docBang(); if (b === undefined) b = bangPhien; return b === 'dat-set' ? 'dat-set' : 'aqua'; }
+  function veBang(b){
+    if (b === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set'); else root.removeAttribute('data-bang-mau');
+    try{ window.dispatchEvent(new CustomEvent('bizon:palettechange', { detail:{ palette:b } })); }catch(e){}
+  }
+  window.clayCurrentPalette = bang;
+  /* localStorage bị chặn (Safari riêng tư): vẫn đổi được trong phiên nhờ bangPhien */
+  window.clayApplyPalette = function(b){ b = b === 'dat-set' ? 'dat-set' : 'aqua'; bangPhien = b; set(BKEY, b); veBang(b); };
+  if (bang() === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set');
+  window.addEventListener('storage', function(e){ if (e.key === BKEY || e.key === null) veBang(bang()); });
+
   /* ---------- Ngôn ngữ (cùng quy tắc với bizon-clay-i18n.js) ---------- */
   var l = get('bizon-lang');
   if(l !== 'en' && l !== 'vi') l = root.getAttribute('data-default-lang') === 'vi' ? 'vi' : 'en';
