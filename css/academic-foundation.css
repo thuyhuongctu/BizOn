@@ -12,6 +12,9 @@
   --af-glass:rgba(255,251,244,.6);--af-rule:#F0E2C8;--af-line:rgba(110,70,30,.12);--af-ring:0 0 0 3px var(--clay-ink);
   --af-shadow:var(--clay-night-shadow,var(--clay-shadow-sm));--af-nav-h:92px;
 }
+/* Đặc tả 020, PR 3: áo Aqua – kính trắng trong, đường kẻ ánh xanh thay kem (Đất sét giữ khối trên) */
+html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]) .af{--af-glass:rgba(255,255,255,.7);--af-rule:#CBE5E5;--af-line:rgba(15,46,48,.12)}
+html:not([data-bang-mau="dat-set"])[data-theme="dark"] .af{--af-rule:rgba(190,235,235,.14);--af-line:rgba(190,235,235,.12)}
 :root[data-theme="dark"] .af{
   --af-c5b:#1A4950;--af-tteal:#9FE3EA;--af-tbrown:#FFD58A;--af-trust:#FFB38A;--af-trust2:#F7D9C4;--af-trust3:#F7D9C4;
   --af-tgreen:#CDEBD9;--af-tgreen2:#8FD9BF;--af-tkhaki:#EADCC8;--af-glass:rgba(0,0,0,.18);--af-rule:rgba(255,230,200,.14);--af-line:rgba(255,230,200,.12);

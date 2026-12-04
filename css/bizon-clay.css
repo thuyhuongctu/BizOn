@@ -44,6 +44,8 @@
   --clay-tray-shadow:inset 0 3px 6px rgba(110,70,30,.18);
   /* Chữ trên nền teal / cam (bản tối đổi sang chữ sẫm vì nền sáng lên) */
   --clay-on-teal:#fff; --clay-on-orange:#1E1915; /* chữ tối trên cam: 5,86:1 (chữ trắng chỉ 2,97:1) */
+  /* Đặc tả 020, PR 3: nền «kính» trong của viên/nhãn đặt trên thẻ màu hay ảnh (trước viết cứng rgba(255,251,244,…) trong trang) */
+  --clay-glass:rgba(255,251,244,.85); --clay-glass-dac:rgba(255,251,244,.95);
 }
 
 /* === Aqua Splash 2027 (bắt đầu) – đặc tả 020, 04/12/2026 ===================
@@ -64,6 +66,7 @@ html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-l
   --clay-shadow:inset 0 -9px 0 rgba(15,46,48,.06), inset 0 5px 0 #fff, 0 26px 36px -24px rgba(15,46,48,.35);
   --clay-shadow-sm:inset 0 -6px 0 rgba(15,46,48,.05), 0 14px 22px -18px rgba(15,46,48,.35);
   --clay-tray-shadow:inset 0 3px 6px rgba(15,46,48,.12);
+  --clay-glass:rgba(255,255,255,.85);--clay-glass-dac:rgba(255,255,255,.95);
 }
 /* === Aqua Splash 2027 (hết) === */
 
@@ -373,6 +376,7 @@ html.clay-lang-wait body,html.clay-lang-wait body *,html.clay-lang-wait body ::b
   /* Bóng thay thế cho các khối viết cứng vệt trắng mép trên trong trang:
      box-shadow:var(--clay-night-shadow,<bóng sáng>) – bản sáng không định nghĩa biến này */
   --clay-night-shadow:inset 0 -6px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,236,210,.10), 0 0 0 1px rgba(255,230,200,.08), 0 18px 28px -20px rgba(0,0,0,.8);
+  --clay-glass:#2B241E; --clay-glass-dac:rgba(43,36,30,.92);
   background:var(--clay-bg);
 }
 /* === Aqua Splash 2027 – bản tối (bắt đầu) – đặc tả 020, PR 2, 04/12/2026 ===
@@ -393,6 +397,7 @@ html:not([data-bang-mau="dat-set"])[data-theme="dark"]:not([data-default-lang="v
   --clay-shadow-sm:inset 0 -6px 0 rgba(0,0,0,.26), inset 0 1px 0 rgba(200,240,240,.07), 0 0 0 1px rgba(190,235,235,.07), 0 14px 22px -18px rgba(0,0,0,.8);
   --clay-tray-shadow:inset 0 3px 6px rgba(0,0,0,.5);
   --clay-night-shadow:inset 0 -6px 0 rgba(0,0,0,.26), inset 0 1px 0 rgba(200,240,240,.08), 0 0 0 1px rgba(190,235,235,.08), 0 18px 28px -20px rgba(0,0,0,.8);
+  --clay-glass:#10272A;--clay-glass-dac:rgba(16,39,42,.92);
 }
 /* === Aqua Splash 2027 – bản tối (hết) === */
 :root[data-theme="dark"]:not([data-default-lang="vi"]) .clay a:hover{color:var(--clay-ink)}
