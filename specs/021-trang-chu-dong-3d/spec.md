@@ -6,7 +6,7 @@
 
 **Trạng thái**: Bản nháp, đã làm rõ, chờ chị duyệt
 
-**Đầu vào**: Chị nhắn ngày 04/12/2026: «Thêm các chi tiết động 3d cho trang chủ bizonland hiện đại, đột phá như bên jemappellehuong.com».
+**Đầu vào**: Chị nhắn ngày 04/12/2026: «Thêm các chi tiết động 3d cho trang chủ bizonland hiện đại, đột phá như bên jemappellehuong.com». Sau đó chị hỏi thêm: «Có thể thiết kế trang chủ có bến bizon3d chìm? Nhân vật đi lại?»
 
 **Hướng thiết kế đã duyệt.**
 - Em dựng ba bản demo chạy thật trong `demo/index.html?huong=a|b|c`; ảnh chụp nằm ở `demo/ba-huong.png`:
@@ -128,6 +128,29 @@ Thêm các chi tiết sau:
 2. **Cho** chế độ tối, **thì** cảng, ghe và các thành phố trên địa cầu có đèn ấm.
 3. **Cho** giảm chuyển động, **thì** không có hiệu ứng theo chuột, không có đung đưa (như hiện nay).
 
+### Câu chuyện 4: Dải «Bến BizOn 3D» chìm dưới hero, đội C-suite tự dạo (P2)
+
+Ngay dưới hero là một dải rộng hết bề ngang màn hình. Trong dải, Bến BizOn 3D chạy làm nền với máy quay lướt chậm quanh bến: ghe chợ nổi, trụ sở, con tàu, vườn sầu riêng. Năm vai C-suite (CEO Minh Long, CFO Thu Hà, CMO Mạnh Chi, COO Bảo Ngọc, Thư ký Gia Hân):
+- tự đi dạo giữa các điểm;
+- đôi lúc dừng lại đứng cạnh nhau như đang trao đổi.
+
+Lumina và thầy Tu Phan đứng ở sân bến như trong game. Trên dải có một dòng chữ ngắn và nút «Vào Bến BizOn 3D» (mở `hub-3d.html`).
+
+**Vì sao P2**: đưa thế giới 3D có sẵn của BizOn ra trang chủ, cho khách thấy nhân vật đi lại thật trước khi vào chơi. Không phụ thuộc câu chuyện 1–3.
+
+**Cách thử độc lập**: mở trang chủ ở 1 440 px, cuộn xuống dưới hero. Dải bắt đầu tải khi sắp vào tầm nhìn; năm vai đi lại; bấm nút thì mở Bến BizOn 3D.
+
+**Kịch bản nghiệm thu**:
+1. **Cho** máy tính ≥ 1 024 px có WebGL, **khi** cuộn tới gần dải, **thì** cảnh tải lười, hiện dần và không làm xê dịch bố cục (dải giữ sẵn chiều cao, có ảnh tĩnh làm nền chờ).
+2. **Cho** cảnh đang chạy, **thì**:
+   - năm vai đi bằng tranh động đúng hướng (trước, ngang, sau) theo góc nhìn;
+   - tốc độ 1,15 đơn vị/giây, khớp bước chân (skill `nhan-vat-di-chuyen`);
+   - không đi xuyên vật, không rơi khỏi bến;
+   - Lumina và thầy Tu Phan đứng yên, có bóng dưới chân.
+3. **Cho** màn < 1 024 px, giảm chuyển động, Tiết kiệm dữ liệu hay 2G/3G, **thì** dải chỉ hiện ảnh tĩnh của bến và nút «Vào Bến BizOn 3D», không tải three.js.
+4. **Cho** cảnh khuất màn hình hoặc tab ẩn, **thì** ngừng vẽ.
+5. **Cho** cảnh nền, **thì** không có bảng nhiệm vụ, nút điều khiển hay âm thanh; khách không điều khiển nhân vật được. Bấm vào dải chỉ mở game qua nút.
+
 ## Yêu cầu
 
 - **FR-001** Sa bàn chỉ dựng ở màn ≥ 1 024 px, có WebGL, không bật Tiết kiệm dữ liệu, mạng không phải 2G/3G, và không giảm chuyển động.
@@ -138,6 +161,12 @@ Thêm các chi tiết sau:
 - **FR-006** Nhãn là `<a>` thật, song ngữ qua `data-en`, có `aria-label` mô tả. Canvas có `aria-hidden="true"`.
 - **FR-007** `index.html` và `academia3d-v2.html` trùng byte. Không tràn ngang ở 360–390 px. `html-validate` 0 lỗi. Nâng `CACHE` trong `sw.js`.
 - **FR-008** Không đổi tên, xóa hay ghi đè ảnh, video, mô hình nào. Mô hình dựng bằng hình khối three.js, không thêm tệp `.glb`.
+- **FR-009** Bến chìm dùng lại chính cảnh của `hub-3d.html` qua chế độ nền `hub-3d.html?nen=1`, nhúng bằng `<iframe>` tải lười:
+  - không chọn vai, không có giao diện điều khiển, không âm thanh;
+  - máy quay tự lướt; năm vai tự đi theo các chặng định sẵn.
+  
+  Chế độ chơi thường của Bến BizOn 3D không đổi.
+- **FR-010** Ảnh tĩnh chờ của dải là tệp mới chụp từ cảnh (`assets/covers/ben-bizon-nen-v1.webp`), ≤ 120 KB.
 
 ## Tiêu chí thành công
 
@@ -156,6 +185,7 @@ Chị trả lời ngày 04/12/2026:
 | 1 | Hướng 3D cho hero | **A Sông ra biển** | Câu chuyện 1–3 dựa trên sa bàn đồng bằng. |
 | 2 | Hiển thị trên điện thoại | **Chỉ máy tính** | FR-001: màn < 1 024 px giữ sân khấu ảnh cũ, không tải three.js. |
 | 3 | Bấm vào chi tiết | **Có, mở game** | Câu chuyện 2, FR-006. |
+| 5 | Đặt «Bến BizOn 3D chìm», nhân vật đi lại | **Dải riêng dưới hero; đội C-suite tự dạo** | Câu chuyện 4, FR-009, FR-010. |
 | 4 | Sau khi xem ảnh: «a và b ổn, giữ Lumina, Tu Phan, Tèo Soi như ban đầu, thêm chi tiết động» | **Ghép A + B, giữ ba nhân vật** | B thay mặt trời trống đồng, A thay bệ tròn; ảnh nhân vật giữ nguyên (FR-005); câu chuyện 3 thêm chi tiết động cho nhân vật. |
 
 ## Giả định
@@ -167,5 +197,5 @@ Chị trả lời ngày 04/12/2026:
 
 ## Ngoài phạm vi
 
-- 3D ở các khối khác của trang chủ, ví dụ khối Trò chơi. Có thể làm sau nếu chị muốn; hướng C «Đảo đội ngũ» đã có demo.
+- 3D ở các khối khác của trang chủ, ví dụ khối Trò chơi (hướng C «Đảo đội ngũ» đã có demo).
 - 3D trên điện thoại.

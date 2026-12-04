@@ -57,9 +57,29 @@
   - ở chế độ tối: đèn cảng, đèn ghe, thành phố trên địa cầu sáng lên.
 - [ ] T010 Nâng `CACHE`; chụp ảnh sáng/tối cho chị.
 
+## Giai đoạn 4 – Câu chuyện 4: Dải «Bến BizOn 3D» chìm, đội C-suite tự dạo (P2) – PR 4
+
+- [ ] T011 [US4] Thêm test và thấy hỏng:
+  - `hub-3d.html?nen=1` không có bảng chọn vai, nút điều khiển hay âm thanh;
+  - có 5 vai đang đi (vị trí đổi theo thời gian, tốc độ ≈ 1,15 đơn vị/giây) và Lumina, thầy Tu Phan đứng yên;
+  - trang chủ 1 440 px: iframe tải lười khi cuộn tới, nút «Vào Bến BizOn 3D» mở `hub-3d.html`;
+  - 390 px hoặc giảm chuyển động: không có iframe, chỉ ảnh tĩnh;
+  - chế độ chơi thường của `hub-3d.html` không đổi (các test `ben-bizon-*` vẫn xanh).
+- [ ] T012 [US4] `js/ben-bizon.js` cùng một mô-đun nhỏ mới `js/ben-bizon-nen.js`:
+  - chế độ `?nen=1`: bỏ giao diện, máy quay tự lướt;
+  - năm vai đi theo chặng giữa các điểm, đôi lúc dừng trò chuyện;
+  - ngừng vẽ khi tab ẩn hoặc khi trang cha báo khuất.
+- [ ] T013 [US4] Trang chủ:
+  - dải `.hp-ben` dưới hero, giữ sẵn chiều cao;
+  - ảnh chờ `assets/covers/ben-bizon-nen-v1.webp` (tệp mới, chụp từ cảnh);
+  - iframe tải lười bằng `IntersectionObserver`, chỉ khi đạt điều kiện FR-001;
+  - nút «Vào Bến BizOn 3D», song ngữ;
+  - chép sang `academia3d-v2.html`.
+- [ ] T014 Nâng `CACHE`; `html-validate`; chụp ảnh dải và các khung nhân vật đang đi cho chị xem; chạy các test `ben-bizon` và test trang chủ.
+
 ## Phụ thuộc
 
-- PR 1 trước. PR 2 và PR 3 cần PR 1 và độc lập với nhau. Nếu gộp liền nhau thì đưa main mới vào từng nhánh và lấy `CACHE` lớn nhất + 1.
+- PR 1 trước. PR 2 và PR 3 cần PR 1 và độc lập với nhau. PR 4 độc lập với PR 1–3, làm được song song. Nếu gộp liền nhau thì đưa main mới vào từng nhánh và lấy `CACHE` lớn nhất + 1.
 
 ## Kế hoạch PR
 
@@ -68,6 +88,7 @@
 | 0 | Đặc tả 021 + demo ba hướng | `claude/trang-chu-dong-3d` | – | `specs/021-trang-chu-dong-3d/` | Duyệt, «Gộp» |
 | 1 | US1: địa cầu + sa bàn ở hero máy tính, giữ ba nhân vật (P1) | `claude/trang-chu-3d-p1` | `test/trang-chu-3d.test.js` | `js/trang-chu-3d.js`, `index.html`, `academia3d-v2.html`, `sw.js` | **Xem ảnh trước/sau**, «Gộp» |
 | 2 | US2: bấm vào chi tiết mở game (P2) | `claude/trang-chu-3d-p2` | thêm vào cùng tệp test | `js/trang-chu-3d.js`, `index.html`, `academia3d-v2.html`, `sw.js` | «Gộp» |
+| 4 | US4: dải Bến BizOn 3D chìm, đội C-suite tự dạo (P2) | `claude/trang-chu-3d-p4` | thêm vào cùng tệp test | `js/ben-bizon.js`, `js/ben-bizon-nen.js`, `index.html`, `academia3d-v2.html`, ảnh chờ mới, `sw.js` | **Xem ảnh nhân vật đi**, «Gộp» |
 | 3 | US3: chiều sâu theo chuột, nhân vật đung đưa, cẩu, tàu, đèn đêm (P3) | `claude/trang-chu-3d-p3` | thêm vào cùng tệp test | `js/trang-chu-3d.js`, `index.html`, `academia3d-v2.html`, `sw.js` | **Xem ảnh sáng/tối**, «Gộp» |
 
 Không có migration Supabase. Không đổi tên, xóa hay chuyển hướng tệp nào. Không sửa ảnh gốc.
