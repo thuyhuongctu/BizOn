@@ -1,0 +1,140 @@
+# Danh sách việc: Chuẩn học thuật minh bạch và lối khám phá giữ chân khách
+
+**Đầu vào**: [spec.md](spec.md), [plan.md](plan.md), [danh-gia-tong-the.md](danh-gia-tong-the.md)
+
+**Quy ước:**
+- `[P]` là việc chạy song song được; `[US1]`…`[US7]` là câu chuyện trong đặc tả.
+- Mọi PR đều:
+  - viết test trước và thấy hỏng;
+  - nâng `CACHE` trong `sw.js`;
+  - chạy `html-validate@8.24.1` trên tệp đã đổi;
+  - giữ `index.html` trùng byte `academia3d-v2.html` nếu chạm trang chủ;
+  - giữ song ngữ VI/EN.
+
+## Giai đoạn 0 – Rà và đặc tả (PR 0)
+
+- [X] T000 Chạy ba phần rà song song (học thuật, trải nghiệm, đối chiếu quốc tế), ghi vào `danh-gia-tong-the.md`. Viết `spec.md`; chị trả lời bốn câu làm rõ (05/12/2026). Viết `plan.md`, `tasks.md`.
+
+## Giai đoạn 1 – US1: Bằng chứng trung thực, kiểm được (P1) – PR 1
+
+- [ ] T001 [US1] Viết `test/bang-chung-trung-thuc.test.js` và thấy hỏng. Test kiểm:
+  - ô «+0,90» không còn chữ «tiến bộ», nhãn nói rõ là chênh lệch điểm giữa các vòng;
+  - ô r có khoảng tin cậy và n;
+  - mục giới hạn có «−0,02», «chạm trần» và câu về điểm nhóm;
+  - không còn «hai ô đồng thuận riêng» hay «Không thu thông tin định danh»;
+  - có câu «phân tích hồi cứu»;
+  - không còn liên kết `github.com/thuyhuongctu/BizOn/`;
+  - tiêu đề `thiet-ke-nghien-cuu.html` có «chưa đăng ký»;
+  - lời khai tài trợ có trên 3 trang;
+  - bài mẫu không còn hai giá vòng 3 khác nhau;
+  - mục 5 của `bang-chung.html` chỉ còn dòng dẫn sang `bao-chi.html`.
+- [ ] T002 [US1] Sửa `bang-chung.html`:
+  - ô số liệu, mục giới hạn, câu «xác nhận Kolb» (đổi thành «phù hợp với»);
+  - kết quả tháng 10 và trạng thái đợt Kendari;
+  - mục 5 rút gọn: sửa `scripts/build-press.mjs` để không còn sinh khối `evidence`.
+- [ ] T003 [US1] Sửa `truong-hoc-thuat.html`:
+  - khối đạo đức ghi đúng thực tế;
+  - mục giới hạn có kết quả tháng 10;
+  - bài mẫu nhất quán giá.
+- [ ] T004 [US1] Sửa `thiet-ke-nghien-cuu.html`: tiêu đề đăng ký trước, mô tả dữ liệu, lời khai tài trợ và xung đột lợi ích, mã bản thảo «P__» (ghi «đang chuẩn bị» thay cho chỗ trống).
+- [ ] T005 [US1] Sửa `doi-ngu.html` và `dinh-huong.html`:
+  - liên kết `CITATION.cff` trỏ sang `https://bizonland.com/CITATION.cff` hoặc DOI Zenodo;
+  - câu «bốn kho công khai» sửa đúng số kho;
+  - lời khai tài trợ;
+  - chép `CITATION.cff` ra gốc trang triển khai và sửa «AI advisor» thành mô tả đúng (theo luật).
+- [ ] T006 [P] [US1] Soạn `docs/nghien-cuu/osf-dang-ky-truoc.md` theo mẫu OSF Preregistration, lấy từ `thiet-ke-nghien-cuu.html` (giả thuyết, thiết kế, cỡ mẫu, biến, phân tích, loại trừ).
+- [ ] T007 Nâng `CACHE`; `html-validate`; chạy test sẵn có của 5 trang (`bang-chung`, `truong-hoc-thuat`, `thiet-ke`, `doi-ngu`, `bao-chi`); chụp ảnh trước/sau.
+
+## Giai đoạn 2 – US2: Thử 30 giây trên trang chủ (P1) – PR 2
+
+- [ ] T008 [US2] Cổng ba hướng: dựng 3 bản demo khối «Bán container qua kênh nào?» trong `specs/022-…/demo/thu-30-giay.html?huong=a|b|c`, dùng số thật từ `DurianEngine`. Chụp ảnh, **dừng chờ chị chọn**, ghi lựa chọn vào `demo/huong-da-chon.md`.
+- [ ] T009 [US2] Viết `test/thu-30-giay.test.js` và thấy hỏng. Test kiểm:
+  - khối có ở 360 px và 1 440 px; 3–4 nút `type="button"`; chưa tải engine trước khi cuộn tới;
+  - bấm thì `aria-live` hiện giá trong 100 ms, và số khớp `DurianEngine.depotPrice × priceMult` của ván mẫu;
+  - «Chơi trọn vòng» mở `lab/ho-chieu-sau-rieng.html?thu=<kênh>`, và ba bản Hộ Chiếu đặt sẵn kênh đó;
+  - bàn phím, VI/EN, 4 tổ hợp giao diện có tương phản ≥ 4,5;
+  - giảm chuyển động, không tràn ngang, CLS < 0,1, không lỗi JS.
+- [ ] T010 [US2] `js/thu-30-giay.js`: tải lười engine và dữ liệu, ván mẫu hạt giống cố định, tính kết quả, câu «Vì sao?» song ngữ.
+- [ ] T011 [US2] `index.html`: khối `#thu-30-giay` theo hướng chị chọn, chiều cao ≤ 0,6 màn ở 390 px; chép sang `academia3d-v2.html`.
+- [ ] T012 [US2] Ba trang Hộ Chiếu đọc `?thu=` và đặt phân bổ mùa đầu. Không sửa `-engine.js` hay `-data.js`; nếu buộc phải sửa thì hỏi chị.
+- [ ] T013 Nâng `CACHE`; `trang-chu-8-khoi`, `gon-trang-chu`, test Hộ Chiếu (`ho-chieu`), test `trang-chu-3d*`; chụp ảnh.
+
+## Giai đoạn 3 – US3: Trích dẫn được, chuẩn APA 7 (P2) – PR 3
+
+- [ ] T014 [US3] Viết `test/apa7-tai-lieu.test.js` và `test/trich-dan.test.js` và thấy hỏng. Hai test kiểm:
+  - DOI có dạng `https://doi.org/`, danh mục theo ABC, mục nào cũng có năm;
+  - mọi họ tác giả trong danh mục đều xuất hiện trong bài, và ngược lại;
+  - ô trích dẫn hiện APA 7 và BibTeX đúng, nút «Chép» hoạt động.
+- [ ] T015 [US3] `js/trich-dan-data.js` và `js/trich-dan.js`; gắn ô trích dẫn vào 5 trang nghiên cứu và `khi-hau-dau-tu.html`.
+- [ ] T016 [US3] Chuẩn hóa danh mục ở `truong-hoc-thuat.html`, `thiet-ke-nghien-cuu.html`, `dinh-huong.html`, `khi-hau-dau-tu.html` («Advance online publication»); thêm Anderson & Krathwohl (2001); kiểm DOI mới qua Crossref.
+- [ ] T017 [US3] `doi-ngu.html`: danh mục ấn phẩm (từ Zenodo, ORCID và bài đã có trên trang), kèm ô trích dẫn cho nền tảng.
+- [ ] T018 Nâng `CACHE`; `html-validate`; chạy test liên quan.
+
+## Giai đoạn 4 – US4: Tìm game nhanh, chơi tiếp từ lần trước (P2) – PR 4
+
+- [ ] T019 [US4] Lập bảng khóa ván lưu trong `localStorage` của từng game (chỉ đọc mã); viết `test/games-loc.test.js`, `test/tiep-tuc-hanh-trinh.test.js`, `test/cls-hero.test.js` và thấy hỏng.
+- [ ] T020 [US4] `games.html`: thuộc tính `data-*` trên thẻ, chip lọc dính, `?loc=`, `aria-live` đếm số game.
+- [ ] T021 [US4] Trang chủ: một nút «Chơi» chính mỗi game, «Bản khác» dẫn sang `games.html#<game>`; dải «Tiếp tục hành trình» (`js/tiep-tuc.js`); chép sang `academia3d-v2.html`.
+- [ ] T022 [US4] Sửa CLS hero: gắn lớp `clay` và giữ chỗ chiều cao ngay trong `<head>`, áp cho games, tin-tuc, hoi-dap.
+- [ ] T023 Nâng `CACHE`; test trang chủ, games, menu; chụp ảnh.
+
+## Giai đoạn 5 – US5: Căn chỉnh, Kirkpatrick, mục lục (P2) – PR 5
+
+- [ ] T024 [US5] Viết `test/can-chinh-kirkpatrick.test.js` và thấy hỏng. Test kiểm:
+  - bảng CLO-A…E khớp `docs/chuan-dau-ra-va-rubric.md`, có `th scope`;
+  - bảng Kirkpatrick bốn mức có tình trạng;
+  - có mục lục; ở 390 px trang tăng ≤ 1 màn;
+  - Biggs (1996) và Lederman (1992) có trong danh mục.
+- [ ] T025 [US5] Thêm hai bảng và mục lục vào `truong-hoc-thuat.html`; kiểm DOI qua Crossref.
+- [ ] T026 Nâng `CACHE`; `html-validate`; test của trang.
+
+## Giai đoạn 6 – US6: Bài «Nhưng…»: container sầu riêng bị trả về (P3) – PR 6
+
+- [ ] T027 [US6] Cổng ba hướng: 3 bản demo trang `container-bi-tra-ve` trong `specs/022-…/demo/`. **Dừng chờ chị chọn.**
+- [ ] T028 [US6] Viết `test/container-bi-tra-ve.test.js` và thấy hỏng. Test kiểm:
+  - mỗi lớp có ít nhất một nguồn; thuật ngữ là `<details>`; ba câu tự kiểm tra có phản hồi; nút sang Hộ Chiếu;
+  - có canonical, sitemap, menu, tin mới;
+  - 4 trang có lời mời chơi ở cuối.
+- [ ] T029 [US6] Viết trang và nội dung song ngữ từ nguồn trong `lab/ho-chieu-sau-rieng-data.js` (`sources`) và ICC Incoterms 2020; khai mục menu, tin, sitemap, `sw.js`; sửa các test đếm mục menu.
+- [ ] T030 [US6] Đoạn lời mời chơi ở cuối hoi-dap, doi-ngu, bang-chung, khi-hau-dau-tu.
+- [ ] T031 Nâng `CACHE`; `html-validate`; test menu và tin; chụp ảnh.
+
+## Giai đoạn 7 – US7: Một lớp, từng vòng (P3) – PR 7
+
+- [ ] T032 [US7] Viết `test/mot-lop-tung-vong.test.js` và thấy hỏng. Test kiểm:
+  - mọi con số trùng với bảng số liệu sẵn có trên `bang-chung.html`;
+  - không có email, mã sinh viên;
+  - SVG có bảng dữ liệu thay thế.
+- [ ] T033 [US7] Mục mới trên `bang-chung.html`: biểu đồ SVG viết tay, ba khoảnh khắc, câu hỏi thảo luận, dòng «đã đối chiếu».
+- [ ] T034 Nâng `CACHE`; `html-validate`; test của trang.
+
+## Phụ thuộc
+
+- PR 1 đi trước PR 3 và PR 7, vì cùng sửa `bang-chung.html`.
+- PR 3 đi trước PR 5, vì cùng sửa danh mục của `truong-hoc-thuat.html`.
+- PR 2 và PR 4 cùng chạm trang chủ: làm lần lượt. PR 4 gom game trên trang chủ, lấy lại chỗ cho khối của PR 2.
+- PR 6 độc lập; cổng ba hướng của PR 2 và PR 6 chạy song song được.
+- Gộp liền nhau thì đưa main mới vào từng nhánh và lấy `CACHE` lớn nhất + 1.
+
+## Kế hoạch PR
+
+| PR | Câu chuyện | Nhánh | Test hỏng trước | Tệp chính | Chị làm tay |
+|---|---|---|---|---|---|
+| 0 | Rà tổng thể + đặc tả 022 | `claude/chuan-hoc-thuat-kham-pha` | – | `specs/022-chuan-hoc-thuat-kham-pha/` | Duyệt, «Gộp» |
+| 1 | US1: bằng chứng trung thực (P1) | `claude/bang-chung-trung-thuc` | `test/bang-chung-trung-thuc.test.js` | `bang-chung.html`, `truong-hoc-thuat.html`, `thiet-ke-nghien-cuu.html`, `doi-ngu.html`, `dinh-huong.html`, `scripts/build-press.mjs`, `CITATION.cff`, `docs/nghien-cuu/osf-dang-ky-truoc.md` | **Đọc lại chữ đạo đức**, nộp OSF (sau), «Gộp» |
+| 2 | US2: Thử 30 giây (P1) | `claude/thu-30-giay` | `test/thu-30-giay.test.js` | `js/thu-30-giay.js`, `index.html`, `academia3d-v2.html`, 3 trang Hộ Chiếu | **Chọn 1 trong 3 hướng**, «Gộp» |
+| 3 | US3: trích dẫn, APA 7 (P2) | `claude/trich-dan-apa7` | `test/apa7-tai-lieu.test.js`, `test/trich-dan.test.js` | `js/trich-dan*.js`, 6 trang nghiên cứu | «Gộp» |
+| 4 | US4: lọc game, chơi tiếp, sửa CLS (P2) | `claude/tim-game-choi-tiep` | `test/games-loc.test.js`, `test/tiep-tuc-hanh-trinh.test.js`, `test/cls-hero.test.js` | `games.html`, `index.html`, `academia3d-v2.html`, `js/tiep-tuc.js` | «Gộp» |
+| 5 | US5: căn chỉnh, Kirkpatrick, mục lục (P2) | `claude/can-chinh-kirkpatrick` | `test/can-chinh-kirkpatrick.test.js` | `truong-hoc-thuat.html` | «Gộp» |
+| 6 | US6: bài «Nhưng…» + lời mời chơi (P3) | `claude/container-bi-tra-ve` | `test/container-bi-tra-ve.test.js` | `container-bi-tra-ve.html`, menu, tin, sitemap, 4 trang | **Chọn 1 trong 3 hướng**, «Gộp» |
+| 7 | US7: Một lớp, từng vòng (P3) | `claude/mot-lop-tung-vong` | `test/mot-lop-tung-vong.test.js` | `bang-chung.html` | «Gộp» |
+
+Không có migration Supabase. Không xóa hay đổi tên tệp nào. Không sửa ảnh gốc. Không sửa `lab/ho-chieu-sau-rieng-engine.js` và `-data.js` (hồ sơ quyền tác giả).
+
+## Đối chiếu (05/12/2026)
+
+- **Yêu cầu ↔ việc:** FR-001 ở T001–T002; FR-002 ở T003–T004; FR-003 ở T010 và T012; FR-004 ở T015; FR-005 ở T020–T021; FR-006 và FR-008 áp cho mọi PR; FR-007 kiểm ở mọi PR (không thêm thư viện).
+- **Tiêu chí thành công ↔ cách đo:** SC-001 ở T001; SC-002 ở T009; SC-003 và SC-004 ở T019; SC-005 ở T014; SC-006 ở T028.
+- **Hiến chương:** không có mâu thuẫn. Nguyên tắc III giữ được nhờ không có build, không có thư viện mới, engine đã có sẵn.
+- **Mức trung bình, đã ghi vào rủi ro của kế hoạch:** trang chủ còn 0,2 màn trước giới hạn 12,6 ở 390 px; PR 2 có thể phải chờ PR 4 gom game lại để lấy chỗ.
+- **Giả định chưa hỏi chị:** «một nút Chơi mỗi game» (ghi trong spec). Chị không muốn thì PR 4 bỏ T021 phần nút.

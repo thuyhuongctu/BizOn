@@ -4,7 +4,7 @@
 
 **Ngày tạo**: 05/12/2026
 
-**Trạng thái**: Bản nháp, chờ chị trả lời phần làm rõ
+**Trạng thái**: Bản nháp, đã làm rõ, chờ chị duyệt
 
 **Đầu vào**: Chị nhắn ngày 05/12/2026: «Review tổng thể trang web và nâng cấp thêm chuẩn học thuật nhưng đột phá và sáng tạo, thu hút khách ở lại khám phá».
 
@@ -146,7 +146,7 @@ Mẫu tự kiểm tra kèm «Thử trong game» cũng được gắn vào cuối
 
 Chuẩn đầu ra: CLO-D.
 
-### Câu chuyện 7: «Một lớp, tám tuần»: câu chuyện lớp thật (P3)
+### Câu chuyện 7: «Một lớp, từng vòng»: câu chuyện lớp thật (P3)
 
 Khách xem câu chuyện một lớp đã ẩn danh theo kiểu Capsim Wrapped. Câu chuyện gồm:
 - biểu đồ điểm và quyết định theo vòng, có bảng dữ liệu đi kèm;
@@ -163,8 +163,8 @@ Chỉ dùng số liệu tổng hợp đã công bố trên `bang-chung.html`, m�
 ## Yêu cầu
 
 - **FR-001** Mọi con số trên trang bằng chứng ghi rõ nó đo gì, cỡ mẫu, khoảng tin cậy nếu có, và giới hạn (câu chuyện 1).
-- **FR-002** Lời cam kết đạo đức và dữ liệu khớp với cách thu thật. Nếu muốn sửa cách thu (tách hai ô đồng thuận) thì làm thành PR riêng, không đổi cơ sở dữ liệu thật khi chưa hỏi chị (câu chuyện 1).
-- **FR-003** Khối «Thử 30 giây» tính kết quả bằng đúng hàm hoặc tham số của game đích (dùng chung engine), không bịa công thức riêng (câu chuyện 2).
+- **FR-002** Lời cam kết đạo đức và dữ liệu mô tả đúng cách thu hiện nay (một ô đồng thuận, email chỉ để chia phiếu, gửi mỗi vòng khi có mã lớp); đợt tháng 10/2026 ghi là phân tích hồi cứu, chưa qua hội đồng. Không đổi cách thu, không đổi cơ sở dữ liệu (câu chuyện 1, làm rõ 1).
+- **FR-003** Khối «Thử 30 giây» tính kết quả bằng `DurianEngine` và `DurianData` của Hộ Chiếu Sầu Riêng, không bịa công thức riêng. Hai tệp này chỉ tải khi khối sắp vào màn hình (câu chuyện 2, làm rõ 4).
 - **FR-004** Ô trích dẫn sinh từ một nguồn dữ liệu duy nhất; APA 7 và BibTeX hợp lệ (câu chuyện 3).
 - **FR-005** Bộ lọc và dải «Tiếp tục» chỉ đọc `localStorage`, không gửi dữ liệu đi đâu (câu chuyện 4).
 - **FR-006** Mọi tính năng mới: song ngữ VI/EN; chạy được bằng bàn phím; tôn trọng giảm chuyển động; không tràn ngang ở 360–390 px; `html-validate` 0 lỗi.
@@ -182,12 +182,29 @@ Chỉ dùng số liệu tổng hợp đã công bố trên `bang-chung.html`, m�
 
 ## Làm rõ
 
-_(Chờ chị trả lời, ngày 05/12/2026.)_
+Chị trả lời ngày 05/12/2026, chọn đúng bốn phương án em đề xuất:
+
+1. **Đạo đức: ghi đúng thực tế.** Lời cam kết đổi cho khớp cách thu hiện nay:
+   - một ô đồng thuận;
+   - email chỉ dùng để chia phiếu;
+   - Bật Nghiệp gửi kết quả mỗi vòng khi lớp có mã.
+   Đợt tháng 10/2026 được ghi là «dữ liệu lớp học thường quy, phân tích hồi cứu, chưa qua hội đồng đạo đức». Không đổi cách thu, không đổi cơ sở dữ liệu. FR-002 sửa theo.
+2. **Đăng ký trước: sửa chữ, em soạn hồ sơ OSF.**
+   - Tiêu đề đổi thành «Kế hoạch phân tích lập trước (chưa đăng ký)».
+   - Em soạn `docs/nghien-cuu/osf-dang-ky-truoc.md` theo mẫu OSF Preregistration để chị tự nộp.
+   - Khi có liên kết, em gắn vào trang trong một PR nhỏ.
+3. **Tài trợ: không có tài trợ bên ngoài.** Lời khai, ghi trên `doi-ngu.html`, `bang-chung.html`, `thiet-ke-nghien-cuu.html`: «Không nhận tài trợ bên ngoài. Tác giả đồng thời là giảng viên đứng lớp và là người phát triển BizOn».
+4. **Thử 30 giây: định giá container sầu riêng, nối sang Hộ Chiếu Sầu Riêng.**
+   - Engine (`lab/ho-chieu-sau-rieng-engine.js`) không cho đặt giá tự do: giá bán là giá vựa (`depotPrice`) nhân hệ số của kênh (`priceMult`).
+   - Vì vậy câu hỏi là «Bán container này qua kênh nào, được giá bao nhiêu?». Ba hoặc bốn kênh lấy từ `DurianData.channels`: nội địa, tiểu ngạch, chính ngạch tươi (cần mã vùng trồng và đóng gói), đông lạnh.
+   - Kết quả tính bằng chính `DurianEngine`: giá nhận được, chi phí, rủi ro bị trả về nếu thiếu giấy tờ.
+   - «Chơi trọn vòng» mở `lab/ho-chieu-sau-rieng.html?thu=<kênh>`. Bản v2 và 3D đọc cùng tham số.
 
 ## Giả định
 
+- Trang chủ để **một nút «Chơi» chính mỗi game**; các bản khác (v2, v8, 3D…) chuyển sang `games.html`. Chị chưa được hỏi điều này; nếu chị muốn giữ như cũ thì PR 4 chỉ thêm bộ lọc.
 - Dấu bản quyền chéo trên hero là chủ ý của chị nên giữ nguyên; chỉ nêu trong bản rà.
-- «Một lớp, tám tuần» chỉ dùng số liệu tổng hợp đã công bố, nên không phát sinh vấn đề đạo đức mới.
+- «Một lớp, từng vòng» chỉ dùng số liệu tổng hợp đã công bố, nên không phát sinh vấn đề đạo đức mới.
 - Câu chuyện 1 dùng đúng số liệu đã có trong kho (bảng `bang-chung.html:169`), không phân tích lại dữ liệu thô.
 - Các khối mới có giao diện mới (Thử 30 giây ở câu chuyện 2, bài «Nhưng…» ở câu chuyện 6) sẽ có ba bản demo để chị chọn trước khi làm, theo quy tắc ba hướng thiết kế.
 

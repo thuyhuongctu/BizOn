@@ -84,7 +84,7 @@ Bằng chứng của phần B (số đo, ảnh chụp và các script Playwright
 |---|---|---|
 | Ô «Trích dẫn» APA + BibTeX, giấy phép, ngày cập nhật, lịch sử phiên bản | Our World in Data | Ô trích dẫn ở mỗi trang nghiên cứu và trang game |
 | Mỗi kết quả ghi loại nghiên cứu, n, giới hạn, DOI | Labster Efficacy; bài viết «What is a business simulation» của Capsim | Thẻ bằng chứng chuẩn hóa trên `bang-chung.html` |
-| Kể chuyện một lớp thật đã ẩn danh: biểu đồ, bảng, câu hỏi thảo luận | Capsim «Capstone Wrapped» | «Một lớp, tám tuần» |
+| Kể chuyện một lớp thật đã ẩn danh: biểu đồ, bảng, câu hỏi thảo luận | Capsim «Capstone Wrapped» | «Một lớp, từng vòng» |
 | Thẻ game chuẩn: tác giả, tóm tắt, môn học, chuẩn đầu ra, cách đo thành công, nút Chơi, nhiều ngôn ngữ | MIT Sloan Teaching Resources; Cesim FAQ | Thẻ game trên `games.html` |
 | Chơi thử không cần đăng ký và một trang ghi chú giảng dạy | Harvard Business Publishing; MIT Sloan | Thử 30 giây và ghi chú giảng dạy |
 | Mở bằng câu hỏi, chuỗi «Nhưng…», kết bằng «Dữ liệu và phương pháp» | The Pudding | Bài giải thích tương tác |
