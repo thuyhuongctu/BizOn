@@ -34,6 +34,11 @@
     h += '<h2 style="margin:0;display:flex;align-items:center;gap:12px;font-family:var(--clay-head);font-weight:800;line-height:1.2;font-size:clamp(21px,2.4vw,26px)"><span style="flex:none;width:42px;height:42px;border-radius:14px;background:'+bg+';display:grid;place-items:center;font-size:18px;box-shadow:var(--clay-night-shadow,inset 0 -4px 0 rgba(0,0,0,.1),inset 0 3px 0 rgba(255,255,255,.5))">'+n+'</span>'+esc(s.h)+'</h2>';
     if(s.tag) h += '<p style="margin:10px 0 0;font-size:13px;font-weight:700;line-height:1.55;color:var(--clay-accent)">'+esc(s.tag)+'</p>';
     if(s.intro) h += '<p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:var(--clay-sub)">'+esc(s.intro)+'</p>';
+    if(s.video){ /* 05/12/2026: hoạt cảnh pitch trong kịch bản Đại hội Cổ đông; preload=none nên chỉ tải khi bấm phát */
+      var v = s.video;
+      h += '<figure style="margin:16px 0 0"><video controls preload="none" playsinline width="1280" height="720" poster="'+esc(v.poster)+'" style="display:block;width:100%;height:auto;border-radius:22px;background:#0b1c1e"><source src="'+esc(v.src)+'" type="video/mp4"><track kind="subtitles" srclang="'+esc(v.sl)+'" label="'+esc(v.nhan)+'" src="'+esc(v.vtt)+'"></video>'
+        + '<figcaption style="margin-top:10px;font-size:14px;line-height:1.6;color:var(--clay-sub)">'+esc(v.cap)+' <a href="'+esc(v.link[1])+'" style="font-weight:800;text-decoration:underline;text-underline-offset:2px">'+esc(v.link[0])+' →</a></figcaption></figure>';
+    }
     if(s.dlTop) h += '<a href="'+esc(s.dlTop[1])+'" style="display:inline-flex;margin-top:14px;padding:10px 16px;border-radius:999px;background:var(--clay-teal);color:#fff;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)">↓ '+esc(s.dlTop[0])+'</a>';
     (s.tables||[]).forEach(function(tb){ h += tableHtml(tb); });
     if(s.note) h += '<p style="margin:12px 0 0;font-size:13px;font-style:italic;line-height:1.6;color:var(--clay-sub)">'+esc(s.note)+'</p>';
