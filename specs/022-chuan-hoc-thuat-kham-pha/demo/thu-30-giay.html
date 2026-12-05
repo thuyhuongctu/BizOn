@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Thử 30 giây (đặc tả 022)</title>
+<meta name="robots" content="noindex">
+<!-- [html-validate-disable no-inline-style: bản demo một tệp để chị chọn hướng, không phải trang chạy thật] -->
+<!-- Đặc tả 022, PR 2, cổng ba hướng (T008). Ba cách thể hiện cùng một quyết định và cùng số liệu:
+     ?huong=a «Sạp giá» · ?huong=b «Đường container» · ?huong=c «Tờ khai». Số liệu lấy từ DurianEngine.forecast
+     (vai Cơ sở đóng gói, hạt giống 20261205, vụ 1), không bịa công thức riêng. -->
+<link rel="stylesheet" href="../../../css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="../../../css/bizon-clay.css">
+<style>
+  body{margin:0;background:var(--clay-bg);color:var(--clay-ink);font-family:var(--clay-sans)}
+  .khung{max-width:1160px;margin:0 auto;padding:28px 20px 40px}
+  .nhan-demo{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:var(--clay-tray);font:800 12px var(--clay-head);letter-spacing:.08em}
+  .t30{position:relative;border-radius:34px;background:var(--clay-card);padding:clamp(18px,3vw,30px);box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),0 24px 40px -30px rgba(110,70,30,.55)}
+  .t30-k{font:800 12px var(--clay-head);letter-spacing:.12em;text-transform:uppercase;color:var(--clay-teal)}
+  .t30-h{margin:6px 0 4px;font-family:var(--clay-head);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+  .t30-p{margin:0;font-size:15.5px;line-height:1.55;color:var(--clay-sub);max-width:44em}
+  .t30-kq{margin-top:16px;padding:16px 18px;border-radius:22px;background:var(--clay-tray);display:none}
+  .t30-kq.co{display:block;animation:hien .35s ease-out}
+  .t30-kq b.so{font-family:var(--clay-head);font-size:26px}
+  .t30-kq .vs{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--clay-ink-2)}
+  .t30-kq .ng{margin:6px 0 0;font-size:12px;color:var(--clay-sub)}
+  .t30-cta{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:46px;padding:0 20px;border-radius:16px;background:var(--clay-orange);color:var(--clay-on-orange);font:800 16px var(--clay-head);text-decoration:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+  .lo{color:#B3261E}.lai{color:#1E6B3A}
+  html[data-theme="dark"] .lo{color:#FF8A80} html[data-theme="dark"] .lai{color:#8FE3A8}
+  @keyframes hien{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== A · Sạp giá ===== */
+  .a-luoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+  .a-the{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:14px;border:0;border-radius:24px;background:var(--clay-c1);color:var(--clay-ink);text-align:left;cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);font:inherit;transition:transform .15s}
+  .a-the:nth-child(2){background:var(--clay-c2)}.a-the:nth-child(3){background:var(--clay-c3)}.a-the:nth-child(4){background:var(--clay-c4)}
+  .a-the:hover{transform:translateY(-3px)}
+  .a-the[aria-pressed="true"]{outline:3px solid var(--clay-teal);outline-offset:2px}
+  .a-gia{font-family:var(--clay-head);font-weight:800;font-size:30px;line-height:1}
+  .a-gia small{font-size:13px;font-weight:700}
+  .a-ten{font-weight:800;font-size:15px}
+  .a-can{margin-top:auto;font-size:12.5px;color:var(--clay-ink-2)}
+  .a-dau{display:flex;gap:16px;align-items:center}
+  .a-dau img{width:84px;height:84px;object-fit:contain;flex:none}
+  @media (max-width:760px){.a-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}.a-the{min-height:118px}.a-gia{font-size:24px}.a-dau img{width:64px;height:64px}}
+
+  /* ===== B · Đường container ===== */
+  .b-san{position:relative;display:grid;grid-template-columns:150px 1fr;gap:0;margin-top:16px;min-height:260px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#DFF3F2,#CBE9E6)}
+  html[data-theme="dark"] .b-san{background:linear-gradient(180deg,#123638,#0D2B2D)}
+  .b-vuon{position:relative;background:url(../../../assets/hc/scene/vuon-sau-rieng.webp) center/cover}
+  .b-vuon span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9);font:800 12px var(--clay-head);color:#16302F}
+  .b-lan{display:flex;flex-direction:column;justify-content:space-around;padding:10px 14px}
+  .b-duong{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:52px;padding:0 12px 0 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+  .b-ray{position:relative;height:10px;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(0,90,90,.35) 0 14px,transparent 14px 24px)}
+  .b-dich{display:flex;align-items:center;gap:8px;min-width:230px;padding:8px 12px;border-radius:16px;background:var(--clay-card);box-shadow:inset 0 -4px 0 rgba(110,70,30,.1)}
+  .b-dich b{font-family:var(--clay-head);font-size:18px}
+  .b-dich small{display:block;font-size:12px;color:var(--clay-sub)}
+  .b-duong[aria-pressed="true"] .b-dich{outline:3px solid var(--clay-teal)}
+  .b-cont{position:absolute;left:0;top:50%;width:34px;height:20px;margin-top:-10px;border-radius:4px;background:#E8762D;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);transition:left 1.4s cubic-bezier(.4,.1,.2,1)}
+  .b-chan{position:absolute;right:-4px;top:50%;width:14px;height:34px;margin-top:-17px;border-radius:4px;background:repeating-linear-gradient(0deg,#B3261E 0 6px,#fff 6px 12px);display:none}
+  .b-duong.bi-chan .b-chan{display:block}
+  @media (max-width:760px){.b-san{grid-template-columns:1fr}.b-vuon{min-height:90px}.b-dich{min-width:0}.b-duong{grid-template-columns:70px 1fr}}
+
+  /* ===== C · Tờ khai ===== */
+  .c-giay{position:relative;margin-top:16px;padding:20px 22px;border-radius:12px;background:#FFFDF6;color:#1C2A2A;box-shadow:0 1px 0 #E6DCC4,0 18px 30px -22px rgba(80,60,20,.5);background-image:repeating-linear-gradient(0deg,transparent 0 31px,#EFE6CF 31px 32px)}
+  .c-dong{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:6px 0;font-size:15px;line-height:1.5}
+  .c-dong dt{font:800 12px var(--clay-head);letter-spacing:.08em;text-transform:uppercase;color:#6A5A33;padding-top:3px}
+  .c-dong dd{margin:0}
+  .c-giayto label{display:inline-flex;align-items:center;gap:6px;margin-right:16px}
+  .c-kenh{display:flex;flex-wrap:wrap;gap:8px}
+  .c-kenh label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid #D9CCA8;border-radius:12px;cursor:pointer;background:#fff}
+  .c-kenh input:checked+span{font-weight:800}
+  .c-nop{margin-top:10px;min-height:46px;padding:0 20px;border:0;border-radius:14px;background:#16302F;color:#fff;font:800 16px var(--clay-head);cursor:pointer}
+  .c-dau{position:absolute;right:26px;top:22px;padding:8px 16px;border:4px solid currentColor;border-radius:10px;font:800 22px var(--clay-head);letter-spacing:.06em;transform:rotate(-12deg) scale(1.6);opacity:0;pointer-events:none}
+  .c-dau.co{animation:dau .45s cubic-bezier(.2,1.4,.4,1) forwards}
+  .c-dau.qua{color:#1E6B3A}.c-dau.tra{color:#B3261E}
+  @keyframes dau{to{opacity:.9;transform:rotate(-12deg) scale(1)}}
+  @media (max-width:760px){.c-dong{grid-template-columns:1fr;gap:2px}.c-dau{right:12px;top:12px;font-size:16px}}
+  @media (prefers-reduced-motion:reduce){.b-cont{transition:none}.c-dau.co{animation:none;opacity:.9;transform:rotate(-12deg)}.t30-kq.co{animation:none}.a-the{transition:none}}
+</style>
+</head>
+<body class="clay">
+<main class="khung">
+  <span class="nhan-demo" id="nhan">DEMO</span>
+  <section class="t30" id="t30" aria-labelledby="t30-h"></section>
+</main>
+<script src="../../../lab/ho-chieu-sau-rieng-data.js"></script>
+<script src="../../../lab/ho-chieu-sau-rieng-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DurianData, E = window.DurianEngine;
+  var huong = (new URLSearchParams(location.search).get('huong') || 'a').toLowerCase();
+  var ST = E.newGame(D, 'packer', 20261205);               // ván mẫu cố định: mọi khách thấy cùng con số
+  var CAN = { area: 'mã số vùng trồng', pack: 'mã cơ sở đóng gói', freezer: 'kho cấp đông', test: 'xét nghiệm dư lượng' };
+  var KENH = [
+    { id: 'CN', ten: 'Chính ngạch Trung Quốc', ngan: 'Chính ngạch TQ' },
+    { id: 'BORDER', ten: 'Tiểu ngạch qua cửa khẩu', ngan: 'Tiểu ngạch' },
+    { id: 'FROZEN', ten: 'Đông lạnh xuất khẩu', ngan: 'Đông lạnh' },
+    { id: 'DOM', ten: 'Vựa trong nước', ngan: 'Nội địa' }
+  ];
+  function tinh(id) {
+    var ch = D.channels.find(function (c) { return c.id === id; });
+    var alloc = {}; D.channels.forEach(function (c) { alloc[c.id] = c.id === id ? 100 : 0; });
+    var f = E.forecast(D, ST, { priority: 'finance', linked: 0, induce: false, alloc: alloc, intel: [], option: 0 });
+    var b = f.byChannel.find(function (x) { return x.id === id; }) || { qty: 0, price: 0 };
+    var thieu = (ch.needs || []).filter(function (n) { return !(n === 'test' ? ST.assets.test >= 2 : ST.assets[n]); });
+    var tong = f.byChannel.reduce(function (s, x) { return s + x.qty; }, 0);
+    return { ch: ch, niemYet: Math.round(ch.priceMult * f.depotEstimate * 10) / 10, qty: b.qty, tong: tong,
+      giaNhan: tong ? f.revenue * 1000 / tong : 0, lai: f.profit, thieu: thieu, cap: ch.cap };
+  }
+  var KQ = {}; KENH.forEach(function (k) { KQ[k.id] = tinh(k.id); });
+  function vn(x, d) { return x.toLocaleString('vi-VN', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function vsao(k) {
+    var r = KQ[k.id];
+    if (r.thieu.length) return 'Giá niêm yết ' + vn(r.niemYet, 1) + ' nghìn/kg là cao, nhưng kênh này đòi ' + r.thieu.map(function (n) { return CAN[n]; }).join(' và ') +
+      '. Cơ sở của bạn chưa có, nên lô hàng không đi được và quay về bán ở vựa trong nước.' + (k.id === 'CN' ? ' Yêu cầu này nằm trong Nghị định thư kiểm dịch sầu riêng Việt Nam – Trung Quốc (2022).' : '');
+    if (r.cap && r.qty < r.tong) return 'Không cần giấy tờ, nhưng kênh chỉ nhận khoảng ' + vn(r.cap) + ' tấn mỗi vụ; phần còn lại bán trong nước. Vụ này lãi, nhưng cửa khẩu có thể ùn tắc hoặc đóng bất ngờ.';
+    return 'Bán an toàn, nhưng giá ở vựa trong nước chỉ hơn giá mua vào một chút, không đủ bù chi phí của cả vụ.';
+  }
+  function ketQua(k) {
+    var r = KQ[k.id];
+    return '<div><span>Giá bạn thực nhận: </span><b class="so">' + vn(r.giaNhan, 1) + '</b> nghìn/kg · lãi vụ: <b class="so ' + (r.lai >= 0 ? 'lai' : 'lo') + '">' + (r.lai >= 0 ? '+' : '') + vn(r.lai, 2) + '</b> tỷ đ</div>'
+      + '<p class="vs"><b>Vì sao?</b> ' + vsao(k) + '</p>'
+      + '<a class="t30-cta" href="../../../lab/ho-chieu-sau-rieng.html?thu=' + k.id + '">Chơi trọn vòng với lựa chọn này →</a>'
+      + '<p class="ng">Tính bằng chính lõi mô phỏng của Hộ Chiếu Sầu Riêng: vai Cơ sở đóng gói, vụ 1, kỳ vọng không ngẫu nhiên.</p>';
+  }
+  var box = document.getElementById('t30');
+  var dau = '<div class="t30-k">Thử 30 giây · Hộ Chiếu Sầu Riêng</div><h2 class="t30-h" id="t30-h">';
+
+  if (huong === 'a') {
+    document.getElementById('nhan').textContent = 'HƯỚNG A · SẠP GIÁ';
+    box.innerHTML = '<div class="a-dau"><img src="../../../assets/dragon/teo-soi/inspect.webp" alt=""><div>' + dau + 'Container sầu riêng đầu tiên: bán đi đâu?</h2>'
+      + '<p class="t30-p">Bạn là cơ sở đóng gói ở Tiền Giang, vừa thu mua đủ hàng cho vụ đầu. Chọn một kênh, xem lãi lỗ ngay.</p></div></div>'
+      + '<div class="a-luoi">' + KENH.map(function (k) { var r = KQ[k.id]; return '<button type="button" class="a-the" aria-pressed="false" data-k="' + k.id + '"><span class="a-ten">' + k.ten + '</span><span class="a-gia">' + vn(r.niemYet, 1) + ' <small>nghìn/kg</small></span><span class="a-can">' + (r.ch.needs.length ? 'Cần: ' + r.ch.needs.map(function (n) { return CAN[n]; }).join(', ') : 'Không cần giấy tờ riêng') + '</span></button>'; }).join('') + '</div>'
+      + '<div class="t30-kq" aria-live="polite"></div>';
+    box.querySelectorAll('.a-the').forEach(function (bt) { bt.onclick = function () {
+      box.querySelectorAll('.a-the').forEach(function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+      var kq = box.querySelector('.t30-kq'); kq.classList.remove('co'); void kq.offsetWidth; kq.innerHTML = ketQua(KENH.find(function (k) { return k.id === bt.dataset.k; })); kq.classList.add('co');
+    }; });
+  }
+
+  if (huong === 'b') {
+    document.getElementById('nhan').textContent = 'HƯỚNG B · ĐƯỜNG CONTAINER';
+    box.innerHTML = dau + 'Chọn đường cho container sầu riêng đầu tiên</h2>'
+      + '<p class="t30-p">Bốn con đường từ vườn Tiền Giang. Bấm một đường: container chạy thử, xem có tới nơi không và lời lỗ ra sao.</p>'
+      + '<div class="b-san"><div class="b-vuon"><span>Vườn · 500 tấn</span></div><div class="b-lan">'
+      + KENH.map(function (k) { var r = KQ[k.id]; return '<button type="button" class="b-duong" aria-pressed="false" data-k="' + k.id + '"><span class="b-ray"><span class="b-cont"></span><span class="b-chan"></span></span><span class="b-dich"><span><b>' + vn(r.niemYet, 1) + '</b> nghìn/kg<small>' + k.ten + '</small></span></span></button>'; }).join('')
+      + '</div></div><div class="t30-kq" aria-live="polite"></div>';
+    box.querySelectorAll('.b-duong').forEach(function (bt) { bt.onclick = function () {
+      var k = KENH.find(function (x) { return x.id === bt.dataset.k; }), r = KQ[k.id];
+      box.querySelectorAll('.b-duong').forEach(function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); x.classList.remove('bi-chan'); x.querySelector('.b-cont').style.left = '0'; });
+      var ray = bt.querySelector('.b-ray'), c = bt.querySelector('.b-cont');
+      requestAnimationFrame(function () { c.style.left = (r.thieu.length ? ray.clientWidth * 0.82 - 34 : ray.clientWidth - 34) + 'px'; if (r.thieu.length) bt.classList.add('bi-chan'); });
+      var kq = box.querySelector('.t30-kq'); kq.classList.remove('co'); void kq.offsetWidth; kq.innerHTML = (r.thieu.length ? '<p class="vs lo" style="margin:0 0 6px"><b>Bị chặn ở cửa khẩu.</b></p>' : '') + ketQua(k); kq.classList.add('co');
+    }; });
+  }
+
+  if (huong === 'c') {
+    document.getElementById('nhan').textContent = 'HƯỚNG C · TỜ KHAI';
+    box.innerHTML = dau + 'Nộp tờ khai cho lô sầu riêng đầu tiên</h2>'
+      + '<p class="t30-p">Giấy tờ của bạn đã có sẵn bên dưới. Chọn kênh bán rồi bấm nộp: được thông quan hay bị trả về?</p>'
+      + '<div class="c-giay"><span class="c-dau" aria-hidden="true"></span><dl style="margin:0">'
+      + '<div class="c-dong"><dt>Số tờ khai</dt><dd>SR-2026-001 · Cơ sở đóng gói, Tiền Giang</dd></div>'
+      + '<div class="c-dong"><dt>Hàng hóa</dt><dd>Sầu riêng Ri6 tươi · 500 tấn cả vụ</dd></div>'
+      + '<div class="c-dong c-giayto"><dt>Giấy tờ đang có</dt><dd><label><input type="checkbox" checked disabled> Mã cơ sở đóng gói</label><label><input type="checkbox" disabled> Mã số vùng trồng</label><label><input type="checkbox" disabled> Kho cấp đông</label></dd></div>'
+      + '<div class="c-dong"><dt>Kênh bán</dt><dd><div class="c-kenh">' + KENH.map(function (k, i) { var r = KQ[k.id]; return '<label><input type="radio" name="kenh" value="' + k.id + '"' + (i ? '' : ' checked') + '><span>' + k.ngan + ' · ' + vn(r.niemYet, 1) + 'k</span></label>'; }).join('') + '</div></dd></div>'
+      + '</dl><button type="button" class="c-nop">Nộp tờ khai</button></div><div class="t30-kq" aria-live="polite"></div>';
+    box.querySelector('.c-nop').onclick = function () {
+      var id = box.querySelector('input[name=kenh]:checked').value, k = KENH.find(function (x) { return x.id === id; }), r = KQ[id];
+      var d = box.querySelector('.c-dau'); d.className = 'c-dau'; void d.offsetWidth; d.textContent = r.thieu.length ? 'TRẢ VỀ' : 'THÔNG QUAN'; d.className = 'c-dau co ' + (r.thieu.length ? 'tra' : 'qua');
+      var kq = box.querySelector('.t30-kq'); kq.classList.remove('co'); void kq.offsetWidth; kq.innerHTML = ketQua(k); kq.classList.add('co');
+    };
+  }
+  window.__t30 = KQ;
+})();
+</script>
+</body>
+</html>
