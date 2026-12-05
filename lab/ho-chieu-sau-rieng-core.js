@@ -33,8 +33,25 @@
   // Chế độ «3 lô» (đặc tả 014, mặc định): ván mới mở với 3 lô trống (cả vụ ở chợ nội địa), đội tự chạm cửa để gửi.
   function freshDec(D, roleId) {
     const Lo = typeof window !== 'undefined' && window.DurianLots;
-    const alloc = D && Lo && Lo.getMode() === 'lo' ? Lo.lotsToAlloc(D, [null, null, null]) : (D ? defaultAlloc(D, roleId) : { BORDER: 50, DOM: 40, TW: 10 });
+    const lotMode = !!(D && Lo && Lo.getMode() === 'lo');
+    let alloc = lotMode ? Lo.lotsToAlloc(D, [null, null, null]) : (D ? defaultAlloc(D, roleId) : { BORDER: 50, DOM: 40, TW: 10 });
+    // Đặc tả 022, PR 2: khách đến từ khối «Thử 30 giây» trên trang chủ (?thu=<kênh>) thì ván mới dồn cả vụ vào kênh đã chọn.
+    // Kênh chưa đủ điều kiện (vd. chính ngạch khi chưa có mã vùng trồng) vẫn bị lõi chuyển về chợ, như ở trang chủ.
+    const thu = thuTuUrl(D);
+    if (thu) {
+      if (lotMode) alloc = Lo.lotsToAlloc(D, [thu, thu, thu]);
+      else { alloc = {}; D.channels.forEach(c => { alloc[c.id] = c.id === thu ? 100 : 0; }); }
+    }
     return { priority: 'area', linked: 0.3, induce: true, alloc, intel: [], option: 0 };
+  }
+
+  // ?thu=<mã kênh> trên địa chỉ trang; chỉ nhận mã có trong D.channels.
+  function thuTuUrl(D) {
+    try {
+      const q = typeof location !== 'undefined' ? location.search : '';
+      const m = /[?&]thu=([A-Z]+)(?:&|$)/.exec(q || '');
+      return m && D && D.channels && D.channels.some(c => c.id === m[1]) ? m[1] : null;
+    } catch (e) { return null; }
   }
 
   function owned(a, id) {
@@ -252,6 +269,7 @@
   }
 
   window.DurianCore = {
+    thuTuUrl: thuTuUrl,
     SHEET_CEO_MIN: SHEET_CEO_MIN,
     freshDec: freshDec,
     defaultAlloc: defaultAlloc,

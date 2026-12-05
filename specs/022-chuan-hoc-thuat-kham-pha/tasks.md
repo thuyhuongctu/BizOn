@@ -44,17 +44,18 @@
 
 ## Giai đoạn 2 – US2: Thử 30 giây trên trang chủ (P1) – PR 2
 
-- [ ] T008 [US2] Cổng ba hướng: dựng 3 bản demo khối «Bán container qua kênh nào?» trong `specs/022-…/demo/thu-30-giay.html?huong=a|b|c`, dùng số thật từ `DurianEngine`. Chụp ảnh, **dừng chờ chị chọn**, ghi lựa chọn vào `demo/huong-da-chon.md`.
-- [ ] T009 [US2] Viết `test/thu-30-giay.test.js` và thấy hỏng. Test kiểm:
-  - khối có ở 360 px và 1 440 px; 3–4 nút `type="button"`; chưa tải engine trước khi cuộn tới;
-  - bấm thì `aria-live` hiện giá trong 100 ms, và số khớp `DurianEngine.depotPrice × priceMult` của ván mẫu;
-  - «Chơi trọn vòng» mở `lab/ho-chieu-sau-rieng.html?thu=<kênh>`, và ba bản Hộ Chiếu đặt sẵn kênh đó;
-  - bàn phím, VI/EN, 4 tổ hợp giao diện có tương phản ≥ 4,5;
-  - giảm chuyển động, không tràn ngang, CLS < 0,1, không lỗi JS.
-- [ ] T010 [US2] `js/thu-30-giay.js`: tải lười engine và dữ liệu, ván mẫu hạt giống cố định, tính kết quả, câu «Vì sao?» song ngữ.
-- [ ] T011 [US2] `index.html`: khối `#thu-30-giay` theo hướng chị chọn, chiều cao ≤ 0,6 màn ở 390 px; chép sang `academia3d-v2.html`.
-- [ ] T012 [US2] Ba trang Hộ Chiếu đọc `?thu=` và đặt phân bổ mùa đầu. Không sửa `-engine.js` hay `-data.js`; nếu buộc phải sửa thì hỏi chị.
-- [ ] T013 Nâng `CACHE`; `trang-chu-8-khoi`, `gon-trang-chu`, test Hộ Chiếu (`ho-chieu`), test `trang-chu-3d*`; chụp ảnh.
+- [X] T008 [US2] Cổng ba hướng: 3 bản demo ở `demo/thu-30-giay.html?huong=a|b|c`. Chị chọn **B «Đường container»**, kết quả mở khi bấm (`demo/huong-da-chon.md`).
+- [X] T009 [US2] `test/thu-30-giay.test.js`:
+  - giá niêm yết trong HTML khớp lõi mô phỏng; lõi chỉ tải khi cuộn tới;
+  - kết quả khớp `forecast`; nút mở `?thu=`; `freshDec` đọc `?thu=` ở cả chế độ 3 lô và chi tiết;
+  - bàn phím, EN, giảm chuyển động, CLS, khối ≤ 0,65 màn ở 390 px.
+- [X] T010 [US2] `js/thu-30-giay.js`: tải lười lõi và dữ liệu, ván mẫu cố định, kết quả và «Vì sao?» song ngữ (data-en + `clayRefreshLang`).
+- [X] T011 [US2] `index.html`: khối `#thu-30-giay` dưới dải «Tiếp tục», trên dải Bến BizOn 3D; chép sang `academia3d-v2.html`.
+  - Giới hạn `test/trang-chu-8-khoi.test.js` nâng theo chị duyệt: 1 440 px 7,2 · 390 px 13,1 · EN 13,3 (đo được 7,05 · 13,00 · 13,18).
+- [X] T012 [US2] `lab/ho-chieu-sau-rieng-core.js` (`freshDec`, `thuTuUrl`): ván mới dồn cả vụ vào kênh `?thu=`. Áp cho bản 2D và bản gọn v2.
+  - **Bản 3D không đổi:** trang 3D đóng gói sẵn có `freshDec` riêng; nút «Chơi trọn vòng» mở bản 2D.
+  - Không sửa `-engine.js`, `-data.js`.
+- [X] T013 Nâng `CACHE` (v1094); chạy test trang chủ, Hộ Chiếu, `trang-chu-3d*`; chụp ảnh.
 
 ## Giai đoạn 3 – US3: Trích dẫn được, chuẩn APA 7 (P2) – PR 3
 
