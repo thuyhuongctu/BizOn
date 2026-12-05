@@ -108,14 +108,16 @@
 
 ## Giai đoạn 6 – US6: Bài «Nhưng…»: container sầu riêng bị trả về (P3) – PR 6
 
-- [ ] T027 [US6] Cổng ba hướng: 3 bản demo trang `container-bi-tra-ve` trong `specs/022-…/demo/`. **Dừng chờ chị chọn.**
-- [ ] T028 [US6] Viết `test/container-bi-tra-ve.test.js` và thấy hỏng. Test kiểm:
-  - mỗi lớp có ít nhất một nguồn; thuật ngữ là `<details>`; ba câu tự kiểm tra có phản hồi; nút sang Hộ Chiếu;
-  - có canonical, sitemap, menu, tin mới;
-  - 4 trang có lời mời chơi ở cuối.
-- [ ] T029 [US6] Viết trang và nội dung song ngữ từ nguồn trong `lab/ho-chieu-sau-rieng-data.js` (`sources`) và ICC Incoterms 2020; khai mục menu, tin, sitemap, `sw.js`; sửa các test đếm mục menu.
-- [ ] T030 [US6] Đoạn lời mời chơi ở cuối hoi-dap, doi-ngu, bang-chung, khi-hau-dau-tu.
-- [ ] T031 Nâng `CACHE`; `html-validate`; test menu và tin; chụp ảnh.
+- [X] T027 [US6] Cổng ba hướng: 3 bản demo `demo/container-bi-tra-ve.html?huong=a|b|c` và ảnh `demo/ctr-huong-*.png`. **Chị chọn C «Bạn là người xuất khẩu»** (05/12/2026, `demo/huong-da-chon.md`).
+- [X] T028 [US6] Viết `test/container-bi-tra-ve.test.js` và thấy hỏng. Test kiểm:
+  - bốn cửa, mỗi cửa có nút «Đã có / Chưa», lời «Nhưng…», thuật ngữ `<details>` và nguồn chính thống; ba câu tự kiểm tra có phản hồi; nút sang Hộ Chiếu (ghi rõ cần mã lớp) và lối thử miễn phí «Thử 30 giây»;
+  - container đi tới / quay đầu đúng theo câu trả lời, nút «Chơi lại»; VI/EN; 390 px không tràn, chữ ≥ 13 px;
+  - có canonical, sitemap, menu, tin mới, `sw.js`;
+  - 3 trang có lời mời chơi ở cuối.
+- [X] T029 [US6] Trang `container-bi-tra-ve.html` song ngữ, nguồn: Nghị định thư 2022 và Thông báo 66/2022 của GACC, tin cadimi và vàng O (đã dùng cho `lab/ho-chieu-sau-rieng-data.js`), ICC Incoterms® 2020, ICC UCP 600. Khai menu nhóm Nghiên cứu, tin mới, sitemap, `sw.js`, ô «Trích dẫn trang này».
+- [X] T030 [US6] Lời mời chơi ở cuối hoi-dap (Bến Phù Sa, miễn phí), bang-chung («Thử 30 giây»), khi-hau-dau-tu (bài container).
+  - **`doi-ngu.html` không sửa**: tệp thuộc hồ sơ quyền tác giả đang khóa (đặc tả 013). Chờ chị mở khóa.
+- [X] T031 Nâng `CACHE` (v1097); `html-validate` 0 lỗi; test menu và tin; chụp ảnh.
 
 ## Giai đoạn 7 – US7: Một lớp, từng vòng (P3) – PR 7
 

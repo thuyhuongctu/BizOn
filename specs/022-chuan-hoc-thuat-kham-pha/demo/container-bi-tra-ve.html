@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo bài «Nhưng…» (đặc tả 022)</title>
+<meta name="robots" content="noindex">
+<!-- [html-validate-disable no-inline-style: bản demo một tệp để chị chọn hướng, không phải trang chạy thật] -->
+<!-- Đặc tả 022, PR 6, cổng ba hướng (T027). Cùng một nội dung, cùng nguồn, ba cách kể:
+     ?huong=a «Cuộn từng lớp» (container dính một bên, mỗi lần cuộn thêm một con dấu «Nhưng…»)
+     ?huong=b «Hồ sơ lô hàng» (bốn tờ giấy trong một bìa hồ sơ, mở từng tab, ghi chú bên lề)
+     ?huong=c «Bạn là người xuất khẩu» (qua bốn cửa, trả lời từng câu; thiếu một thứ là container quay đầu).
+     Nguồn: lab/ho-chieu-sau-rieng-data.js (sources: PROTO, GACC66, CADMI, CDAO), ICC Incoterms 2020, ICC UCP 600. -->
+<link rel="stylesheet" href="../../../css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="../../../css/bizon-clay.css">
+<style>
+  body{margin:0;background:var(--clay-bg);color:var(--clay-ink);font-family:var(--clay-sans)}
+  .khung{max-width:1160px;margin:0 auto;padding:24px 20px 56px}
+  .nhan-demo{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:var(--clay-tray);font:800 13px var(--clay-head);letter-spacing:.06em}
+  .k{font:800 13px var(--clay-head);letter-spacing:.12em;text-transform:uppercase;color:var(--clay-accent)}
+  h1{margin:8px 0 10px;font-family:var(--clay-head);font-weight:800;font-size:clamp(30px,4.4vw,54px);line-height:1.06;letter-spacing:-.01em}
+  .lead{margin:0;max-width:40em;font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:var(--clay-ink-2)}
+  details.tn{display:inline;}
+  details.tn summary{display:inline;cursor:pointer;list-style:none;font-weight:700;color:var(--clay-teal);text-decoration:underline dotted 2px;text-underline-offset:3px}
+  details.tn summary::-webkit-details-marker{display:none}
+  details.tn[open] .dn{display:block}
+  .dn{display:block;margin:8px 0 6px;padding:10px 14px;border-radius:14px;background:var(--clay-tray);font-size:15px;line-height:1.55;color:var(--clay-ink-2)}
+  .ng{margin-top:10px;font-size:13px;line-height:1.5;color:var(--clay-sub)}
+  .ng b{color:var(--clay-ink-2)}
+  .cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:16px;background:var(--clay-orange);color:#fff;font:800 16px var(--clay-head);text-decoration:none;box-shadow:0 8px 0 -2px #B95A1C}
+  .kt{margin-top:32px;padding:clamp(18px,3vw,28px);border-radius:28px;background:var(--clay-card);box-shadow:0 20px 40px -30px rgba(110,70,30,.55)}
+  .kt h2{margin:0 0 4px;font:800 clamp(22px,2.4vw,28px)/1.2 var(--clay-head)}
+  .kt ol{margin:14px 0 0;padding-left:22px;display:grid;gap:14px}
+  .kt li p{margin:0 0 8px;font-weight:700;font-size:16px}
+  .kt .ch{display:flex;flex-wrap:wrap;gap:8px}
+  .kt button{min-height:44px;padding:8px 16px;border-radius:14px;border:2px solid rgba(3,51,55,.14);background:var(--clay-bg);color:var(--clay-ink);font:700 15px var(--clay-sans);cursor:pointer}
+  .kt button[aria-pressed="true"].dung{background:#D9F0E4;border-color:#2F8F6B}
+  .kt button[aria-pressed="true"].sai{background:#FCE6D2;border-color:#B04F17}
+  .kt .ph{min-height:1.4em;margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--clay-ink-2)}
+  .dl{margin-top:28px;font-size:14px;line-height:1.6;color:var(--clay-ink-2)}
+  .dl h2{font:800 20px var(--clay-head);margin:0 0 6px;color:var(--clay-ink)}
+  .dl ol{padding-left:20px;margin:6px 0 0}
+  .an{display:none}
+
+  /* ===== A · Cuộn từng lớp ===== */
+  .a-mo{padding:28px 0 8px}
+  .a-dong{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;margin-top:24px}
+  .a-dinh{position:sticky;top:20px;align-self:start;height:min(78vh,560px);border-radius:34px;background:linear-gradient(180deg,#D9F0F2 0 62%,#C9B08A 62% 100%);overflow:hidden;box-shadow:inset 0 -10px 0 rgba(110,70,30,.12)}
+  .a-dinh svg{position:absolute;inset:auto 0 18% 0;width:100%;height:auto}
+  .a-dau{position:absolute;left:50%;top:var(--t);transform:translate(-50%,-50%) rotate(var(--r)) scale(1.6);left:var(--l);opacity:0;padding:8px 14px;border:4px solid #B3261E;border-radius:10px;color:#B3261E;font:800 15px var(--clay-head);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,251,244,.9);transition:opacity .35s,transform .35s;white-space:nowrap}
+  .a-dau.co{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}
+  .a-buoc{min-height:68vh;display:flex;flex-direction:column;justify-content:center}
+  .a-the{padding:24px;border-radius:28px;background:var(--clay-card);box-shadow:0 20px 40px -28px rgba(110,70,30,.6)}
+  .a-nhung{font:800 clamp(26px,3vw,38px)/1.1 var(--clay-head);color:#B3261E;margin:0 0 8px}
+  .a-the p{margin:0;font-size:17px;line-height:1.65}
+  .a-the .a-nhung{margin:4px 0 10px;font:800 clamp(26px,3vw,38px)/1.1 var(--clay-head);color:#B3261E}
+  @media (max-width:760px){
+    .a-dong{grid-template-columns:1fr;gap:0}
+    .a-dinh{top:0;height:220px;border-radius:0 0 28px 28px;margin:0 -20px;z-index:2}
+    .a-dinh svg{bottom:10%}
+    .a-dau{font-size:13px;padding:6px 10px;border-width:3px}
+    .a-buoc{min-height:80vh}
+  }
+
+  /* ===== B · Hồ sơ lô hàng ===== */
+  .b-giay{font-family:'Source Serif 4',Georgia,'Times New Roman',serif}
+  .b-bia{margin-top:22px;border-radius:12px 34px 34px 34px;background:#E9D3A8;padding:18px clamp(12px,2.4vw,26px) 26px;box-shadow:inset 0 -8px 0 rgba(110,70,30,.14),0 26px 40px -30px rgba(110,70,30,.7)}
+  .b-nhan{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:800 13px var(--clay-mono);letter-spacing:.06em;color:#5B4220;text-transform:uppercase}
+  .b-tabs{display:flex;gap:6px;margin:14px 0 -2px;overflow-x:auto;scrollbar-width:none}
+  .b-tab{flex:none;min-height:44px;padding:8px 16px;border:0;border-radius:14px 14px 0 0;background:#F6E7C8;color:#5B4220;font:800 14px var(--clay-head);cursor:pointer}
+  .b-tab[aria-selected="true"]{background:#FFFDF7;color:var(--clay-ink)}
+  .b-to{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;padding:clamp(18px,3vw,34px);border-radius:0 18px 18px 18px;background:#FFFDF7;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(3,51,55,.06) 31px 32px);box-shadow:0 2px 0 rgba(110,70,30,.15)}
+  .b-to[hidden]{display:none}
+  .b-to h2{margin:0 0 4px;font:700 clamp(24px,2.8vw,34px)/1.2 Georgia,serif}
+  .b-so{font:700 13px var(--clay-mono);color:var(--clay-sub)}
+  .b-to p{font-size:18px;line-height:1.7;margin:10px 0 0}
+  .b-le{border-left:2px dashed rgba(179,38,30,.4);padding-left:16px;font:italic 600 17px/1.5 Georgia,serif;color:#8C1D18}
+  .b-le b{display:block;font:800 22px var(--clay-head);font-style:normal;margin-bottom:4px}
+  .b-moc{position:absolute;right:26px;top:-14px;transform:rotate(8deg);padding:6px 14px;border:4px double #B3261E;border-radius:8px;color:#B3261E;font:800 16px var(--clay-head);letter-spacing:.1em;background:#FFFDF7}
+  .b-mo{padding:26px clamp(16px,3vw,32px);border-radius:28px;background:#FFFDF7;border:1px solid rgba(91,66,32,.18)}
+  .b-mo h1{font-family:Georgia,serif;font-weight:700}
+  @media (max-width:760px){ .b-to{grid-template-columns:1fr} .b-le{border-left:0;border-top:2px dashed rgba(179,38,30,.4);padding:12px 0 0} .b-moc{right:14px;top:auto;bottom:-12px;font-size:13px} }
+
+  /* ===== C · Bạn là người xuất khẩu ===== */
+  .c-mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:20px 0}
+  .c-duong{position:relative;height:150px;border-radius:28px;background:#C9B08A;overflow:hidden;box-shadow:inset 0 -8px 0 rgba(110,70,30,.18)}
+  .c-duong::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#FFF8EC 0 28px,transparent 28px 52px);opacity:.8}
+  .c-cua{position:absolute;top:14px;bottom:14px;width:6px;border-radius:3px;background:rgba(3,51,55,.35)}
+  .c-cua span{position:absolute;top:-2px;left:10px;font:800 13px var(--clay-head);color:#3A2A10;white-space:nowrap}
+  .c-xe{position:absolute;top:50%;left:calc(var(--buoc,0) * 22% + 2%);width:110px;transform:translateY(-58%) scaleX(var(--huong,1));transition:left .7s cubic-bezier(.3,.8,.3,1),transform .3s}
+  .c-dau{position:absolute;right:16px;top:16px;padding:6px 12px;border:4px solid #B3261E;border-radius:8px;color:#B3261E;font:800 16px var(--clay-head);background:#FFF8EC;transform:rotate(-8deg);display:none}
+  .c-dau.co{display:block}
+  .c-cau{margin-top:22px;padding:22px;border-radius:28px;background:var(--clay-card);box-shadow:0 20px 40px -28px rgba(110,70,30,.6)}
+  .c-cau h2{margin:0;font:800 clamp(22px,2.6vw,30px)/1.2 var(--clay-head)}
+  .c-cau .ch{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .c-cau .ch button{min-height:48px;padding:8px 20px;border-radius:16px;border:0;font:800 16px var(--clay-head);cursor:pointer}
+  .c-co{background:var(--clay-c4);color:var(--clay-ink)} .c-chua{background:var(--clay-c3);color:var(--clay-ink)}
+  .c-giai{margin-top:14px;padding:16px;border-radius:20px;background:var(--clay-tray)}
+  .c-giai .a-nhung{font:800 24px var(--clay-head);color:#B3261E;margin:0 0 6px}
+  .c-giai p{margin:0;font-size:16.5px;line-height:1.6}
+  .c-tien{display:flex;gap:8px;margin-top:14px}
+  .c-cham{display:flex;gap:6px;margin-top:10px}
+  .c-cham i{width:28px;height:8px;border-radius:4px;background:rgba(3,51,55,.15)} .c-cham i.xong{background:var(--clay-teal)}
+  @media (max-width:760px){ .c-mo{grid-template-columns:1fr} .c-xe{width:76px} .c-cua span{font-size:13px} }
+  @media (prefers-reduced-motion:reduce){ .a-dau,.c-xe{transition:none} }
+</style>
+</head>
+<body>
+<main class="khung" id="goc"></main>
+<script>
+(function () {
+  'use strict';
+  var NGUON = {
+    PROTO: 'Bộ NN&PTNT – Tổng cục Hải quan Trung Quốc (2022). Nghị định thư về yêu cầu kiểm dịch thực vật đối với quả sầu riêng tươi xuất khẩu từ Việt Nam sang Trung Quốc, Điều 2–9 và Phụ lục.',
+    GACC66: 'Tổng cục Hải quan Trung Quốc (27/7/2022). Thông báo số 66/2022 về yêu cầu kiểm dịch thực vật đối với sầu riêng tươi nhập khẩu từ Việt Nam.',
+    CADMI: 'Tuổi Trẻ (23/3/2024). Nguyên nhân khiến 30 lô sầu riêng xuất khẩu sang Trung Quốc bị nhiễm cadimi.',
+    CDAO: 'Tuổi Trẻ (6/2/2025); Dân Việt (24/5/2025). Yêu cầu của GACC về kiểm nghiệm cadimi và vàng O đối với sầu riêng nhập khẩu.',
+    ICC1: 'International Chamber of Commerce (2019). Incoterms® 2020 (ICC Publication No. 723E).',
+    ICC2: 'International Chamber of Commerce (2006). Uniform Customs and Practice for Documentary Credits, UCP 600 (ICC Publication No. 600), Điều 5 và 14.'
+  };
+  var LOP = [
+    { nhan: 'Mã vùng trồng', hoi: 'Vườn và cơ sở đóng gói của bạn đã có mã được GACC phê duyệt chưa?', dau: 'Chưa có mã', r: '-8deg', t: '11%', l: '34%',
+      nhung: 'Nhưng… vườn chưa có mã.',
+      bai: 'Theo Nghị định thư năm 2022 giữa Bộ NN&PTNT và Tổng cục Hải quan Trung Quốc (GACC), sầu riêng tươi phải đến từ vùng trồng và cơ sở đóng gói đã đăng ký và được GACC phê duyệt. Trái ngon từ một vườn chưa có mã vẫn là hàng không được nhập.',
+      tn: ['mã vùng trồng', 'Mã số định danh một vùng trồng đã đăng ký, in trên bao bì để truy lô hàng về đúng nơi trồng. Cơ sở đóng gói cũng có mã riêng.'],
+      ng: ['PROTO', 'GACC66'] },
+    { nhan: 'Kiểm nghiệm', hoi: 'Lô hàng đã có phiếu kiểm nghiệm cadimi và vàng O đạt chưa?', dau: 'Cadimi vượt mức', r: '6deg', t: '23%', l: '64%',
+      nhung: 'Nhưng… phòng thí nghiệm tìm thấy cadimi.',
+      bai: 'Từ tháng 5/2023 đến tháng 1/2024 có 30 lô sầu riêng xuất sang Trung Quốc bị cảnh báo nhiễm cadimi. Từ năm 2025, GACC yêu cầu kiểm nghiệm cadimi và chất tạo màu vàng O với sầu riêng nhập khẩu. Vượt mức giới hạn là cả lô bị từ chối.',
+      tn: ['mức giới hạn tối đa', 'Lượng cao nhất của một chất (dư lượng thuốc bảo vệ thực vật, kim loại nặng như cadimi) được phép có trong thực phẩm. Mỗi nước nhập khẩu tự đặt mức của mình.'],
+      ng: ['CADMI', 'CDAO'] },
+    { nhan: 'Incoterms', hoi: 'Hợp đồng đã ghi rõ ai chịu rủi ro ở chặng nào, và hàng thế nào là đạt?', dau: 'Ai chịu?', r: '-4deg', t: '35%', l: '32%',
+      nhung: 'Nhưng… ai chịu thiệt?',
+      bai: 'Hợp đồng ghi FOB hay DAP chỉ cho biết rủi ro mất mát, hư hỏng chuyển từ người bán sang người mua ở điểm nào, và ai trả chi phí nào. Incoterms không nói hàng thế nào là đạt. Lô bị trả về vì không đạt kiểm dịch vẫn phải xử lý theo hợp đồng mua bán.',
+      tn: ['Incoterms 2020', 'Bộ 11 điều kiện giao hàng của Phòng Thương mại Quốc tế (ICC), ví dụ FCA, FOB, CIF, DAP. Mỗi điều kiện ghi nơi giao hàng, lúc rủi ro chuyển sang người mua, và ai trả cước, bảo hiểm, thủ tục.'],
+      ng: ['ICC1'] },
+    { nhan: 'Thư tín dụng', hoi: 'Bộ chứng từ (chứng thư kiểm dịch, vận đơn, C/O) đã khớp từng chữ với L/C chưa?', dau: 'Chứng từ lệch', r: '9deg', t: '47%', l: '66%',
+      nhung: 'Nhưng… ngân hàng chỉ đọc giấy.',
+      bai: 'Khi thanh toán bằng L/C, ngân hàng giao dịch trên chứng từ, không phải trên hàng hóa (UCP 600, Điều 5). Một chữ lệch giữa chứng thư kiểm dịch, vận đơn và L/C có thể làm bộ chứng từ bị từ chối, dù hàng vẫn tốt.',
+      tn: ['L/C', 'Thư tín dụng: ngân hàng của người mua cam kết trả tiền khi người bán xuất trình bộ chứng từ phù hợp với điều kiện ghi trong thư.'],
+      ng: ['ICC2'] }
+  ];
+  var KT = [
+    { hoi: 'Lô sầu riêng đạt chất lượng nhưng đến từ vườn chưa có mã vùng trồng được phê duyệt. Lô hàng…', ch: [['được nhập nếu trái đẹp', 0], ['không được nhập', 1]], dung: 'Đúng: mã vùng trồng và mã cơ sở đóng gói là điều kiện bắt buộc của Nghị định thư 2022.', sai: 'Chưa đúng: chất lượng trái không thay được mã vùng trồng; thiếu mã là không được nhập.' },
+    { hoi: 'Hợp đồng ghi FOB. Incoterms trả lời câu hỏi nào?', ch: [['Hàng thế nào là đạt chất lượng', 0], ['Rủi ro chuyển sang người mua ở đâu, ai trả chi phí nào', 1]], dung: 'Đúng: Incoterms nói về giao hàng, rủi ro và chi phí; chất lượng do hợp đồng mua bán quy định.', sai: 'Chưa đúng: Incoterms không định nghĩa chất lượng hàng.' },
+    { hoi: 'Thanh toán bằng L/C. Ngân hàng kiểm tra…', ch: [['Hàng trong container', 0], ['Bộ chứng từ có khớp với L/C không', 1]], dung: 'Đúng: theo UCP 600, ngân hàng giao dịch trên chứng từ.', sai: 'Chưa đúng: ngân hàng không mở container; ngân hàng chỉ xem chứng từ.' }
+  ];
+  var huong = (new URLSearchParams(location.search).get('huong') || 'a').toLowerCase();
+  var goc = document.getElementById('goc');
+  var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var tn = function (L) { return '<details class="tn"><summary>' + L.tn[0] + '</summary><span class="dn">' + L.tn[1] + '</span></details>'; };
+  var bai = function (L) { return L.bai.replace(new RegExp(L.tn[0].replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')), tn(L)); };
+  var ng = function (L) { return '<p class="ng"><b>Nguồn:</b> ' + L.ng.map(function (k) { return NGUON[k]; }).join(' · ') + '</p>'; };
+  var TEN = { a: 'A · Cuộn từng lớp', b: 'B · Hồ sơ lô hàng', c: 'C · Bạn là người xuất khẩu' };
+  goc.appendChild(el('span', 'nhan-demo', 'Demo đặc tả 022 · ' + (TEN[huong] || TEN.a)));
+  var MO_H = 'Container sầu riêng đẹp, đủ cân, đúng hợp đồng. Vì sao vẫn bị trả về?';
+  var MO_P = 'Mỗi lớp dưới đây là một chữ «Nhưng…» có thật trên đường sầu riêng miền Tây sang Trung Quốc. Thuật ngữ gạch chấm bấm vào là mở giải thích tại chỗ.';
+  var CONT = '<svg viewBox="0 0 400 170" aria-hidden="true"><rect x="40" y="30" width="250" height="100" rx="8" fill="#0E6A6F"/>' + [0,1,2,3,4,5,6,7,8,9].map(function (i) { return '<rect x="' + (52 + i * 23.5) + '" y="40" width="12" height="80" rx="3" fill="#0B5357"/>'; }).join('') + '<rect x="290" y="62" width="70" height="68" rx="10" fill="#E8762D"/><rect x="302" y="72" width="34" height="26" rx="4" fill="#D9F0F2"/><rect x="30" y="128" width="340" height="12" rx="6" fill="#3A2A10"/><circle cx="90" cy="148" r="16" fill="#1F1A14"/><circle cx="240" cy="148" r="16" fill="#1F1A14"/><circle cx="330" cy="148" r="16" fill="#1F1A14"/><text x="165" y="92" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="18" fill="#FFF8EC">SẦU RIÊNG · VN → CN</text></svg>';
+
+  function khoiCuoi() {
+    var k = el('section', 'kt');
+    k.innerHTML = '<span class="k">Tự kiểm tra</span><h2>Ba câu, ba mươi giây</h2><ol>' + KT.map(function (q, i) {
+      return '<li><p>' + q.hoi + '</p><div class="ch">' + q.ch.map(function (c, j) { return '<button type="button" aria-pressed="false" data-q="' + i + '" data-d="' + c[1] + '">' + c[0] + '</button>'; }).join('') + '</div><p class="ph" aria-live="polite" id="ph' + i + '"></p></li>';
+    }).join('') + '</ol><p style="margin:22px 0 0"><a class="cta" href="../../../lab/ho-chieu-sau-rieng.html">Thử trong Hộ Chiếu Sầu Riêng →</a></p>';
+    k.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-q]'); if (!b) return;
+      var i = +b.dataset.q, ok = b.dataset.d === '1';
+      k.querySelectorAll('button[data-q="' + i + '"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.remove('dung', 'sai'); });
+      b.setAttribute('aria-pressed', 'true'); b.classList.add(ok ? 'dung' : 'sai');
+      document.getElementById('ph' + i).textContent = ok ? KT[i].dung : KT[i].sai;
+    });
+    goc.appendChild(k);
+    var d = el('section', 'dl', '<h2>Dữ liệu và phương pháp</h2><p>Bài ghép bốn lớp điều kiện mà một lô sầu riêng tươi xuất sang Trung Quốc phải qua. Mỗi lớp dẫn văn bản gốc hoặc nguồn tin đã trích trong bộ tài liệu của Hộ Chiếu Sầu Riêng; Incoterms và L/C dẫn ấn phẩm của ICC. Bài không dùng số liệu tự ước lượng.</p><ol>' + Object.keys(NGUON).map(function (k) { return '<li>' + NGUON[k] + '</li>'; }).join('') + '</ol>');
+    goc.appendChild(d);
+  }
+
+  if (huong === 'b') {
+    var mo = el('section', 'b-mo b-giay', '<span class="k" style="font-family:var(--clay-head)">Hồ sơ lô hàng · bài khám phá</span><h1>' + MO_H + '</h1><p class="lead">' + MO_P + '</p>');
+    goc.appendChild(mo);
+    var bia = el('section', 'b-bia');
+    bia.innerHTML = '<div class="b-nhan"><span>Hồ sơ số VN-CN/2026/0412 · minh hoạ</span><span>Cửa khẩu: Hữu Nghị</span></div><div class="b-tabs" role="tablist" aria-label="Bốn tờ trong hồ sơ">' + LOP.map(function (L, i) { return '<button type="button" role="tab" class="b-tab" id="bt' + i + '" aria-controls="bp' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : '') + '>' + (i + 1) + ' · ' + L.nhan + '</button>'; }).join('') + '</div>' + LOP.map(function (L, i) {
+      return '<div class="b-to b-giay" role="tabpanel" id="bp' + i + '" aria-labelledby="bt' + i + '"' + (i ? ' hidden' : '') + '><div><span class="b-so">Tờ ' + (i + 1) + ' / 4</span><h2>' + L.nhan + '</h2><p>' + bai(L) + '</p>' + ng(L) + '</div><aside class="b-le"><b>' + L.nhung + '</b>' + L.hoi + '</aside><span class="b-moc">' + L.dau + '</span></div>';
+    }).join('');
+    bia.addEventListener('click', function (e) {
+      var t = e.target.closest('.b-tab'); if (!t) return;
+      bia.querySelectorAll('.b-tab').forEach(function (x, i) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById('bp' + i).hidden = !on; });
+    });
+    goc.appendChild(bia);
+    khoiCuoi();
+  } else if (huong === 'c') {
+    var buoc = 0, cham = '';
+    var mo2 = el('section', 'c-mo', '<div><span class="k">Bạn là người xuất khẩu</span><h1>' + MO_H + '</h1><p class="lead">Đưa container qua bốn cửa. Ở mỗi cửa, trả lời thật: đã có hay chưa. Thiếu một thứ là container quay đầu.</p></div><div><div class="c-duong" aria-hidden="true">' + LOP.map(function (L, i) { return '<div class="c-cua" style="left:' + (22 * (i + 1) - 2) + '%"><span>' + (i + 1) + '</span></div>'; }).join('') + '<div class="c-xe">' + CONT + '</div><div class="c-dau">TRẢ VỀ</div></div><div class="c-cham" aria-hidden="true">' + LOP.map(function () { return '<i></i>'; }).join('') + '</div></div>');
+    goc.appendChild(mo2);
+    var cau = el('section', 'c-cau'); cau.setAttribute('aria-live', 'polite');
+    goc.appendChild(cau);
+    var ve = function () {
+      var duong = mo2.querySelector('.c-duong'), xe = mo2.querySelector('.c-xe');
+      xe.style.setProperty('--buoc', buoc); mo2.querySelectorAll('.c-cham i').forEach(function (x, i) { x.classList.toggle('xong', i < buoc); });
+      if (buoc >= LOP.length) { cau.innerHTML = '<span class="k">Qua đủ bốn cửa</span><h2>Lô hàng thông quan.</h2><p class="lead" style="margin-top:8px">Bốn chữ «Nhưng…» ở trên là bốn chỗ một lô hàng thật hay vấp. Trong Hộ Chiếu Sầu Riêng, đội bạn sẽ gặp chúng mỗi vụ.</p>'; return; }
+      var L = LOP[buoc];
+      cau.innerHTML = '<span class="k">Cửa ' + (buoc + 1) + ' / 4 · ' + L.nhan + '</span><h2>' + L.hoi + '</h2><div class="ch"><button type="button" class="c-co" data-tl="co">Đã có</button><button type="button" class="c-chua" data-tl="chua">Chưa</button></div><div class="c-giai an"><p class="a-nhung">' + L.nhung + '</p><p>' + bai(L) + '</p>' + ng(L) + '<div class="c-tien"></div></div>';
+    };
+    cau.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-tl]'); if (!b) return;
+      var giai = cau.querySelector('.c-giai'), tien = cau.querySelector('.c-tien'), dau = mo2.querySelector('.c-dau'), xe = mo2.querySelector('.c-xe');
+      giai.classList.remove('an'); cau.querySelectorAll('button[data-tl]').forEach(function (x) { x.disabled = true; });
+      if (b.dataset.tl === 'co') { tien.innerHTML = '<button type="button" class="cta" data-di="1" style="border:0;cursor:pointer">Sang cửa tiếp →</button>'; }
+      else { dau.classList.add('co'); xe.style.setProperty('--huong', -1); tien.innerHTML = '<button type="button" class="cta" data-di="0" style="border:0;cursor:pointer">Sửa rồi đi lại cửa này</button>'; }
+    });
+    cau.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-di]'); if (!b) return;
+      mo2.querySelector('.c-dau').classList.remove('co'); mo2.querySelector('.c-xe').style.setProperty('--huong', 1);
+      if (b.dataset.di === '1') buoc++; ve();
+    });
+    ve();
+    khoiCuoi();
+  } else {
+    goc.appendChild(el('section', 'a-mo', '<span class="k">Bài khám phá · kinh doanh quốc tế</span><h1>' + MO_H + '</h1><p class="lead">' + MO_P + '</p>'));
+    var dong = el('div', 'a-dong');
+    var dinh = el('div', 'a-dinh', CONT + LOP.map(function (L, i) { return '<span class="a-dau" data-i="' + i + '" style="--r:' + L.r + ';--t:' + L.t + ';--l:' + L.l + '">' + L.dau + '</span>'; }).join(''));
+    dinh.setAttribute('aria-hidden', 'true');
+    var cot = el('div', '');
+    LOP.forEach(function (L, i) {
+      var s = el('section', 'a-buoc'); s.dataset.i = i;
+      s.innerHTML = '<div class="a-the"><span class="k">Lớp ' + (i + 1) + ' / 4 · ' + L.nhan + '</span><p class="a-nhung">' + L.nhung + '</p><p>' + bai(L) + '</p>' + ng(L) + '</div>';
+      cot.appendChild(s);
+    });
+    dong.appendChild(dinh); dong.appendChild(cot); goc.appendChild(dong);
+    var dau = dinh.querySelectorAll('.a-dau');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var n = +e.target.dataset.i; dau.forEach(function (d, j) { d.classList.toggle('co', j <= n); }); } }); }, { rootMargin: '-45% 0px -45% 0px' });
+    cot.querySelectorAll('.a-buoc').forEach(function (s) { io.observe(s); });
+    khoiCuoi();
+  }
+})();
+</script>
+</body>
+</html>

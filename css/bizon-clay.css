@@ -534,3 +534,11 @@ a:hover .clay-go,button:hover .clay-go{transform:translateX(2px)}
 .td-bao{margin:0;min-height:1.2em;font-size:13px;font-weight:700;color:var(--clay-teal)}
 .td-ghi{margin:6px 0 14px;font-size:13px;color:var(--clay-sub)}
 @media (max-width:560px){ .trich-dan{padding:0 16px} .td-dong{grid-template-columns:1fr} .td-nhan{padding-top:0} .clay .td-chep{justify-self:start} }
+
+/* 05/12/2026 (đặc tả 022, PR 6): lời mời chơi ở cuối trang (hoi-dap, bang-chung, khi-hau-dau-tu). Màu cố định để đủ tương phản cả bản tối. */
+.moi-choi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;margin:28px 0;padding:22px 24px;border-radius:28px;background:#FFE3A8;color:#033337;box-shadow:inset 0 -8px 0 rgba(110,70,30,.12)}
+.moi-choi>div{flex:1 1 280px;min-width:0}
+.moi-choi .moi-choi-k{margin:0 0 4px;font:800 13px var(--clay-head);letter-spacing:.1em;text-transform:uppercase;color:#7A3A0C}
+.moi-choi .moi-choi-p{margin:0;font-size:16px;line-height:1.6;color:#033337}
+.moi-choi .moi-choi-nut{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;background:#033337;color:#FFF8EC;font:800 15px var(--clay-head);text-decoration:none}
+.moi-choi .moi-choi-nut:focus-visible{outline:3px solid #E8762D;outline-offset:3px}

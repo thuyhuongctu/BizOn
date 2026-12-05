@@ -12,6 +12,11 @@
     { id:'bao-chi',    vi:'Báo chí',    en:'Press & media' }
   ];
   window.BZ_NEWS = [
+    { id:'container-bi-tra-ve', ngay:'2026-12-05', loai:'nghien-cuu', href:'container-bi-tra-ve.html',
+      vi:{ t:'Vì sao container sầu riêng bị trả về?',
+           s:'Bài khám phá mới: bạn đưa một container sầu riêng sang Trung Quốc qua bốn cửa (mã vùng trồng, kiểm nghiệm cadimi và vàng O, Incoterms, thư tín dụng). Mỗi cửa có một chữ «Nhưng…» dẫn nguồn chính thống, ba câu tự kiểm tra và lối sang Hộ Chiếu Sầu Riêng.' },
+      en:{ t:'Why was the durian container sent back?',
+           s:'A new explainer: take a durian container to China through four gates (growing-area codes, cadmium and Auramine O tests, Incoterms, the letter of credit). Each gate has a «But…» with an official source, plus a self-check and a link to Durian Passport.' } },
     { id:'khi-hau-dau-tu', ngay:'2026-12-04', loai:'nghien-cuu', href:'khi-hau-dau-tu.html',
       vi:{ t:'Khí hậu và nơi tập đoàn đa quốc gia đầu tư',
            s:'Trang giải thích nghiên cứu Oh, Rivera và Oetzel (2026): 400 tập đoàn lập nhiều công ty con 100% vốn hơn ở nước chống chịu khí hậu tốt. Có biểu đồ hệ số, bốn giả thuyết, câu tự kiểm và liên kết sang Go Global.' },
