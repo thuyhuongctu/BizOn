@@ -49,10 +49,12 @@ export function khoiDong(stage) {
     const scene = new THREE.Scene();
     const cam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000); cam.position.z = 1500;
     scene.add(new THREE.HemisphereLight(0xffffff, 0xb9dede, toi ? 1.1 : 1.7));
-    const den = new THREE.DirectionalLight(0xffffff, toi ? 1.1 : 1.5); den.position.set(-300, 600, 800); scene.add(den);
+    const anhSang = new THREE.DirectionalLight(0xffffff, toi ? 1.1 : 1.5); anhSang.position.set(-300, 600, 800); scene.add(anhSang);
     const hop = el => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2, w: el.offsetWidth, h: el.offsetHeight });
     const sun = hop(sunEl), base = hop(baseEl);
     const huy = [];   // vật cần giải phóng khi dựng lại
+    let den = 0; const DEN = new THREE.MeshBasicMaterial({ color: 0xFFC46B });   // PR 3: đèn chỉ thắp ở chế độ tối
+    const thapDen = (cha, x, y, z, r) => { if (!toi) return; const d = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), DEN); d.position.set(x, y, z); cha.add(d); den++; return d; };
 
     /* ---- Địa cầu ---- */
     const R = sun.w / 2, cau = new THREE.Group(); cau.position.set(sun.x, -sun.y, 0); scene.add(cau);
@@ -66,6 +68,7 @@ export function khoiDong(stage) {
       const cu = new THREE.QuadraticBezierCurve3(a, m, b);
       cau.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cu.getPoints(64)), new THREE.LineBasicMaterial({ color: M.teal, transparent: true, opacity: .8 })));
       const d = new THREE.Mesh(new THREE.SphereGeometry(R * .022, 10, 8), clay(M.teal, .4)); d.position.copy(v3(la, lo, R * 1.01)); cau.add(d);
+      if (toi) { const p = v3(la, lo, R * 1.025); thapDen(cau, p.x, p.y, p.z, R * .018); }
       const hang = new THREE.Mesh(new THREE.SphereGeometry(R * .02, 8, 6), new THREE.MeshBasicMaterial({ color: M.cam })); cau.add(hang);
       return { cu, hang, t: i / THI_TRUONG.length };
     });
@@ -99,14 +102,20 @@ export function khoiDong(stage) {
     for (let i = 0; i < 10; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.5 * S, .24 * S, .24 * S), clay(MAU_CONT[i % 5])); c.position.set((-.8 + (i % 4) * .52) * S, (-.25 + Math.floor(i / 4) % 2 * .3) * S, (.37 + (i > 7 ? .25 : 0)) * S); cang.add(c); }
     const cot = new THREE.Mesh(new THREE.BoxGeometry(.12 * S, .12 * S, 1.6 * S), clay('#E8762D')); cot.position.set(1 * S, .4 * S, .9 * S); cang.add(cot);
     const tay = new THREE.Mesh(new THREE.BoxGeometry(1.4 * S, .1 * S, .1 * S), clay('#E8762D')); tay.position.set(.5 * S, .4 * S, 1.65 * S); cang.add(tay);
+    const moc = new THREE.Group(); moc.position.set(-.55 * S, 0, 0); tay.add(moc);   // PR 3: container treo dưới đầu tay cẩu, nâng lên hạ xuống
+    const dayCau = new THREE.Mesh(new THREE.BoxGeometry(.02 * S, .02 * S, 1), clay("#333333")); moc.add(dayCau);
+    const hangMoc = new THREE.Mesh(new THREE.BoxGeometry(.5 * S, .24 * S, .24 * S), clay(MAU_CONT[2])); moc.add(hangMoc);
+    thapDen(cot, 0, 0, .85 * S, .09 * S); thapDen(ke, -1 * S, -.5 * S, .2 * S, .07 * S); thapDen(ke, 1 * S, -.5 * S, .2 * S, .07 * S);
     const ghe = Array.from({ length: 4 }, (_, i) => {
       const b = new THREE.Group(), h = new THREE.Mesh(new THREE.BoxGeometry(.6 * S, .22 * S, .14 * S), clay('#8A5A3B'));
       const q = new THREE.Mesh(new THREE.SphereGeometry(.1 * S, 8, 6), clay('#9BC53D')); q.position.z = .14 * S;
-      const q2 = q.clone(); q2.position.x = .14 * S; b.add(h, q, q2); ban.add(b); return { b, t: i / 4 };
+      const q2 = q.clone(); q2.position.x = .14 * S; b.add(h, q, q2); thapDen(b, -.24 * S, 0, .2 * S, .05 * S); ban.add(b); return { b, t: i / 4 };
     });
     const tau = new THREE.Group(), than = new THREE.Mesh(new THREE.BoxGeometry(2 * S, .55 * S, .35 * S), clay('#0F2E30')); than.position.z = .2 * S; tau.add(than);
     for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.3 * S, .3 * S, .22 * S), clay(MAU_CONT[i])); c.position.set((-.6 + i * .3) * S, 0, .48 * S); tau.add(c); }
-    ban.add(tau);
+    ban.add(tau); thapDen(tau, .8 * S, 0, .5 * S, .06 * S);
+    const duongTau = new THREE.CatmullRomCurve3([[4.0, -1.1], [5.4, -2.4], [5.1, -3.9], [3.9, -5.1]].map(([x, y]) => new THREE.Vector3(x * S, y * S, 1)));   // từ cảng ra mép sa bàn
+    if (toi) { const pl = new THREE.PointLight(0xFFB347, 1.2, BR * 1.2, 1.4); pl.position.set(5.1 * S, 1 * S, 1.6 * S); ban.add(pl); }
     const lap = new THREE.Points(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 50 }, () => new THREE.Vector3())), new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false }));
     ban.add(lap); const ls = Array.from({ length: 50 }, (_, i) => [i / 50, ((i * 37) % 50) / 50 - .5]);
 
@@ -155,13 +164,19 @@ export function khoiDong(stage) {
       cau.rotation.y += dt * .12;
       tuyen.forEach(o => { o.t = (o.t + dt * .3) % 1; o.hang.position.copy(o.cu.getPointAt(o.t)); });
       ghe.forEach(o => { o.t = (o.t + dt * .03) % 1; const p = song.getPointAt(o.t), g = song.getTangentAt(o.t); o.b.position.set(p.x, p.y, 1.5 + Math.sin(t * 3 + o.t * 30) * .6); o.b.rotation.z = Math.atan2(g.y, g.x); });
-      tau.position.set((4.2 + Math.sin(t * .35) * .5) * S, -3.6 * S, 1);
+      const u = (1 - Math.cos(t * Math.PI / 12)) / 2, uu = Math.min(.999, Math.max(.001, u)), di = Math.sin(t * Math.PI / 12) >= 0;   // 24 giây một vòng ra khơi rồi về
+      const pt = duongTau.getPointAt(uu), tg = duongTau.getTangentAt(uu); tau.position.set(pt.x, pt.y, 1); tau.rotation.z = Math.atan2(tg.y, tg.x) + (di ? 0 : Math.PI);
       tay.rotation.z = Math.sin(t * .6) * .5;
+      const nang = (Math.sin(t * .9) + 1) / 2; moc.position.z = -(.25 + nang * .9) * S; dayCau.scale.z = (.25 + nang * .9) * S; dayCau.position.z = (.25 + nang * .9) * S / 2;
+      cau.position.x = sun.x + lechCau;
       const a = lap.geometry.attributes.position; ls.forEach((l, i) => { l[0] = (l[0] + dt * .05) % 1; const p = song.getPointAt(l[0]); a.setXYZ(i, p.x + l[1] * S * .6, p.y + l[1] * S * .3, 2); }); a.needsUpdate = true;
       ban.rotation.z += ((px * .12) - ban.rotation.z) * .04;
       renderer.render(scene, cam);
     }
+    let lechCau = 0;
+    const trangThai = () => { const w = new THREE.Vector3(); hangMoc.getWorldPosition(w); const tl = tau.position; return { moc: -w.y, tau: [tl.x, tl.y], tauR: Math.hypot(tl.x, tl.y) / BR }; };
     return {
+      den, trangThai, lechCau: v => { lechCau = v; },
       cv, ve, nhinTai, viTri, diemThu, chon: id => { chon = id; },
       huy() { renderer.setAnimationLoop(null); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); renderer.dispose(); cv.remove(); }
     };
@@ -171,7 +186,7 @@ export function khoiDong(stage) {
   function vong() {
     const now = performance.now(), dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
     if (!canh || !thay || an) return;
-    canh.ve(now / 1000, dt); viTriNhan(); tt.khung++;
+    chieuSau(now / 1000); canh.ve(now / 1000, dt); viTriNhan(); tt.khung++;
     if (tt.khung === 1) stage.classList.add('co-3d');
   }
   let raf = 0;
@@ -180,7 +195,7 @@ export function khoiDong(stage) {
   function dungLaiCanh() {
     const cu = canh; canh = null; if (cu) cu.huy();
     if (!window.matchMedia('(min-width:1024px)').matches) { stage.classList.remove('co-3d'); return; }
-    canh = dung(); if (!canh) stage.classList.remove('co-3d'); else canh.chon(tt.chon || null);
+    canh = dung(); if (!canh) stage.classList.remove('co-3d'); else { canh.chon(tt.chon || null); tt.den = canh.den; }
   }
 
   canh = dung(); if (!canh) return null;
@@ -207,17 +222,48 @@ export function khoiDong(stage) {
   if (coChuot) {
     stage.addEventListener('pointermove', e => {
       if (!canh) return;
-      if (e.target.tagName === 'IMG') return datChon(null, true);
+      if (doTeo(e.clientX, e.clientY) || e.target.tagName === 'IMG') return datChon(null, true);
       if (e.target.closest && e.target.closest('.hp-3d-nhan')) return datChon(e.target.dataset.noi || null, false);
       const r = stage.getBoundingClientRect(); datChon(canh.nhinTai(e.clientX - r.left, e.clientY - r.top), true);
     });
-    stage.addEventListener('pointerleave', () => datChon(null, true));
+    stage.addEventListener('pointerleave', () => { trongTeo = false; datChon(null, true); });
     stage.addEventListener('click', e => {
-      if (!chonId || e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('a'))) return;
+      if (!chonId || e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('a, .bz-tranh-dong'))) return;
       const n = NOI.find(x => x.id === chonId); if (n) location.href = n.url;
     });
   }
-  if (coChuot) addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; }, { passive: true });
+  let py = 0;
+  if (coChuot) addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  /* PR 3: chiều sâu theo chuột (nhân vật gần dịch nhiều, tem và hộ chiếu ở xa dịch ít, địa cầu xa nhất ≤ 4 px);
+     Lumina và thầy Tu Phan đung đưa rất nhẹ (cố vấn không nhún nhảy); rê chuột vào Tèo Soi thì Tèo vỗ cánh một nhịp. */
+  const lopAnh = () => [...stage.querySelectorAll(':scope > img, :scope > .bz-tranh-dong')];
+  const sau = el => /anh-tu|huong-ao-dai|teo/.test(el.getAttribute('src') || '') || el.classList.contains('bz-tranh-dong') ? 12 : 6;
+  const coVan = el => /anh-tu|huong-ao-dai/.test(el.getAttribute('src') || '');
+  let dx = 0, dy = 0; tt.lech = { cau: 0 }; tt.vo = 0;
+  function chieuSau(t) {
+    if (!coChuot) return;
+    dx += (px - dx) * .08; dy += (py - dy) * .08;
+    lopAnh().forEach((el, i) => {
+      const k = sau(el); el.style.translate = (dx * k).toFixed(2) + 'px ' + (dy * k * .5).toFixed(2) + 'px';
+      if (coVan(el)) { el.style.transformOrigin = '50% 100%'; el.style.rotate = (Math.sin(t * .5 + i * 1.7) * .8).toFixed(3) + 'deg'; }
+    });
+    tt.lech.cau = dx * 4; if (canh) canh.lechCau(tt.lech.cau);
+  }
+  function voCanh(el) {
+    if (!el || el.__dangVo || !el.animate) return; el.__dangVo = true; tt.vo++;
+    const a = el.animate([{ scale: '1 1' }, { scale: '1.06 .94' }, { scale: '.96 1.05' }, { scale: '1.03 .98' }, { scale: '1 1' }], { duration: 650, easing: 'ease-out' });
+    a.onfinish = a.oncancel = () => { el.__dangVo = false; };
+  }
+  /* Khung tranh động của Tèo không nhận chuột (pointer-events: none), nên dò theo vị trí: con trỏ vừa vào khung Tèo thì vỗ cánh */
+  const teo = () => { const sp = stage.querySelector(':scope > .bz-tranh-dong'); return sp && sp.offsetWidth ? sp : stage.querySelector(':scope > img[data-tranh-dong]'); };
+  let trongTeo = false;
+  function doTeo(x, y) {
+    const el = teo(); if (!el) return false;
+    const r = el.getBoundingClientRect(), vao = x >= r.left + r.width * .15 && x <= r.right - r.width * .15 && y >= r.top + r.height * .1 && y <= r.bottom - r.height * .05;
+    if (vao && !trongTeo) voCanh(el); trongTeo = vao; return vao;
+  }
+  tt.dong = () => canh.trangThai();
+  tt.den = canh.den;
   new IntersectionObserver(es => { thay = es[0].isIntersecting; tt.dung = !thay; }, { rootMargin: '80px' }).observe(stage);
   document.addEventListener('visibilitychange', () => { an = document.hidden; tt.dung = an; last = performance.now(); });
   let hen = 0; addEventListener('resize', () => { clearTimeout(hen); hen = setTimeout(dungLaiCanh, 250); });

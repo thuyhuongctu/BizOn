@@ -46,16 +46,16 @@
 
 ## Giai đoạn 3 – Câu chuyện 3: Chi tiết động cho nhân vật và cảnh (P3) – PR 3
 
-- [ ] T008 [US3] Thêm test và thấy hỏng:
+- [X] T008 [US3] Thêm test và thấy hỏng:
   - rê chuột thì nhân vật dịch ≤ 12 px, địa cầu ≤ 4 px;
   - giảm chuyển động thì không dịch;
   - ở chế độ tối có nguồn sáng đèn.
-- [ ] T009 [US3] Thêm các chi tiết động:
+- [X] T009 [US3] Thêm các chi tiết động:
   - chiều sâu theo chuột cho ảnh nhân vật, tem, hộ chiếu (chỉ máy có chuột);
   - Lumina và thầy Tu Phan đung đưa rất nhẹ; Tèo Soi vỗ cánh khi rê chuột;
   - cẩu nâng hạ container; tàu ra biển và quay lại;
   - ở chế độ tối: đèn cảng, đèn ghe, thành phố trên địa cầu sáng lên.
-- [ ] T010 Nâng `CACHE`; chụp ảnh sáng/tối cho chị.
+- [X] T010 Nâng `CACHE`; chụp ảnh sáng/tối cho chị.
 
 ## Giai đoạn 4 – Câu chuyện 4: Dải «Bến BizOn 3D» chìm, đội C-suite tự dạo (P2) – PR 4
 
