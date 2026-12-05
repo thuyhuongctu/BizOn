@@ -353,7 +353,7 @@ html:not([data-bang-mau="dat-set"])[data-theme="dark"] .af{--af-rule:rgba(190,23
 .af-al tbody th{font-weight:800;min-width:170px;color:var(--clay-ink)}
 .af-al tbody tr:last-child>*{border-bottom:0}
 .af-al-ds{display:block;margin-top:4px;font-weight:500;color:var(--clay-ink-2)}
-.af-al .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:4px;border-radius:50%;background:var(--clay-accent);color:#fff;font-size:13px}
+.af-al .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:4px;border-radius:50%;background:#033337;color:#FFF8EC;font-size:13px}
 .af-al td a{display:block;margin-top:2px;text-decoration:underline;text-underline-offset:2px}
 .af-tt{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800}
 .af-tt.co{background:#D9F0E4;color:#1B5A41}
