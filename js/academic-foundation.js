@@ -243,6 +243,18 @@
   window.addEventListener('bizon:langchange', onLang);
   onLang();
 
+  /* ---- Đặc tả 022, PR 5: hai bảng ở mục 05 (căn chỉnh CLO, Kirkpatrick) gập lại trên điện thoại để trang không dài
+     thêm quá một màn; bấm tiêu đề thì mở. Máy tính mở sẵn. Nhảy tới đúng mục (#can-chinh, #kirkpatrick) thì mở ra; in thì mở hết. ---- */
+  var folds = $$('details.af-fold');
+  var moTheoHash = function () {
+    var id = decodeURIComponent((location.hash || '').slice(1)), el = id && document.getElementById(id);
+    if (el) folds.forEach(function (d) { if (d.contains(el)) d.open = true; });
+  };
+  if (window.matchMedia && window.matchMedia('(max-width:899px)').matches) folds.forEach(function (d) { d.open = false; });
+  moTheoHash();
+  window.addEventListener('hashchange', moTheoHash);
+  window.addEventListener('beforeprint', function () { folds.forEach(function (d) { d.open = true; }); });
+
   window.AF = {
     state: function () { return JSON.parse(JSON.stringify(state)); },
     counts: function () { return JSON.parse(JSON.stringify(counts)); },

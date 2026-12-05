@@ -91,12 +91,12 @@ check(details === 5 && open === 1, '5 model card dạng <details> (4 engine + h�
     await pg.click('.af-rub[data-lvl="1"]');
     const r11 = await pg.evaluate(() => ({ lvl: AF.state().lvl, hd: document.getElementById('af-sample-lvl').textContent, q: document.querySelector('#af-sample p:not([hidden])').dataset.sample }));
     check(r11.lvl === '1' && r11.hd === 'Mức 2 · Đạt' && r11.q === '1', 'rubric chọn mức 2 → câu trả lời mẫu đổi theo');
-    await pg.click('.af-refs li:nth-child(17) [data-act="copyref"]');   // đặc tả 022, PR 3: danh mục xếp theo ABC, Sarasvathy ở vị trí 17
-    const r12 = await pg.evaluate(() => ({ t: AF.lastCopied(), flash: document.querySelector('.af-refs li:nth-child(17) .af-copy').classList.contains('copied') }));
+    await pg.click('.af-refs li:nth-child(20) [data-act="copyref"]');   // đặc tả 022: danh mục xếp theo ABC, Sarasvathy ở vị trí 20 (PR 5 thêm Biggs, Kirkpatrick, Lederman)
+    const r12 = await pg.evaluate(() => ({ t: AF.lastCopied(), flash: document.querySelector('.af-refs li:nth-child(20) .af-copy').classList.contains('copied') }));
     check(/^Sarasvathy, S\. D\. \(2001\)\..*243–263\. https:\/\/doi\.org\/10\.5465\/amr\.2001\.4378020$/.test(r12.t) && r12.flash, 'chép tài liệu Sarasvathy: chữ thuần + liên kết DOI, nút báo «Đã chép»');
     await pg.click('[data-act="copyall"]');
     const r13 = await pg.evaluate(() => AF.lastCopied().split('\n'));
-    check(r13.length === 19 && /Khanna, T\./.test(r13[9]) && /Capelo, C\./.test(r13[4]) && /Anderson, L\. W\./.test(r13[1]) && !/doi:/.test(r13.join('')), 'chép cả 19 tài liệu (theo ABC), mỗi dòng một tài liệu');
+    check(r13.length === 22 && /Khanna, T\./.test(r13[10]) && /Capelo, C\./.test(r13[5]) && /Anderson, L\. W\./.test(r13[1]) && !/doi:/.test(r13.join('')), 'chép cả 22 tài liệu (theo ABC), mỗi dòng một tài liệu');
     // mục lục: cuộn tới cuối → Tài liệu; bấm mục lục → Tái lập nằm dưới menu
     await pg.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await pg.waitForTimeout(300);
     const r14 = await pg.evaluate(() => AF.state().active + '|' + document.getElementById('af-prog-label').textContent + '|' + document.querySelector('.af-toc-list a[aria-current="true"]').getAttribute('href'));

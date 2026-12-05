@@ -94,13 +94,17 @@
 
 ## Giai đoạn 5 – US5: Căn chỉnh, Kirkpatrick, mục lục (P2) – PR 5
 
-- [ ] T024 [US5] Viết `test/can-chinh-kirkpatrick.test.js` và thấy hỏng. Test kiểm:
-  - bảng CLO-A…E khớp `docs/chuan-dau-ra-va-rubric.md`, có `th scope`;
-  - bảng Kirkpatrick bốn mức có tình trạng;
-  - có mục lục; ở 390 px trang tăng ≤ 1 màn;
-  - Biggs (1996) và Lederman (1992) có trong danh mục.
-- [ ] T025 [US5] Thêm hai bảng và mục lục vào `truong-hoc-thuat.html`; kiểm DOI qua Crossref.
-- [ ] T026 Nâng `CACHE`; `html-validate`; test của trang.
+- [X] T024 [US5] Viết `test/can-chinh-kirkpatrick.test.js` và thấy hỏng. Test kiểm:
+  - bảng CLO-A…E khớp `docs/chuan-dau-ra-va-rubric.md` (mục 2 và 2.1: hoạt động, bậc Bloom, cách đánh giá), có `th scope`;
+  - bảng Kirkpatrick bốn mức có tình trạng: mức 1–2 «Đã đo» (đợt 10/2026), mức 3–4 «Chưa đo»;
+  - có mục lục; ở 390 px trang tăng ≤ 1 màn (trước 25,3 màn);
+  - Biggs (1996), Lederman (1992) và Kirkpatrick & Kirkpatrick (2006) có trong danh mục, nút «Chép cả» đếm đúng 22.
+- [X] T025 [US5] Thêm hai bảng vào mục 05 của `truong-hoc-thuat.html`; kiểm DOI của Biggs và Lederman qua Crossref (đúng).
+  - **Điều chỉnh:** trang **đã có** mục lục dính (cột trái trên máy tính, hàng chip dính trên điện thoại), nên không làm thêm. Mục lục làm cho `thiet-ke-nghien-cuu.html` (30,6 màn ở 390 px, chưa có mục lục): một hàng chip dính, cuộn ngang, chỉ dùng CSS.
+  - Hai bảng cao gần 2 màn ở 390 px, nên gập lại trên điện thoại (`details.af-fold`, bấm tiêu đề thì mở; máy tính mở sẵn; nhảy tới `#can-chinh` hay `#kirkpatrick` thì tự mở; in thì mở hết). Trang tăng còn khoảng 1 màn.
+  - Liên kết tới `docs/chuan-dau-ra-va-rubric.md` không đặt trên trang vì tệp chỉ có ở kho riêng tư.
+  - `dinh-huong.html` (27,5 màn) cũng chưa có mục lục: để việc sau.
+- [X] T026 Nâng `CACHE` (v1096); `html-validate` 0 lỗi; test của trang.
 
 ## Giai đoạn 6 – US6: Bài «Nhưng…»: container sầu riêng bị trả về (P3) – PR 6
 
