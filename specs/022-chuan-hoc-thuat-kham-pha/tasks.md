@@ -60,14 +60,20 @@
 
 ## Giai đoạn 3 – US3: Trích dẫn được, chuẩn APA 7 (P2) – PR 3
 
-- [ ] T014 [US3] Viết `test/apa7-tai-lieu.test.js` và `test/trich-dan.test.js` và thấy hỏng. Hai test kiểm:
-  - DOI có dạng `https://doi.org/`, danh mục theo ABC, mục nào cũng có năm;
-  - mọi họ tác giả trong danh mục đều xuất hiện trong bài, và ngược lại;
-  - ô trích dẫn hiện APA 7 và BibTeX đúng, nút «Chép» hoạt động.
-- [ ] T015 [US3] `js/trich-dan-data.js` và `js/trich-dan.js`; gắn ô trích dẫn vào 5 trang nghiên cứu và `khi-hau-dau-tu.html`.
-- [ ] T016 [US3] Chuẩn hóa danh mục ở `truong-hoc-thuat.html`, `thiet-ke-nghien-cuu.html`, `dinh-huong.html`, `khi-hau-dau-tu.html` («Advance online publication»); thêm Anderson & Krathwohl (2001); kiểm DOI mới qua Crossref.
-- [ ] T017 [US3] `doi-ngu.html`: danh mục ấn phẩm (từ Zenodo, ORCID và bài đã có trên trang), kèm ô trích dẫn cho nền tảng.
-- [ ] T018 Nâng `CACHE`; `html-validate`; chạy test liên quan.
+- [X] T014 [US3] Viết `test/apa7-tai-lieu.test.js` và `test/trich-dan.test.js`; chạy trước khi sửa thì hỏng.
+- [X] T015 [US3] Viết `js/trich-dan-data.js` và `js/trich-dan.js`.
+  - Ô «Trích dẫn trang này» (APA 7, BibTeX, nút Chép, ngày cập nhật, dòng bản quyền) gắn ở cuối 5 trang: bang-chung, truong-hoc-thuat, thiet-ke-nghien-cuu, dinh-huong, khi-hau-dau-tu.
+  - Script nạp trước `bizon-clay-i18n.js`.
+- [X] T016 [US3] Chuẩn hóa danh mục ở truong-hoc-thuat, thiet-ke-nghien-cuu, dinh-huong:
+  - DOI dạng `https://doi.org/`; xếp theo ABC.
+  - Thêm Anderson & Krathwohl (2001) cùng một câu trích dưới «Ma trận Bloom».
+  - Sửa mục Nguyễn & Nguyễn (2025) và Trịnh Hoài Đức (n.d.).
+  - Lời chú «tài liệu số 4–9» đổi thành tên tác giả.
+  - Thêm trích dẫn trong bài cho Bandura, Shadish và cộng sự, Johanson & Vahlne, Sarasvathy, Landis & Koch, Koo & Li ở thiet-ke-nghien-cuu.
+  - khi-hau-dau-tu thêm «Advance online publication».
+  - Không thêm DOI mới, nên không cần kiểm qua Crossref; Anderson & Krathwohl (2001) là sách, không có DOI.
+- [ ] T017 [US3] `doi-ngu.html`: danh mục ấn phẩm. **Chờ:** tệp thuộc hồ sơ bản quyền đang khóa (đặc tả 013).
+- [X] T018 Nâng `CACHE` (v1095); html-validate; chạy test liên quan.
 
 ## Giai đoạn 4 – US4: Tìm game nhanh, chơi tiếp từ lần trước (P2) – PR 4
 
