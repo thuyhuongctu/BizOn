@@ -102,6 +102,38 @@
   .clay .hp-3d-nhan a.sang,.clay .hp-3d-nhan a:hover{background:var(--clay-orange);color:var(--clay-on-orange)}
   .clay .hp-3d-nhan a:focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px}
   /* Đặc tả 021, PR 4: dải «Bến BizOn 3D» dưới hero. Ảnh chờ luôn có; máy tính đủ điều kiện thì nhúng hub-3d.html?nen=1 (đội C-suite tự dạo) */
+  /* Đặc tả 022, PR 2: «Thử 30 giây» (hướng B «Đường container») */
+  .t30{max-width:1152px;margin:28px auto 0;padding:clamp(18px,3vw,28px);border-radius:34px;background:var(--clay-card);box-shadow:inset 0 -9px 0 rgba(110,70,30,.08),0 24px 40px -30px rgba(110,70,30,.55)}
+  .t30-k{font:800 12px var(--clay-head);letter-spacing:.12em;text-transform:uppercase;color:var(--clay-teal)}
+  .clay .t30-h{margin:6px 0 4px;font-family:var(--clay-head);font-weight:800;font-size:var(--clay-fs-h2);line-height:1.14}
+  .t30-p{margin:0;font-size:15.5px;line-height:1.55;color:var(--clay-sub);max-width:44em}
+  .t30-san{display:grid;grid-template-columns:150px 1fr;margin-top:14px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#DFF3F2,#CBE9E6)}
+  html[data-theme="dark"] .t30-san{background:linear-gradient(180deg,#123638,#0D2B2D)}
+  .t30-vuon{position:relative;min-height:120px;background:url(assets/hc/scene/vuon-sau-rieng.webp) center/cover}
+  .t30-vuon span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);font:800 13px var(--clay-head);color:#16302F}
+  .t30-lan{display:flex;flex-direction:column;gap:6px;padding:10px 14px}
+  .clay .t30-duong{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .t30-ray{position:relative;height:10px;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(0,90,90,.35) 0 14px,transparent 14px 24px)}
+  .t30-cont{position:absolute;left:0;top:50%;width:34px;height:20px;margin-top:-10px;border-radius:4px;background:#E8762D;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);transition:left 1.4s cubic-bezier(.4,.1,.2,1)}
+  .t30-duong.chay .t30-cont{left:calc(var(--den,100%) - 34px)}
+  .t30-chot{position:absolute;right:-4px;top:50%;width:14px;height:34px;margin-top:-17px;border-radius:4px;background:repeating-linear-gradient(0deg,#B3261E 0 6px,#fff 6px 12px);display:none}
+  .t30-duong.bi-chan .t30-chot{display:block;right:calc(22% - 18px)}
+  .t30-dich{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:230px;padding:8px 12px;border-radius:16px;background:var(--clay-card);box-shadow:inset 0 -4px 0 rgba(110,70,30,.1)}
+  .t30-dich b{font-family:var(--clay-head);font-size:18px}
+  .t30-dich small{display:block;font-size:13px;color:var(--clay-sub)}
+  .t30-duong[aria-pressed="true"] .t30-dich{outline:3px solid var(--clay-teal)}
+  .t30-duong:focus-visible .t30-dich{outline:3px solid var(--clay-accent)}
+  .t30-kq{margin-top:14px;padding:16px 18px;border-radius:22px;background:var(--clay-tray)}
+  .t30-kq p{margin:0}
+  .t30-chan{font-weight:800;color:#B3261E;margin-bottom:6px!important}
+  .t30-so b{font-family:var(--clay-head);font-size:24px}
+  .t30-so .lo{color:#B3261E}.t30-so .lai{color:#1E6B3A}
+  html[data-theme="dark"] .t30-so .lo,html[data-theme="dark"] .t30-chan{color:#FF9A90} html[data-theme="dark"] .t30-so .lai{color:#8FE3A8}
+  .t30-vs{margin-top:8px!important;font-size:14.5px;line-height:1.55;color:var(--clay-ink-2)}
+  .clay .t30-cta{display:inline-flex;align-items:center;margin-top:12px;min-height:46px;padding:0 20px;border-radius:16px;background:var(--clay-orange);color:var(--clay-on-orange);font:800 16px var(--clay-head);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+  .t30-ng{margin-top:8px!important;font-size:13px;color:var(--clay-sub)}
+  @media (max-width:760px){ .t30{margin:20px 16px 0} .t30-san{grid-template-columns:1fr} .t30-vuon{min-height:60px} .t30-lan{gap:4px;padding:8px 10px} .t30-dich{min-width:0;padding:5px 10px} .clay .t30-duong{grid-template-columns:64px 1fr;min-height:48px} }
+  @media (prefers-reduced-motion:reduce){ .t30-cont{transition:none} }
   .hp-ben{padding:0 20px;margin:28px 0 44px}
   .hp-ben-khung{position:relative;max-width:1240px;margin:0 auto;border-radius:32px;overflow:hidden;aspect-ratio:1440/520;background:var(--clay-tray);box-shadow:var(--clay-night-shadow,0 26px 36px -24px rgba(15,46,48,.45))}
   .hp-ben-anh,.hp-ben-khung iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;object-fit:cover}
@@ -397,6 +429,24 @@
   <div id="bz-tiep-tuc" class="bz-tiep-tuc" hidden></div>
   <script src="js/tiep-tuc.js"></script>
 
+  <!-- Đặc tả 022, PR 2: «Thử 30 giây» – chọn đường cho container sầu riêng đầu tiên (hướng B, chị chọn 05/12/2026).
+       Giá niêm yết viết sẵn, khớp lõi mô phỏng (test/thu-30-giay.test.js); js/thu-30-giay.js tải lõi khi khối sắp vào màn hình. -->
+  <section id="thu-30-giay" class="t30" aria-labelledby="t30-h">
+    <div class="t30-k" data-en="Try it in 30 seconds · Durian Passport">Thử 30 giây · Hộ Chiếu Sầu Riêng</div>
+    <h2 class="t30-h" id="t30-h" data-en="Pick a route for your first durian container">Chọn đường cho container sầu riêng đầu tiên</h2>
+    <p class="t30-p" data-en="You run a packing facility in Tiền Giang. Tap a route: the container sets off, and you see whether it gets through and what it earns.">Bạn là cơ sở đóng gói ở Tiền Giang. Bấm một đường: container chạy thử, xem có qua được không và lời lỗ ra sao.</p>
+    <div class="t30-san">
+      <div class="t30-vuon"><span data-en="Orchard · 500 t">Vườn · 500 tấn</span></div>
+      <div class="t30-lan">
+        <button type="button" class="t30-duong" data-k="CN" aria-pressed="false"><span class="t30-ray" aria-hidden="true"><span class="t30-cont"></span><span class="t30-chot"></span></span><span class="t30-dich"><span><b data-en="81.0">81,0</b> <span data-en="k VND/kg">nghìn/kg</span></span><small data-en="China official (fresh)">Chính ngạch Trung Quốc</small></span></button>
+        <button type="button" class="t30-duong" data-k="BORDER" aria-pressed="false"><span class="t30-ray" aria-hidden="true"><span class="t30-cont"></span><span class="t30-chot"></span></span><span class="t30-dich"><span><b data-en="67.5">67,5</b> <span data-en="k VND/kg">nghìn/kg</span></span><small data-en="China border trade">Tiểu ngạch qua cửa khẩu</small></span></button>
+        <button type="button" class="t30-duong" data-k="FROZEN" aria-pressed="false"><span class="t30-ray" aria-hidden="true"><span class="t30-cont"></span><span class="t30-chot"></span></span><span class="t30-dich"><span><b data-en="117.0">117,0</b> <span data-en="k VND/kg">nghìn/kg</span></span><small data-en="Frozen export">Đông lạnh xuất khẩu</small></span></button>
+        <button type="button" class="t30-duong" data-k="DOM" aria-pressed="false"><span class="t30-ray" aria-hidden="true"><span class="t30-cont"></span><span class="t30-chot"></span></span><span class="t30-dich"><span><b data-en="52.2">52,2</b> <span data-en="k VND/kg">nghìn/kg</span></span><small data-en="Domestic depot">Vựa trong nước</small></span></button>
+      </div>
+    </div>
+    <div class="t30-kq" aria-live="polite" hidden></div>
+  </section>
+
   <!-- Đặc tả 021, PR 4: dải «Bến BizOn 3D» chìm – đội C-suite tự dạo trên bến (chỉ máy tính đủ điều kiện mới nhúng cảnh thật) -->
   <section class="hp-ben" aria-labelledby="hp-ben-h">
     <div class="hp-ben-khung">
@@ -661,6 +711,7 @@
 <script src="js/tranh-dong-2d.js" defer></script>
 <script src="js/tin-tuc-data.js" defer></script>
 <script src="js/tin-tuc.js" defer></script>
+<script src="js/thu-30-giay.js" defer></script>
 <script>
 /* Nút "làm mới trang" — chỉ trang chủ, bơm vào thanh nav đất sét chung sau khi nav.js dựng xong */
 document.addEventListener('DOMContentLoaded', function(){

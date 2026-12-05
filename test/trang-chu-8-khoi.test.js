@@ -5,7 +5,9 @@
  * - khối đội ngũ bản ngắn (2 người + liên kết Đội ngũ, Tầm nhìn, Bằng chứng, Kho nhạc), thẻ Cổng Trò Chơi Sử Việt giữ nguyên;
  * - tối đa 1 viên tin trên trang chủ (tin UMK chỉ hiện 13–30/11/2026).
  * Kiểm: trang chủ ≤ 6,6 màn (1 440 × 900) và ≤ 12,6 màn (390 × 844), trước đây 10,4 và 19,2. Ngày 04/12/2026 chị duyệt nâng từ 6 và 12
- *   lên 6,6 và 12,6 (bản EN 12,5 lên 13) để có dải «Bến BizOn 3D» dưới hero (đặc tả 021, PR 4), dài thêm khoảng nửa màn; các phần trên đúng; không tràn ngang; không lỗi JS. */
+ *   lên 6,6 và 12,6 (bản EN 12,5 lên 13) để có dải «Bến BizOn 3D» dưới hero (đặc tả 021, PR 4), dài thêm khoảng nửa màn; các phần trên đúng; không tràn ngang; không lỗi JS.
+ * Ngày 05/12/2026 chị duyệt nâng tiếp lên khoảng 13 màn ở điện thoại cho khối «Thử 30 giây» (đặc tả 022, PR 2; kết quả chỉ mở khi bấm):
+ *   1 440 px 7,2 · 390 px 13,1 · 390 px EN 13,3 (đo được 7,05 · 13,00 · 13,18). */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const ROOT = path.join(__dirname, '..'), R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -23,7 +25,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const errs = []; let fails = 0;
   const ok = (c, m) => { if (!c) { fails++; console.error('✗ ' + m); } };
-  for (const [w, h, maxMan, lang] of [[1440, 900, 6.6, 'vi'], [390, 844, 12.6, 'vi'], [390, 844, 13, 'en']]) {
+  for (const [w, h, maxMan, lang] of [[1440, 900, 7.2, 'vi'], [390, 844, 13.1, 'vi'], [390, 844, 13.3, 'en']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); const tag = w + ' px ' + lang;
     p.on('pageerror', e => errs.push(tag + ': ' + e.message));
     await p.clock.setFixedTime(new Date('2026-12-05T09:00:00'));
