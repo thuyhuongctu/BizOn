@@ -36,13 +36,13 @@
 
 ## Giai đoạn 2 – Câu chuyện 2: Bấm vào chi tiết để vào game (P2) – PR 2
 
-- [ ] T005 [US2] Thêm test và thấy hỏng:
+- [X] T005 [US2] Thêm test và thấy hỏng:
   - 4 nhãn là `<a>` với `href` đúng, có VI/EN;
   - Tab và Enter mở đúng trang;
   - bấm chuột vào mô hình thì điều hướng đúng;
   - rê chuột thì con trỏ thành bàn tay.
-- [ ] T006 [US2] Nhãn `<a>` trong lớp nhãn; bắt tia (raycast) khi rê và bấm; nơi được rê nhô lên nhẹ.
-- [ ] T007 Nâng `CACHE`; `html-validate`; kiểm tương phản nhãn ở 4 tổ hợp giao diện.
+- [X] T006 [US2] Nhãn `<a>` trong lớp nhãn; bắt tia (raycast) khi rê và bấm; nơi được rê nhô lên nhẹ.
+- [X] T007 Nâng `CACHE`; `html-validate`; kiểm tương phản nhãn ở 4 tổ hợp giao diện.
 
 ## Giai đoạn 3 – Câu chuyện 3: Chi tiết động cho nhân vật và cảnh (P3) – PR 3
 
