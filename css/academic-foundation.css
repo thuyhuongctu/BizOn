@@ -343,3 +343,28 @@ html:not([data-bang-mau="dat-set"])[data-theme="dark"] .af{--af-rule:rgba(190,23
 /* 23/11/2026 (WCAG 1.4.1, 2.1.1): liên kết trong đoạn có gạch chân; bảng cuộn ngang chọn được bằng bàn phím (tabindex trong HTML) */
 .af-lead a,.af-note a{text-decoration:underline;text-underline-offset:2px}
 .af-cmpwrap:focus-visible{outline:3px solid var(--clay-teal,#006687);outline-offset:2px}
+/* 05/12/2026 (đặc tả 022, PR 5): bảng căn chỉnh CLO và bảng bốn mức Kirkpatrick ở mục 05; chữ ≥ 13 px, cuộn ngang trên điện thoại */
+.af-al-lead{margin:0 0 4px}
+.af-alwrap{overflow-x:auto;margin:16px 0 18px;border-radius:22px;border:1px solid var(--af-line);background:var(--af-glass)}
+.af-alwrap:focus-visible{outline:3px solid var(--clay-teal,#006687);outline-offset:2px}
+.af-al{width:100%;min-width:660px;border-collapse:collapse;font-size:14px;line-height:1.5}
+.af-al th,.af-al td{padding:12px 14px;border-bottom:1px solid var(--af-line);vertical-align:top;text-align:left;font-size:14px}
+.af-al thead th{font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--clay-sub);background:rgba(3,51,55,.04)}
+.af-al tbody th{font-weight:800;min-width:170px;color:var(--clay-ink)}
+.af-al tbody tr:last-child>*{border-bottom:0}
+.af-al-ds{display:block;margin-top:4px;font-weight:500;color:var(--clay-ink-2)}
+.af-al .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:4px;border-radius:50%;background:var(--clay-accent);color:#fff;font-size:13px}
+.af-al td a{display:block;margin-top:2px;text-decoration:underline;text-underline-offset:2px}
+.af-tt{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800}
+.af-tt.co{background:#D9F0E4;color:#1B5A41}
+.af-tt.chua{background:#FCE6D2;color:#81420A}
+.af-fold{margin-top:36px}
+.af-fold+.af-fold{margin-top:20px}
+.af-fold>summary{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;list-style:none}
+.af-fold[open]>summary{margin-bottom:12px}
+.af-fold>summary::-webkit-details-marker{display:none}
+.af-fold>summary .af-h3{flex:1;margin:0}
+.af-fold>summary::after{content:"";flex:none;width:11px;height:11px;margin:0 8px 6px 0;border-right:3px solid var(--clay-sub);border-bottom:3px solid var(--clay-sub);transform:rotate(45deg);transition:transform .2s}
+.af-fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:0}
+.af-fold>summary:focus-visible{outline:3px solid var(--clay-teal,#006687);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.af-fold>summary::after{transition:none}}
