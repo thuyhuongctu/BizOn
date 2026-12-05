@@ -349,6 +349,8 @@ legend{font-weight:800;font-size:16px;padding:0;margin-bottom:4px}
 <script src="pitch-sa-ban-3d.js"></script>
 <script src="pitch-goi-von-3d.js"></script>
 <script>
+/* 05/12/2026: liên kết #hoat-canh (từ games.html, bang-chung.html) mở sẵn khung hoạt cảnh pitch */
+(function () { var mo = function () { if (location.hash === '#hoat-canh') { var d = document.getElementById('hoat-canh'); if (d) d.open = true; } }; mo(); window.addEventListener('hashchange', mo); })();
 (function () {
   'use strict';
   const D = window.PitchData, C = window.PitchCore, L = D.LUAT;
