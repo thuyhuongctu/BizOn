@@ -40,6 +40,16 @@
   .ar-hero .wave{position:relative;z-index:3;height:44px;margin-top:-44px;background:radial-gradient(circle at 36px 0,transparent 35px,var(--clay-teal-2) 36px) 0 0/72px 36px repeat-x,linear-gradient(var(--clay-teal-2),var(--clay-teal-2)) 0 36px/100% 100% no-repeat}
   .ar-ps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:20px 24px;border-radius:30px;background:#033337;color:#E1F2F5;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),inset 0 5px 0 rgba(255,255,255,.08)}
   .ar-tag{font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)}
+  /* Thanh lọc nhanh (đặc tả 022, PR 4): dính ngay dưới #clay-nav (cao 86 px, ≥ 1 100 px là 92 px) */
+  .ar-loc{position:sticky;top:86px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:28px 0 0;padding:10px 12px;border-radius:26px;background:var(--clay-bg);box-shadow:0 14px 22px -18px rgba(110,70,30,.55)}
+  @media (min-width:1100px){ .ar-loc{top:92px} }
+  .ar-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .ar-ps[hidden],main section[data-nhom][hidden]{display:none!important}
+  .clay .ar-chip{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font:800 15px var(--clay-head);cursor:pointer;box-shadow:inset 0 -4px 0 rgba(110,70,30,.12)}
+  .clay .ar-chip[aria-pressed="true"]{background:var(--clay-teal);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+  .clay .ar-chip:focus-visible{outline:3px solid var(--clay-accent);outline-offset:2px}
+  .ar-dem{margin:0;font-size:14px;font-weight:700;color:var(--clay-sub)}
+  @media (max-width:560px){ .ar-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px} .ar-chip{flex:none} .ar-dem{font-size:13px} }
   .ar-title{margin:4px 0 22px;font-family:var(--clay-head);font-size:var(--clay-fs-h2);font-weight:800;line-height:1.14}
   #ar-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   #ar-mains{display:flex;flex-direction:column;gap:20px}
@@ -92,17 +102,35 @@
           <a href="index.html" style="color:#7A4A0E">BizOn</a><span>›</span><span style="padding:5px 12px;border-radius:999px;background:var(--clay-card);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)">Arcade</span>
         </div>
         <h1 id="ar-h1">Trung tâm trò chơi</h1>
-        <p id="ar-lead" style="margin:14px 0 0;max-width:30em;font-size:17px;line-height:1.6;color:#4A3A20;text-wrap:pretty"></p>
-        <div id="ar-jumps"></div>
+        <p id="ar-lead" style="margin:14px 0 0;max-width:30em;font-size:17px;line-height:1.6;color:#4A3A20;text-wrap:pretty">Hệ thống game mô phỏng và mini-game của BizOn – từ chiến lược nhiều vòng đến phản xạ 30 giây. Chọn và chơi ngay!</p>
+        <!-- Lời dẫn và 4 nút nhảy viết sẵn bằng tiếng Việt để hero không xô lệch khi js/games-clay.js vẽ lại (đặc tả 022, PR 4) -->
+        <div id="ar-jumps"><a href="#g0" style="display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(110,70,30,.12),0 10px 16px -12px rgba(110,70,30,.6)"><span style="display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--clay-c1);font-size:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)">1</span>Bến Phù Sa</a><a href="#g1" style="display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(110,70,30,.12),0 10px 16px -12px rgba(110,70,30,.6)"><span style="display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--clay-c2);font-size:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)">2</span>Bật Nghiệp</a><a href="#g2" style="display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(110,70,30,.12),0 10px 16px -12px rgba(110,70,30,.6)"><span style="display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--clay-c3);font-size:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)">3</span>Hộ Chiếu Thương Hiệu</a><a href="#g3" style="display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--clay-card);color:var(--clay-ink);font-size:14px;font-weight:800;box-shadow:inset 0 -4px 0 rgba(110,70,30,.12),0 10px 16px -12px rgba(110,70,30,.6)"><span style="display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--clay-c4);font-size:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)">3</span>Hộ Chiếu Sầu Riêng</a></div>
       </div>
       <div class="art"><img src="assets/dragon/champion-cut-v5.webp" alt="" loading="lazy"></div>
     </div>
     <div class="wave" aria-hidden="true"></div>
   </section>
 
+  <!-- Đặc tả 022, PR 4: «Tiếp tục hành trình» – chỉ hiện khi máy đã có hộ chiếu hành trình 3 bậc -->
+  <div id="bz-tiep-tuc" class="bz-tiep-tuc" hidden></div>
+  <script src="js/tiep-tuc.js"></script>
+
   <section class="ar-ps" id="ar-ps"></section>
 
-  <section style="margin:56px 0 0">
+  <!-- Lọc nhanh (đặc tả 022, PR 4): chip dính dưới menu; js/games-loc.js ẩn các mục khác nhóm, giữ ?loc= trên URL -->
+  <nav class="ar-loc" aria-label="Lọc trò chơi theo nhóm" data-en-aria="Filter games by group">
+    <div class="ar-chips">
+      <button type="button" class="ar-chip" data-loc="" aria-pressed="true" data-en="All">Tất cả</button>
+      <button type="button" class="ar-chip" data-loc="chinh" aria-pressed="false" data-en="Main games">Game chính</button>
+      <button type="button" class="ar-chip" data-loc="sa-ban" aria-pressed="false" data-en="3D dioramas">Sa bàn 3D</button>
+      <button type="button" class="ar-chip" data-loc="lab" aria-pressed="false" data-en="Labs">Lab</button>
+      <button type="button" class="ar-chip" data-loc="nhanh" aria-pressed="false" data-en="Quick play">Chơi nhanh</button>
+      <button type="button" class="ar-chip" data-loc="cong-cu" aria-pressed="false" data-en="Tools">Công cụ</button>
+    </div>
+    <p class="ar-dem" aria-live="polite"><b id="loc-dem">–</b> <span data-en="items shown">mục đang hiện</span></p>
+  </nav>
+
+  <section style="margin:40px 0 0" data-nhom="chinh" data-muc="#ar-mains > article, #ar-sides > a">
     <div class="ar-tag" id="ar-pathtag">4 game chính · cả 4 game đều có bản 3D &amp; 2D</div>
     <h2 class="ar-title" id="ar-pathtitle">Đi từ bến sông ra biển lớn</h2>
     <div id="ar-mains"></div>
@@ -110,7 +138,7 @@
   </section>
 
   <!-- Sa bàn 3D & logistics (đặc tả 018, câu chuyện 3, 03/12/2026): mọi sa bàn và nội dung cảng, chuỗi lạnh ở một chỗ -->
-  <section id="sa-ban" style="margin:64px 0 0" aria-labelledby="sa-ban-h">
+  <section id="sa-ban" style="margin:64px 0 0" aria-labelledby="sa-ban-h" data-nhom="sa-ban" data-muc=".sb-card">
     <div class="ar-tag" data-en="3D dioramas &amp; logistics · ports, cold chain, border gates">Sa bàn 3D &amp; logistics · cảng, chuỗi lạnh, cửa khẩu</div>
     <h2 class="ar-title" id="sa-ban-h" data-en="Follow the goods from orchard to sea">Theo chân hàng hóa từ vườn ra biển</h2>
     <ul class="sb-grid">
@@ -127,7 +155,7 @@
     </ul>
   </section>
 
-  <section id="lab" style="margin:64px 0 0">
+  <section id="lab" style="margin:64px 0 0" data-nhom="lab" data-muc=".lab-grid > a">
     <div style="font-family:var(--clay-head);font-size:16px;font-weight:700;color:var(--clay-accent)" data-en="Practicum labs · one focused session each">Lab thực hành · mỗi lab một buổi chuyên đề</div>
     <h2 style="margin:4px 0 22px;font-family:var(--clay-head);font-size:var(--clay-fs-h2);font-weight:800;line-height:1.14" data-en="Four labs to practise one concept deeply">Bốn lab để luyện sâu một khái niệm</h2>
     <div class="lab-grid">
@@ -175,7 +203,7 @@
     </div>
   </section>
 
-  <section style="margin:64px 0 72px">
+  <section style="margin:64px 0 72px" data-nhom="nhanh" data-muc="#ar-quiz, #ar-price, #ar-h2h, #ar-ext > a">
     <div class="ar-tag" id="ar-minitag">Trò chơi nhỏ · demo &amp; ôn luyện</div>
     <h2 class="ar-title" id="ar-minititle">Luyện một kỹ năng trong vài phút</h2>
     <div class="ar-mini">
@@ -187,7 +215,7 @@
   </section>
 
   <!-- Game mở rộng: sản phẩm riêng của tác giả, nằm ngoài BizOn (nội dung do js/games-clay.js dựng) -->
-  <section style="margin:0 0 72px">
+  <section style="margin:0 0 72px" data-nhom="ngoai" data-muc="#ar-more > a">
     <div class="ar-tag" id="ar-moretag">Game mở rộng · ngoài BizOn</div>
     <h2 class="ar-title" id="ar-moretitle">Vân Đồn 1149: thương cảng triều Lý lập giữa vịnh</h2>
     <div id="ar-more"></div>
@@ -195,7 +223,7 @@
 
   <noscript><p style="text-align:center;color:var(--clay-sub);margin:40px 0">Cần bật JavaScript để chơi Arcade. · Enable JavaScript to play the Arcade.</p></noscript>
   <!-- Công cụ bổ trợ: chuyển từ trang chủ sang đây (đặc tả 017, PR 3, 02/12/2026) -->
-  <section id="cong-cu" aria-labelledby="cong-cu-h">
+  <section id="cong-cu" aria-labelledby="cong-cu-h" data-nhom="cong-cu" data-muc=".hp-tool">
     <div class="hp-tools-head"><h3 id="cong-cu-h" data-en="Support tools">Công cụ bổ trợ</h3><p data-en="Use alongside the games to practise one model or skill at a time.">Dùng kèm trò chơi để luyện riêng từng mô hình hoặc kỹ năng.</p></div>
     <ul class="hp-tools">
       <li class="hp-tool">
@@ -254,6 +282,7 @@
 <script src="js/quiz-bank.js" defer></script>
 <script src="js/quiz-bank-en.js" defer></script>
 <script src="js/games-clay.js" defer></script>
+<script src="js/games-loc.js" defer></script>
 <script src="js/bizon-clay-nav.js" defer></script>
 <script src="js/bizon-clay-footer.js" defer></script>
 <script src="js/thong-ke.js" defer></script>

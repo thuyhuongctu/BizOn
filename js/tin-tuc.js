@@ -38,6 +38,7 @@
   var box = document.getElementById('tt-list'), loc = document.getElementById('tt-loc');
   if (box) {
     box.innerHTML = list.map(function(n){ return card(n, 'h2'); }).join('');
+    box.removeAttribute('data-cho-ve');   // bỏ chỗ giữ sẵn (đặc tả 022, PR 4)
     var empty = document.getElementById('tt-empty');
     if (loc) {
       var btns = [{ id:'', vi:'Tất cả', en:'All' }].concat(TYPES);

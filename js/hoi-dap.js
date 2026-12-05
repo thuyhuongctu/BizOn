@@ -16,6 +16,7 @@
         }).join('')
       + '</section>';
   }).join('');
+  box.removeAttribute('data-cho-ve');   // bỏ chỗ giữ sẵn (đặc tả 022, PR 4)
   if (toc) toc.innerHTML = G.map(function(g){
     return '<li><a href="#' + esc(g.id) + '" data-en="' + esc(g.en) + '">' + esc(g.vi) + '</a></li>';
   }).join('');
