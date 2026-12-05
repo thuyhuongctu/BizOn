@@ -124,19 +124,9 @@ export function renderTeam(data, limit = 4) {
 }
 
 // Bằng chứng: chỉ lấy bài có câu trích (đội ngũ lên tiếng với tư cách chuyên gia), không lấy tin sự kiện chung.
-export function renderEvidence(data, limit = 3) {
-  const list = sorted(data), out = ['<div style="display:flex;flex-direction:column;gap:14px">'];
-  for (const a of list.filter(a => a.quote).slice(0, limit)) {
-    const o = data.outlets[a.outlet];
-    out.push('<article class="bc-press">',
-      `<div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-accent)" data-en="${attr(o.en + ' · ' + en(a.date))}">${esc(o.vi + ' · ' + vi(a.date))}</div>`,
-      bi('div', ' style="margin-top:6px;font-family:var(--clay-head);font-size:21px;font-weight:800;line-height:1.2"', titled(a.title)),
-      bi('p', ' style="margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--clay-sub)"', a.summary),
-      `<a href="${attr(a.url)}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:10px;font-size:13px;font-weight:800" data-en="Read the full article on ${attr(o.host)} →">Đọc toàn văn trên ${esc(o.host)} →</a>`,
-      '</article>');
-  }
-  out.push('</div>', moreLink(list.length, ' class="bc-more"'));
-  return out.join('\n');
+// Trang Bằng chứng chỉ dẫn sang kho báo chí: báo chí là truyền thông, không phải bằng chứng hiệu quả học tập (đặc tả 022).
+export function renderEvidence(data) {
+  return '<p style="margin:0">' + moreLink(sorted(data).length, ' class="bc-more"') + '</p>';
 }
 
 export const TARGETS = {

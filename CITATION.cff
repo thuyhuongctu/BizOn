@@ -22,7 +22,7 @@ identifiers:
     description: "Concept DOI (mọi phiên bản / all versions)"
 repository-code: "https://github.com/thuyhuongctu/BizOn"
 url: "https://bizonland.com/"
-license-url: "https://github.com/thuyhuongctu/BizOn/blob/main/LICENSE"
+license-url: "https://github.com/thuyhuongctu/BizOn-Site/blob/main/LICENSE"
 keywords:
   - business simulation
   - entrepreneurship education
@@ -30,4 +30,4 @@ keywords:
   - claymorphism
   - internationalization
   - Vietnam
-abstract: "BizOn Bật Nghiệp là game mô phỏng kinh doanh EdTech phong cách 3D claymorphism: các đội sinh viên điều hành doanh nghiệp qua 6 vòng chơi trên bản đồ Việt Nam cùng cố vấn AI Lumina, và mở rộng ra thị trường quốc tế (BizOn Global) với chế độ I-P Lab mô phỏng quan hệ quốc tế hóa - hiệu quả hoạt động kinh doanh của doanh nghiệp."
+abstract: "BizOn Bật Nghiệp là game mô phỏng kinh doanh EdTech phong cách 3D claymorphism: các đội sinh viên điều hành doanh nghiệp qua 6 vòng chơi trên bản đồ Việt Nam cùng cố vấn Lumina (chạy theo luật, không dùng mô hình AI), và mở rộng ra thị trường quốc tế (BizOn Global) với chế độ I-P Lab mô phỏng quan hệ quốc tế hóa - hiệu quả hoạt động kinh doanh của doanh nghiệp."
