@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- BizOn Bật Nghiệp 2026 – © Đỗ Thùy Hương & PGS.TS. Phan Anh Tú -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://bizonland.com/container-bi-tra-ve.html">
+<link rel="alternate" hreflang="vi" href="https://bizonland.com/container-bi-tra-ve.html?lang=vi">
+<link rel="alternate" hreflang="en" href="https://bizonland.com/container-bi-tra-ve.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bizonland.com/container-bi-tra-ve.html">
+<meta property="og:url" content="https://bizonland.com/container-bi-tra-ve.html">
+<meta property="og:image" content="https://bizonland.com/assets/og/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="en_US">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#006687">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="js/bizon-lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="Why was the durian container sent back? · BizOn">Vì sao container sầu riêng bị trả về? · BizOn</title>
+<meta name="description" data-en-content="An interactive explainer: take a container of fresh durian from the Mekong Delta to China through four gates – growing-area codes, laboratory tests, Incoterms and the letter of credit – and see where it can be sent back. Every rule cites its official source." content="Bài khám phá tương tác: đưa một container sầu riêng tươi từ miền Tây sang Trung Quốc qua bốn cửa – mã vùng trồng, kiểm nghiệm, Incoterms và thư tín dụng – để thấy nó có thể bị trả về ở đâu. Mỗi điều kiện đều dẫn nguồn chính thống.">
+<meta name="copyright" content="© 2026 Đỗ Thùy Hương & PGS.TS. Phan Anh Tú">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<script src="js/bizon-boot.js"></script>
+<link rel="stylesheet" href="css/bizon-clay-fonts.css">
+<link rel="stylesheet" href="css/bizon-clay.css">
+<style>
+  /* Đặc tả 022, PR 6: bài «Nhưng…», hướng C «Bạn là người xuất khẩu» (specs/022-chuan-hoc-thuat-kham-pha/demo/huong-da-chon.md).
+     Nội dung nằm sẵn trong HTML (VI/EN qua data-en); script cuối trang chỉ ẩn/hiện lời giải, con dấu và đặt chỗ container. */
+  .ctr-sec{padding:30px;border-radius:32px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(15,46,48,.06),inset 0 5px 0 rgba(255,255,255,.6),0 26px 36px -24px rgba(15,46,48,.35));margin-bottom:26px}
+  @media (max-width:520px){.ctr-sec{padding:22px 18px;border-radius:26px}}
+  .clay .ctr-h2{margin:0 0 14px;font-size:var(--clay-fs-h2);line-height:1.24}
+  .ctr-sec p{margin:0 0 12px;font-size:16px;line-height:1.7;color:var(--clay-ink-2)}
+  .ctr-k{display:block;margin-bottom:6px;font:800 13px var(--clay-head);letter-spacing:.1em;text-transform:uppercase;color:var(--clay-accent)}
+  /* Đường và container: dính dưới menu khi đọc qua bốn cửa */
+  .ctr-dinh{position:sticky;top:calc(max(12px,env(safe-area-inset-top)) + 74px);z-index:20;padding:6px 0 10px;background:var(--clay-bg)}
+  @media (min-width:1100px){.ctr-dinh{top:calc(max(12px,env(safe-area-inset-top)) + 80px)}}
+  .ctr-duong{position:relative;height:110px;border-radius:26px;background:#C9B08A;overflow:hidden;box-shadow:inset 0 -8px 0 rgba(110,70,30,.18)}
+  .ctr-duong::before{content:"";position:absolute;left:0;right:0;top:54%;height:5px;margin-top:-2px;background:repeating-linear-gradient(90deg,#FFF8EC 0 26px,transparent 26px 48px);opacity:.8}
+  .ctr-moc{position:absolute;top:12px;bottom:14px;width:6px;margin-left:-3px;border-radius:3px;background:rgba(3,51,55,.38)}
+  .ctr-moc b{position:absolute;top:-2px;left:10px;font:800 13px var(--clay-head);color:#3A2A10}
+  .ctr-moc:nth-of-type(1){left:21%}.ctr-moc:nth-of-type(2){left:43%}.ctr-moc:nth-of-type(3){left:65%}.ctr-moc:nth-of-type(4){left:87%}
+  .ctr-xe{position:absolute;top:54%;left:2%;width:104px;transform:translateY(-62%);transition:left .7s cubic-bezier(.3,.8,.3,1),transform .3s}
+  .ctr-xe svg{display:block;width:100%;height:auto}
+  .ctr-duong[data-buoc="1"] .ctr-xe{left:calc(21% + 10px)}.ctr-duong[data-buoc="2"] .ctr-xe{left:calc(43% + 10px)}
+  .ctr-duong[data-buoc="3"] .ctr-xe{left:calc(65% + 10px)}.ctr-duong[data-buoc="4"] .ctr-xe{left:calc(100% - 112px)}
+  .ctr-duong.quay .ctr-xe{transform:translateY(-62%) scaleX(-1)}
+  .ctr-duong-dau{position:absolute;right:14px;bottom:10px;padding:4px 10px;border:3px solid #B3261E;border-radius:8px;background:#FFF8EC;color:#B3261E;font:800 14px var(--clay-head);letter-spacing:.06em;transform:rotate(-6deg);display:none}
+  .ctr-duong.quay .ctr-duong-dau{display:block}
+  .ctr-ket{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;font-size:15px;font-weight:700;color:var(--clay-ink)}
+  .ctr-ket .kq-tra{color:#B3261E}.ctr-ket .kq-qua{color:#1B5A41}
+  html[data-theme="dark"] .ctr-ket .kq-tra{color:#FF8A80} html[data-theme="dark"] .ctr-ket .kq-qua{color:#8FE3A8}
+  .ctr-ket button{min-height:44px;margin-left:auto;padding:6px 16px;border:0;border-radius:999px;background:var(--clay-tray);color:var(--clay-ink);font:800 14px var(--clay-head);cursor:pointer}
+  @media (max-width:600px){.ctr-duong{height:76px;border-radius:20px}.ctr-xe{width:72px}.ctr-duong[data-buoc="4"] .ctr-xe{left:calc(100% - 78px)}.ctr-duong-dau{font-size:13px;padding:2px 8px}}
+  /* Bốn cửa */
+  .ctr-cua{position:relative;padding:26px;border-radius:30px;background:var(--clay-card);box-shadow:var(--clay-night-shadow,inset 0 -9px 0 rgba(15,46,48,.06),0 26px 36px -26px rgba(15,46,48,.35));margin:18px 0 22px;scroll-margin-top:calc(max(12px,env(safe-area-inset-top)) + 230px)}
+  @media (max-width:520px){.ctr-cua{padding:20px 18px;border-radius:24px}}
+  .clay .ctr-cua h2{margin:0;font-size:clamp(21px,2.4vw,27px);line-height:1.25}
+  .ctr-ch{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .ctr-ch button{min-height:48px;padding:8px 22px;border:3px solid transparent;border-radius:16px;font:800 16px var(--clay-head);color:#033337;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+  .ctr-ch button[data-tl="co"]{background:#A9DCC4}.ctr-ch button[data-tl="chua"]{background:#F4B6C2}
+  .ctr-ch button[aria-pressed="true"]{border-color:#033337}
+  .ctr-ch button:focus-visible,.ctr-ket button:focus-visible,.kh-q button:focus-visible{outline:3px solid var(--clay-orange);outline-offset:2px}
+  .ctr-dau{position:absolute;right:22px;top:18px;padding:4px 12px;border:4px solid;border-radius:8px;background:var(--clay-card);font:800 15px var(--clay-head);letter-spacing:.08em;transform:rotate(-7deg)}
+  .ctr-dau[hidden]{display:none}
+  .ctr-dau.tra{border-color:#B3261E;color:#B3261E}.ctr-dau.qua{border-color:#1E6B3A;color:#1E6B3A}
+  html[data-theme="dark"] .ctr-dau.tra{border-color:#FF8A80;color:#FF8A80} html[data-theme="dark"] .ctr-dau.qua{border-color:#8FE3A8;color:#8FE3A8}
+  .ctr-dau.tra .q,.ctr-dau.qua .t{display:none}
+  @media (max-width:520px){.ctr-dau{position:static;display:inline-block;margin-top:12px}.ctr-dau[hidden]{display:none}}
+  .ctr-giai{margin-top:16px;padding:18px;border-radius:22px;background:var(--clay-tray)}
+  .ctr-giai[hidden]{display:none}
+  .clay .ctr-nhung{margin:0 0 8px;font:800 clamp(21px,2.4vw,26px)/1.2 var(--clay-head);color:#B3261E}
+  html[data-theme="dark"] .clay .ctr-nhung,html[data-theme="dark"] .ctr-nhung{color:#FF8A80}
+  .ctr-giai p{margin:0 0 10px;font-size:16.5px;line-height:1.65;color:var(--clay-ink-2)}
+  .ctr-tn{margin:4px 0 10px;border-radius:16px;background:var(--clay-card)}
+  .ctr-tn summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;cursor:pointer;font-weight:800;font-size:15px;color:var(--clay-teal);list-style:none}
+  .ctr-tn summary::-webkit-details-marker{display:none}
+  .ctr-tn summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--clay-tray);font-weight:800}
+  .ctr-tn[open] summary::before{content:"−"}
+  .ctr-tn p{margin:0;padding:0 14px 12px;font-size:15px!important}
+  .clay .ctr-ng{margin:0!important;font-size:13.5px!important;line-height:1.55!important;color:var(--clay-sub)!important}
+  .ctr-ng b{color:var(--clay-ink)}
+  /* Câu hỏi tự kiểm (chép mẫu khi-hau-dau-tu.html) */
+  .kh-q{padding:18px;border-radius:22px;background:var(--clay-tray);margin-bottom:14px}
+  .clay .kh-q h3{margin:0 0 12px;font-size:17px;line-height:1.45}
+  .kh-q .opts{display:grid;gap:8px}
+  .kh-q button{min-height:44px;padding:10px 14px;border:2px solid transparent;border-radius:16px;background:var(--clay-card);color:var(--clay-ink);font:inherit;font-size:15px;line-height:1.45;text-align:left;cursor:pointer}
+  .kh-q button.chon-dung{border-color:var(--clay-teal)}
+  .kh-q button.chon-sai{border-color:var(--clay-orange)}
+  .kh-fb{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--clay-card);font-size:14.5px;line-height:1.6;color:var(--clay-ink-2)}
+  .kh-fb[hidden]{display:none}
+  .kh-fb.dung .fb-s,.kh-fb.sai .fb-d{display:none}
+  .kh-fb b{color:var(--clay-ink)}
+  .ctr-nguon{margin:0;padding-left:1.3em}
+  .ctr-nguon li{margin-bottom:8px;font-size:15px;line-height:1.6;color:var(--clay-ink-2);overflow-wrap:anywhere}
+  .ctr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .ctr-cta a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px}
+  .ctr-cta a.chinh{background:var(--clay-orange);color:var(--clay-on-orange,#fff)}
+  .ctr-cta a.phu{background:var(--clay-tray);color:var(--clay-ink)}
+  @media (prefers-reduced-motion:reduce){.ctr-xe{transition:none}}
+  @media print{#clay-nav,#clay-footer{display:none!important}.ctr-dinh{position:static}.ctr-giai[hidden]{display:block!important}body{background:#fff}}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vì sao container sầu riêng bị trả về? · BizOn">
+<meta property="og:description" content="Đưa một container sầu riêng qua bốn cửa: mã vùng trồng, kiểm nghiệm, Incoterms, thư tín dụng.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="clay">
+
+<main class="clay-main" style="max-width:1000px">
+  <section class="clay-hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="htext">
+        <span class="clay-eyebrow" data-en="Explainer · international business · you are the exporter">Bài khám phá · kinh doanh quốc tế · bạn là người xuất khẩu</span>
+        <h1 data-en="A durian container: good fruit, full weight, as contracted. Why was it still sent back?">Container sầu riêng đẹp, đủ cân, đúng hợp đồng. Vì sao vẫn bị trả về?</h1>
+        <p class="lead" style="max-width:40em" data-en="On the road from the Mekong Delta to China, a container passes four gates. At each one, answer honestly: do you have it yet? Each answer opens a «But…» – a real rule, with its source. Miss one thing and the container turns back.">Trên đường từ miền Tây sang Trung Quốc, container đi qua bốn cửa. Ở mỗi cửa, bạn trả lời thật: đã có hay chưa. Mỗi câu trả lời mở ra một chữ «Nhưng…»: một quy định có thật, kèm nguồn. Thiếu một thứ là container quay đầu.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ctr-cac-cua">
+    <div class="ctr-dinh">
+      <div class="ctr-duong" data-buoc="0" aria-hidden="true">
+        <span class="ctr-moc"><b>1</b></span><span class="ctr-moc"><b>2</b></span><span class="ctr-moc"><b>3</b></span><span class="ctr-moc"><b>4</b></span>
+        <span class="ctr-xe"><svg viewBox="0 0 400 170"><rect x="40" y="30" width="250" height="100" rx="8" fill="#0E6A6F"/><rect x="52" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="76" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="100" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="124" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="148" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="172" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="196" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="220" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="244" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="268" y="40" width="12" height="80" rx="3" fill="#0B5357"/><rect x="290" y="62" width="70" height="68" rx="10" fill="#E8762D"/><rect x="302" y="72" width="34" height="26" rx="4" fill="#D9F0F2"/><rect x="30" y="128" width="340" height="12" rx="6" fill="#3A2A10"/><circle cx="90" cy="148" r="16" fill="#1F1A14"/><circle cx="240" cy="148" r="16" fill="#1F1A14"/><circle cx="330" cy="148" r="16" fill="#1F1A14"/></svg></span>
+        <span class="ctr-duong-dau" data-en="RETURNED">TRẢ VỀ</span>
+      </div>
+      <p class="ctr-ket" id="ctr-ket" aria-live="polite"><span data-en="Gates passed:">Đã qua:</span> <b id="ctr-so">0 / 4</b> <span class="kq-tra" hidden data-en="– sent back at the border">– bị trả về ở cửa khẩu</span><span class="kq-qua" hidden data-en="– cleared customs">– thông quan</span> <button type="button" id="ctr-lai" data-en="Play again">Chơi lại</button></p>
+    </div>
+
+    <section class="ctr-cua" id="cua-1" aria-labelledby="cua-1-h">
+      <span class="ctr-k" data-en="Gate 1 of 4 · Growing-area code">Cửa 1 / 4 · Mã vùng trồng</span>
+      <h2 id="cua-1-h" data-en="Do your orchard and packing house have codes approved by China's customs (GACC)?">Vườn và cơ sở đóng gói của bạn đã có mã được Hải quan Trung Quốc (GACC) phê duyệt chưa?</h2>
+      <div class="ctr-ch"><button type="button" data-tl="co" aria-pressed="false" data-en="Yes, we do">Đã có</button><button type="button" data-tl="chua" aria-pressed="false" data-en="Not yet">Chưa</button></div>
+      <span class="ctr-dau" hidden><span class="q" data-en="CLEARED">QUA CỬA</span><span class="t" data-en="RETURNED">TRẢ VỀ</span></span>
+      <div class="ctr-giai" hidden>
+        <p class="ctr-nhung" data-en="But… the orchard has no code.">Nhưng… vườn chưa có mã.</p>
+        <p data-en="Under the 2022 protocol between Viet Nam's Ministry of Agriculture and China's customs (GACC), fresh durian must come from growing areas and packing houses that are registered and approved by GACC. Good fruit from an orchard without a code is still fruit that may not enter.">Theo Nghị định thư năm 2022 giữa Bộ Nông nghiệp và Phát triển nông thôn và Hải quan Trung Quốc (GACC), sầu riêng tươi phải đến từ vùng trồng và cơ sở đóng gói đã đăng ký và được GACC phê duyệt. Trái ngon từ một vườn chưa có mã vẫn là hàng không được nhập.</p>
+        <details class="ctr-tn">
+          <summary data-en="What is a growing-area code?">Mã vùng trồng là gì?</summary>
+          <p data-en="An identification number for a registered growing area, printed on the packaging so a shipment can be traced back to where it was grown. Packing houses have their own code too.">Mã số định danh một vùng trồng đã đăng ký, in trên bao bì để truy lô hàng về đúng nơi trồng. Cơ sở đóng gói cũng có mã riêng.</p>
+        </details>
+        <p class="ctr-ng"><b data-en="Sources:">Nguồn:</b> <span data-en="Nghị định thư (2022) between Viet Nam's MARD and GACC on phytosanitary requirements for fresh durian, Articles 2–9; GACC Notice No. 66/2022 (27 July 2022).">Nghị định thư (2022) giữa Bộ NN&amp;PTNT và GACC về yêu cầu kiểm dịch thực vật đối với sầu riêng tươi, Điều 2–9; Thông báo số 66/2022 của Tổng cục Hải quan Trung Quốc (27/7/2022).</span></p>
+      </div>
+    </section>
+
+    <section class="ctr-cua" id="cua-2" aria-labelledby="cua-2-h">
+      <span class="ctr-k" data-en="Gate 2 of 4 · Laboratory tests">Cửa 2 / 4 · Kiểm nghiệm</span>
+      <h2 id="cua-2-h" data-en="Does the shipment have passing test reports for cadmium and Auramine O?">Lô hàng đã có phiếu kiểm nghiệm cadimi và vàng O đạt chưa?</h2>
+      <div class="ctr-ch"><button type="button" data-tl="co" aria-pressed="false" data-en="Yes, we do">Đã có</button><button type="button" data-tl="chua" aria-pressed="false" data-en="Not yet">Chưa</button></div>
+      <span class="ctr-dau" hidden><span class="q" data-en="CLEARED">QUA CỬA</span><span class="t" data-en="RETURNED">TRẢ VỀ</span></span>
+      <div class="ctr-giai" hidden>
+        <p class="ctr-nhung" data-en="But… the laboratory found cadmium.">Nhưng… phòng thí nghiệm tìm thấy cadimi.</p>
+        <p data-en="From May 2023 to January 2024, 30 durian shipments to China were flagged for cadmium. From 2025, GACC requires imported durian to be tested for cadmium and for the dye Auramine O. Above the limit, the whole shipment is refused.">Từ tháng 5/2023 đến tháng 1/2024 có 30 lô sầu riêng xuất sang Trung Quốc bị cảnh báo nhiễm cadimi. Từ năm 2025, GACC yêu cầu kiểm nghiệm cadimi và chất tạo màu vàng O với sầu riêng nhập khẩu. Vượt mức giới hạn là cả lô bị từ chối.</p>
+        <details class="ctr-tn">
+          <summary data-en="What is a maximum limit?">Mức giới hạn tối đa là gì?</summary>
+          <p data-en="The highest amount of a substance – a pesticide residue, or a heavy metal such as cadmium – allowed in a food. Each importing country sets its own limits.">Lượng cao nhất của một chất (dư lượng thuốc bảo vệ thực vật, kim loại nặng như cadimi) được phép có trong thực phẩm. Mỗi nước nhập khẩu tự đặt mức của mình.</p>
+        </details>
+        <p class="ctr-ng"><b data-en="Sources:">Nguồn:</b> <span data-en="Tuổi Trẻ (23 Mar 2024), on the causes of cadmium in 30 durian shipments to China; Tuổi Trẻ (6 Feb 2025) and Dân Việt (24 May 2025), on GACC's cadmium and Auramine O testing requirement.">Tuổi Trẻ (23/3/2024), nguyên nhân 30 lô sầu riêng xuất sang Trung Quốc bị nhiễm cadimi; Tuổi Trẻ (6/2/2025) và Dân Việt (24/5/2025), yêu cầu của GACC về kiểm nghiệm cadimi và vàng O.</span></p>
+      </div>
+    </section>
+
+    <section class="ctr-cua" id="cua-3" aria-labelledby="cua-3-h">
+      <span class="ctr-k" data-en="Gate 3 of 4 · Incoterms">Cửa 3 / 4 · Incoterms</span>
+      <h2 id="cua-3-h" data-en="Does the contract state the Incoterms rule and what counts as acceptable goods?">Hợp đồng đã ghi rõ điều kiện Incoterms và thế nào là hàng đạt chưa?</h2>
+      <div class="ctr-ch"><button type="button" data-tl="co" aria-pressed="false" data-en="Yes, we do">Đã có</button><button type="button" data-tl="chua" aria-pressed="false" data-en="Not yet">Chưa</button></div>
+      <span class="ctr-dau" hidden><span class="q" data-en="CLEARED">QUA CỬA</span><span class="t" data-en="RETURNED">TRẢ VỀ</span></span>
+      <div class="ctr-giai" hidden>
+        <p class="ctr-nhung" data-en="But… who bears the loss?">Nhưng… ai chịu thiệt?</p>
+        <p data-en="Writing FOB or DAP in the contract only says where the risk of loss or damage passes from seller to buyer, and who pays which costs. Incoterms do not say what counts as acceptable goods. A shipment refused for failing quarantine is still settled under the sales contract.">Hợp đồng ghi FOB hay DAP chỉ cho biết rủi ro mất mát, hư hỏng chuyển từ người bán sang người mua ở điểm nào, và ai trả chi phí nào. Incoterms không nói hàng thế nào là đạt. Lô bị trả về vì không đạt kiểm dịch vẫn phải xử lý theo hợp đồng mua bán.</p>
+        <details class="ctr-tn">
+          <summary data-en="What are Incoterms 2020?">Incoterms 2020 là gì?</summary>
+          <p data-en="Eleven delivery rules published by the International Chamber of Commerce (ICC), such as FCA, FOB, CIF and DAP. Each rule sets the place of delivery, the moment risk passes to the buyer, and who pays freight, insurance and formalities.">Bộ 11 điều kiện giao hàng của Phòng Thương mại Quốc tế (ICC), ví dụ FCA, FOB, CIF, DAP. Mỗi điều kiện ghi nơi giao hàng, lúc rủi ro chuyển sang người mua, và ai trả cước, bảo hiểm, thủ tục.</p>
+        </details>
+        <p class="ctr-ng"><b data-en="Source:">Nguồn:</b> <span data-en="International Chamber of Commerce (2019). Incoterms® 2020 (ICC Publication No. 723E).">Phòng Thương mại Quốc tế (2019). Incoterms® 2020 (ấn phẩm ICC số 723E).</span></p>
+      </div>
+    </section>
+
+    <section class="ctr-cua" id="cua-4" aria-labelledby="cua-4-h">
+      <span class="ctr-k" data-en="Gate 4 of 4 · Letter of credit">Cửa 4 / 4 · Thư tín dụng</span>
+      <h2 id="cua-4-h" data-en="Do the documents (phytosanitary certificate, bill of lading, certificate of origin) match the L/C word for word?">Bộ chứng từ (chứng thư kiểm dịch, vận đơn, giấy chứng nhận xuất xứ) đã khớp từng chữ với L/C chưa?</h2>
+      <div class="ctr-ch"><button type="button" data-tl="co" aria-pressed="false" data-en="Yes, we do">Đã có</button><button type="button" data-tl="chua" aria-pressed="false" data-en="Not yet">Chưa</button></div>
+      <span class="ctr-dau" hidden><span class="q" data-en="CLEARED">QUA CỬA</span><span class="t" data-en="RETURNED">TRẢ VỀ</span></span>
+      <div class="ctr-giai" hidden>
+        <p class="ctr-nhung" data-en="But… the bank only reads paper.">Nhưng… ngân hàng chỉ đọc giấy.</p>
+        <p data-en="Under a letter of credit, banks deal with documents, not with the goods (UCP 600, Article 5). One word out of line between the phytosanitary certificate, the bill of lading and the L/C can get the documents refused, even when the fruit is fine.">Khi thanh toán bằng L/C, ngân hàng giao dịch trên chứng từ, không phải trên hàng hóa (UCP 600, Điều 5). Một chữ lệch giữa chứng thư kiểm dịch, vận đơn và L/C có thể làm bộ chứng từ bị từ chối, dù trái vẫn tốt.</p>
+        <details class="ctr-tn">
+          <summary data-en="What is an L/C?">L/C là gì?</summary>
+          <p data-en="A letter of credit: the buyer's bank promises to pay once the seller presents documents that comply with the terms written in the letter.">Thư tín dụng: ngân hàng của người mua cam kết trả tiền khi người bán xuất trình bộ chứng từ phù hợp với điều kiện ghi trong thư.</p>
+        </details>
+        <p class="ctr-ng"><b data-en="Source:">Nguồn:</b> <span data-en="International Chamber of Commerce (2006). Uniform Customs and Practice for Documentary Credits, UCP 600 (ICC Publication No. 600), Articles 5 and 14.">Phòng Thương mại Quốc tế (2006). Quy tắc thực hành thống nhất về tín dụng chứng từ, UCP 600 (ấn phẩm ICC số 600), Điều 5 và 14.</span></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="ctr-sec" id="tu-kiem-tra" aria-labelledby="tu-kiem-tra-h">
+    <h2 class="ctr-h2" id="tu-kiem-tra-h" data-en="Check yourself">Tự kiểm tra</h2>
+    <div class="kh-q">
+      <h3 data-en="1. A shipment of good-quality durian comes from an orchard without an approved growing-area code. The shipment…">1. Lô sầu riêng đạt chất lượng nhưng đến từ vườn chưa có mã vùng trồng được phê duyệt. Lô hàng…</h3>
+      <div class="opts">
+        <button type="button" data-dung="0" data-en="can enter if the fruit looks good">được nhập nếu trái đẹp</button>
+        <button type="button" data-dung="1" data-en="may not enter">không được nhập</button>
+      </div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; Growing-area and packing-house codes are a condition of the 2022 protocol."><b>Đúng.</b> Mã vùng trồng và mã cơ sở đóng gói là điều kiện bắt buộc của Nghị định thư 2022.</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; Fruit quality cannot replace the growing-area code; without it the shipment may not enter."><b>Chưa đúng.</b> Chất lượng trái không thay được mã vùng trồng; thiếu mã là không được nhập.</span></div>
+    </div>
+    <div class="kh-q">
+      <h3 data-en="2. The contract says FOB. Which question do Incoterms answer?">2. Hợp đồng ghi FOB. Incoterms trả lời câu hỏi nào?</h3>
+      <div class="opts">
+        <button type="button" data-dung="0" data-en="What counts as acceptable quality">Hàng thế nào là đạt chất lượng</button>
+        <button type="button" data-dung="1" data-en="Where risk passes to the buyer, and who pays which costs">Rủi ro chuyển sang người mua ở đâu, ai trả chi phí nào</button>
+      </div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; Incoterms cover delivery, risk and costs; quality is set by the sales contract."><b>Đúng.</b> Incoterms nói về giao hàng, rủi ro và chi phí; chất lượng do hợp đồng mua bán quy định.</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; Incoterms do not define the quality of the goods."><b>Chưa đúng.</b> Incoterms không định nghĩa chất lượng hàng.</span></div>
+    </div>
+    <div class="kh-q">
+      <h3 data-en="3. Payment is by letter of credit. The bank checks…">3. Thanh toán bằng L/C. Ngân hàng kiểm tra…</h3>
+      <div class="opts">
+        <button type="button" data-dung="0" data-en="the fruit in the container">hàng trong container</button>
+        <button type="button" data-dung="1" data-en="whether the documents comply with the L/C">bộ chứng từ có khớp với L/C không</button>
+      </div>
+      <div class="kh-fb" hidden role="status"><span class="fb-d" data-en-html="&lt;b&gt;Right.&lt;/b&gt; Under UCP 600, banks deal with documents."><b>Đúng.</b> Theo UCP 600, ngân hàng giao dịch trên chứng từ.</span><span class="fb-s" data-en-html="&lt;b&gt;Not quite.&lt;/b&gt; The bank does not open the container; it examines the documents."><b>Chưa đúng.</b> Ngân hàng không mở container; ngân hàng chỉ xem chứng từ.</span></div>
+    </div>
+  </section>
+
+  <section class="ctr-sec" id="thu-trong-game" aria-labelledby="thu-trong-game-h">
+    <h2 class="ctr-h2" id="thu-trong-game-h" data-en="Try it in BizOn">Thử trong BizOn</h2>
+    <p data-en="In Durian Passport your team runs a packing house or an orchard: you apply for growing-area codes, face cadmium warnings and choose how to be paid, season after season. The game needs a class code from your instructor. No code yet? Try one pricing decision in 30 seconds on the home page, free.">Trong Hộ Chiếu Sầu Riêng, đội bạn điều hành một cơ sở đóng gói hay nhà vườn: xin mã vùng trồng, gặp cảnh báo cadimi và chọn cách thanh toán qua từng vụ. Game cần mã lớp của giảng viên. Chưa có mã? Thử một quyết định giá trong 30 giây trên trang chủ, miễn phí.</p>
+    <p data-en="Discussion prompt: which of the four gates would you check first if you were the buyer in China, and why?">Câu hỏi thảo luận: nếu bạn là người mua ở Trung Quốc, bạn kiểm cửa nào trước tiên, và vì sao?</p>
+    <div class="ctr-cta">
+      <a class="chinh" href="lab/ho-chieu-sau-rieng-3d.html" data-en="Open Durian Passport (class code)">Mở Hộ Chiếu Sầu Riêng (cần mã lớp)</a>
+      <a class="phu" href="index.html#thu-30-giay" data-en="Try 30 seconds, free">Thử 30 giây, miễn phí</a>
+    </div>
+  </section>
+
+  <section class="ctr-sec" id="du-lieu" aria-labelledby="du-lieu-h">
+    <h2 class="ctr-h2" id="du-lieu-h" data-en="Data and method">Dữ liệu và phương pháp</h2>
+    <p data-en="This page brings together four conditions that a shipment of fresh durian to China must meet, in the order the shipment meets them. Each condition cites the original text or the news report already used for the Durian Passport parameters; Incoterms and the letter of credit cite publications of the International Chamber of Commerce. The page uses no figures of our own. It is a summary for learning, not legal advice: rules change, so check the current texts before shipping. Reviewed on 5 December 2026.">Bài ghép bốn điều kiện mà một lô sầu riêng tươi xuất sang Trung Quốc phải đáp ứng, theo thứ tự lô hàng gặp chúng. Mỗi điều kiện dẫn văn bản gốc hoặc nguồn tin đã dùng cho bộ tham số của Hộ Chiếu Sầu Riêng; Incoterms và thư tín dụng dẫn ấn phẩm của Phòng Thương mại Quốc tế (ICC). Bài không dùng số liệu tự ước lượng. Đây là bản tóm lược để học, không phải tư vấn pháp lý: quy định có thể thay đổi, nên đối chiếu văn bản hiện hành trước khi xuất hàng. Rà ngày 05/12/2026.</p>
+    <ol class="ctr-nguon">
+      <li>Bộ Nông nghiệp và Phát triển nông thôn – Tổng cục Hải quan Trung Quốc (2022). <i>Nghị định thư về yêu cầu kiểm dịch thực vật đối với quả sầu riêng tươi xuất khẩu từ Việt Nam sang Trung Quốc</i>, Điều 2–9 và Phụ lục.</li>
+      <li>Tổng cục Hải quan Trung Quốc (27/7/2022). <i>Thông báo số 66/2022 về yêu cầu kiểm dịch thực vật đối với sầu riêng tươi nhập khẩu từ Việt Nam</i>.</li>
+      <li>Tuổi Trẻ (23/3/2024). Nguyên nhân khiến 30 lô sầu riêng xuất khẩu sang Trung Quốc bị nhiễm cadimi.</li>
+      <li>Tuổi Trẻ (6/2/2025); Dân Việt (24/5/2025). Yêu cầu của GACC về kiểm nghiệm cadimi và vàng O đối với sầu riêng nhập khẩu.</li>
+      <li>International Chamber of Commerce. (2019). <i>Incoterms® 2020</i> (ICC Publication No. 723E). ICC.</li>
+      <li>International Chamber of Commerce. (2006). <i>Uniform customs and practice for documentary credits: UCP 600</i> (ICC Publication No. 600). ICC.</li>
+    </ol>
+  </section>
+  <!-- Đặc tả 022, PR 3: ô «Trích dẫn trang này» (js/trich-dan.js) -->
+  <aside class="trich-dan" data-trang="container-bi-tra-ve" aria-label="Trích dẫn trang này" data-en-aria="Cite this page"></aside>
+</main>
+
+<script>
+/* Bốn cửa: trả lời «Đã có / Chưa» thì hiện lời giải và con dấu; container đi tới hết dãy cửa «Đã có» liên tiếp,
+   quay đầu ở cửa «Chưa» đầu tiên. Chữ nằm sẵn trong HTML (data-en), script chỉ ẩn/hiện và đổi thuộc tính. */
+(function(){
+  var cua = Array.prototype.slice.call(document.querySelectorAll('.ctr-cua'));
+  var duong = document.querySelector('.ctr-duong'), so = document.getElementById('ctr-so');
+  var tra = document.querySelector('#ctr-ket .kq-tra'), qua = document.querySelector('#ctr-ket .kq-qua');
+  var tl = cua.map(function(){ return null; });
+  function ve(){
+    var b = 0; while (b < tl.length && tl[b] === 'co') b++;
+    var quay = b < tl.length && tl[b] === 'chua';
+    duong.setAttribute('data-buoc', String(b));
+    duong.classList.toggle('quay', quay);
+    so.textContent = b + ' / ' + tl.length;
+    tra.hidden = !quay; qua.hidden = b !== tl.length;
+  }
+  cua.forEach(function(c, i){
+    var nut = c.querySelectorAll('button[data-tl]'), dau = c.querySelector('.ctr-dau'), giai = c.querySelector('.ctr-giai');
+    nut.forEach(function(n){
+      n.addEventListener('click', function(){
+        tl[i] = n.getAttribute('data-tl');
+        nut.forEach(function(x){ x.setAttribute('aria-pressed', x === n ? 'true' : 'false'); });
+        dau.classList.toggle('qua', tl[i] === 'co'); dau.classList.toggle('tra', tl[i] === 'chua'); dau.hidden = false;
+        giai.hidden = false;
+        ve();
+      });
+    });
+  });
+  document.getElementById('ctr-lai').addEventListener('click', function(){
+    tl = tl.map(function(){ return null; });
+    cua.forEach(function(c){
+      c.querySelectorAll('button[data-tl]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+      var d = c.querySelector('.ctr-dau'); d.hidden = true; d.classList.remove('qua', 'tra');
+      c.querySelector('.ctr-giai').hidden = true;
+    });
+    ve();
+    cua[0].scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  document.querySelectorAll('.kh-q').forEach(function(q){
+    var fb = q.querySelector('.kh-fb'), bs = q.querySelectorAll('button');
+    bs.forEach(function(b){
+      b.addEventListener('click', function(){
+        var dung = b.getAttribute('data-dung') === '1';
+        bs.forEach(function(x){ x.classList.remove('chon-dung', 'chon-sai'); });
+        b.classList.add(dung ? 'chon-dung' : 'chon-sai');
+        fb.classList.toggle('dung', dung); fb.classList.toggle('sai', !dung); fb.hidden = false;
+      });
+    });
+  });
+  ve();
+})();
+</script>
+<script src="js/backend-config.js" defer></script>
+<script src="js/trich-dan-data.js" defer></script>
+<script src="js/trich-dan.js" defer></script>
+<script src="js/bizon-clay-i18n.js" defer></script>
+<script src="js/bizon-clay-nav.js" defer></script>
+<script src="js/bizon-clay-footer.js" defer></script>
+<script src="js/thong-ke.js" defer></script>
+</body>
+</html>
