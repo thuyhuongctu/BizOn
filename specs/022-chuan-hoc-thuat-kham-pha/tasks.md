@@ -38,11 +38,7 @@
   - mục giới hạn có kết quả tháng 10;
   - bài mẫu nhất quán giá.
 - [X] T004 [US1] Sửa `thiet-ke-nghien-cuu.html`: tiêu đề đăng ký trước, mô tả dữ liệu, lời khai tài trợ và xung đột lợi ích. Giữ nguyên mã bản thảo «P__»: trang ghi rõ mã này để trống có chủ ý, và `test/research-design-r5.test.js` kiểm điều đó.
-- [X] T005 [US1] Sửa `doi-ngu.html` và `dinh-huong.html`:
-  - liên kết `CITATION.cff` trỏ sang `https://bizonland.com/CITATION.cff` hoặc DOI Zenodo;
-  - câu «bốn kho công khai» sửa đúng số kho;
-  - lời khai tài trợ;
-  - chép `CITATION.cff` ra gốc trang triển khai và sửa «AI advisor» thành mô tả đúng (theo luật).
+- [X] T005 [US1] `CITATION.cff`: giấy phép trỏ kho công khai BizOn-Site, bỏ chữ «cố vấn AI». **`doi-ngu.html` không sửa**: tệp thuộc hồ sơ bản quyền đang khóa (đặc tả 013, `test/kho-rieng-tu.test.js`). Các việc ở trang này (liên kết `CITATION.cff` trỏ kho riêng tư, câu «bốn kho công khai», lời khai tài trợ; T017 của PR 3) chờ chị mở khóa ở Giai đoạn 3.
 - [X] T006 [P] [US1] Soạn `docs/nghien-cuu/osf-dang-ky-truoc.md` theo mẫu OSF Preregistration, lấy từ `thiet-ke-nghien-cuu.html` (giả thuyết, thiết kế, cỡ mẫu, biến, phân tích, loại trừ).
 - [X] T007 Nâng `CACHE`; `html-validate`; chạy test sẵn có của 5 trang (`bang-chung`, `truong-hoc-thuat`, `thiet-ke`, `doi-ngu`, `bao-chi`); chụp ảnh trước/sau.
 
@@ -124,7 +120,7 @@
 | 0 | Rà tổng thể + đặc tả 022 | `claude/chuan-hoc-thuat-kham-pha` | – | `specs/022-chuan-hoc-thuat-kham-pha/` | Duyệt, «Gộp» |
 | 1 | US1: bằng chứng trung thực (P1) | `claude/bang-chung-trung-thuc` | `test/bang-chung-trung-thuc.test.js` | `bang-chung.html`, `truong-hoc-thuat.html`, `thiet-ke-nghien-cuu.html`, `doi-ngu.html`, `dinh-huong.html`, `scripts/build-press.mjs`, `CITATION.cff`, `docs/nghien-cuu/osf-dang-ky-truoc.md` | **Đọc lại chữ đạo đức**, nộp OSF (sau), «Gộp» |
 | 2 | US2: Thử 30 giây (P1) | `claude/thu-30-giay` | `test/thu-30-giay.test.js` | `js/thu-30-giay.js`, `index.html`, `academia3d-v2.html`, 3 trang Hộ Chiếu | **Chọn 1 trong 3 hướng**, «Gộp» |
-| 3 | US3: trích dẫn, APA 7 (P2) | `claude/trich-dan-apa7` | `test/apa7-tai-lieu.test.js`, `test/trich-dan.test.js` | `js/trich-dan*.js`, 6 trang nghiên cứu | «Gộp» |
+| 3 | US3: trích dẫn, APA 7 (P2) | `claude/trich-dan-apa7` | `test/apa7-tai-lieu.test.js`, `test/trich-dan.test.js` | `js/trich-dan*.js`, 6 trang nghiên cứu (trừ `doi-ngu.html` đang khóa) | «Gộp» |
 | 4 | US4: lọc game, chơi tiếp, sửa CLS (P2) | `claude/tim-game-choi-tiep` | `test/games-loc.test.js`, `test/tiep-tuc-hanh-trinh.test.js`, `test/cls-hero.test.js` | `games.html`, `index.html`, `academia3d-v2.html`, `js/tiep-tuc.js` | «Gộp» |
 | 5 | US5: căn chỉnh, Kirkpatrick, mục lục (P2) | `claude/can-chinh-kirkpatrick` | `test/can-chinh-kirkpatrick.test.js` | `truong-hoc-thuat.html` | «Gộp» |
 | 6 | US6: bài «Nhưng…» + lời mời chơi (P3) | `claude/container-bi-tra-ve` | `test/container-bi-tra-ve.test.js` | `container-bi-tra-ve.html`, menu, tin, sitemap, 4 trang | **Chọn 1 trong 3 hướng**, «Gộp» |

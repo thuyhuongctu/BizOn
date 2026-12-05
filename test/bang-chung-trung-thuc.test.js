@@ -9,8 +9,9 @@ const path = require('path');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const chu = h => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-const bc = read('bang-chung.html'), th = read('truong-hoc-thuat.html'), tk = read('thiet-ke-nghien-cuu.html'), dn = read('doi-ngu.html');
-const bcT = chu(bc), thT = chu(th), tkT = chu(tk), dnT = chu(dn);
+/* doi-ngu.html thuộc hồ sơ bản quyền đang khóa (đặc tả 013, test/kho-rieng-tu.test.js): không sửa ở PR này. */
+const bc = read('bang-chung.html'), th = read('truong-hoc-thuat.html'), tk = read('thiet-ke-nghien-cuu.html');
+const bcT = chu(bc), thT = chu(th), tkT = chu(tk);
 
 /* 1. Ô số liệu ở bang-chung nói đúng điều nó đo */
 const o1 = (bc.match(/<div class="bc-stat"[^>]*>[\s\S]*?\+0,90[\s\S]*?<\/div><\/div>/) || [''])[0];
@@ -29,7 +30,7 @@ assert.ok(!/Bước kế tiếp đã chuẩn bị xong/.test(bcT), 'bỏ dòng �
 for (const [ten, t] of [['bang-chung', bcT], ['truong-hoc-thuat', thT]]) {
   assert.ok(/hồi cứu/.test(t) && /chưa qua hội đồng đạo đức/.test(t), ten + ': ghi dữ liệu là phân tích hồi cứu, chưa qua hội đồng đạo đức');
 }
-for (const [ten, t, h] of [['bang-chung', bcT, bc], ['doi-ngu', dnT, dn], ['thiet-ke-nghien-cuu', tkT, tk]]) {
+for (const [ten, t, h] of [['bang-chung', bcT, bc], ['thiet-ke-nghien-cuu', tkT, tk]]) {
   assert.ok(/Không nhận tài trợ bên ngoài/.test(t) && /No external funding/.test(h), ten + ': có lời khai tài trợ (VI và EN)');
   assert.ok(/người phát triển BizOn/.test(t), ten + ': có lời khai xung đột lợi ích');
 }
@@ -59,11 +60,9 @@ assert.ok(!/Đăng ký trước khi mở lớp đầu tiên/.test(tkT), 'bỏ ti
 assert.ok(fs.existsSync(path.join(__dirname, '..', 'docs/nghien-cuu/osf-dang-ky-truoc.md')), 'có hồ sơ OSF soạn sẵn');
 
 /* 7. Liên kết mở được với người ngoài */
-for (const [ten, h] of [['bang-chung', bc], ['truong-hoc-thuat', th], ['thiet-ke-nghien-cuu', tk], ['doi-ngu', dn]]) {
+for (const [ten, h] of [['bang-chung', bc], ['truong-hoc-thuat', th], ['thiet-ke-nghien-cuu', tk]]) {
   assert.ok(!/github\.com\/thuyhuongctu\/BizOn\//.test(h), ten + ': không trỏ vào kho riêng tư thuyhuongctu/BizOn');
 }
-assert.ok(/github\.com\/thuyhuongctu\/BizOn-Site\/blob\/main\/CITATION\.cff/.test(dn), 'doi-ngu: CITATION.cff trỏ sang kho công khai BizOn-Site');
-assert.ok(!/bốn kho công khai/.test(dnT) && !/four public repositories/.test(dn), 'doi-ngu: bỏ câu «bốn kho công khai»');
 const cff = read('CITATION.cff');
 assert.ok(!/cố vấn AI/.test(cff) && !/thuyhuongctu\/BizOn\/blob/.test(cff), 'CITATION.cff: không gọi Lumina là AI, giấy phép trỏ kho công khai');
 
