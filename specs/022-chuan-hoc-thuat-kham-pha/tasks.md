@@ -17,7 +17,7 @@
 
 ## Giai đoạn 1 – US1: Bằng chứng trung thực, kiểm được (P1) – PR 1
 
-- [ ] T001 [US1] Viết `test/bang-chung-trung-thuc.test.js` và thấy hỏng. Test kiểm:
+- [X] T001 [US1] Viết `test/bang-chung-trung-thuc.test.js` và thấy hỏng. Test kiểm:
   - ô «+0,90» không còn chữ «tiến bộ», nhãn nói rõ là chênh lệch điểm giữa các vòng;
   - ô r có khoảng tin cậy và n;
   - mục giới hạn có «−0,02», «chạm trần» và câu về điểm nhóm;
@@ -27,23 +27,24 @@
   - tiêu đề `thiet-ke-nghien-cuu.html` có «chưa đăng ký»;
   - lời khai tài trợ có trên 3 trang;
   - bài mẫu không còn hai giá vòng 3 khác nhau;
+  - thẻ lớp Kendari nói rõ kết quả chưa công bố;
   - mục 5 của `bang-chung.html` chỉ còn dòng dẫn sang `bao-chi.html`.
-- [ ] T002 [US1] Sửa `bang-chung.html`:
+- [X] T002 [US1] Sửa `bang-chung.html`:
   - ô số liệu, mục giới hạn, câu «xác nhận Kolb» (đổi thành «phù hợp với»);
   - kết quả tháng 10 và trạng thái đợt Kendari;
   - mục 5 rút gọn: sửa `scripts/build-press.mjs` để không còn sinh khối `evidence`.
-- [ ] T003 [US1] Sửa `truong-hoc-thuat.html`:
+- [X] T003 [US1] Sửa `truong-hoc-thuat.html`:
   - khối đạo đức ghi đúng thực tế;
   - mục giới hạn có kết quả tháng 10;
   - bài mẫu nhất quán giá.
-- [ ] T004 [US1] Sửa `thiet-ke-nghien-cuu.html`: tiêu đề đăng ký trước, mô tả dữ liệu, lời khai tài trợ và xung đột lợi ích, mã bản thảo «P__» (ghi «đang chuẩn bị» thay cho chỗ trống).
-- [ ] T005 [US1] Sửa `doi-ngu.html` và `dinh-huong.html`:
+- [X] T004 [US1] Sửa `thiet-ke-nghien-cuu.html`: tiêu đề đăng ký trước, mô tả dữ liệu, lời khai tài trợ và xung đột lợi ích. Giữ nguyên mã bản thảo «P__»: trang ghi rõ mã này để trống có chủ ý, và `test/research-design-r5.test.js` kiểm điều đó.
+- [X] T005 [US1] Sửa `doi-ngu.html` và `dinh-huong.html`:
   - liên kết `CITATION.cff` trỏ sang `https://bizonland.com/CITATION.cff` hoặc DOI Zenodo;
   - câu «bốn kho công khai» sửa đúng số kho;
   - lời khai tài trợ;
   - chép `CITATION.cff` ra gốc trang triển khai và sửa «AI advisor» thành mô tả đúng (theo luật).
-- [ ] T006 [P] [US1] Soạn `docs/nghien-cuu/osf-dang-ky-truoc.md` theo mẫu OSF Preregistration, lấy từ `thiet-ke-nghien-cuu.html` (giả thuyết, thiết kế, cỡ mẫu, biến, phân tích, loại trừ).
-- [ ] T007 Nâng `CACHE`; `html-validate`; chạy test sẵn có của 5 trang (`bang-chung`, `truong-hoc-thuat`, `thiet-ke`, `doi-ngu`, `bao-chi`); chụp ảnh trước/sau.
+- [X] T006 [P] [US1] Soạn `docs/nghien-cuu/osf-dang-ky-truoc.md` theo mẫu OSF Preregistration, lấy từ `thiet-ke-nghien-cuu.html` (giả thuyết, thiết kế, cỡ mẫu, biến, phân tích, loại trừ).
+- [X] T007 Nâng `CACHE`; `html-validate`; chạy test sẵn có của 5 trang (`bang-chung`, `truong-hoc-thuat`, `thiet-ke`, `doi-ngu`, `bao-chi`); chụp ảnh trước/sau.
 
 ## Giai đoạn 2 – US2: Thử 30 giây trên trang chủ (P1) – PR 2
 
