@@ -121,12 +121,13 @@
 
 ## Giai đoạn 7 – US7: Một lớp, từng vòng (P3) – PR 7
 
-- [ ] T032 [US7] Viết `test/mot-lop-tung-vong.test.js` và thấy hỏng. Test kiểm:
-  - mọi con số trùng với bảng số liệu sẵn có trên `bang-chung.html`;
+- [X] T032 [US7] Viết `test/mot-lop-tung-vong.test.js` và thấy hỏng. Test kiểm:
+  - mọi con số (biểu đồ, bảng, chữ) trùng thanh điểm ở mục 2 của `bang-chung.html`; vị trí điểm vẽ đúng thang;
   - không có email, mã sinh viên;
-  - SVG có bảng dữ liệu thay thế.
-- [ ] T033 [US7] Mục mới trên `bang-chung.html`: biểu đồ SVG viết tay, ba khoảnh khắc, câu hỏi thảo luận, dòng «đã đối chiếu».
-- [ ] T034 Nâng `CACHE`; `html-validate`; test của trang.
+  - SVG có `role="img"`, title, desc và bảng dữ liệu thay thế có `th scope`.
+- [X] T033 [US7] Mục 2a «Một lớp, từng vòng» trên `bang-chung.html`: biểu đồ SVG viết tay (QT1–QT3, KTHP, ± độ lệch chuẩn), bảng số liệu gập, ba khoảnh khắc đọc từ số liệu, ba câu hỏi thảo luận, dòng «đã đối chiếu».
+  - **Điều chỉnh:** trang không công bố quyết định từng đội theo vòng, nên mục chỉ dùng điểm trung bình cả lớp và nói rõ điều này (không bịa quyết định).
+- [X] T034 Nâng `CACHE` (v1100, sau khi đưa main có #1331 vào); `html-validate` 0 lỗi; test của trang.
 
 ## Phụ thuộc
 

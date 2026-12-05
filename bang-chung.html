@@ -41,6 +41,32 @@
   .bc-fill{height:100%;border-radius:999px;transform-origin:left;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.4);animation:bzGrow 1.2s cubic-bezier(.16,1,.3,1) both}
   .bc-src{overflow-x:auto;margin-top:18px;border-radius:20px;background:var(--clay-tray,#F3E6CF)}
   .bc-src:focus-visible{outline:3px solid var(--clay-teal);outline-offset:2px}
+  /* Đặc tả 022, PR 7: «Một lớp, từng vòng» – biểu đồ SVG viết tay + bảng thay thế */
+  .ml-fig{margin:18px 0 10px;padding:16px;border-radius:24px;background:var(--clay-tray)}
+  .ml-svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+  .ml-luoi{stroke:rgba(3,51,55,.12);stroke-width:1}
+  .ml-ngan{stroke:rgba(3,51,55,.3);stroke-width:2;stroke-dasharray:6 6}
+  .ml-duong{fill:none;stroke:#006687;stroke-width:3;stroke-linejoin:round;opacity:.55}
+  .ml-svg text{font-family:var(--clay-head);fill:var(--clay-ink)}
+  .ml-truc{font-size:15px;fill:var(--clay-sub)!important}
+  .ml-nhan{font-size:17px;font-weight:800}
+  .ml-so{font-size:18px;font-weight:800}
+  .ml-fig figcaption{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--clay-sub)}
+  .ml-bangwrap{margin:0 0 18px;border-radius:18px;background:var(--clay-tray)}
+  .ml-bangwrap summary{min-height:44px;display:flex;align-items:center;padding:8px 16px;cursor:pointer;font-weight:800;font-size:15px;color:var(--clay-teal)}
+  .ml-bang{width:100%;border-collapse:collapse;font-size:15px}
+  .ml-bang th,.ml-bang td{padding:10px 16px;text-align:left;border-top:1px solid rgba(110,70,30,.15)}
+  .ml-bang thead th{font-size:13px;color:var(--clay-sub)}
+  .ml-bang td{font-variant-numeric:tabular-nums}
+  .ml-khoanhs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:0 0 20px}
+  .ml-khoanh{padding:18px;border-radius:22px;background:var(--clay-tray)}
+  .ml-khoanh .ml-k{display:block;font:800 13px var(--clay-head);letter-spacing:.08em;text-transform:uppercase;color:var(--clay-accent)}
+  .ml-khoanh b{display:block;margin:4px 0 6px;font-family:var(--clay-head);font-size:18px;line-height:1.3;color:var(--clay-ink)}
+  .ml-khoanh p{margin:0;font-size:15px;line-height:1.6;color:var(--clay-ink-2)}
+  .clay .ml-h3{margin:0 0 8px;font-size:19px}
+  .ml-hois{margin:0 0 14px;padding-left:1.3em}
+  .ml-hois li{margin-bottom:8px;font-size:15.5px;line-height:1.6;color:var(--clay-ink-2)}
+  .ml-doi{margin:0;font-size:13.5px!important;color:var(--clay-sub)!important}
   .bc-src table{width:100%;min-width:860px;border-collapse:collapse;font-size:13.5px;line-height:1.5;color:var(--clay-ink-2)}
   .bc-src th,.bc-src td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(110,70,30,.15)}
   .bc-src thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--clay-ink)}
@@ -123,6 +149,35 @@
       <div class="bc-bar-row"><div style="font-size:14px;font-weight:700" data-en="Company report (KTHP)">Tiểu luận doanh nghiệp (KTHP)</div><div class="bc-track"><div class="bc-fill" style="width:73%;background:#FDA127;animation-delay:.45s"></div></div><div style="font-size:14px;font-weight:800;text-align:right"><span data-en="8.49">8,49</span> <span style="font-weight:600;color:var(--clay-sub)">±<span data-en="0.47">0,47</span></span></div></div>
     </div>
     <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:var(--clay-sub)" data-en="Process scores are higher in later rounds. That is consistent with the learning-by-experience cycle the platform is built for (decide, see the consequences, adjust), but it does not show it: each round may be graded on different criteria, and there is no comparison group.">Điểm quá trình cao dần ở các vòng sau. Xu hướng này phù hợp với chu trình học qua trải nghiệm mà nền tảng hướng tới (ra quyết định, xem hậu quả, rồi điều chỉnh), nhưng chưa chứng minh được điều đó: tiêu chí chấm từng vòng có thể khác nhau và không có nhóm đối chứng.</p>
+  </section>
+
+  <!-- Đặc tả 022, PR 7: «Một lớp, từng vòng». Chỉ dùng số đã công bố ở mục 1 và mục 2 (test/mot-lop-tung-vong.test.js đối chiếu). -->
+  <section class="bc-sec" id="mot-lop">
+    <h2 class="bc-h2"><span class="num" style="background:var(--clay-c3)">2a</span><span data-en="One class, round by round">Một lớp, từng vòng</span></h2>
+    <p data-en="The same class as section 2, told stage by stage: the funding pitch, three graded rounds, then the company report. We do not publish each team's round-by-round decisions (price, output, marketing), so this story uses only the class averages already shown above.">Vẫn lớp ở mục 2, kể lại theo từng chặng: buổi pitch xin vốn, ba vòng tính điểm, rồi bài tiểu luận. Trang không công bố quyết định của từng đội theo vòng (giá, sản lượng, marketing), nên câu chuyện này chỉ dùng điểm trung bình cả lớp đã nêu ở trên.</p>
+    <figure class="ml-fig">
+      <svg class="ml-svg" viewBox="0 0 460 300" role="img" aria-labelledby="ml-svg-t ml-svg-d"><title id="ml-svg-t" data-en="Mean scores by stage, one class (n = 40)">Điểm trung bình theo chặng, một lớp (n = 40)</title><desc id="ml-svg-d" data-en="Process scores rise from 8.31 in round 1 to 8.62 in round 2 and 9.21 in round 3; the company report averages 8.49. Vertical bars show ± one standard deviation. The same numbers are in the table below.">Điểm quá trình tăng từ 8,31 ở vòng 1 lên 8,62 ở vòng 2 và 9,21 ở vòng 3; tiểu luận trung bình 8,49. Vạch dọc là ± một độ lệch chuẩn. Bảng bên dưới có đủ các số này.</desc><line x1="58" x2="448" y1="216.0" y2="216.0" class="ml-luoi"/><text x="50" y="221.0" class="ml-truc" text-anchor="end" data-en="8.0">8,0</text><line x1="58" x2="448" y1="172.0" y2="172.0" class="ml-luoi"/><text x="50" y="177.0" class="ml-truc" text-anchor="end" data-en="8.5">8,5</text><line x1="58" x2="448" y1="128.0" y2="128.0" class="ml-luoi"/><text x="50" y="133.0" class="ml-truc" text-anchor="end" data-en="9.0">9,0</text><line x1="58" x2="448" y1="84.0" y2="84.0" class="ml-luoi"/><text x="50" y="89.0" class="ml-truc" text-anchor="end" data-en="9.5">9,5</text><line x1="58" x2="448" y1="40.0" y2="40.0" class="ml-luoi"/><text x="50" y="45.0" class="ml-truc" text-anchor="end" data-en="10.0">10,0</text><line x1="340" x2="340" y1="30" y2="262" class="ml-ngan"/><polyline points="105,188.7 195,161.4 285,109.5" class="ml-duong"/><g class="ml-diem" data-tb="8.31" data-sd="0.48"><line x1="105" x2="105" y1="146.5" y2="231.0" stroke="#006687" stroke-width="3" stroke-linecap="round"/><circle cx="105" cy="188.7" r="8" fill="#006687" stroke="#FFFBF4" stroke-width="3"/><text x="119" y="194.7" class="ml-so" data-en="8.31">8,31</text></g><g class="ml-diem" data-tb="8.62" data-sd="0.54"><line x1="195" x2="195" y1="113.9" y2="209.0" stroke="#006687" stroke-width="3" stroke-linecap="round"/><circle cx="195" cy="161.4" r="8" fill="#006687" stroke="#FFFBF4" stroke-width="3"/><text x="209" y="167.4" class="ml-so" data-en="8.62">8,62</text></g><g class="ml-diem" data-tb="9.21" data-sd="0.71"><line x1="285" x2="285" y1="47.0" y2="172.0" stroke="#006687" stroke-width="3" stroke-linecap="round"/><circle cx="285" cy="109.5" r="8" fill="#006687" stroke="#FFFBF4" stroke-width="3"/><text x="299" y="115.5" class="ml-so" data-en="9.21">9,21</text></g><g class="ml-diem" data-tb="8.49" data-sd="0.47"><line x1="395" x2="395" y1="131.5" y2="214.2" stroke="#E8762D" stroke-width="3" stroke-linecap="round"/><circle cx="395" cy="172.9" r="8" fill="#E8762D" stroke="#FFFBF4" stroke-width="3"/><text x="409" y="178.9" class="ml-so" data-en="8.49">8,49</text></g><text x="105" y="288" class="ml-nhan" text-anchor="middle" data-en="Round 1">Vòng 1</text><text x="195" y="288" class="ml-nhan" text-anchor="middle" data-en="Round 2">Vòng 2</text><text x="285" y="288" class="ml-nhan" text-anchor="middle" data-en="Round 3">Vòng 3</text><text x="395" y="288" class="ml-nhan" text-anchor="middle" data-en="Report">Tiểu luận</text></svg>
+      <figcaption data-en="Mean score (dot) ± one standard deviation (bar). Rounds 1–3 are process scores; the company report is a different kind of task, shown apart.">Điểm trung bình (chấm tròn) ± một độ lệch chuẩn (vạch). Vòng 1–3 là điểm quá trình; tiểu luận là loại bài khác nên đặt riêng.</figcaption>
+    </figure>
+    <details class="ml-bangwrap">
+      <summary data-en="Table of the numbers in the chart">Bảng số liệu của biểu đồ</summary>
+      <table class="ml-bang">
+        <thead><tr><th scope="col" data-en="Stage">Chặng</th><th scope="col" data-en="Mean">Điểm trung bình</th><th scope="col" data-en="Standard deviation">Độ lệch chuẩn</th></tr></thead>
+        <tbody><tr><th scope="row" data-en="Round 1 (QT1)">Vòng chơi 1 (QT1)</th><td data-en="8.31">8,31</td><td data-en="0.48">0,48</td></tr><tr><th scope="row" data-en="Round 2 (QT2)">Vòng chơi 2 (QT2)</th><td data-en="8.62">8,62</td><td data-en="0.54">0,54</td></tr><tr><th scope="row" data-en="Round 3 (QT3)">Vòng chơi 3 (QT3)</th><td data-en="9.21">9,21</td><td data-en="0.71">0,71</td></tr><tr><th scope="row" data-en="Company report (KTHP)">Tiểu luận doanh nghiệp (KTHP)</th><td data-en="8.49">8,49</td><td data-en="0.47">0,47</td></tr></tbody>
+      </table>
+    </details>
+    <div class="ml-khoanhs">
+      <div class="ml-khoanh"><span class="ml-k" data-en="Before round 1">Trước vòng 1</span><b data-en="The pitch sets the starting cash">Buổi pitch quyết định két khởi điểm</b><p data-en="In a 150-minute «Shareholders' Meeting &amp; Funding Pitch», the capital each team won became its starting cash. Round 1 then averaged 8.31.">Ở buổi «Đại hội Cổ đông &amp; Pitch xin vốn» 150 phút, số vốn mỗi đội xin được trở thành két khởi điểm. Vòng 1 sau đó đạt trung bình 8,31.</p></div>
+      <div class="ml-khoanh"><span class="ml-k" data-en="Round 2 → 3">Vòng 2 → 3</span><b data-en="The biggest jump, and teams pull apart">Bước nhảy lớn nhất, các đội tách xa nhau</b><p data-en="Scores rose +0.59 (8.62 → 9.21), almost twice the +0.31 from round 1 to 2. The spread grew too: standard deviation 0.48 in round 1, 0.71 in round 3.">Điểm tăng +0,59 (8,62 → 9,21), gần gấp đôi mức +0,31 từ vòng 1 sang vòng 2. Độ phân tán cũng tăng: độ lệch chuẩn 0,48 ở vòng 1, 0,71 ở vòng 3.</p></div>
+      <div class="ml-khoanh"><span class="ml-k" data-en="After the rounds">Sau vòng chơi</span><b data-en="Playing well ≠ writing well">Chơi tốt chưa chắc viết tốt</b><p data-en="The company report averaged 8.49, below round 3. Simulation scores and report scores correlate only weakly (r ≈ 0.31, 95% CI 0.00–0.57).">Tiểu luận trung bình 8,49, thấp hơn vòng 3. Điểm mô phỏng và điểm tiểu luận chỉ tương quan yếu (r ≈ 0,31, khoảng tin cậy 95 % 0,00–0,57).</p></div>
+    </div>
+    <h3 class="ml-h3" data-en="Questions for the debrief">Câu hỏi cho buổi thảo luận</h3>
+    <ol class="ml-hois">
+      <li class="ml-hoi" data-en="Scores rose 0.90 from round 1 to round 3. Besides «we learned more», give two other explanations.">Điểm tăng 0,90 từ vòng 1 đến vòng 3. Ngoài «học được nhiều hơn», hãy nêu hai cách giải thích khác.</li>
+      <li class="ml-hoi" data-en="Why might teams pull apart by round 3 (standard deviation 0.48 → 0.71)? Which group would your team be in, and why?">Vì sao các đội tách xa nhau hơn ở vòng 3 (độ lệch chuẩn 0,48 → 0,71)? Đội bạn sẽ ở nhóm nào, và vì sao?</li>
+      <li class="ml-hoi" data-en="Game and report scores correlate at only r ≈ 0.31. Which skills does the report need that the game does not yet train?">Điểm chơi và điểm tiểu luận chỉ tương quan r ≈ 0,31. Kỹ năng nào tiểu luận cần mà game chưa luyện?</li>
+    </ol>
+    <p class="ml-doi" data-en="Every number in this section comes from sections 1 and 2 of this page (n = 40, semester 2 of 2025–2026) and was checked against them on 05/12/2026. No names, emails or student IDs.">Mọi con số trong mục này lấy từ mục 1 và mục 2 của trang (n = 40, học kỳ 2 năm học 2025–2026) và đã đối chiếu ngày 05/12/2026. Không có tên, email hay mã sinh viên.</p>
   </section>
 
   <section class="bc-sec" id="dot-10-2026">
