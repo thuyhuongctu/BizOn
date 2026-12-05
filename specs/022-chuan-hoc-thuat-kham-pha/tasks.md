@@ -53,7 +53,8 @@
 - [X] T011 [US2] `index.html`: khối `#thu-30-giay` dưới dải «Tiếp tục», trên dải Bến BizOn 3D; chép sang `academia3d-v2.html`.
   - Giới hạn `test/trang-chu-8-khoi.test.js` nâng theo chị duyệt: 1 440 px 7,2 · 390 px 13,1 · EN 13,3 (đo được 7,05 · 13,00 · 13,18).
 - [X] T012 [US2] `lab/ho-chieu-sau-rieng-core.js` (`freshDec`, `thuTuUrl`): ván mới dồn cả vụ vào kênh `?thu=`. Áp cho bản 2D và bản gọn v2.
-  - **Bản 3D không đổi:** trang 3D đóng gói sẵn có `freshDec` riêng; nút «Chơi trọn vòng» mở bản 2D.
+  - **Bản 3D:** đóng gói lại bằng `scripts/release/rebundle-ho-chieu-sau-rieng-3d.mjs`, vì bundle nhúng `core.js`; các test `sa-ban-3d`, `the-mo-hinh-sau-rieng` kiểm việc này. Giao diện 3D có `freshDec` riêng nên chưa đọc `?thu=`; nút «Chơi trọn vòng» mở bản 2D.
+  - Tiêu đề khối dùng `--clay-fs-h2`, theo quy tắc của `chu-dong-deu`.
   - Không sửa `-engine.js`, `-data.js`.
 - [X] T013 Nâng `CACHE` (v1094); chạy test trang chủ, Hộ Chiếu, `trang-chu-3d*`; chụp ảnh.
 
