@@ -127,7 +127,7 @@
   - SVG có `role="img"`, title, desc và bảng dữ liệu thay thế có `th scope`.
 - [X] T033 [US7] Mục 2a «Một lớp, từng vòng» trên `bang-chung.html`: biểu đồ SVG viết tay (QT1–QT3, KTHP, ± độ lệch chuẩn), bảng số liệu gập, ba khoảnh khắc đọc từ số liệu, ba câu hỏi thảo luận, dòng «đã đối chiếu».
   - **Điều chỉnh:** trang không công bố quyết định từng đội theo vòng, nên mục chỉ dùng điểm trung bình cả lớp và nói rõ điều này (không bịa quyết định).
-- [X] T034 Nâng `CACHE` (v1098); `html-validate` 0 lỗi; test của trang.
+- [X] T034 Nâng `CACHE` (v1100, sau khi đưa main có #1331 vào); `html-validate` 0 lỗi; test của trang.
 
 ## Phụ thuộc
 
