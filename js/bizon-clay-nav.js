@@ -192,6 +192,7 @@
     + '</div>';
 
   document.body.insertBefore(nav, document.body.firstChild);
+  document.documentElement.classList.add('cn-on');   // bỏ chỗ giữ sẵn body.clay::before trong cùng khung hình (đặc tả 022)
 
   /* Liên kết «Bỏ qua tới nội dung»: phần tử đầu tiên khi bấm Tab, ẩn tới khi được focus – người dùng bàn phím và
      trình đọc màn hình nhảy qua menu vào thẳng <main> (rà soát 27/10/2026, theo danh mục ship requirements). */

@@ -132,6 +132,11 @@ html:not([data-bang-mau="dat-set"]):not([data-theme="dark"]):not([data-default-l
 .cn-skip:focus{top:max(12px,env(safe-area-inset-top))}
 main[tabindex="-1"]:focus{outline:none}
 #clay-nav{position:sticky;top:0;z-index:50;max-width:1200px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 10px;background:var(--clay-bg);border-radius:0 0 28px 28px} /* dính sát mép trên: không để lộ nội dung cuộn phía trên thanh điều hướng */
+/* 05/12/2026 (đặc tả 022, PR 4): #clay-nav do bizon-clay-nav.js (defer) chèn vào đầu <body> sau lần vẽ đầu, đẩy cả trang xuống
+   (CLS tới 1,0). Giữ sẵn đúng chiều cao thanh menu (lề trên + thanh + 10 px lề dưới) cho tới khi menu vào trang (html.cn-on). */
+body.clay::before{content:"";display:block;height:calc(max(12px,env(safe-area-inset-top)) + 74px)}
+@media (min-width:1100px){ body.clay::before{height:calc(max(12px,env(safe-area-inset-top)) + 80px)} }
+html.cn-on body.clay::before{content:none}
 #clay-nav .cn-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;padding:8px 10px 8px 20px;border-radius:var(--clay-r-pill);background:var(--clay-card);box-shadow:0 18px 30px -16px rgba(110,70,30,.35),inset 0 -6px 0 rgba(0,0,0,.05),inset 0 4px 0 rgba(255,255,255,.9)}
 #clay-nav .cn-brand{display:flex;align-items:center;min-height:44px;gap:0;color:var(--clay-ink);font-family:var(--clay-sans);font-weight:800;font-size:24px;letter-spacing:-.045em;line-height:1}
 #clay-nav .cn-brand .cn-o{position:relative;display:inline-block;width:.86em;height:.72em;border:.15em solid currentColor;border-radius:50%;margin:0 .02em 0 .04em}
@@ -502,3 +507,18 @@ a:hover .clay-go,button:hover .clay-go{transform:translateX(2px)}
   .clay-btn:focus-visible,.clay :focus-visible{outline:3px solid Highlight}
 }
 @media (prefers-reduced-motion:reduce){.clay-btn,.clay-btn:active{transition:none;transform:none}}
+
+/* Danh sách do JS vẽ (Tin tức, Hỏi đáp): giữ một màn tới khi vẽ xong để chân trang không bị đẩy trong khung nhìn. */
+[data-cho-ve]{min-height:100vh}
+/* Dải «Tiếp tục hành trình» (đặc tả 022, PR 4; js/tiep-tuc.js) */
+.bz-tiep-tuc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;max-width:1160px;margin:18px auto 0;padding:14px 18px;border-radius:26px;background:var(--clay-card);border:2px solid var(--clay-teal);box-shadow:inset 0 -5px 0 rgba(110,70,30,.08)}
+.bz-tiep-tuc[hidden]{display:none}
+.bz-tt-i{font-size:28px;line-height:1}
+.bz-tt-text{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.bz-tt-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-teal)}
+.bz-tt-d{font-size:16px;line-height:1.45;color:var(--clay-ink);overflow-wrap:anywhere}
+.bz-tt-nut{display:flex;flex-wrap:wrap;gap:10px}
+.clay .bz-tt-choi,.clay .bz-tt-xem{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:16px;font:800 15px var(--clay-head)}
+.clay .bz-tt-choi{background:var(--clay-orange);color:var(--clay-on-orange);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.clay .bz-tt-xem{background:var(--clay-tray);color:var(--clay-ink);box-shadow:inset 0 -4px 0 rgba(110,70,30,.12)}
+@media (max-width:560px){ .bz-tiep-tuc{margin:14px 16px 0} }

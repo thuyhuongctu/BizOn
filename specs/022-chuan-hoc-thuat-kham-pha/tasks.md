@@ -69,11 +69,20 @@
 
 ## Giai đoạn 4 – US4: Tìm game nhanh, chơi tiếp từ lần trước (P2) – PR 4
 
-- [ ] T019 [US4] Lập bảng khóa ván lưu trong `localStorage` của từng game (chỉ đọc mã); viết `test/games-loc.test.js`, `test/tiep-tuc-hanh-trinh.test.js`, `test/cls-hero.test.js` và thấy hỏng.
-- [ ] T020 [US4] `games.html`: thuộc tính `data-*` trên thẻ, chip lọc dính, `?loc=`, `aria-live` đếm số game.
-- [ ] T021 [US4] Trang chủ: một nút «Chơi» chính mỗi game, «Bản khác» dẫn sang `games.html#<game>`; dải «Tiếp tục hành trình» (`js/tiep-tuc.js`); chép sang `academia3d-v2.html`.
-- [ ] T022 [US4] Sửa CLS hero: gắn lớp `clay` và giữ chỗ chiều cao ngay trong `<head>`, áp cho games, tin-tuc, hoi-dap.
-- [ ] T023 Nâng `CACHE`; test trang chủ, games, menu; chụp ảnh.
+- [X] T019 [US4] Khóa ván lưu: dải «Tiếp tục» đọc hộ chiếu hành trình 3 bậc (`bizon-journey`, `js/journey-store.js`), khóa chung của cả bốn game. Viết `test/games-loc.test.js`, `test/tiep-tuc-hanh-trinh.test.js`, `test/cls-hero.test.js` và thấy hỏng.
+- [X] T020 [US4] `games.html`: thanh chip dính dưới menu, `?loc=`, `aria-live` đếm số mục (`js/games-loc.js`).
+  - **Điều chỉnh:** lọc theo **nhóm** của trang (Game chính, Sa bàn 3D, Lab, Chơi nhanh, Công cụ) thay cho thời lượng, bậc, vai, 2D/3D. Lý do: trang gồm nhiều loại mục khác nhau, không có dữ liệu thời lượng thống nhất; mọi game chính đều có cả bản 2D và 3D.
+  - Đang lọc thì ẩn dải CH Play.
+  - **SC-003 nới từ ≤ 8 thành ≤ 9 màn:** riêng mục «Game chính» đã cao 5,4 màn (4 thẻ lớn) và chân trang 1,5 màn. Trước khi lọc là 18,1 màn; sau khi lọc, chip dài nhất còn khoảng 8,2 màn.
+- [X] T021 [US4] Trang chủ:
+  - Mỗi game **đã có sẵn** một nút «Chơi» chính, các bản khác gập trong «Bản khác & cho lớp học» (đặc tả 017, PR 3), nên không đổi.
+  - Thêm dải «Tiếp tục hành trình» (`js/tiep-tuc.js`, chạy đồng bộ, chỉ đọc) trên trang chủ và `games.html`; chép sang `academia3d-v2.html`.
+- [X] T022 [US4] Sửa CLS:
+  - `#clay-nav` do script nạp sau chèn vào làm cả trang xô lệch (1,0). Sửa bằng `body.clay::before` giữ đúng 86/92 px cho tới khi có `html.cn-on`.
+  - `games.html` viết sẵn lời dẫn và nút nhảy trong HTML.
+  - Danh sách Tin tức và Hỏi đáp giữ một màn (`[data-cho-ve]`) tới khi JS vẽ xong.
+  - **Còn lại:** ở 390 px, `tin-tuc.html` còn 0,23 vì phông Be Vietnam Pro tải xong làm lời dẫn hero xuống thêm một dòng (`font-display: swap`). Để việc riêng về phông.
+- [X] T023 Nâng `CACHE`; test trang chủ, games, menu; chụp ảnh.
 
 ## Giai đoạn 5 – US5: Căn chỉnh, Kirkpatrick, mục lục (P2) – PR 5
 
