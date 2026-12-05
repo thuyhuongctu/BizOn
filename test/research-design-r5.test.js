@@ -24,7 +24,7 @@ assert.ok(fig.includes('data-en="6 SEASONS">6 VỤ CHƠI<') && fig.includes('exp
 assert.ok(fig.includes('WHY 0–10 (5 lý do × 0–2) · EXPLAIN 0–8 (4 tiêu chí × 0–2)') && fig.includes('ALIGNED 0–5 (lựa chọn khớp lý thuyết) · rubric rb-v1'));
 // điều kiện biên: 4 bước; cỡ mẫu 60–100 với ANCOVA 48/điều kiện, d = 0,50, lực 0,80
 assert.equal((sec.match(/<div class="rd-step">/g) || []).length, 4);
-assert.ok(sec.includes('κ của Cohen ≥ 0,60 cho WHY và ICC(2,k) ≥ 0,75 cho EXPLAIN'));
+assert.ok(sec.includes('κ của Cohen ≥ 0,60 cho WHY (Landis &amp; Koch, 1977) và ICC(2,k) ≥ 0,75 cho EXPLAIN (Koo &amp; Li, 2016)'));
 assert.ok(sec.includes('cần khoảng 48 sinh viên mỗi điều kiện để phát hiện d = 0,50 với lực 0,80 (α = 0,05, hai phía)'));
 assert.ok(sec.includes('60–100 sinh viên trong 2–3 lớp mỗi điều kiện chỉ cho thấy được hiệu ứng trung bình trở lên (d ≥ 0,5–0,6)'));
 assert.ok(sec.includes('?explain='), 'loại trừ nhiễm chéo qua công tắc xem trước');
@@ -37,7 +37,7 @@ assert.ok(html.includes('<th scope="col" data-en="Target journal">Tạp chí m�
 assert.equal((html.match(/<th scope="row" data-en="P__ · /g) || []).length, 4, 'bốn bản thảo');
 assert.ok(html.includes('Journal of Teaching in International Business') && html.includes('The International Journal of Management Education'));
 assert.ok(html.includes('data-en="Four manuscripts are planned from this design.'));
-for (const doi of ['10.1057/palgrave.jibs.8490676', '10.1057/jibs.2009.24', '10.5465/amr.2001.4378020', '10.2307/2529310', '10.1016/j.jcm.2016.02.012']) assert.ok(html.includes('doi:' + doi), 'thiếu DOI ' + doi);
+for (const doi of ['10.1057/palgrave.jibs.8490676', '10.1057/jibs.2009.24', '10.5465/amr.2001.4378020', '10.2307/2529310', '10.1016/j.jcm.2016.02.012']) assert.ok(html.includes('>https://doi.org/' + doi + '<'), 'thiếu DOI ' + doi + ' (dạng https://doi.org/, APA 7 – đặc tả 022)');
 assert.ok(html.includes('cập nhật 07/11/2026'));
 // song ngữ: mọi <p>, <h3>, <h4>, <li>, <td>, <tspan> trong mục mới có data-en (trừ <p> chỉ chứa công thức)
 for (const m of sec.matchAll(/<(p|h3|h4|li|td|tspan)\b([^>]*)>/g)) { const attrs = m[2]; if (/class="rd-eq"|style="margin-top:10px"/.test(sec.slice(m.index, m.index + 80)) && m[1] === 'p') continue; assert.ok(/\sdata-en=/.test(attrs), `thiếu data-en ở <${m[1]}${attrs.slice(0, 60)}>`); }
